@@ -126,6 +126,14 @@
     } catch (e) { cand = null; desenhar('Não consegui abrir essa imagem. Tente outra foto.', 'er'); }
   }
 
+  async function limparMeta() {
+    try {
+      var a = (U.user_metadata || {}).avatar_url; if (!a) return;
+      await _sb.auth.updateUser({ data: { avatar_url: null } });
+      await _sb.auth.refreshSession();
+      if (U.user_metadata) U.user_metadata.avatar_url = null;
+    } catch (e) {}
+  }
   async function salvar() {
     if (!cand || !U || !window._sb) return;
     var nome = (U.user_metadata && (U.user_metadata.full_name || U.user_metadata.name)) || (U.email || '').split('@')[0];
@@ -134,8 +142,7 @@
     var r = await _sb.from('mi_perfis').upsert(linha, { onConflict: 'user_id' });
     if (r.error) { msg('Não deu para salvar: ' + (r.error.message || 'erro') , 'er'); return; }
     perfil = linha; LS.s('mi_foto_' + U.id, '1');
-    try { await _sb.auth.updateUser({ data: { avatar_url: cand.foto } }); } catch (e) {}
-    if (U.user_metadata) U.user_metadata.avatar_url = cand.foto;
+    limparMeta();   // a foto fica só em mi_perfis: dentro do login ela incha o token e o Storage recusa (400)
     var av = $('sidebar-ava'); if (av) av.innerHTML = '<img src="' + cand.foto + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%" alt="">';
     if (window.profile) { profile.photoUrl = cand.foto; if (window.updateAva) updateAva(); }
     fechar(); if (window.toast) toast('✅ Foto de perfil salva!', '#10b981');
@@ -172,9 +179,14 @@
     var r; try { r = await _sb.from('mi_perfis').select('user_id,nome,foto,status,motivo').eq('user_id', U.id).maybeSingle(); } catch (e) { return; }
     if (r.error) return;                                   // tabela ainda não existe: não bloqueia ninguém
     perfil = r.data || null;
+    var big = (U.user_metadata || {}).avatar_url;
+    if (big && String(big).length > 1500) {                // foto antiga dentro do login: tira (token gigante quebra upload/download de PDF)
+      if (!perfil) { var up = await _sb.from('mi_perfis').upsert({ user_id: U.id, nome: (U.email || '').split('@')[0], foto: big, status: 'pendente', atualizado: new Date().toISOString() }, { onConflict: 'user_id' }); if (up.error) return; perfil = { user_id: U.id, foto: big, status: 'pendente' }; }
+      await limparMeta();
+    }
     var ok = perfil && (perfil.status === 'ok' || perfil.status === 'pendente');
     if (ok) {
-      if (perfil.foto && !(U.user_metadata || {}).avatar_url) { try { _sb.auth.updateUser({ data: { avatar_url: perfil.foto } }); } catch (e) {} }
+      var av0 = $('sidebar-ava'); if (av0 && perfil.foto) av0.innerHTML = '<img src="' + perfil.foto + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%" alt="">';
       if (aberto && obrig) fechar();
       return;
     }
