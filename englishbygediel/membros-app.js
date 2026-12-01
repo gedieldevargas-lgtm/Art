@@ -2451,10 +2451,24 @@
     await recarregarAcesso();alert(rel.join('\n'));
   }
   document.addEventListener('change',function(e){if(e.target&&e.target.id==='mm-lote'){importarPdfs([].slice.call(e.target.files));e.target.value='';}});
+  /* e-book que a conta não tem: em vez de mandar direto pra página de venda (parece que a compra sumiu), explica e deixa pedir a liberação */
+  async function semCompra(m,land){
+    var em='';try{em=((await window._sb.auth.getUser()).data.user||{}).email||'';}catch(e){}
+    var ov=$('pw-ov');
+    ov.innerHTML='<div class="pw"><h3>🔒 Não achei essa compra na sua conta</h3><p style="font-size:14px;line-height:1.5;margin:8px 0 14px">Você entrou com <b>'+E(em||'este e-mail')+'</b>. Se comprou <b>'+E(m.nome||'este e-book')+'</b> com outro e-mail, é só avisar: a liberação é na hora.</p>'
+      +'<button class="sim" data-sc="wa" style="display:block;width:100%">💬 Já comprei, pedir liberação</button>'
+      +(land?'<button class="nao" data-sc="buy" style="display:block;width:100%">Quero comprar</button>':'')
+      +'<button class="nao" data-fechar style="display:block;width:100%">Fechar</button></div>';
+    ov.classList.add('open');
+    ov.onclick=function(e){var t=e.target.closest&&e.target.closest('[data-sc]');if(!t)return;
+      if(t.dataset.sc==='wa')wa('Oi Gediel! Comprei "'+(m.nome||'o e-book')+'" mas não consigo acessar na área de membros. Meu e-mail de login: '+(em||'(não sei)')+'. Pode liberar? 🙏');
+      else if(land)window.open(land,'_blank','noopener');};
+  }
   /* abre o material: sem acesso → checkout; PDF guardado → ver ou baixar (link temporário); senão → link do conteúdo */
   async function abrirMaterial(m){
     if(!matLivre(m)){
       var kb=ebkDe(m),land=m.tipo==='programa'?'':(m.checkout||(kb&&kb.url)||'');
+      if(m.tipo!=='programa'&&$('pw-ov')){await semCompra(m,land||(AS().cfg||{}).checkout||'');return;}
       if(land&&m.tipo!=='programa'){window.open(land,'_blank','noopener');return;}
       irCheckout(m.tipo==='programa'?(AS().cfg||{}).checkout:(m.checkout||(AS().cfg||{}).checkout),'"'+m.nome+'"');return;}
     if(m.arquivo){
