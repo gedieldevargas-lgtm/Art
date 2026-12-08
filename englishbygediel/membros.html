@@ -2012,7 +2012,7 @@ function capaAuto(titulo,idx){
 }
 function relDate(l){return l.release_at?new Date(l.release_at):null;}
 function relFuture(l){var d=relDate(l);return d&&d>new Date();}
-function isOpen(l){return !!(l.published&&ytId(l.youtube_url)&&!relFuture(l));}
+function isOpen(l){return !!((l.published||(l.release_at&&!relFuture(l)))&&ytId(l.youtube_url)&&!relFuture(l));}  // aula com data de liberação já vencida abre sozinha, mesmo sem o "publicada" marcado
 function fmtRel(l){var d=relDate(l);if(!d)return '';return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.','');}
 function daysUntil(l){var d=relDate(l);if(!d)return 0;return Math.ceil((d-new Date())/86400000);}
 function fmtDate(d){var x=new Date(d);return x.toLocaleDateString('pt-BR')+' '+x.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
