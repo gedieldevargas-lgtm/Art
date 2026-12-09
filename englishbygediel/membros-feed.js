@@ -97,7 +97,7 @@
   /* ───────── tela ───────── */
   function cartao(p) {
     var minha = U && p.user_id === U.id, pode = minha || ehAdmin(), midia = '';
-    if (p.midia_tipo === 'imagem') midia = '<a href="' + esc(p.midia_url) + '" target="_blank" rel="noopener"><img src="' + esc(p.midia_url) + '" alt="Foto do post" loading="lazy"></a>';
+    if (p.midia_tipo === 'imagem') midia = '<img class="fd-zoom" data-full="' + esc(p.midia_url) + '" src="' + esc(p.midia_url) + '" alt="Foto do post" loading="lazy" style="cursor:zoom-in">';
     else if (p.midia_tipo === 'video') midia = '<video src="' + esc(p.midia_url) + '" controls preload="metadata" playsinline></video>';
     else if (p.midia_tipo === 'youtube') midia = '<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(p.midia_url) + '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen title="Vídeo"></iframe></div>';
     var n = curt[p.id] || 0, eu = !!meus[p.id], TG = { streak: '🔥 Ofensiva', feedback: '⭐ Avaliação', comentario: '💬 Comentário', voto: '🙋 Esperando', compra: '🛒 Novo material', prova: '📸 Prova do dia', conquista: '🏆 Conquista' }, tag = TG[p.tipo || ''];
@@ -254,6 +254,21 @@
     if (i > 3 && ps[3]) ps[3].parentNode.insertBefore(f, ps[3]);
   }
   setInterval(fixaPosicao, 1200);
+  /* visualizador provisório em tela cheia (sem abrir aba nova) */
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '#fd-vz{position:fixed;inset:0;z-index:9800;background:rgba(5,6,10,.94);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px));cursor:zoom-out;animation:fdvz .15s ease-out}#fd-vz img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 50px rgba(0,0,0,.6)}#fd-vz button{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:22px;cursor:pointer}@keyframes fdvz{from{opacity:0}to{opacity:1}}';
+    document.head.appendChild(st);
+    function fecha() { var v = document.getElementById('fd-vz'); if (v) v.remove(); }
+    document.addEventListener('click', function (e) {
+      var im = e.target.closest && e.target.closest('img.fd-zoom'); if (!im) return;
+      e.preventDefault(); fecha();
+      var v = document.createElement('div'); v.id = 'fd-vz';
+      v.innerHTML = '<img src="' + im.getAttribute('data-full') + '" alt=""><button type="button" aria-label="Fechar">✕</button>';
+      v.addEventListener('click', fecha); document.body.appendChild(v);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecha(); });
+  })();
   var env = false;
   function envolver() {
     if (env || !window.goTo) return; env = true; var g0 = window.goTo;
