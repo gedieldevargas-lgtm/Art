@@ -81,6 +81,7 @@
     var e = await sb().from('mi_mentoria_encontros').select('*').order('inicio');
     M.ok = true; M.alunos = a.data || []; M.encOk = !e.error; M.enc = e.data || [];
     if (admin()) { var nt = await sb().from('mi_mentoria_notas').select('*'); var mp = {}; ((nt && nt.data) || []).forEach(function (n) { mp[n.mentoria_id] = n; }); M.alunos.forEach(function (x) { var n = mp[x.id] || {}; x.nivel = n.nivel || null; x.objetivo = n.objetivo || null; x.notas = n.notas || null; }); }
+    if (admin()) { try { var pp = await sb().from('mi_perfis').select('user_id,foto,status,plano'); (pp.data || []).forEach(function (x) { PERF[x.user_id] = x; }); } catch (e) {} }
     await pingar();
   }
   async function pingar() {
@@ -147,9 +148,16 @@
     for (k in us) { var u = us[k]; if (u && u.email && (a.emails || []).indexOf(u.email.toLowerCase()) >= 0 && u.user_metadata && u.user_metadata.avatar_url) return u.user_metadata.avatar_url; }
     return '';
   }
+  var PERF = {};
+  function perfilDe(a) {
+    var us = window._admUsers || {}, k;
+    for (k in us) { var u = us[k]; if (u && u.email && (a.emails || []).indexOf(u.email.toLowerCase()) >= 0 && PERF[u.id]) return PERF[u.id]; }
+    return null;
+  }
   function avatar(a) {
-    var f = fotoDe(a);
-    return '<span class="mt-av"' + (f ? ' style="background-image:url(' + esc(f) + ')"' : '') + '>' + (f ? '' : esc((a.nome || '?').trim().slice(0, 2).toUpperCase())) + '</span>';
+    var pf = perfilDe(a), f = fotoDe(a) || (pf && pf.foto && pf.status !== 'reprovada' && pf.status !== 'rejeitada' ? pf.foto : '');
+    var core = '<span class="mt-av"' + (f ? ' style="background-image:url(' + esc(f) + ')"' : '') + '>' + (f ? '' : esc((a.nome || '?').trim().slice(0, 2).toUpperCase())) + '</span>';
+    return window.EBG_MOLDURA && pf && pf.plano ? EBG_MOLDURA.cerca(core, pf.plano) : core;
   }
   function cartao(a) {
     var enc = encDe(a), ped = enc.filter(function (e) { return e.status === 'pedido'; }).length, aberto = M.edit === a.id;

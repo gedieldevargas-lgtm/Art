@@ -90,7 +90,9 @@
     $('#mnLista').innerHTML = '<p class="sub">Carregando…</p>'; aviso('');
     const r = await sbf().from('mi_mentorias').select('*').order('nome');
     if (r.error) { $('#mnLista').innerHTML = ''; aviso('Não consegui ler as mentorias: ' + r.error.message + ' (rodou o supabase/mentorias-salas.sql?)'); return; }
-    linhas = r.data || []; carregado = true; desenhar();
+    linhas = r.data || [];
+    try { const nt = await sbf().from('mi_mentoria_notas').select('mentoria_id,nivel,objetivo'); const mp = {}; (nt.data || []).forEach(n => { mp[n.mentoria_id] = n; }); linhas.forEach(x => { const n = mp[x.id] || {}; x.nivel = n.nivel || ''; x.objetivo = n.objetivo || ''; }); } catch (e) {}
+    carregado = true; desenhar();
     const c = await sbf().from('compras').select('email,produto').order('created_at', { ascending: false }).limit(3000);
     compras = c.error ? [] : (c.data || []);
   }
@@ -210,7 +212,7 @@
     const r = ed ? await sbf().from('mi_mentorias').update(linha).eq('id', ed.id) : await sbf().from('mi_mentorias').insert(linha).select('id').single();
     if (!r.error) {
       const id = ed ? ed.id : (r.data && r.data.id), nv = $('#mnNivel').value || null, ob = $('#mnObj').value.trim() || null;
-      if (id && (nv || ob)) { try { await sbf().from('mi_mentoria_notas').upsert({ mentoria_id: id, nivel: nv, objetivo: ob }); } catch (e) {} }
+      if (id && (ed || nv || ob)) { try { await sbf().from('mi_mentoria_notas').upsert({ mentoria_id: id, nivel: nv, objetivo: ob }); } catch (e) {} }
       const ac = $('#mnAcesso').value;
       if (ac && linha.emails.length) { try { await sbf().from('compras').insert(linha.emails.map(em => ({ pedido: 'manual-' + Date.now() + '-' + em.slice(0, 6), email: em, produto: ac }))); } catch (e) {} }
     }
