@@ -86,7 +86,7 @@
     var np = D.enc.filter(function (e) { return e.status === 'pedido'; }).length, nd = semResp().length;
     if (n) { n.textContent = nd; n.classList.toggle('on', nd > 0); } if (p) { p.textContent = np; p.classList.toggle('on', np > 0); }
   }
-  var dia = function (iso) { var d = new Date(iso); return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
+  var dia = function (iso) { var d = new Date(iso); return d.toLocaleDateString('en-US', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); };
 
   var digitando = function () { var a = document.activeElement; return a && prof.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName); };
   function aba(t) {

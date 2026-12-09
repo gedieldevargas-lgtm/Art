@@ -166,7 +166,7 @@
   function avisarVencido(){
     if(!S.expiradas||!S.expiradas.length)return;
     try{if(sessionStorage.getItem('ebg_venc'))return;sessionStorage.setItem('ebg_venc','1');}catch(e){}
-    var x=S.expiradas[0],d=x.fim.toLocaleDateString('pt-BR');
+    var x=S.expiradas[0],d=x.fim.toLocaleDateString('en-US');
     ov.innerHTML='<div class="pw"><div style="font-size:40px">⏳</div><h3>Seu acesso ao '+esc(x.produto)+' terminou</h3>'
       +'<p>O prazo acabou em '+esc(d)+'. Seus materiais e e-books continuam com você. Pra voltar às aulas e lives do programa, é só renovar.</p>'
       +'<a class="ir" target="_blank" rel="noopener" href="'+esc(S.cfg.checkout||'https://pay.kiwify.com.br/CohRPDI')+'">Renovar meu acesso</a><button class="nao" data-fechar>Agora não</button></div>';

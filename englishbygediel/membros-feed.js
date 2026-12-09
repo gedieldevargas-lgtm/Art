@@ -41,7 +41,7 @@
   var quando = function (iso) {
     var m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
     if (m < 1) return 'agora'; if (m < 60) return m + ' min'; if (m < 1440) return Math.round(m / 60) + ' h';
-    var d = Math.round(m / 1440); if (d < 7) return d + ' d'; return new Date(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' });
+    var d = Math.round(m / 1440); if (d < 7) return d + ' d'; return new Date(iso).toLocaleDateString('en-US', { day: 'numeric', month: 'short' });
   };
   var ehAdmin = function () { return !!(window._isAdmin || S().admin); };
   function ava(uid, nome) {

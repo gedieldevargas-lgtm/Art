@@ -42,7 +42,7 @@
     return !BAD.test(s);
   }
   var sb=function(){return window._sb;};
-  function ago(t){var s=(Date.now()-new Date(t).getTime())/1000;if(s<60)return 'agora';if(s<3600)return Math.floor(s/60)+' min';if(s<86400)return Math.floor(s/3600)+' h';if(s<604800)return Math.floor(s/86400)+' d';return new Date(t).toLocaleDateString('pt-BR');}
+  function ago(t){var s=(Date.now()-new Date(t).getTime())/1000;if(s<60)return 'agora';if(s<3600)return Math.floor(s/60)+' min';if(s<86400)return Math.floor(s/3600)+' h';if(s<604800)return Math.floor(s/86400)+' d';return new Date(t).toLocaleDateString('en-US');}
   function selo(x){return x.selo==='prof'?VER+'<span class="mu-tag">Professor</span>':VER;}
   var me=null,box=null,abertos={},tipo='recado',foto=null,adminSel=false;
   function admin(){return !!(window._isAdmin||((window.EBG_ACESSO||{}).estado||{}).admin);}

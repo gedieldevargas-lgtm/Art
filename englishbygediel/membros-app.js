@@ -785,7 +785,7 @@
       return {lv:lv,st:st,en:en,aoVivo:now>=st&&now<=en};
     }).sort(function(a,b){return a.st-b.st;});
   }
-  var DS=['dom','seg','ter','qua','qui','sex','sáb'];
+  var DS=['sun','mon','tue','wed','thu','fri','sat'];
   function quando(x){
     var now=new Date(),h=x.st.getHours()+'h'+(x.st.getMinutes()?pad(x.st.getMinutes()):'');
     if(x.aoVivo)return 'AO VIVO agora';
@@ -839,7 +839,7 @@
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e;if(window.currentPage==='home')renderHome();});
   function nomeCurto(){var m=(U&&U.user_metadata)||{},n=(window.profile&&profile.name&&profile.name!=='Ana Lima'?profile.name:'')||m.full_name||m.name||(U&&U.email?U.email.split('@')[0]:'');return String(n).split(' ')[0]||'';}
   function saudacao(){var h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';}
-  function dataHoje(){var s=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1);}
+  function dataHoje(){var s=new Date().toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1);}
   /* resumo discreto: bolinha por dia desde que a pessoa entrou (verde completo, amarelo incompleto, vermelho zerado) */
   function valDia(k){var p=(ST.prog||{})[k];if(p==null)return (ST.dias||[]).indexOf(k)>=0?0.5:0;return p;}
   function mediaPeriodo(a,b){var n=0,t=0,d=new Date(a);while(d<=b){t+=valDia(dia(d));n++;d.setDate(d.getDate()+1);}return n?t/n:0;}
@@ -860,7 +860,7 @@
     if(!frase&&iniTot>=14)frase=comp('na semana passada',menos(hoje,6),hoje,menos(hoje,13),menos(hoje,7));
     if(!frase&&iniTot>=2)frase=comp('ontem',hoje,hoje,menos(hoje,1),menos(hoje,1));
     if(!frase)frase='Cada bolinha é um dia. Verde é checklist completo.';
-    var mes=hoje.toLocaleDateString('pt-BR',{month:'long'});
+    var mes=hoje.toLocaleDateString('en-US',{month:'long'});
     return '<div class="hm-mes"><div class="hm-mes-t"><b>'+E(mes.charAt(0).toUpperCase()+mes.slice(1))+'</b><span>'+E(frase)+'</span></div><div class="hm-mes-b">'+bol+'</div></div>';
   }
   /* selo do card Lives: contagem pro próximo encontro; se estiver no ar, "Live acontecendo" */
@@ -884,15 +884,15 @@
     var mobile=/iphone|ipad|android/i.test(navigator.userAgent);
     var ios=/iphone|ipad/i.test(navigator.userAgent);
     var h='<span class="mi-logo mi-lg-marca" aria-hidden="true"></span><div class="hm-greet">'+saudacao()+(nomeCurto()?', '+E(nomeCurto()):'')+' 👋</div>'
-      +'<div class="hm-sub">'+E(dataHoje())+' · '+(sq.n?'<strong style="color:var(--gold)">🔥 '+sq.n+' dia'+(sq.n>1?'s':'')+' seguido'+(sq.n>1?'s':'')+'</strong>'+(sq.hoje?'':' · estude hoje pra manter'):'Comece sua sequência hoje 🔥')+'</div>';
+      +'<div class="hm-sub">'+E(dataHoje())+' · '+'<strong style="color:var(--gold)">🔥 '+(sq.n||0)+'</strong>'+'</div>';
     if(mobile&&!standalone&&!LS.get('mi_install_x',false)){
       h+='<div class="hm-install"><span style="font-size:24px">📲</span><div><b>Instale o app no celular</b><br>'
         +(deferredInstall?'Um toque e ele fica na sua tela inicial.':ios?'No Safari: toque em <b>Compartilhar</b> → <b>Adicionar à Tela de Início</b>.':'No menu do navegador (⋮): <b>Adicionar à tela inicial</b>.')+'</div>'
         +(deferredInstall?'<button data-hm="instalar">Instalar</button>':'<button data-hm="instalar-x" style="background:var(--surface2);color:var(--fg2)">Ok</button>')+'</div>';
     }
     h+='<div class="hm-row">'
-      +'<button class="hm-big hm-check" data-hm="check" aria-label="Checklist de hoje"><div class="ic">'+IC('check')+'</div><div class="lb">Checklist de hoje</div><div class="pg">'+(faltaDiagnostico()?'🔒 Faça os 2 testes pra liberar':c.ic+' '+E(c.lb)+' · '+pc.feitos+' de '+pc.tot+' feitas')+'</div><div class="bar"><i style="width:'+pc.pct+'%"></i></div></button>'
-      +'<button class="hm-big hm-live'+(lv&&lv.aoVivo?' ao':' off')+'" data-hm="lives" aria-label="Lives">'+selo(lv)+'<div class="ic">'+IC('lives')+'</div><div class="lb">Lives</div><div class="pg">'+(lv?E(lv.lv.title)+'<br>'+E(quando(lv)):'Ver agenda')+'</div></button>'
+      +'<button class="hm-big hm-check" data-hm="check" aria-label="Checklist de hoje"><div class="ic">'+IC('check')+'</div><div class="lb">Checklist de hoje</div><div class="pg">'+(faltaDiagnostico()?'🔒 Faça os 2 testes pra liberar':pc.feitos+'/'+pc.tot)+'</div><div class="bar"><i style="width:'+pc.pct+'%"></i></div></button>'
+      +'<button class="hm-big hm-live'+(lv&&lv.aoVivo?' ao':' off')+'" data-hm="lives" aria-label="Lives">'+selo(lv)+'<div class="ic">'+IC('lives')+'</div><div class="lb">Lives</div></button>'
       +'</div>';
     h+=resumoMes();
     h+='<div class="sec-hd">Sua aula</div><div class="hm-aula" id="hm-aula"><div class="cv"><div class="lock">Carregando…</div></div><div class="bd"><div class="st">&nbsp;</div></div></div>';
@@ -908,7 +908,7 @@
     var it=FLAT[hmIdx],l=it.l,cov=window.lessonCover?lessonCover(l):null,op=window.isOpen?isOpen(l):false,fut=window.relFuture?relFuture(l):false;
     var cont=ST.ultima&&ST.ultima.les===l.id;
     var kick=cont?'CONTINUE DE ONDE PAROU':(hmIdx===0&&!ST.vistas.length?'COMECE POR AQUI':ST.vistas.indexOf(l.id)>=0?'JÁ ASSISTIDA':'PRÓXIMA AULA');
-    var status=op?'▶ Disponível'+(ST.vistas.indexOf(l.id)>=0?' · ✓ você já viu':''):fut?'📅 Libera '+relDate(l).toLocaleDateString('pt-BR',{day:'numeric',month:'long'}):'⏳ Em gravação';
+    var status=op?'▶ Disponível'+(ST.vistas.indexOf(l.id)>=0?' · ✓ você já viu':''):fut?'📅 Libera '+relDate(l).toLocaleDateString('en-US',{day:'numeric',month:'long'}):'⏳ Em gravação';
     box.innerHTML='<div class="cv" data-hm="abrir">'+(cov?'<img src="'+E(cov)+'" alt="" data-capa-t="'+E(l.title)+'" data-capa-i="'+hmIdx+'">':(window.capaAuto?capaAuto(l.title,hmIdx):''))
       +'<span class="kick">'+kick+'</span>'+(op?'<span class="play">▶</span>':'<span class="lock">'+(fut?'📅 Em breve':'⏳ Em gravação')+'</span>')+'</div>'
       +'<div class="bd"><div class="md">'+E(it.m.name)+' · AULA '+it.n+' DE '+it.de+'</div><div class="tt">'+E(l.title)+'</div><div class="st">'+status+'</div>'
@@ -1025,7 +1025,7 @@
     var hoje=new Date();hoje.setHours(12,0,0,0);var bars='',ativos=0,soma=0,N=14,ini=null;
     var sem=['D','S','T','Q','Q','S','S'];
     for(var k=N-1;k>=0;k--){var d=new Date(hoje);d.setDate(d.getDate()-k);var v=valDia(dia(d));if(v>0)ativos++;soma+=v;
-      bars+='<i class="'+(k===0?'hj':'')+'" title="'+d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'})+'" style="height:'+Math.max(6,Math.round(v*100))+'%;opacity:'+(v>0?1:.28)+'"></i>';}
+      bars+='<i class="'+(k===0?'hj':'')+'" title="'+d.toLocaleDateString('en-US',{day:'numeric',month:'short'})+'" style="height:'+Math.max(6,Math.round(v*100))+'%;opacity:'+(v>0?1:.28)+'"></i>';}
     var lbl='';for(var k2=N-1;k2>=0;k2--){var d2=new Date(hoje);d2.setDate(d2.getDate()-k2);lbl+='<b>'+sem[d2.getDay()]+'</b>';}
     var med=Math.round(soma/N*100),vistas=(ST.vistas||[]).length,sq=sequencia();
     return '<div><div class="rail-hd">Sua evolução</div><div class="rail-evo">'
@@ -1311,8 +1311,8 @@
   ];
   var PREPS=['Entrevista de emprego','Viagem','Intercâmbio','Prova ou certificado','Apresentação ou reunião','Casamento ou evento','Outro'];
   var AG={tipo:null,prep:null,formato:'Online',pessoas:'2',horarios:[],dia:null,h:null,carregou:false,enviando:false};
-  var fmtD=function(d){var x=d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');return x.charAt(0).toUpperCase()+x.slice(1);};
-  var fmtH=function(d){return d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});};
+  var fmtD=function(d){var x=d.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');return x.charAt(0).toUpperCase()+x.slice(1);};
+  var fmtH=function(d){return d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});};
   var kD=function(d){return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();};
   function meusPedidos(){return LS.get('mi_pedidos_'+(U&&U.id||'x'),[]).filter(function(p){return new Date(p.inicio)>new Date(Date.now()-864e5);});}
   async function carregarHorariosHub(){
@@ -2235,7 +2235,7 @@
     var o=((u.user_metadata||{}).mi||{}).onb,meta=u.user_metadata||{},nm=meta.full_name||meta.name||u.email;
     var linha=function(k,v){return v&&(v.length!==0)?'<div style="display:grid;grid-template-columns:150px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--border);font-size:13px"><b>'+k+'</b><span>'+E(Array.isArray(v)?v.join(', '):v)+'</span></div>':'';};
     var corpo=!o?'<p style="color:var(--fg2)">Ainda não respondeu o primeiro acesso.</p>':o.pulou?'<p style="color:var(--fg2)">Pulou as perguntas do primeiro acesso.</p>'
-      :linha('Respondeu em',new Date(o.em).toLocaleString('pt-BR'))+linha('Tenta inglês há',o.tempo)+linha('O que travou',(o.travas||[]).map(function(k){return (OB_TRAVAS.filter(function(x){return x.k===k;})[0]||{t:k}).t;}))
+      :linha('Respondeu em',new Date(o.em).toLocaleString('en-US'))+linha('Tenta inglês há',o.tempo)+linha('O que travou',(o.travas||[]).map(function(k){return (OB_TRAVAS.filter(function(x){return x.k===k;})[0]||{t:k}).t;}))
        +linha('Curte',o.gostos)+linha('Sonho',o.sonho)
        +linha('Objetivo',o.obj)+linha('Como se sente',o.nivel)+linha('WhatsApp',o.whats)+linha('Profissão',o.prof)+linha('Cidade',o.cidade)+linha('Nascimento',o.nasc?o.nasc.split('-').reverse().join('/'):'')
        +linha('Meta por dia',o.minutos?o.minutos+' min':'')+linha('Testes no 1º acesso',{agora:'Fez na hora',manual:'Escolheu manualmente',depois:'Deixou pra depois'}[o.testes]||'')+linha('Maratona',o.maratona?(o.maratona+(o.maratonaQual?' · '+o.maratonaQual:'')):'')
