@@ -661,8 +661,17 @@
     ST.idioma=!!(m.idioma||l.idioma);
     ST.plano=(m.plano&&l.plano)?((m.plano.upd||0)>=(l.plano.upd||0)?m.plano:l.plano):(m.plano||l.plano||null);
   }
+  /* Jogos: nível do aluno e livros das aulas já assistidas, pra os jogos (jogos.html) escolherem as palavras certas. */
+  function pubJogos(){
+    try{
+      var ant={};try{ant=JSON.parse(localStorage.getItem('jogos:ctx'))||{};}catch(e){}
+      var meu=U?U.id:null,ids=(ant.uid===meu&&ant.aulas)||[];
+      if(TODAS_AULAS&&TODAS_AULAS.length&&window.livroDaAula){ids=[];TODAS_AULAS.forEach(function(l){if(ST.vistas.indexOf(l.id)>=0){var id=window.livroDaAula(l);if(id&&ids.indexOf(id)<0)ids.push(id);}});}
+      localStorage.setItem('jogos:ctx',JSON.stringify({uid:meu,nivel:ST.nivel||null,aulas:ids,ts:Date.now()}));
+    }catch(e){}
+  }
   function salvar(){
-    LS.set(chave(),ST);
+    LS.set(chave(),ST);pubJogos();
     clearTimeout(salvarT);
     salvarT=setTimeout(function(){
       if(!U)return;
@@ -803,7 +812,7 @@
   }
 
   /* ───────────────────────── aulas do Programa (pra home) ───────────────────────── */
-  var FLAT=null,hmIdx=-1;
+  var FLAT=null,hmIdx=-1,TODAS_AULAS=null;
   var _flatTent=0;
   async function carregarFlat(force){
     if(FLAT&&FLAT.length&&!force)return FLAT;
@@ -814,7 +823,7 @@
       var mods=(r[0].data||[]).filter(function(m){return (m.trilha||'programa')==='programa';});
       var porMod={};(r[1].data||[]).forEach(function(l){(porMod[l.module_id]=porMod[l.module_id]||[]).push(l);});
       var fl=[];mods.forEach(function(m){(porMod[m.id]||[]).forEach(function(l,i,arr){fl.push({m:m,l:l,n:i+1,de:arr.length});});});
-      FLAT=fl;_flatTent=0;
+      FLAT=fl;_flatTent=0;TODAS_AULAS=r[1].data||[];pubJogos();
     }catch(e){
       console.warn('aulas da home',e);
       if(!FLAT)FLAT=[];
@@ -1120,7 +1129,7 @@
   var entrou=false;
   function entrar(user){
     if(entrou||!user)return;entrou=true;contaAcesso();
-    carregarEstado(user);restaurarChecks();pintarPerfil();iniciarEdicao();
+    carregarEstado(user);pubJogos();try{if(window.EBG_VOCAB)EBG_VOCAB.pronto=EBG_VOCAB.iniciar();}catch(e){}restaurarChecks();pintarPerfil();iniciarEdicao();
     pintarRail();renderHome();
     var m0=window.EBG_MODO&&EBG_MODO.rapido(user);
     var seguir=function(){if(!ST.bv)mostrarBoasVindas(false);else perguntarContexto();};

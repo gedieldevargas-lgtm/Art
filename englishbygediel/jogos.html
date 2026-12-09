@@ -219,6 +219,20 @@ input:focus,textarea:focus{border-color:var(--ac)}
 .fh-btns button{height:88px;border-radius:22px;border:0;font:700 22px Fredoka,sans-serif;color:#fff}.fh-y{background:#16a34a}.fh-n{background:rgba(255,255,255,.16)}
 body.fh-on{overflow:hidden}
 .emb .backlnk{display:none}
+.fstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.fstats div{padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.06);display:flex;flex-direction:column;gap:2px}.fstats b{font:700 20px Fredoka,sans-serif}.fstats span{font-size:11px;color:var(--tx2);line-height:1.2}
+.fsync{font-size:13px;color:var(--tx2);margin:8px 0 0}.fsync b{color:var(--ok)}
+.fmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}.fmodes button{text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:2px}.fmodes button b{font-size:14px}.fmodes button small{font-size:11.5px;color:var(--tx3)}.fmodes button.on{border-color:rgba(126,224,168,.7);background:linear-gradient(135deg,rgba(47,165,111,.3),rgba(99,102,241,.3))}
+.fsel{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--bd);border-radius:13px;padding:12px 14px;color:var(--tx);font:inherit;font-size:15px}.fsel option{color:#111}
+.fcard{display:block;width:100%;max-width:340px;height:clamp(230px,calc(100dvh - 400px),340px);margin:14px auto 0;padding:0;border:0;background:none;perspective:1200px}
+.fin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,1.2,.5,1);animation:dealIn .6s cubic-bezier(.2,.9,.3,1.08) both}.fcard.fl .fin{transform:rotateY(180deg);animation:none}
+.fface{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:44px 18px 20px;background:radial-gradient(120% 80% at 30% 0,#fffdf6,#f6efdf);color:#1c1a24;box-shadow:0 22px 44px -16px rgba(0,0,0,.75),inset 0 0 0 10px #fbf6ea,inset 0 0 0 11.5px rgba(28,26,36,.16)}
+.fback{transform:rotateY(180deg);background:radial-gradient(120% 80% at 30% 0,#f1fff6,#dff3e6)}
+.fword{font:600 clamp(26px,8vw,38px)/1.15 Fraunces,Georgia,serif;word-break:break-word}.fword.pt{font-size:clamp(22px,6.5vw,30px)}.fen{font-size:14px;color:#6b6676}.fface small{font-size:12px;color:#9a94a6}
+.ftags{position:absolute;top:18px;left:18px;right:18px;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.ftags span{font:500 10px "DM Mono",monospace;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(28,26,36,.08);color:#5f5a6b}.ftags .nv{background:#dbeafe;color:#1d4ed8}.ftags .rv{background:#fef3c7;color:#92400e}
+.fbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:420px;margin:0 auto}.fbtns button{padding:12px 4px;border-radius:16px;border:1px solid var(--bd);font-size:22px;display:flex;flex-direction:column;align-items:center;gap:2px}.fbtns b{font-size:13px}
+.fbtns .b0{background:rgba(255,138,155,.16);border-color:rgba(255,138,155,.5)}.fbtns .b1{background:rgba(255,211,110,.14);border-color:rgba(255,211,110,.45)}.fbtns .b2{background:rgba(126,224,168,.18);border-color:rgba(126,224,168,.55)}
+.flink{display:block;margin:12px auto 0;border:0;background:none;color:var(--tx2);font-size:13px;text-decoration:underline dotted;padding:6px}
+@media(max-width:420px){.fstats{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:520px){.covers{grid-template-columns:1fr 1fr;gap:10px}.cv .ce{font-size:52px}.cv .tt b{font-size:16px}.cv .tt small{display:none}
 
@@ -383,10 +397,10 @@ function menu(){stopT();cln();const list=G.filter(g=>FIL==='todos'||g.t.includes
 /* quiz de múltipla escolha com tempo */
 function quiz(g,pool){let score=0,combo=0,left=60,missed=[],q;const deck=shuf(pool);let i=0;
  A().innerHTML=`${head(g,'<span class="timer" id="tm">60</span>')}<div class="stage card"><div class="bar"><i id="br" style="width:100%"></i></div><div class="row sp"><span class="mono">pontos <b id="sc">0</b></span><span class="mono" id="cb"></span></div><div id="q"></div></div>`;
- function next(){if(i>=deck.length)i=0;const w=deck[i++],rev=Math.random()<.3,ans=rev?w[0]:w[1];const others=shuf(pool.filter(x=>x!==w&&(rev?x[0]:x[1])!==ans)).slice(0,3).map(x=>rev?x[0]:x[1]);const opts=shuf([ans,...others]);q={w,ans};
+ function next(){if(i>=deck.length)i=0;const w=deck[i++],rev=Math.random()<.3,ans=rev?w[0]:w[1];const others=shuf((c=>c.length>=3?c:pool.filter(x=>x!==w&&(rev?x[0]:x[1])!==ans))(pool.filter(x=>x!==w&&x[2]===w[2]&&(rev?x[0]:x[1])!==ans))).slice(0,3).map(x=>rev?x[0]:x[1]);const opts=shuf([ans,...others]);q={w,ans};
   $('#q').innerHTML=`<div class="mono">${rev?'como se diz em inglês':'o que significa'} · ${esc(w[2]||'')}</div><div class="word">${esc(rev?w[1]:w[0])}</div>${rev?'':spk(w[0])}<div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
   $('#q').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(!TM)return;const ok=b.dataset.o===ans;$('#q').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add('right')});
-   if(ok){sfx('ok');combo++;score+=10+(combo>=3?5:0)}else{sfx('bad');combo=0;b.classList.add('wrong');missed.push(w)}$('#sc').textContent=score;$('#cb').textContent=combo>=3?'combo x'+combo+' 🔥':'';if(ok)say(w[0],1.05);setTimeout(()=>TM&&next(),ok?450:1100)})}
+   if(ok){vmark(w[0],true);sfx('ok');combo++;score+=10+(combo>=3?5:0)}else{vmark(w[0],false);sfx('bad');combo=0;b.classList.add('wrong');missed.push(w)}$('#sc').textContent=score;$('#cb').textContent=combo>=3?'combo x'+combo+' 🔥':'';if(ok)say(w[0],1.05);setTimeout(()=>TM&&next(),ok?450:1100)})}
  next();countdown(60,l=>{left=l;$('#tm').textContent=l;$('#tm').classList.toggle('low',l<=10);$('#br').style.width=(l/60*100)+'%'},()=>endScreen(g,score,'pontos',score>=150?'Mandou muito bem!':'Jogue de novo e bata seu recorde.',missed.slice(0,8)))}
 
 /* embaralhadas */
@@ -398,9 +412,9 @@ function scramble(g){const deck=shuf(VOC.filter(w=>!w[0].includes(' ')&&w[0].len
    <div class="fb" id="fb"></div><div class="row" style="justify-content:center"><button class="btn" id="hn">💡 Dica (${hint}/2)</button><button class="btn" id="cl">Limpar</button><button class="btn" id="sk">Pular</button></div><p class="mut sm">Pontos: ${score}</p></div>`;
    A().querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{built.push(+b.dataset.k);check()});
    A().querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const k=+b.dataset.b;if(built[k]!==undefined){built=built.slice(0,k);draw()}});
-   $('#cl').onclick=()=>{built=[];draw()};$('#sk').onclick=()=>{missed.push(w);i++;round()};
+   $('#cl').onclick=()=>{built=[];draw()};$('#sk').onclick=()=>{vmark(w[0],false);missed.push(w);i++;round()};
    $('#hn').onclick=()=>{if(hint>=2)return;hint++;built=[];const used=[];for(let p=0;p<hint;p++){const k=letters.findIndex((l,ix)=>l===word[p]&&!used.includes(ix));used.push(k);built.push(k)}draw()}};
-  const check=()=>{draw();if(built.length===word.length){const got=built.map(k=>letters[k]).join('');if(got===word){sfx('ok');score+=10-hint*3;say(w[0]);$('#fb').innerHTML='<span style="color:var(--ok)">Isso! ✨</span>';setTimeout(()=>{i++;round()},800)}else{sfx('bad');$('#fb').innerHTML='<span style="color:var(--bad)">Quase… toque numa letra de cima pra desfazer</span>'}}};
+  const check=()=>{draw();if(built.length===word.length){const got=built.map(k=>letters[k]).join('');if(got===word){vmark(w[0],hint<2);sfx('ok');score+=10-hint*3;say(w[0]);$('#fb').innerHTML='<span style="color:var(--ok)">Isso! ✨</span>';setTimeout(()=>{i++;round()},800)}else{sfx('bad');$('#fb').innerHTML='<span style="color:var(--bad)">Quase… toque numa letra de cima pra desfazer</span>'}}};
   draw()}
  round()}
 
@@ -412,7 +426,7 @@ function hang(g){const w=pick(VOC.filter(x=>x[0].length>=4)),word=w[0].toUpperCa
   <div class="fb">${win?'<span style="color:var(--ok)">Você acertou! 🎉</span>':!lives?`<span style="color:var(--bad)">Era <b>${esc(w[0])}</b></span>`:''}</div>
   ${win||!lives?`<div class="row" style="justify-content:center;margin-top:10px">${spk(w[0])}<button class="btn pri" id="nx">Próxima palavra</button></div>`:''}</div>`;
   A().querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const l=b.dataset.l;got.add(l);if(!word.includes(l)){lives--;sfx('bad')}else sfx('tick');draw()});
-  if(win||!lives){played(g.id);if(win){addXP(10+lives*2);best(g.id,(ST.best[g.id]||0)+1);say(w[0]);celebrate()}else say(w[0]);const n=$('#nx');if(n)n.onclick=()=>hang(g)}};
+  if(win||!lives){played(g.id);vmark(w[0],win);if(win){addXP(10+lives*2);best(g.id,(ST.best[g.id]||0)+1);say(w[0]);celebrate()}else say(w[0]);const n=$('#nx');if(n)n.onclick=()=>hang(g)}};
  draw()}
 
 /* monta a frase / versículo */
@@ -1302,6 +1316,98 @@ function simMenu(){A().innerHTML=`<div class="row sp" style="margin-bottom:6px">
 const _menu5=menu;
 menu=function(){const h=location.hash.slice(1);if(h.startsWith('s/'))return openSim(h.slice(2));stopT();cln();if(ST.tab==='sim')return simMenu();_menu5();const t=A().querySelector('.ttl');if(t){t.insertAdjacentHTML('afterend',tabsHTML());bindTabs()}};
 RUN.wyr=g=>wyrG(g);
+</script>
+<script src="vocab/banco-a1.js?v=1"></script>
+<script src="vocab/banco-a2.js?v=1"></script>
+<script src="vocab/banco-b1.js?v=1"></script>
+<script src="vocab/banco-b2.js?v=1"></script>
+<script src="vocab/banco-c1.js?v=1"></script>
+<script src="vocab/aulas.js?v=1"></script>
+<script src="vocab/motor.js?v=1"></script>
+<script id="v6">
+/* ===== v6: banco de 5.000+ palavras, sincronizado com a plataforma (nível + aulas assistidas) e Flashcards que lembram o que o aluno já sabe ===== */
+const VB=window.EBG_VOCAB;
+function vmark(en,ok){try{VB&&VB.marcar(en,ok)}catch(e){}}
+const CEFR2LV={A1:1,A2:1,B1:2,B2:2,C1:3,C2:3};
+const vctx=()=>{try{return VB?VB.contexto():{}}catch(e){return{}}};
+const lvPlat=()=>{const n=vctx().nivel;return CEFR2LV[n]?n:null};
+/* 0 = usa o nível exato da plataforma; 1, 2 ou 3 = faixa escolhida à mão nos jogos */
+const faixa=()=>lvPlat()&&!ST.lvlManual?0:ST.lvl;
+if(lvPlat()&&!ST.lvlManual&&ST.lvl!==CEFR2LV[lvPlat()]){ST.lvl=CEFR2LV[lvPlat()];save()}
+
+if(VB){
+ /* o banco entra nos quizzes (Torre, Duelo, Quiz por Nível) e nos temas do Caça-Palavras e das Cruzadas */
+ const LVN={A1:1,A2:1,B1:2,B2:2,C1:3},tem=new Set(VOC_ALL.map(w=>w[0].toLowerCase()));
+ VB.todas().forEach(it=>{if(it.soAula||it.en.split(' ').length>2||tem.has(it.k))return;const w=[it.en,it.pt,it.t.toLowerCase()];w.lv=LVN[it.lv]||1;VOC_ALL.push(w);tem.add(it.k);THEMES[w[2]]=it.t});
+ vq=function(lv){const pool=VOC_ALL.filter(w=>w.lv===lv),w=pick(pool),same=pool.filter(x=>x[2]===w[2]&&x[1]!==w[1]);
+  const others=shuf(same.length>=3?same:pool.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1]);return{lv,q:`What does “${w[0]}” mean?`,o:[w[1],...others],x:`${w[0]} = ${w[1]}`}};
+ /* cada vez que um jogo abre, as palavras são sorteadas de novo: nível do aluno, aulas assistidas e revisão, sem as que ele já domina */
+ const _apply6=applyLevel;
+ applyLevel=function(){_apply6();try{const am=VB.amostra(180,faixa());if(am.length>=40)VOC.splice(0,VOC.length,...am.map(it=>{const w=[it.en,it.pt,it.soAula?'das suas aulas':it.t.toLowerCase()];w.lv=ST.lvl;return w}))}catch(e){}};
+ const _tw6=themeWords;
+ themeWords=function(th,min,max){if(th==='mix')return _tw6(th,min,max);const ok=w=>/^[a-z]+$/.test(w[0])&&w[0].length>=min&&w[0].length<=max;
+  const lv=ST.lvl,p=VOC_ALL.filter(w=>w[2]===th&&ok(w)&&(lv===1?w.lv===1:lv===2?w.lv<=2:w.lv>=2));return p.length>=6?shuf(p):_tw6(th,min,max)};
+ const _tp6=themePick;
+ themePick=function(g,onGo,extra){_tp6(g,onGo,extra);const row=A().querySelector('.chips');if(!row)return;const lv=ST.lvl,cnt={};
+  VOC_ALL.forEach(w=>{if(/^[a-z]+$/.test(w[0])&&(lv===1?w.lv===1:lv===2?w.lv<=2:w.lv>=2))cnt[w[2]]=(cnt[w[2]]||0)+1});
+  const ths=Object.keys(cnt).filter(t=>cnt[t]>=10&&THEMES[t]).sort((a,b)=>a.localeCompare(b));
+  row.outerHTML=`<select id="thsel" class="fsel"><option value="mix">🎲 Misturado (do seu nível e das suas aulas)</option>${ths.map(t=>`<option value="${esc(t)}">${esc(THEMES[t].replace(/^[^\wÀ-ú]+/,''))} (${cnt[t]})</option>`).join('')}</select>`;
+  const go=$('#go');go.onclick=()=>onGo($('#thsel').value)};
+ applyLevel();
+ RUN.faith=g=>quiz(g,VOC_ALL.filter(w=>/^fé|sentimentos|mente e emoções/.test(w[2])&&(ST.lvl===1?w.lv===1:ST.lvl===2?w.lv<=2:w.lv>=2)));
+ const _open6=openG;openG=function(id){try{applyLevel()}catch(e){}return _open6(id)};
+}
+
+lvPill=function(){const np=lvPlat()&&!ST.lvlManual?lvPlat():null;return `<span class="lvp">${LV[ST.lvl].e} ${np||LV[ST.lvl].c}</span> `};
+/* ---------- FLASHCARDS ---------- */
+function flash(g){if(!VB){A().innerHTML=`${head(g)}<div class="stage card">Não consegui carregar o banco de palavras. Atualize a página.</div>`;return}
+ let modo='mix',tema='';const N=20,fx=faixa(),num=n=>n.toLocaleString('pt-BR');
+ const lobby=()=>{stopT();const r=VB.resumo(fx),c=vctx(),np=lvPlat()&&!ST.lvlManual?lvPlat():null,temas=VB.temas(fx);
+  A().innerHTML=`${head(g)}<div class="stage"><div class="card"><div class="ce-big">🃏</div><div class="word" style="font-family:Fredoka">Flashcards</div>
+  <p class="mut" style="margin-top:0">${num(r.total)} palavras e expressões. O que você já sabe aparece cada vez menos; o que errou volta logo.</p>
+  <div class="fstats"><div><b>${num(r.domina)}</b><span>✅ já sei</span></div><div><b>${num(r.aprendendo)}</b><span>🔁 aprendendo</span></div><div><b>${num(r.revisar)}</b><span>⏰ pra revisar hoje</span></div><div><b>${num(r.novasNivel+r.aulasNovas)}</b><span>🆕 novas pra você</span></div></div>
+  <p class="fsync">${np?`📡 Nível <b>${np}</b>, o mesmo da plataforma`:`Nível <b>${LV[ST.lvl].n}</b> (${LV[ST.lvl].c})`}${(c.aulas||[]).length?` · <b>${c.aulas.length}</b> aulas assistidas · <b>${num(r.aulas)}</b> palavras das suas aulas`:''}</p>
+  <div class="mono" style="margin-top:12px">o que treinar</div>
+  <div class="fmodes">${[['mix','🧠 Mistura inteligente','revisão + suas aulas + novas'],['aulas','📘 Das minhas aulas',r.aulas?num(r.aulasNovas)+' ainda não vistas':'assista às aulas pra liberar'],['revisao','⏰ Só revisão',num(r.revisar)+' pra hoje'],['novas','🆕 Só novas','do seu nível']].map(m=>`<button class="${m[0]===modo?'on':''}" data-m="${m[0]}"><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div>
+  <select id="fct" class="fsel"><option value="">Todos os temas</option>${temas.map(t=>`<option value="${esc(t.t)}" ${t.t===tema?'selected':''}>${esc(t.t)} (${t.n})</option>`).join('')}</select>
+  <button class="btn pri big" id="go" style="width:100%;margin-top:12px">Começar · ${N} cartas</button></div></div>`;
+  A().querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{modo=b.dataset.m;A().querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#fct').onchange=e=>{tema=e.target.value};$('#go').onclick=play};
+ function play(){const deck=VB.sessao(N,{modo,tema:tema||undefined,faixa:fx});
+  if(!deck.length){A().innerHTML=`${head(g)}<div class="stage card"><div class="ce-big">🎉</div><div class="word" style="font-size:26px">Nada por aqui agora</div><p class="mut">${modo==='revisao'?'Você não tem nenhuma palavra pra revisar hoje. Volte amanhã ou treine palavras novas.':modo==='aulas'?'Você já viu todas as palavras das aulas que assistiu. Assista a mais uma aula ou treine a mistura.':'Você já viu tudo desse filtro. Escolha outro tema ou modo.'}</p><button class="btn pri big" id="bk">Escolher outro modo</button></div>`;$('#bk').onclick=lobby;return}
+  let i=0,ct={sei:0,quase:0,nao:0,domino:0};const fila=deck.slice(),voltou=new Set(),total=()=>fila.length,V={};(vctx().aulas||[]).forEach(id=>V[id]=1);
+  const card=()=>{if(i>=total())return fim();const it=fila[i],st=VB.estado(it.en),minha=(it.aulas||[]).some(id=>V[id]);
+   A().innerHTML=`${head(g,`<span class="mono">${i+1}/${total()}</span>`)}<div class="stage"><div class="bar"><i style="width:${i/total()*100}%"></i></div>
+   <button class="fcard" id="fc" aria-label="Virar a carta"><div class="fin"><div class="fface ffront"><div class="ftags"><span>${it.lv}</span><span>${esc(it.soAula?'das suas aulas':it.t)}</span>${minha&&!it.soAula?'<span>📘 da sua aula</span>':''}${st<0?'<span class="nv">nova</span>':st===0?'<span class="rv">errou antes</span>':'<span class="rv">revisão</span>'}</div><div class="fword">${esc(it.en)}</div><small>toque pra ver a tradução</small></div>
+   <div class="fface fback"><div class="fword pt">${esc(it.pt)}</div><div class="fen">${esc(it.en)}</div></div></div></button>
+   <div class="row" style="justify-content:center;margin:10px 0">${spk(it.en)}<button class="btn sm" data-say="${esc(it.en)}" data-rate=".6">🐢</button></div>
+   <div class="fbtns"><button class="b0" data-r="nao">😕<b>Ainda não</b></button><button class="b1" data-r="quase">🙂<b>Quase</b></button><button class="b2" data-r="sei">✅<b>Já sei</b></button></div>
+   <button class="flink" data-r="domino">⭐ Já domino essa: não mostrar mais</button></div>`;
+   $('#fc').onclick=()=>{$('#fc').classList.toggle('fl');sfx('flip')};setTimeout(()=>say(it.en),200);
+   A().querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=b.dataset.r;VB.marcar(it.en,r);ct[r]++;sfx(r==='nao'?'bad':r==='quase'?'tick':'ok');
+    if(r==='nao'&&!voltou.has(it.k)){voltou.add(it.k);fila.push(it)}i++;card()})};
+  const key=e=>{if(!$('#fc'))return;if(e.key===' '){e.preventDefault();$('#fc').click()}const m={1:'nao',2:'quase',3:'sei'}[e.key];if(m)A().querySelector(`[data-r="${m}"]`).click()};
+  addEventListener('keydown',key);window.CLEAN=()=>removeEventListener('keydown',key);
+  const fim=()=>{removeEventListener('keydown',key);window.CLEAN=null;played(g.id);addXP(5+ct.sei*2+ct.quase+ct.domino*2);const r=VB.resumo(fx);best(g.id,r.domina);
+   A().innerHTML=`${head(g)}<div class="stage card"><div class="mono">rodada concluída</div><div class="word trophy">${ct.sei+ct.domino} de ${deck.length}</div><p class="mut">palavras que você já sabia</p>
+   <div class="fstats"><div><b>${ct.sei}</b><span>✅ já sei</span></div><div><b>${ct.quase}</b><span>🙂 quase</span></div><div><b>${ct.nao}</b><span>😕 voltam logo</span></div><div><b>${ct.domino}</b><span>⭐ dominadas</span></div></div>
+   <p class="fsync">No total: <b>${num(r.domina)}</b> palavras que você já sabe · <b>${num(r.aprendendo)}</b> aprendendo · <b>${num(r.revisar)}</b> pra revisar hoje</p>
+   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri big" id="mais">Mais ${N} cartas</button><button class="btn big" id="bk">Trocar o modo</button></div></div>`;
+   if(ct.sei+ct.domino>0)celebrate(ct.sei+ct.domino>=deck.length*.8);$('#mais').onclick=play;$('#bk').onclick=lobby};
+  card()}
+ lobby()}
+
+/* ---------- menu: aviso de sincronização e nível manual ---------- */
+const _menu6=menu;
+menu=function(){_menu6();const seg=A().querySelector('.lvseg');if(!seg)return;const np=lvPlat(),c=vctx();
+ if(np)seg.insertAdjacentHTML('afterend',ST.lvlManual?`<p class="fsync">Você escolheu o nível à mão. <button class="flink" id="lvsync" style="display:inline;margin:0">Voltar pro nível da plataforma (${np})</button></p>`:`<p class="fsync">📡 Sincronizado com a plataforma: nível <b>${np}</b>${(c.aulas||[]).length?` · <b>${c.aulas.length}</b> aulas assistidas`:''}. As palavras dos jogos seguem o seu nível e as suas aulas.</p>`);
+ A().querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>{ST.lvlManual=true;save();try{applyLevel()}catch(e){}menu()}));
+ const s=$('#lvsync');if(s)s.onclick=()=>{ST.lvlManual=false;ST.lvl=CEFR2LV[np];save();applyLevel();menu()}};
+
+G.forEach(x=>x.nw=0);
+G.unshift({id:'fc',e:'🃏',n:'Flashcards',d:'Mais de 5.000 palavras, no seu nível e das suas aulas. O que você já sabe some; o que errou volta.',t:['quiz','clássicos','sozinho','passar tempo'],c:['#0ea5e9','#7c3aed'],l:'CARDS',nw:1});
+RUN.fc=g=>flash(g);
+if(VB&&VB.pronto&&VB.pronto.then)VB.pronto.then(()=>{try{applyLevel();if(!location.hash.slice(1))menu()}catch(e){}});
 route();
 </script><script id="hubmode">
 /* Modo hub: quem chega pelo catálogo (jogos.html?hub=1) joga os grátis; os outros mostram 🔒 e levam pra mentoria.

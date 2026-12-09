@@ -634,7 +634,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
       <div class="pane" id="pane-jogos">
         <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px">
           <div><div style="font-size:21px;font-weight:800;margin-bottom:4px">Jogos</div>
-          <div style="font-size:13px;color:var(--fg2)">30 jogos e 6 simulações de entrevista, no seu nível. Tudo liberado pra você.</div></div>
+          <div style="font-size:13px;color:var(--fg2)">31 jogos e 6 simulações, com mais de 5.000 palavras no seu nível e das aulas que você já assistiu.</div></div>
           <a href="jogos.html" target="_blank" rel="noopener" class="gf-btn" style="text-decoration:none">⤢ Abrir em tela cheia</a>
         </div>
         <div class="games-frame-wrap"><iframe id="games-frame" title="Jogos de Inglês" data-src="jogos.html" allow="microphone; autoplay; fullscreen; screen-wake-lock" loading="lazy"></iframe></div>
@@ -2210,7 +2210,7 @@ function abrirLivroAula(id){
   if(!document.getElementById('livro-css')){var c=document.createElement('link');c.id='livro-css';c.rel='stylesheet';c.href='livro/livro.css?v=4';document.head.appendChild(c);}
   var semLivro=function(){var g=el.closest('.aula-grid');if(g){var vd=g.querySelector('.aula-video');g.parentNode.replaceChild(vd.firstChild,g);}};
   if(window.Livro)return window.Livro.abrir(el,id,semLivro);
-  var s=document.createElement('script');s.src='livro/livro.js?v=4';s.onload=function(){window.Livro.abrir(document.getElementById('aula-livro'),id,semLivro);};document.head.appendChild(s);
+  var s=document.createElement('script');s.src='livro/livro.js?v=5';s.onload=function(){window.Livro.abrir(document.getElementById('aula-livro'),id,semLivro);};document.head.appendChild(s);
 }
 function lessonNav(){
   var ls=_stLessons[_stCurMod.id]||[],i=ls.indexOf(_stCurLes);
@@ -2847,6 +2847,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-tutorial.js?v=4"></script>
 <script src="membros-links.js?v=1"></script>
 <script src="voz.js?v=2"></script>
+<script src="vocab/motor.js?v=1"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
 <script src="membros-app.js?v=202612091800"></script>
 <script src="membros-editar.js?v=3"></script>
