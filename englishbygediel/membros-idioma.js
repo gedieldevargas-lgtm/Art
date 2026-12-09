@@ -43,7 +43,16 @@
     'Idioma': 'Language',
     'Aqui você troca o idioma da plataforma entre português e inglês. Quando terminar este tutorial, ela já fica toda em inglês pra você treinar. Dá pra voltar pro português quando quiser.': 'Here you switch the platform language between Portuguese and English. When this tutorial ends, everything switches to English so you can practice. You can go back to Portuguese anytime.'
   };
+  Object.assign(DIC, window.EBG_DIC1 || {}, window.EBG_DIC2 || {});
+  var SAUD = { 'Bom dia': 'Good morning', 'Boa tarde': 'Good afternoon', 'Boa noite': 'Good evening' };
+  var RX = null;
+  function montarRX() {
+    var ks = Object.keys(DIC).filter(function (k) { return k.trim().length >= 7; }).sort(function (a, b) { return b.length - a.length; });
+    RX = ks.length ? new RegExp(ks.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'g') : null;
+  }
+  montarRX();
   var PAT = [
+    [/^(Bom dia|Boa tarde|Boa noite)(.*)$/, function (m, a, b) { return SAUD[a] + b; }],
     [/^(\d+) dias?$/i, '$1 days'], [/^(\d+) aulas?$/i, '$1 lessons'], [/^Libera (.+)$/, 'Opens $1'], [/^📅 Libera (.+)$/, '📅 Opens $1'], [/^(\d+) min$/, '$1 min'],
     [/^Passo (\d+) de (\d+)$/i, 'Step $1 of $2']
   ];
@@ -54,6 +63,7 @@
     var t = s.trim(); if (!t) return null;
     var r = DIC[t];
     if (r == null) for (var i = 0; i < PAT.length; i++) if (PAT[i][0].test(t)) { r = t.replace(PAT[i][0], PAT[i][1]); break; }
+    if (r == null && RX && t.length <= 500) { var x = t.replace(RX, function (m) { return DIC[m]; }); if (x !== t) r = x; }
     return r == null ? null : s.replace(t, r);
   }
   function pular(n) { var p = n.parentNode; return !p || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName) || (p.closest && p.closest('[data-notr]')); }
