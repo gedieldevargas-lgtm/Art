@@ -50,7 +50,7 @@
     'connected-speech-por-que-o-nativo-come-palavras': { galeria: [m('m-2025-08-18-1652', 'Brasileiros com medo de não entender os nativos')] },
     'treino-com-series-e-filmes': { galeria: [m('m-2025-07-28-1425', '"I watch a lot of movies"')] },
     'mensagens-e-redes-sociais-sem-vergonha': { galeria: [m('m-2025-07-28-1426a', 'Quando o inglês é literal demais')] },
-    'os-sons-do-ingles-que-nao-existem-em-portugues': { galeria: [m('m-2025-07-28-1426b', 'Quando o professor manda repetir o som')] },
+    'os-sons-do-ingles-que-nao-existem-em-portugues': { galeria: [m('m-2025-07-28-1426b', 'Tradução: "Quando o professor já mandou você calar a boca duas vezes e o cara começa a fazer esse som:"')] },
     'bem-vindo-ao-metodo-inteligente': { galeria: [m('m-2025-07-28-1729', '"Irmã, eu queria falar inglês"')] },
     'seu-nivel-cefr-e-o-que-ele-significa': { galeria: [m('m-2025-08-18-1646a', '"Qual é a sua meta do inglês?"')] },
     'expressoes-do-dia-a-dia-que-todo-nativo-usa': { galeria: [m('m-2025-08-18-1646b', 'Se você entendeu a piada, seu inglês está em dia')] },

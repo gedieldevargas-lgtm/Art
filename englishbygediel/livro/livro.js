@@ -587,10 +587,10 @@
   }
 
   function carregar(id, cb) {
-    if (!window.LIVRO_DICAS && !carregar._d) { carregar._d = 1; var dd = document.createElement('script'); dd.src = BASE + 'dicas.js?v=1'; dd.onload = dd.onerror = function () { carregar(id, cb); }; document.head.appendChild(dd); return; }
+    if (!window.LIVRO_DICAS && !carregar._d) { carregar._d = 1; var dd = document.createElement('script'); dd.src = BASE + 'dicas.js?v=2'; dd.onload = dd.onerror = function () { carregar(id, cb); }; document.head.appendChild(dd); return; }
     if (!window.LIVRO_IMAGENS && !carregar._i) { carregar._i = 1; var ii = document.createElement('script'); ii.src = BASE + 'imagens.js?v=1'; ii.onload = ii.onerror = function () { carregar(id, cb); }; document.head.appendChild(ii); return; }
     if (!window.LIVRO_GLOSSARIO && !carregar._g) { carregar._g = 1; var gg = document.createElement('script'); gg.src = BASE + 'glossario.js?v=1'; gg.onload = gg.onerror = function () { carregar(id, cb); }; document.head.appendChild(gg); return; }
-    if (!window.LIVRO_MIDIA && !carregar._m) { carregar._m = 1; var m = document.createElement('script'); m.src = BASE + 'midia.js?v=1'; m.onload = m.onerror = function () { carregar(id, cb); }; document.head.appendChild(m); return; }
+    if (!window.LIVRO_MIDIA && !carregar._m) { carregar._m = 1; var m = document.createElement('script'); m.src = BASE + 'midia.js?v=2'; m.onload = m.onerror = function () { carregar(id, cb); }; document.head.appendChild(m); return; }
     if (AULAS[id]) return cb(AULAS[id]);
     var s = document.createElement('script');
     s.src = BASE + 'aulas/' + encodeURIComponent(id) + '.js';
