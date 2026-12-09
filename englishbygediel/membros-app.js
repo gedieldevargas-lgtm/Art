@@ -794,15 +794,22 @@
 
   /* ───────────────────────── aulas do Programa (pra home) ───────────────────────── */
   var FLAT=null,hmIdx=-1;
+  var _flatTent=0;
   async function carregarFlat(force){
-    if(FLAT&&!force)return FLAT;
+    if(FLAT&&FLAT.length&&!force)return FLAT;
     try{
-      var r=await Promise.all([window._sb.from('mi_modules').select('id,name,ord,trilha,emoji,cover_url,created_at').order('ord').order('created_at'),
-        window._sb.from('mi_lessons').select('id,module_id,ord,title,youtube_url,cover_url,published,release_at,created_at').order('ord').order('created_at')]);
+      var r=await Promise.all([window._sb.from('mi_modules').select('*').order('ord').order('created_at'),
+        window._sb.from('mi_lessons').select('*').order('ord').order('created_at')]);
+      if(r[0].error)throw r[0].error;if(r[1].error)throw r[1].error;
       var mods=(r[0].data||[]).filter(function(m){return (m.trilha||'programa')==='programa';});
       var porMod={};(r[1].data||[]).forEach(function(l){(porMod[l.module_id]=porMod[l.module_id]||[]).push(l);});
-      FLAT=[];mods.forEach(function(m){(porMod[m.id]||[]).forEach(function(l,i,arr){FLAT.push({m:m,l:l,n:i+1,de:arr.length});});});
-    }catch(e){FLAT=[];}
+      var fl=[];mods.forEach(function(m){(porMod[m.id]||[]).forEach(function(l,i,arr){fl.push({m:m,l:l,n:i+1,de:arr.length});});});
+      FLAT=fl;_flatTent=0;
+    }catch(e){
+      console.warn('aulas da home',e);
+      if(!FLAT)FLAT=[];
+      if(_flatTent<4){_flatTent++;setTimeout(function(){carregarFlat(true).then(function(){try{if(window.currentPage==='home')pintarAula();}catch(e2){}});},2500*_flatTent);}   // falhou: tenta de novo (não fica "vazio" pra sempre)
+    }
     return FLAT;
   }
   function idxInicial(){
