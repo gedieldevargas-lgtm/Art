@@ -46,7 +46,7 @@
   document.head.appendChild(css);
 
   function lista(){
-    var L=(window.LIVES||[]).map(function(lv){return {lv:lv,nx:window.nextOccurrence(lv)};});
+    var L=(window.LIVES||[]).filter(function(lv){return lv.type==='youtube'||lv.id==='devocional';}).map(function(lv){return {lv:lv,nx:window.nextOccurrence(lv)};});   // aqui só as lives do YouTube (as de interação ficam no menu Lives)
     // devocional primeiro; as outras por data
     L.sort(function(a,b){var ad=a.lv.id==='devocional'?0:1,bd=b.lv.id==='devocional'?0:1;return ad-bd||a.nx-b.nx;});
     return L;
@@ -57,7 +57,7 @@
   function capas(){
     var L=lista().slice().sort(function(a,b){return a.nx-b.nx;})[0],h='';
     if(PREV)h+='<button type="button" data-cv="prev"><div class="cp"><img alt="" src="https://i.ytimg.com/vi/'+PREV.id+'/hqdefault.jpg"><i>Live anterior</i></div><div class="tx"><b>'+E(PREV.titulo||'Devocional')+'</b><small>Assistir a gravação</small></div></button>';
-    if(L){var lv=L.lv,y=ytid(lv.link),img=lv.capa||(y?'https://i.ytimg.com/vi/'+y+'/hqdefault.jpg':'');
+    if(L){var lv=L.lv,y=ytid(lv.link),img=lv.capa||(PREV?'https://i.ytimg.com/vi/'+PREV.id+'/hqdefault.jpg':'')||(y?'https://i.ytimg.com/vi/'+y+'/hqdefault.jpg':'');
       var hh=String(lv.startH).padStart(2,'0')+'h'+(lv.startM?String(lv.startM).padStart(2,'0'):'');
       h+='<button type="button" data-cv="next"><div class="cp">'+(img?'<img alt="" src="'+E(img)+'" onerror="this.remove()">':E(lv.icon||'📺'))+'<i>Próxima live</i></div><div class="tx"><b>'+E(lv.title)+'</b><small>'+E(window.dayLabel(L.nx))+' às '+hh+'</small></div></button>';}
     return h?'<div class="eom-cv">'+h+'</div>':'';
