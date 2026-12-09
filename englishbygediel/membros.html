@@ -2215,8 +2215,8 @@ function lessonNav(){
   var pv=i>0?ls[i-1]:null,nx=i>=0&&i<ls.length-1?ls[i+1]:null;
   var h='<div class="les-nav">';
   h+=pv?'<button class="les-nav-b" onclick="openLesson(\''+pv.id+'\')">‹ Anterior</button>':'<span></span>';
-  h+=nx?'<button class="les-nav-b next" onclick="openLesson(\''+nx.id+'\')"><span>Próxima aula'+(isOpen(nx)?'':' 🔒')+'</span> ›<small>'+esc(nx.title)+'</small></button>'
-       :'<button class="les-nav-b next" onclick="openModule(\''+_stCurMod.id+'\')"><span>Fim do módulo</span> ✓<small>Voltar para as aulas</small></button>';
+  h+=nx?'<button class="les-nav-b next" onclick="openLesson(\''+nx.id+'\')"><span>Próxima aula'+(isOpen(nx)?'':' 🔒')+'</span> ›</button>'
+       :'<button class="les-nav-b next" onclick="openModule(\''+_stCurMod.id+'\')"><span>Fim do módulo</span> ✓</button>';
   return h+'</div>';
 }
 function ls_index(l){var ls=_stLessons[_stCurMod.id]||[];return ls.indexOf(l)+1;}
