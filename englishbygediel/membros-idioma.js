@@ -43,7 +43,7 @@
     'Idioma': 'Language',
     'Aqui você troca o idioma da plataforma entre português e inglês. Quando terminar este tutorial, ela já fica toda em inglês pra você treinar. Dá pra voltar pro português quando quiser.': 'Here you switch the platform language between Portuguese and English. When this tutorial ends, everything switches to English so you can practice. You can go back to Portuguese anytime.'
   };
-  Object.assign(DIC, window.EBG_DIC1 || {}, window.EBG_DIC2 || {});
+  Object.assign(DIC, window.EBG_DIC1 || {}, window.EBG_DIC2 || {}, window.EBG_DIC3 || {}, window.EBG_DIC4 || {}, window.EBG_DIC5 || {}, window.EBG_DIC6 || {}, window.EBG_DIC7 || {});
   var SAUD = { 'Bom dia': 'Good morning', 'Boa tarde': 'Good afternoon', 'Boa noite': 'Good evening' };
   var RX = null;
   function montarRX() {
@@ -51,7 +51,12 @@
     RX = ks.length ? new RegExp(ks.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'g') : null;
   }
   montarRX();
+  var PER = {'no mês passado':'last month','na semana passada':'last week','ontem':'yesterday'};
   var PAT = [
+    [/^Você está (\d+)% mais comprometido que (no mês passado|na semana passada|ontem)\.$/, function (m, n, w) { return 'You are ' + n + '% more committed than ' + PER[w] + '.'; }],
+    [/^Você está (\d+)% menos comprometido que (no mês passado|na semana passada|ontem)\. Bora recuperar\?$/, function (m, n, w) { return 'You are ' + n + '% less committed than ' + PER[w] + '. Let\'s catch up?'; }],
+    [/^Mesmo ritmo que (no mês passado|na semana passada|ontem)\.$/, function (m, w) { return 'Same pace as ' + PER[w] + '.'; }],
+    [/^Bom começo: mais tarefas feitas que (no mês passado|na semana passada|ontem)\.$/, function (m, w) { return 'Good start: more tasks done than ' + PER[w] + '.'; }],
     [/^(Bom dia|Boa tarde|Boa noite)(.*)$/, function (m, a, b) { return SAUD[a] + b; }],
     [/^(\d+) dias?$/i, '$1 days'], [/^(\d+) aulas?$/i, '$1 lessons'], [/^Libera (.+)$/, 'Opens $1'], [/^📅 Libera (.+)$/, '📅 Opens $1'], [/^(\d+) min$/, '$1 min'],
     [/^Passo (\d+) de (\d+)$/i, 'Step $1 of $2']
