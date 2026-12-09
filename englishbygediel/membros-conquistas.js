@@ -11,7 +11,7 @@
     ['maratona', '🏁', 'Completou a Maratona', 'Maratona'], ['top3', '🏆', 'Top 3 do ranking', 'Maratona'], ['campeao', '🥇', 'Campeão da Maratona', 'Maratona'],
     ['casa3', '🎓', '3 meses de casa', 'Tempo'], ['casa6', '🎓', '6 meses de casa', 'Tempo'], ['casa10', '🏅', '10 meses de casa', 'Tempo'], ['casa12', '🏅', '1 ano de casa', 'Tempo'], ['casa24', '👑', '2 anos de casa', 'Tempo'],
     ['vip', '👑', 'Aluno destaque', 'Especial']
-  ].map(function (x) { return { id: x[0], ic: x[1], nome: x[2], grupo: x[3] }; });
+  ].map(function (x) { return { id: x[0], emoji: x[1], ic: '<img src="img/selos/' + x[0] + '.webp?v=1" alt="" style="width:1.5em;height:1.5em;object-fit:contain;vertical-align:middle">', nome: x[2], grupo: x[3] }; });
   var POR = {}; CAT.forEach(function (c) { POR[c.id] = c; });
   /* selos de tempo sugeridos a partir da data de entrada */
   function porTempo(desde) {

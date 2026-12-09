@@ -12,7 +12,7 @@
   function lista(pl) { var a = Array.isArray(pl) ? pl : String(pl || '').split(','); a = a.map(function (x) { return x.trim(); }).filter(function (x) { return MF[x]; }); return PRI.filter(function (x) { return a.indexOf(x) >= 0; }); }
   window.EBG_MOLDURA = { nomes: NOME, lista: lista, cerca: function (core, plano) {
     var l = lista(plano); if (!l.length) return core;
-    var sel = l.filter(function (x) { return x !== 'gratis'; }), n = sel.length;
+    var sel = l, n = sel.length;
     var em = sel.map(function (x, i) { var a = (135 + (i - (n - 1) / 2) * 40) * Math.PI / 180; return '<img class="mf-s" src="img/planos/' + x + '.webp?v=1" alt="' + (NOME[x] || x) + '" title="' + (NOME[x] || x) + '" style="left:' + (50 + 50 * Math.sin(a)).toFixed(1) + '%;top:' + (50 - 50 * Math.cos(a)).toFixed(1) + '%">'; }).join('');
     return '<span class="mf" data-pl="' + l[0] + '">' + core + em + '</span>'; } };
   function prof() { return !!(window._isAdmin || ((window.EBG_ACESSO || {}).estado || {}).admin); }
@@ -105,7 +105,7 @@
   function desenhar() {
     var el = $('pane-perfil'); if (!el) return;
     var e = (window.MI_APP && MI_APP.eu && MI_APP.eu()) || {};
-    var tags = prof() ? '<span class="pf-tag">🎓 Professor</span><span class="pf-tag">Usuário da plataforma</span>' : ((e.nivel ? '<span class="pf-tag">' + esc(e.nivel) + '</span>' : '') + (e.intel ? '<span class="pf-tag">' + e.intel.ic + ' ' + esc(e.intel.nome) + '</span>' : ''));
+    var tags = prof() ? '<span class="pf-tag">🎓 Professor</span><span class="pf-tag">Usuário da plataforma</span>' : ((e.nivel ? '<span class="pf-tag">' + (/^[abc][12]$/i.test(e.nivel) ? '<img src="img/selos/' + e.nivel.toLowerCase() + '.webp?v=1" alt="" style="width:20px;height:20px;object-fit:contain;margin-right:4px">' : '') + esc(e.nivel) + '</span>' : '') + (e.intel ? '<span class="pf-tag">' + e.intel.ic + ' ' + esc(e.intel.nome) + '</span>' : ''));
     var po = (posts || []).map(function (x) {
       var img = x.midia_url && x.midia_tipo === 'imagem' ? '<img src="' + esc(x.midia_url) + '" alt="" loading="lazy">' : (x.midia_tipo === 'youtube' ? '<span class="pf-yt">▶</span>' : (x.midia_url ? '<span class="pf-yt">🎬</span>' : ''));
       var n = curt[x.id] || 0, dt = x.criado ? new Date(x.criado).toLocaleDateString('en-US', { day: 'numeric', month: 'short' }) : '';
