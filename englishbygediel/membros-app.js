@@ -495,6 +495,7 @@
   '@media(max-width:680px){#pane-eom,#pane-culture{padding:14px 12px 24px!important;border-radius:20px}.th-hero{padding:24px 16px 16px}.th-cult{padding-top:30px;padding-bottom:30px}}',
   /* celular: menu de baixo + gaveta */
   '#mi-bnav,#mi-shade{display:none}',
+  '@media(max-width:680px){#mi-bnav{padding:8px 6px calc(10px + env(safe-area-inset-bottom))!important;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.35)!important;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}#mi-bnav button{min-height:62px!important;gap:4px!important;font-size:12px!important;border-radius:16px!important;padding:6px 0!important;-webkit-tap-highlight-color:transparent;transition:background .15s}#mi-bnav button span{font-size:30px!important}#mi-bnav button span .ic3d{width:38px!important;height:38px!important}#mi-bnav button:active{background:var(--surface2)!important}#mi-bnav button.on{background:rgba(79,110,247,.16)!important}.content{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}}',
   '@media(max-width:680px){',
   ' .sidebar{position:fixed!important;top:0;bottom:0;left:-280px;width:262px!important;min-width:262px!important;z-index:960;transition:left .25s cubic-bezier(.22,1,.36,1);box-shadow:0 0 40px rgba(0,0,0,.35)}',
   ' .sidebar.mi-open{left:0}',
@@ -895,8 +896,6 @@
       +'</div>';
     h+=resumoMes();
     h+='<div class="sec-hd">Sua aula</div><div class="hm-aula" id="hm-aula"><div class="cv"><div class="lock">Carregando…</div></div><div class="bd"><div class="st">&nbsp;</div></div></div>';
-    h+='<div class="hm-ref"><div>'+IC('indicar','xl')+'</div><div><div class="t">Conhece alguém que trava no inglês?</div><div class="s">Manda o seu link: ele leva a pessoa direto pro pagamento, com desconto aplicado. Leva 10 segundos.</div></div>'
-      +'<div class="bts"><button data-hm="indicar" style="background:#25d366;color:#fff;display:inline-flex;align-items:center;gap:8px">'+IC('wa-real')+' Convidar no WhatsApp</button><button data-hm="copiar" style="background:var(--surface2);color:var(--fg)">Copiar link</button></div></div>';
     p.innerHTML=h;
     pintarAula();
   }
@@ -1019,8 +1018,7 @@
       +evolucaoHTML()
       +'<div id="rail-mt"></div>'
       +'<div class="rail-soc"><a href="https://www.youtube.com/@teachergediel" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">'+IC('yt-real')+'</a>'
-      +'<a href="https://instagram.com/englishbygediel" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">'+IC('ig-real')+'</a>'
-      +'<button data-hm="indicar" title="Indicar um amigo" aria-label="Indicar um amigo">'+IC('indicar')+'</button></div>';
+      +'<a href="https://instagram.com/englishbygediel" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">'+IC('ig-real')+'</a></div>';
     pintarMaratonaRail();
   }
   function evolucaoHTML(){
