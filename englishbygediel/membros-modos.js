@@ -54,10 +54,10 @@
   document.body.appendChild(faixa);
 
   var prof = document.createElement('div'); prof.id = 'mm-prof';
-  var ABAS = [['painel', '🏠 Painel'], ['mentorias', '🎓 Mentorias'], ['duvidas', '🙋 Dúvidas']];
+  var ABAS = [['painel', '🏠 Painel'], ['mentorias', '🎓 Mentorias'], ['comentarios', '💬 Comentários'], ['duvidas', '🙋 Dúvidas']];
   prof.innerHTML = '<div class="wrap"><div class="hd"><button type="button" class="mm-b" data-mm="inicio">← Início</button><h2>Modo professor</h2><button type="button" class="mm-b p" data-mm="minhasala">Minha sala</button></div>' +
     '<div class="tabs">' + ABAS.map(function (x, i) { return '<button type="button" class="mm-tab' + (i ? '' : ' on') + '" data-mm="aba" data-t="' + x[0] + '">' + x[1] + '<i class="n" id="mm-n-' + x[0] + '"></i></button>'; }).join('') + '</div>' +
-    '<div id="mm-painel"></div><div id="mm-duvidas" style="display:none"></div><div id="mm-vendas" style="display:none"></div><div id="mm-mhost" style="display:none"></div></div>';
+    '<div id="mm-painel"></div><div id="mm-comentarios" style="display:none"></div><div id="mm-duvidas" style="display:none"></div><div id="mm-vendas" style="display:none"></div><div id="mm-mhost" style="display:none"></div></div>';
   document.body.appendChild(prof);
   var volta = document.createElement('div'); volta.id = 'mm-volta';
   volta.innerHTML = '<button type="button" data-mm="painel-volta">← Painel do professor</button><span class="t" id="mm-volta-t"></span>';
@@ -93,10 +93,11 @@
     var host = $('mm-mhost'), pn = $('pane-mentoria');
     [].forEach.call(prof.querySelectorAll('.mm-tab'), function (b) { b.classList.toggle('on', b.dataset.t === t); });
     prof.dataset.tab = t;
-    $('mm-painel').style.display = t === 'painel' ? '' : 'none'; $('mm-duvidas').style.display = t === 'duvidas' ? '' : 'none';
+    $('mm-painel').style.display = t === 'painel' ? '' : 'none'; $('mm-comentarios').style.display = t === 'comentarios' ? '' : 'none'; $('mm-duvidas').style.display = t === 'duvidas' ? '' : 'none';
     $('mm-vendas').style.display = t === 'vendas' ? '' : 'none'; host.style.display = t === 'mentorias' ? '' : 'none';
     if (t === 'mentorias' && pn) { host.appendChild(pn); if (window.EBG_MENTORIA) EBG_MENTORIA.recarregar(); }
     else devolverPane();
+    if (t === 'comentarios' && window.EBG_PCOM) EBG_PCOM.abrir();
     if (t === 'duvidas' || t === 'vendas') carregarExtra().then(function () { if (prof.dataset.tab === t) pintarProf(true); });
     pintarProf(true); prof.scrollTop = 0;
   }
@@ -191,7 +192,7 @@
     if (!prof.classList.contains('on')) return;
     marcas();
     var t = prof.dataset.tab || 'painel';
-    if (t === 'mentorias') return;
+    if (t === 'mentorias' || t === 'comentarios') return;
     if (!forca && digitando()) return;                      // não atropela quem está digitando
     if (t === 'duvidas') { var d = $('mm-duvidas'), hd = htmlDuvidas(); if (d.dataset.h !== hd) { d.dataset.h = hd; d.innerHTML = hd; } return; }
     if (t === 'vendas') { var v = $('mm-vendas'), hv = htmlVendas(); if (v.dataset.h !== hv) { v.dataset.h = hv; v.innerHTML = hv; } return; }
