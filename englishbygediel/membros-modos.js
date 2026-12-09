@@ -135,16 +135,11 @@
   /* setores: abrem a página real da plataforma, com a barra "← Painel do professor" sempre no topo pra voltar */
   var SETORES = [
     { ic: '🎓', t: 'Mentorias', a: 'aba', v: 'mentorias' },
-    { ic: '🙋', t: 'Dúvidas dos alunos', a: 'aba', v: 'duvidas' },
     { ic: '👥', t: 'Alunos e acessos', a: 'admin', v: 'usuarios' },
     { ic: '🏁', t: 'Maratona', a: 'admin', v: 'mt10' },
     { ic: '📚', t: 'Aulas e módulos', a: 'admin', v: 'modulos' },
-    { ic: '💬', t: 'Comentários das aulas', a: 'admin', v: 'comentarios' },
     { ic: '🎥', t: 'Links das salas', a: 'admin', v: 'mentorias' },
-    { ic: '📅', t: 'Agenda e lives', a: 'pag', v: 'lives' },
-    { ic: '🙏', t: 'Mural e EOM', a: 'pag', v: 'eom' },
-    { ic: '🖼️', t: 'Fotos de perfil', a: 'fn', v: 'foto' },
-    { ic: '💬', t: 'Comunidade (feed)', a: 'pag', v: 'feed' }
+    { ic: '🖼️', t: 'Fotos de perfil', a: 'fn', v: 'foto' }
   ];
   function pillDe(pg) { return [].filter.call(document.querySelectorAll('.nav-pill'), function (n) { return (n.getAttribute('onclick') || '').indexOf("'" + pg + "'") >= 0; })[0] || null; }
   function sair(titulo) { restaurarVolta(); prof.classList.remove('on'); devolverPane(); document.body.classList.add('mm-sec'); $('mm-volta-t').textContent = titulo || ''; }
