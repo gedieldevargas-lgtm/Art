@@ -17,9 +17,12 @@
     '.fd-box.hv:hover{box-shadow:0 8px 24px rgba(0,0,0,.09)}' +
     '.fd-ava{width:42px;height:42px;border-radius:50%;flex:none;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:16px}.fd-ava img{width:100%;height:100%;object-fit:cover}' +
     '.fd-comp{display:flex;gap:11px;align-items:flex-start}.fd-comp .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}' +
-    '.fd-comp textarea{width:100%;min-height:66px;resize:vertical;border:1px solid var(--border);background:var(--surface2);color:var(--fg);border-radius:14px;padding:11px 13px;font:inherit;font-size:15px;line-height:1.45}' +
-    '.fd-comp textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}' +
-    '.fd-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fd-bar .n{margin-left:auto;font-size:12px;color:var(--fg3);font-weight:700}' +
+    '.fd-comp{padding:12px 14px!important}.fd-comp .col{gap:6px}.fd-comp .fd-ava{width:36px;height:36px}' +
+    '.fd-comp textarea{width:100%;min-height:28px;max-height:160px;resize:none;border:0;background:transparent;color:var(--fg);padding:6px 0;font:inherit;font-size:15px;line-height:1.4;overflow:hidden}' +
+    '.fd-comp textarea:focus{outline:none}' +
+    '.fd-i{border:0;background:none;color:var(--fg3);width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.fd-i:hover{background:var(--surface2);color:var(--fg)}.fd-i:disabled{opacity:.4}' +
+    '.fd-b.sm{padding:6px 16px;border-radius:99px;font-size:13px}' +
+    '.fd-bar{display:flex;align-items:center;gap:2px}.fd-bar .n{margin-left:auto;font-size:12px;color:var(--fg3);font-weight:700}' +
     '.fd-b{border:0;border-radius:12px;padding:9px 14px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;background:var(--surface2);color:var(--fg);transition:transform .15s,box-shadow .15s}' +
     '.fd-b:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.12)}.fd-b.p{background:var(--accent);color:#fff}.fd-b:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}' +
     '.fd-prev{position:relative;border-radius:14px;overflow:hidden;background:var(--surface2)}.fd-prev img,.fd-prev video{display:block;width:100%;max-height:260px;object-fit:contain}' +
@@ -97,6 +100,11 @@
       (ehAdmin() && !minha ? '<button type="button" class="fd-mini" data-fd="reprovar" data-id="' + p.id + '">' + (confRep === 'rep' + p.id ? 'Reprovar a foto desta pessoa?' : '🚫 Foto') + '</button>' : '') +
       '</div></div></div>';
   }
+  var SV = {
+    foto: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>',
+    gif: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.5"/><text x="12" y="15" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" stroke="none" font-family="Arial,sans-serif">GIF</text></svg>',
+    video: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-2.5v8l-5-2.5z"/></svg>'
+  };
   function desenhar() {
     var el = $('pane-feed'); if (!el) return;
     var foco = document.activeElement && document.activeElement.id === 'fd-tx', val = ($('fd-tx') || {}).value || '', ini = foco ? document.activeElement.selectionStart : 0;
@@ -105,17 +113,17 @@
     if (anexo) prev = '<div class="fd-prev">' + (anexo.tipo === 'imagem' ? '<img src="' + anexo.url + '" alt="Prévia">' : '<video src="' + anexo.url + '" controls preload="metadata" playsinline></video>') + '<button type="button" class="x" data-fd="tirar" aria-label="Tirar anexo">✕</button></div>';
     el.innerHTML = '<div class="fd"><div><h2>💬 Comunidade</h2><div class="sub">Compartilhe uma vitória, uma dúvida, uma foto ou um vídeo curto com a turma.</div></div>' +
       '<div class="fd-box fd-comp">' + (U ? ava(U.id, nome) : '') + '<div class="col">' +
-      '<textarea id="fd-tx" maxlength="600" placeholder="O que você quer compartilhar hoje?" aria-label="Escrever post"></textarea>' + prev +
+      '<textarea id="fd-tx" rows="1" maxlength="600" placeholder="O que há de novo?" aria-label="Escrever post"></textarea>' + prev +
       '<input type="file" id="fd-foto" accept="image/*" style="display:none"><input type="file" id="fd-video" accept="video/*" style="display:none">' +
-      '<div class="fd-bar"><button type="button" class="fd-b" data-fd="foto"' + (enviando ? ' disabled' : '') + '>📷 Foto</button><button type="button" class="fd-b" data-fd="video"' + (enviando ? ' disabled' : '') + '>🎬 Vídeo</button>' +
-      '<span class="n" id="fd-n">0/600</span><button type="button" class="fd-b p" data-fd="postar"' + (enviando ? ' disabled' : '') + '>' + (enviando ? 'Enviando…' : 'Publicar') + '</button></div>' +
+      '<div class="fd-bar"><button type="button" class="fd-i" data-fd="foto" aria-label="Foto"' + (enviando ? ' disabled' : '') + '>' + SV.foto + '</button><button type="button" class="fd-i" data-fd="gif" aria-label="GIF"' + (enviando ? ' disabled' : '') + '>' + SV.gif + '</button><button type="button" class="fd-i" data-fd="video" aria-label="Vídeo"' + (enviando ? ' disabled' : '') + '>' + SV.video + '</button>' +
+      '<span class="n" id="fd-n"></span><button type="button" class="fd-b p sm" data-fd="postar"' + (enviando ? ' disabled' : '') + '>' + (enviando ? 'Enviando…' : 'Publicar') + '</button></div>' +
       '<div class="fd-msg" id="fd-err" aria-live="polite"></div></div></div>' +
       (erro ? '<div class="fd-box"><div class="fd-msg">' + esc(erro) + '</div></div>' : '') +
       posts.map(cartao).join('') +
       (!posts.length && !carregando && !erro ? '<div class="fd-vazio">Ainda não tem posts. Seja o primeiro! 🙌</div>' : '') +
       (carregando ? '<div class="fd-vazio">Carregando…</div>' : '') +
       '<div style="display:flex;gap:8px;justify-content:center">' + (mais && !carregando ? '<button type="button" class="fd-b" data-fd="mais">Ver mais</button>' : '') + '<button type="button" class="fd-b" data-fd="atualizar">↻ Atualizar</button></div></div>';
-    var t = $('fd-tx'); if (t) { t.value = val; $('fd-n').textContent = val.length + '/600'; if (foco) { t.focus(); try { t.setSelectionRange(ini, ini); } catch (e) {} } }
+    var t = $('fd-tx'); if (t) { t.value = val; $('fd-n').textContent = val.length > 450 ? val.length + '/600' : ''; if (val) { t.style.height = 'auto'; t.style.height = Math.min(160, t.scrollHeight) + 'px'; } if (foco) { t.focus(); try { t.setSelectionRange(ini, ini); } catch (e) {} } }
   }
   function aviso(t) { var e = $('fd-err'); if (e) e.textContent = t || ''; }
 
@@ -150,9 +158,10 @@
     var texto = (($('fd-tx') || {}).value || '').trim(), yt = null, midiaUrl = null, tipo = null, path = null;
     if (!texto && !anexo) return aviso('Escreva algo ou anexe uma foto/vídeo.');
     if (!anexo) { yt = ytId(texto); if (yt) { tipo = 'youtube'; midiaUrl = yt; texto = texto.replace(/https?:\/\/\S*(youtube\.com|youtu\.be)\S*/g, '').trim(); } }
-    enviando = true; var guard = texto; desenhar(); $('fd-tx').value = guard; $('fd-n').textContent = guard.length + '/600';
+    enviando = true; var guard = texto; desenhar(); $('fd-tx').value = guard; $('fd-n').textContent = guard.length > 450 ? guard.length + '/600' : '';
     try {
-      if (anexo) {
+      if (anexo && anexo.gif) { midiaUrl = anexo.url; tipo = 'imagem'; }
+      else if (anexo) {
         path = U.id + '/' + Date.now() + '.' + anexo.ext;
         var up = await _sb.storage.from('feed').upload(path, anexo.blob, { contentType: anexo.ct, upsert: false });
         if (up.error) throw new Error(/bucket|not found/i.test(up.error.message) ? 'A pasta de arquivos do feed ainda não existe (rode o SQL feed-foto.sql).' : up.error.message);
@@ -161,10 +170,10 @@
       var nome = (U.user_metadata || {}).full_name || (U.user_metadata || {}).name || (U.email || '').split('@')[0];
       var r = await _sb.from('mi_feed_posts').insert({ user_id: U.id, nome: nome, texto: texto || null, midia_url: midiaUrl, midia_tipo: tipo }).select().single();
       if (r.error) { if (path) _sb.storage.from('feed').remove([path]); throw new Error(r.error.message); }
-      if (anexo && anexo.url) URL.revokeObjectURL(anexo.url);
+      if (anexo && anexo.url && !anexo.gif) URL.revokeObjectURL(anexo.url);
       anexo = null; posts.unshift(r.data); enviando = false; desenhar();
       if (window.toast) toast('✅ Publicado!', '#10b981');
-    } catch (e) { enviando = false; desenhar(); $('fd-tx').value = guard; $('fd-n').textContent = guard.length + '/600'; aviso(e.message || 'Não deu para publicar.'); }
+    } catch (e) { enviando = false; desenhar(); $('fd-tx').value = guard; $('fd-n').textContent = guard.length > 450 ? guard.length + '/600' : ''; aviso(e.message || 'Não deu para publicar.'); }
   }
   function pintarLike(id) {
     var eu = !!meus[id], n = curt[id] || 0;
@@ -197,6 +206,7 @@
     var t = e.target.closest('#pane-feed [data-fd]'); if (!t) return; var a = t.dataset.fd, id = t.dataset.id;
     if (a === 'foto') $('fd-foto').click();
     else if (a === 'video') $('fd-video').click();
+    else if (a === 'gif') { if (window.EBG_GIF) EBG_GIF.abrir(function (u) { if (anexo && anexo.url && !anexo.gif) URL.revokeObjectURL(anexo.url); anexo = { tipo: 'imagem', gif: true, url: u }; desenhar(); }); }
     else if (a === 'tirar') { if (anexo && anexo.url) URL.revokeObjectURL(anexo.url); anexo = null; desenhar(); }
     else if (a === 'postar') postar();
     else if (a === 'like') curtir(id);
@@ -210,7 +220,7 @@
     var f = e.target.files && e.target.files[0]; if (!f) return;
     pegarAnexo(e.target.id === 'fd-video' ? 'video' : 'imagem', f);
   });
-  document.addEventListener('input', function (e) { if (e.target.id === 'fd-tx') { var n = $('fd-n'); if (n) n.textContent = e.target.value.length + '/600'; } });
+  document.addEventListener('input', function (e) { if (e.target.id === 'fd-tx') { var t = e.target; t.style.height = 'auto'; t.style.height = Math.min(160, t.scrollHeight) + 'px'; var n = $('fd-n'); if (n) n.textContent = t.value.length > 450 ? t.value.length + '/600' : ''; } });
 
   /* ───────── ligação com a navegação ───────── */
   function montar() {

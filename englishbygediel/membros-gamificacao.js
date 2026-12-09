@@ -136,10 +136,10 @@
       var t = ((window.CTX_TASKS || {})[key] || [])[i]; if (!t) return;
       var d = new Date().toISOString().slice(0, 10), chave = 'gm_pv_' + u.id + '_' + d + '_' + key + '_' + i; if (LS.g(chave)) return;
       LS.s(chave, '1');
-      var blob = null, pts = dentro();
-      var ov = folha('<h3>📸 Mostra que você fez!</h3><p>' + esc((t.icon || '') + ' ' + (t.title || '')) + '<br>Uma foto pra turma ver e se motivar. É opcional' + (pts ? ' e rende bônus' : '') + '.</p>' +
+      var blob = null, gifUrl = null, pts = dentro();
+      var ov = folha('<h3>📸 Mostra que você fez!</h3><p>' + esc((t.icon || '') + ' ' + (t.title || '')) + '<br>Uma foto ou um GIF pra turma ver e se motivar. É opcional' + (pts ? ' e rende bônus' : '') + '.</p>' +
         '<div class="gm-prev" id="gm-prev" hidden></div><input type="file" accept="image/*" id="gm-file" style="display:none">' +
-        '<div class="gm-row"><button type="button" data-a="pular">Agora não</button><button type="button" class="p" data-a="foto"' + (pts ? ' data-pts="+10 pts"' : '') + '>📷 Enviar foto</button></div>');
+        '<div class="gm-row"><button type="button" data-a="pular">Agora não</button><button type="button" data-a="gif">🎞️ GIF</button><button type="button" class="p" data-a="foto"' + (pts ? ' data-pts="+10 pts"' : '') + '>📷 Enviar foto</button></div>');
       var f = ov.querySelector('#gm-file'), pv = ov.querySelector('#gm-prev'), bt = ov.querySelector('[data-a=foto]');
       f.addEventListener('change', async function () {
         var arq = f.files && f.files[0]; if (!arq) return;
@@ -150,12 +150,16 @@
         var a = e.target.closest('[data-a]'); if (!a) return;
         if (a.dataset.a === 'pular') return ov.remove();
         if (a.dataset.a === 'foto') return f.click();
-        if (a.dataset.a === 'postar' && blob) {
+        if (a.dataset.a === 'gif') { if (window.EBG_GIF) EBG_GIF.abrir(function (g) { gifUrl = g; blob = null; pv.hidden = false; pv.innerHTML = '<img alt="GIF">'; pv.firstChild.src = g; var pb = ov.querySelector('[data-a=foto],[data-a=postar]'); pb.textContent = '🚀 Postar na Comunidade'; pb.dataset.a = 'postar'; }); return; }
+        if (a.dataset.a === 'postar' && (blob || gifUrl)) {
           a.disabled = true; a.textContent = 'Enviando…';
-          var path = u.id + '/prova-' + Date.now() + '.jpg';
-          var up = await sb().storage.from('feed').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
-          if (up.error) { a.disabled = false; a.textContent = '📷 Tentar de novo'; if (window.toast) toast('Não consegui enviar a foto', '#ef4444'); return; }
-          var url = sb().storage.from('feed').getPublicUrl(path).data.publicUrl;
+          var url = gifUrl;
+          if (!url) {
+            var path = u.id + '/prova-' + Date.now() + '.jpg';
+            var up = await sb().storage.from('feed').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+            if (up.error) { a.disabled = false; a.textContent = '📷 Tentar de novo'; if (window.toast) toast('Não consegui enviar a foto', '#ef4444'); return; }
+            url = sb().storage.from('feed').getPublicUrl(path).data.publicUrl;
+          }
           await postarAuto({ tipo: 'prova', k: 'prova-' + d + '-' + key + '-' + i, pts: 10, midia: url, meta: { tarefa: t.title },
             texto: '📸 ' + primeiroNome(u) + ' fez: ' + (t.icon || '') + ' ' + (t.title || '') });
           ganhar('prova', d, 10);
