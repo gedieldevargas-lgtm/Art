@@ -21,7 +21,7 @@
     if ($('mi-perfil-css')) return;
     var s = document.createElement('style'); s.id = 'mi-perfil-css';
     s.textContent =
-      '.mf{position:relative;display:inline-flex;flex:none;margin:4px;border-radius:50%;--c:#94a3b8}.mf[data-pl=inteligente]{--c:#5b7bff}.mf[data-pl=genio]{--c:#f5b301}.mf[data-pl=eom]{--c:#22c55e}.mf[data-pl=maratona]{--c:#ef4444}.mf[data-pl=professor]{--c:#a855f7}' +
+      '.mf{position:relative;display:inline-flex;flex:none;align-self:flex-start;width:fit-content;height:fit-content;line-height:0;margin:4px;border-radius:50%;--c:#94a3b8}.mf[data-pl=inteligente]{--c:#5b7bff}.mf[data-pl=genio]{--c:#f5b301}.mf[data-pl=eom]{--c:#22c55e}.mf[data-pl=maratona]{--c:#ef4444}.mf[data-pl=professor]{--c:#a855f7}' +
       '.mf::before,.mf::after{content:"";position:absolute;inset:-3px;border-radius:50%;pointer-events:none}' +
       '.mf::before{border:1.5px solid var(--c);opacity:.55}' +
       '.mf::after{padding:1.5px;background:conic-gradient(from 0deg,transparent 0 62%,var(--c) 82%,#fff 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mfgira 4.5s linear infinite;filter:drop-shadow(0 0 3px var(--c))}' +
