@@ -639,6 +639,8 @@
   });
   /* resumo pro painel lateral do app: posição no ciclo atual (null se a pessoa não está na maratona) */
   window.EBG_MARATONA = {
+    dentro: function () { return !!EU.dentro; },
+    evento: function (tipo, ref) { if (!EU.dentro) return Promise.resolve(false); return sb.from('maratona_eventos').upsert({ email: EU.email, tipo: tipo, ref: String(ref || '') }, { onConflict: 'email,tipo,ref,dia', ignoreDuplicates: true }).then(function (r) { return !r.error; }, function () { return false; }); },
     async resumo() {
       try {
         if (!EU.dentro) return null;

@@ -24,6 +24,7 @@
     '.fd-b:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.12)}.fd-b.p{background:var(--accent);color:#fff}.fd-b:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}' +
     '.fd-prev{position:relative;border-radius:14px;overflow:hidden;background:var(--surface2)}.fd-prev img,.fd-prev video{display:block;width:100%;max-height:260px;object-fit:contain}' +
     '.fd-prev .x{position:absolute;top:8px;right:8px;border:0;border-radius:99px;width:30px;height:30px;background:rgba(0,0,0,.65);color:#fff;font-size:16px;cursor:pointer}' +
+    '.fd-post.auto{border-left:4px solid #f97316}.fd-tag{font-size:11.5px;font-weight:800;color:#f97316;letter-spacing:.02em;text-transform:uppercase}' +
     '.fd-msg{font-size:13px;font-weight:700;color:#ef4444}' +
     '.fd-post{display:flex;gap:11px}.fd-post .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}' +
     '.fd-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.fd-top b{font-size:14.5px}.fd-top small{color:var(--fg3);font-size:12px}' +
@@ -86,9 +87,9 @@
     if (p.midia_tipo === 'imagem') midia = '<a href="' + esc(p.midia_url) + '" target="_blank" rel="noopener"><img src="' + esc(p.midia_url) + '" alt="Foto do post" loading="lazy"></a>';
     else if (p.midia_tipo === 'video') midia = '<video src="' + esc(p.midia_url) + '" controls preload="metadata" playsinline></video>';
     else if (p.midia_tipo === 'youtube') midia = '<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(p.midia_url) + '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen title="Vídeo"></iframe></div>';
-    var n = curt[p.id] || 0, eu = !!meus[p.id];
-    return '<div class="fd-box hv fd-post" data-p="' + p.id + '">' + ava(p.user_id, p.nome) + '<div class="col">' +
-      '<div class="fd-top"><b>' + esc(p.nome || (perfis[p.user_id] || {}).nome || 'Aluno') + '</b><small>' + quando(p.criado) + '</small></div>' +
+    var n = curt[p.id] || 0, eu = !!meus[p.id], TG = { streak: '🔥 Ofensiva', feedback: '⭐ Avaliação', comentario: '💬 Comentário', voto: '🙋 Esperando', compra: '🛒 Novo material', prova: '📸 Prova do dia', conquista: '🏆 Conquista' }, tag = TG[p.tipo || ''];
+    return '<div class="fd-box hv fd-post' + (tag ? ' auto' : '') + '"' + (p.pts ? ' data-pts="+' + p.pts + ' pts"' : '') + ' data-p="' + p.id + '">' + ava(p.user_id, p.nome) + '<div class="col">' +
+      (tag ? '<div class="fd-tag">' + tag + '</div>' : '') + '<div class="fd-top"><b>' + esc(p.nome || (perfis[p.user_id] || {}).nome || 'Aluno') + '</b><small>' + quando(p.criado) + '</small></div>' +
       (p.texto ? '<div class="fd-tx">' + linkar(p.texto) + '</div>' : '') +
       (midia ? '<div class="fd-med">' + midia + '</div>' : '') +
       '<div class="fd-act"><button type="button" class="fd-lk' + (eu ? ' on' : '') + '" data-fd="like" data-id="' + p.id + '" aria-pressed="' + eu + '">' + (eu ? '❤️' : '🤍') + ' ' + (n || '') + '</button>' +

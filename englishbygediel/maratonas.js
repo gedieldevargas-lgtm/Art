@@ -94,7 +94,10 @@
     ['💬', 'Comentário numa aula', 5, 'até 3 por dia'],
     ['🧠', 'Cada acerto no quiz das aulas', 2, ''],
     ['🎮', 'Cada minuto de jogo', 1, 'até 30 por dia'],
-    ['📲', 'Post nas redes sobre a maratona (com link)', 20, '1 por dia']
+    ['📲', 'Post nas redes sobre a maratona (com link)', 20, '1 por dia'],
+    ['⭐', 'Estrelas e feedback no fim da aula', 5, 'vira post na Comunidade'],
+    ['📸', 'Foto de prova de uma tarefa do checklist', 10, '1 por dia, opcional'],
+    ['🔥', 'Ofensiva de 10 em 10 dias', 10, 'vira post na Comunidade']
   ];
   var PREMIOS = { concluir: 'Quem concluir a maratona ganha acesso vitalício ao Plano Gênio.', primeiro: 'O 1º lugar geral leva um prêmio surpresa. É mistério. 🤫' };
   var M10 = { id: 'icd-1', inicio: '2026-11-16', fim: '2027-09-15', ciclos: CICLOS, adapt: ADAPT, pontos: PONTOS, premios: PREMIOS };

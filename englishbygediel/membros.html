@@ -2229,7 +2229,7 @@ async function toggleVote(){
   var l=_stCurLes;var u=(await _sb.auth.getUser()).data.user;if(!u)return;
   var ex=await _sb.from('mi_lesson_votes').select('lesson_id').eq('lesson_id',l.id).eq('user_id',u.id);
   if(ex.data&&ex.data.length){await _sb.from('mi_lesson_votes').delete().eq('lesson_id',l.id).eq('user_id',u.id);toast('Voto removido','#6b7280');}
-  else{var r=await _sb.from('mi_lesson_votes').insert({lesson_id:l.id,user_id:u.id});if(r.error){toast('Erro: '+r.error.message,'#ef4444');return;}toast('🙋 Anotado! Vou priorizar essa aula','#10b981');}
+  else{var r=await _sb.from('mi_lesson_votes').insert({lesson_id:l.id,user_id:u.id});if(r.error){toast('Erro: '+r.error.message,'#ef4444');return;}toast('🙋 Anotado! Vou priorizar essa aula','#10b981');try{if(window.EBG_GAME)EBG_GAME.aposVoto(l);}catch(e){}}
   renderLesson();
 }
 async function toggleReact(emoji){
@@ -2773,7 +2773,8 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-notif.js?v=3"></script>
 <script src="membros-plano.js?v=3"></script>
 <script src="membros-foto.js?v=4"></script>
-<script src="membros-feed.js?v=3"></script>
+<script src="membros-feed.js?v=4"></script>
+<script src="membros-gamificacao.js?v=1"></script>
 <script src="membros-modos.js?v=9"></script>
 <script src="membros-mentorias.js?v=3"></script>
 <script src="membros-tarefas.js?v=202611182"></script>
