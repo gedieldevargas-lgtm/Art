@@ -54,7 +54,7 @@
   document.body.appendChild(faixa);
 
   var prof = document.createElement('div'); prof.id = 'mm-prof';
-  var ABAS = [['painel', '🏠 Painel'], ['mentorias', '🎓 Mentorias'], ['duvidas', '🙋 Dúvidas'], ['vendas', '💰 Vendas']];
+  var ABAS = [['painel', '🏠 Painel'], ['mentorias', '🎓 Mentorias'], ['duvidas', '🙋 Dúvidas']];
   prof.innerHTML = '<div class="wrap"><div class="hd"><button type="button" class="mm-b" data-mm="inicio">← Início</button><h2>Modo professor</h2><button type="button" class="mm-b p" data-mm="minhasala">Minha sala</button></div>' +
     '<div class="tabs">' + ABAS.map(function (x, i) { return '<button type="button" class="mm-tab' + (i ? '' : ' on') + '" data-mm="aba" data-t="' + x[0] + '">' + x[1] + '<i class="n" id="mm-n-' + x[0] + '"></i></button>'; }).join('') + '</div>' +
     '<div id="mm-painel"></div><div id="mm-duvidas" style="display:none"></div><div id="mm-vendas" style="display:none"></div><div id="mm-mhost" style="display:none"></div></div>';
@@ -135,7 +135,6 @@
   var SETORES = [
     { ic: '🎓', t: 'Mentorias', a: 'aba', v: 'mentorias' },
     { ic: '🙋', t: 'Dúvidas dos alunos', a: 'aba', v: 'duvidas' },
-    { ic: '💰', t: 'Vendas', a: 'aba', v: 'vendas' },
     { ic: '👥', t: 'Alunos e acessos', a: 'admin', v: 'usuarios' },
     { ic: '🏁', t: 'Maratona', a: 'admin', v: 'mt10' },
     { ic: '📚', t: 'Aulas e módulos', a: 'admin', v: 'modulos' },
