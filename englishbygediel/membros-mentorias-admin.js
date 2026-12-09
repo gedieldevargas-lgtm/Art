@@ -45,6 +45,7 @@
   #mnDlg input[type=checkbox]{width:16px;height:16px;min-width:0;padding:0;margin:0;flex:none}
   #mnDlg details{border:1px solid var(--border);border-radius:10px;padding:8px 12px}#mnDlg summary{cursor:pointer;font-size:.85rem;font-weight:700;color:var(--fg2)}#mnDlg details[open] summary{margin-bottom:10px}#mnDlg details>*:not(summary){margin-top:10px}
   #mnDlg .mn-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:440px){#mnDlg .mn-row2{grid-template-columns:1fr}}
+  .mn-al-i{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}.mn-al-i:hover{border-color:var(--accent)}.mn-al-i .mn-av{width:36px;height:36px;font-size:.8rem}.mn-al-i small{display:block;color:var(--fg3);font-size:.72rem;overflow-wrap:anywhere}.mn-al-i.on{border-color:#34d399;background:rgba(52,211,153,.12)}
   .mn-dias{display:flex;gap:6px;flex-wrap:wrap}
   #mnDlg .mn-dias label{display:flex;flex-direction:row;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:6px 12px;cursor:pointer;color:inherit}
   #mnDlg label.mn-check{display:flex;flex-direction:row;align-items:center;gap:8px;color:inherit;font-size:.88rem}
@@ -61,7 +62,10 @@
     <label>Tipo<select id="mnTipo"><option value="particular">Particular (1 aluno)</option><option value="casal">Casal</option><option value="turma">Turma</option></select></label>
     <div><div style="font-size:.82rem;color:var(--fg2);margin-bottom:6px">Dias fixos da semana</div><div class="mn-dias" id="mnDias"></div></div>
     <label>Horário fixo<input type="time" id="mnHora"></label>
-    <label>Aluno da plataforma (nome + foto)<select id="mnAluno"><option value="">— carregando alunos… —</option></select></label>
+    <div class="mn-row2"><label>Início (mês/ano)<input type="month" id="mnIni"></label><label>Fim (mês/ano)<input type="month" id="mnFim"></label></div>
+    <div><button type="button" class="admin-btn admin-btn-ghost" id="mnVerLista" style="width:100%">👥 Escolher na lista de alunos do Programa</button>
+      <div id="mnLista2" hidden style="margin-top:8px"><input type="text" id="mnBusca" placeholder="Buscar por nome ou e-mail…" style="margin-bottom:8px"><div id="mnAlunosBox" style="max-height:230px;overflow:auto;display:grid;gap:6px"></div></div></div>
+    <select id="mnAluno" hidden></select>
     <label>E-mails dos alunos (um por linha) — só eles veem a sala<textarea id="mnEmails" placeholder="aluno@email.com"></textarea></label>
     <details><summary>Mais opções (foto, endereço, quem já comprou)</summary>
       <label>Adicionar quem já comprou<select id="mnCompra"><option value="">— escolher e-mail —</option></select></label>
@@ -98,7 +102,7 @@
       const al = (m.emails || []).length ? m.emails.join(', ') : 'nenhum aluno ainda';
       return `<div class="mn-card${m.ativo ? '' : ' off'}">${av}<div class="mn-main">
         <div class="mn-top"><b>${esc(m.nome)}</b><span class="mn-tag">${TIPOS[m.tipo] || m.tipo}</span>${(m.dias || []).includes(hoje) ? '<span class="mn-hoje">hoje</span>' : ''}${m.ativo ? '' : '<span class="mn-tag">pausada</span>'}</div>
-        <div class="mn-quando">${esc(dias || 'sem dias definidos')}${m.hora ? ' · ' + esc(m.hora) : ''}</div>
+        <div class="mn-quando">${esc(dias || 'sem dias definidos')}${m.hora ? ' · ' + esc(m.hora) : ''}</div>${(m.inicio || m.fim) ? `<div class="mn-al">📅 ${mesAno(m.inicio) || '?'} → ${mesAno(m.fim) || 'sem fim'}</div>` : ''}
         <div class="mn-al">${esc(al)}</div>
         <div class="mn-btns"><button class="admin-btn admin-btn-ghost admin-btn-sm" type="button" data-mn="entrar" data-id="${m.id}">▶ Entrar</button><button class="admin-btn admin-btn-ghost admin-btn-sm" type="button" data-mn="link" data-id="${m.id}">🔗 Link do aluno</button><button class="admin-btn admin-btn-ghost admin-btn-sm" type="button" data-mn="editar" data-id="${m.id}">Editar</button><button class="admin-btn admin-btn-ghost admin-btn-sm" type="button" data-mn="status" data-id="${m.id}">${m.ativo ? '⏸ Pausar' : '▶ Reativar'}</button><button class="admin-btn admin-btn-ghost admin-btn-sm" type="button" data-mn="apagar" data-id="${m.id}">Remover</button></div>
       </div></div>`;
@@ -109,7 +113,7 @@
     ed = m || null; foto = (m && m.foto) || '';
     $('#mnTit').textContent = m ? 'Editar mentoria' : 'Nova mentoria';
     $('#mnNome').value = m ? m.nome : ''; $('#mnTipo').value = m ? m.tipo : 'particular';
-    $('#mnHora').value = (m && m.hora) || ''; $('#mnEmails').value = m ? (m.emails || []).join('\n') : '';
+    $('#mnHora').value = (m && m.hora) || ''; $('#mnIni').value = (m && m.inicio) ? String(m.inicio).slice(0,7) : ''; $('#mnFim').value = (m && m.fim) ? String(m.fim).slice(0,7) : ''; $('#mnLista2').hidden = true; $('#mnEmails').value = m ? (m.emails || []).join('\n') : '';
     $('#mnSala').value = m ? m.sala : ''; $('#mnAtivo').checked = m ? !!m.ativo : true;
     $$dias().forEach(i => { i.checked = !!(m && (m.dias || []).includes(+i.value)); });
     $('#mnPrev').style.backgroundImage = foto ? `url(${foto})` : ''; $('#mnPrev').textContent = foto ? '' : '📷';
@@ -161,6 +165,17 @@
   }
   function msg(t) { aviso(t); if (window.toast) toast(t, '#10b981'); else alert(t); }
 
+  const mesAno = d => { if (!d) return ''; const [a, mm] = String(d).slice(0, 7).split('-'); return (['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+mm - 1] || mm) + '/' + a; };
+  function desenhaAlunos() {
+    const q = ($('#mnBusca').value || '').toLowerCase(), em = emailsDe($('#mnEmails').value);
+    $('#mnAlunosBox').innerHTML = (alunos || []).filter(u => (nomeDe(u) + ' ' + u.email).toLowerCase().includes(q)).slice(0, 200).map(u => {
+      const f = fotoDe(u), on = em.includes(String(u.email).toLowerCase());
+      return `<button type="button" class="mn-al-i${on ? ' on' : ''}" data-id="${esc(u.id)}"><span class="mn-av" style="${f ? `background-image:url(${esc(f)})` : ''}">${f ? '' : esc((nomeDe(u)[0] || '?').toUpperCase())}</span><span><b>${esc(nomeDe(u))}</b>${on ? ' ✓' : ''}<small>${esc(u.email)}</small></span></button>`;
+    }).join('') || '<p class="sub">Ninguém encontrado.</p>';
+  }
+  $('#mnVerLista').addEventListener('click', async () => { const b = $('#mnLista2'); b.hidden = !b.hidden; if (!b.hidden) { $('#mnAlunosBox').innerHTML = '<p class="sub">Carregando…</p>'; await alunosCarregar(); desenhaAlunos(); } });
+  $('#mnBusca').addEventListener('input', desenhaAlunos);
+  $('#mnAlunosBox').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; const sel = $('#mnAluno'); sel.innerHTML = `<option value="${esc(b.dataset.id)}"></option>`; sel.value = b.dataset.id; sel.dispatchEvent(new Event('change')); desenhaAlunos(); });
   const $$dias = () => [...document.querySelectorAll('#mnDias input')];
 
   $('#mnCompra').addEventListener('change', e => {
@@ -186,12 +201,12 @@
     ev.preventDefault();
     const nome = $('#mnNome').value.trim(), sala = slug($('#mnSala').value || nome);
     if (!nome) { $('#mnErro').textContent = 'Escreva o nome da mentoria.'; return; }
-    const linha = { nome, tipo: $('#mnTipo').value, emails: emailsDe($('#mnEmails').value), dias: $$dias().filter(i => i.checked).map(i => +i.value), hora: $('#mnHora').value || null, foto: foto || null, sala, ativo: $('#mnAtivo').checked };
+    const linha = { nome, tipo: $('#mnTipo').value, emails: emailsDe($('#mnEmails').value), dias: $$dias().filter(i => i.checked).map(i => +i.value), hora: $('#mnHora').value || null, inicio: $('#mnIni').value ? $('#mnIni').value + '-01' : null, fim: $('#mnFim').value ? $('#mnFim').value + '-01' : null, foto: foto || null, sala, ativo: $('#mnAtivo').checked };
     if (ed && ed.sala !== sala) linha.k = null;      // endereço novo = link novo
     $('#mnSalva').disabled = true;
     const r = ed ? await sbf().from('mi_mentorias').update(linha).eq('id', ed.id) : await sbf().from('mi_mentorias').insert(linha);
     $('#mnSalva').disabled = false;
-    if (r.error) { $('#mnErro').textContent = /duplicate|unique/i.test(r.error.message) ? 'Já existe uma sala com esse nome no endereço. Mude o nome da sala.' : 'Não salvou: ' + r.error.message; return; }
+    if (r.error) { $('#mnErro').textContent = /inicio|fim/.test(r.error.message) ? 'Falta rodar o SQL RODAR-7-MENTORIA-PRAZO.sql no Supabase.' : /duplicate|unique/i.test(r.error.message) ? 'Já existe uma sala com esse nome no endereço. Mude o nome da sala.' : 'Não salvou: ' + r.error.message; return; }
     dlg.close(); carregar(); central();
   });
 
