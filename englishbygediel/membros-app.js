@@ -3482,7 +3482,7 @@
     try{if(localStorage.getItem('mi_rail_off')==='1')document.body.classList.add('rail-off');}catch(e){}pr();
     b.addEventListener('click',function(){document.body.classList.toggle('rail-off');try{localStorage.setItem('mi_rail_off',document.body.classList.contains('rail-off')?'1':'0');}catch(e){}pr();});})();
   setTimeout(montarAbasLives,0);
-  window.MI_APP={eu:function(){return {nivel:ST.nivel,prisma:ST.prisma,dias:(ST.dias||[]).length,seq:sequencia(),aulas:(ST.vistas||[]).length,intel:ST.prisma&&INTEL[ST.prisma]?INTEL[ST.prisma]:null};},sequencia:sequencia,conhecer:conhecer,tour:tour,aulaAberta:aulaAberta,marcarDia:marcarDia,abrirAula:abrirAula,renderHome:renderHome,
+  window.MI_APP={pub:function(){return {dias:(ST.dias||[]).slice(-60),prog:ST.prog||{},vistas:(ST.vistas||[]).length,nivel:ST.nivel,seq:sequencia().n};},eu:function(){return {nivel:ST.nivel,prisma:ST.prisma,dias:(ST.dias||[]).length,seq:sequencia(),aulas:(ST.vistas||[]).length,intel:ST.prisma&&INTEL[ST.prisma]?INTEL[ST.prisma]:null};},sequencia:sequencia,conhecer:conhecer,tour:tour,aulaAberta:aulaAberta,marcarDia:marcarDia,abrirAula:abrirAula,renderHome:renderHome,
     compartilharQuiz:compartilharConquista,compartilharDia:function(){compartilharConquista(null);},festa:festa,
     vista:function(id){return (ST.vistas||[]).indexOf(id)>=0;},
     alternarVista:function(id){var i=ST.vistas.indexOf(id);if(i>=0)ST.vistas.splice(i,1);else{ST.vistas.push(id);marcarDia();}salvar();return i<0;},

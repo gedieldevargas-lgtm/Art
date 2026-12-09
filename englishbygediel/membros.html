@@ -2302,7 +2302,7 @@ async function loadComments(){
   try{var ids=[];rows.forEach(function(c){if(c.user_id&&ids.indexOf(c.user_id)<0)ids.push(c.user_id);});
     if(ids.length){var pr=await _sb.from('mi_perfis').select('user_id,foto,status,plano').in('user_id',ids);(pr.data||[]).forEach(function(x){perf[x.user_id]=x;});}}catch(e){}
   function avatarC(c){var pf=perf[c.user_id]||{},f=pf.foto&&pf.status!=='reprovada'?pf.foto:'';
-    var core='<div class="cava"'+(f?' style="background:url('+esc(f)+') center/cover;font-size:0"':'')+'>'+(c.is_admin?(f?'':'👨‍🏫'):(f?'':esc((c.user_name||'?')[0].toUpperCase())))+'</div>';
+    var core='<div class="cava" data-uid="'+esc(c.user_id||'')+'"'+(f?' style="background:url('+esc(f)+') center/cover;font-size:0"':'')+'>'+(c.is_admin?(f?'':'👨‍🏫'):(f?'':esc((c.user_name||'?')[0].toUpperCase())))+'</div>';
     var pl=c.is_admin?'professor':pf.plano;return window.EBG_MOLDURA&&pl?EBG_MOLDURA.cerca(core,pl):core;}
   var curtidoPorProf={};
   try{var ap=await _sb.from('mi_lesson_comments').select('user_id').eq('is_admin',true).limit(20);var admIds={};(ap.data||[]).forEach(function(x){admIds[x.user_id]=1;});
@@ -2819,7 +2819,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-idioma-dic6.js?v=1"></script>
 <script src="membros-idioma-dic7.js?v=2"></script>
 <script src="membros-idioma-dic8.js?v=1"></script>
-<script src="membros-idioma-dic9.js?v=2"></script>
+<script src="membros-idioma-dic9.js?v=3"></script>
 <script src="membros-idioma.js?v=8"></script>
 <script src="membros-modos.js?v=15"></script>
 <script src="membros-tema.js?v=2"></script>
@@ -2839,21 +2839,22 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-filmes.js?v=9"></script>
 <script src="prisma-perfis.js?v=1"></script>
 <script src="membros-prisma.js?v=1"></script>
-<script src="membros-mural.js?v=6"></script>
+<script src="membros-mural.js?v=7"></script>
 <script src="membros-eom.js?v=12"></script>
 <script src="membros-biblia.js?v=4"></script>
+<script src="membros-colega.js?v=1"></script>
 <script src="membros-modo.js?v=2"></script>
 <script src="membros-tutorial.js?v=4"></script>
 <script src="membros-links.js?v=1"></script>
 <script src="voz.js?v=2"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
-<script src="membros-app.js?v=202612091700"></script>
+<script src="membros-app.js?v=202612091800"></script>
 <script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>
 <script src="config.js"></script>
 <script src="maratonas.js?v=202611181850"></script>
-<script src="membros-maratonas.js?v=202611261130"></script>
+<script src="membros-maratonas.js?v=202612091800"></script>
 <script src="membros-mentorias-admin.js?v=5b"></script>
 </body>
 </html>

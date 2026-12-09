@@ -300,7 +300,7 @@
     if (!RK.dados) return h + '<div class="s">Carregando o ranking…</div>';
     if (!RK.dados.length) return h + '<div class="s">Ninguém pontuou ainda neste ciclo. Seja o primeiro!</div>';
     var meuI = -1; RK.dados.forEach(function (x, i) { if (x.email === EU.email) meuI = i; });
-    var md = ['🥇', '🥈', '🥉'], linha = function (x, i) { return '<div class="l' + (i === meuI ? ' eu' : '') + '"><span class="pos">' + (md[i] || (i + 1) + 'º') + '</span><span>' + esc(x.nome) + (i === meuI ? ' <b>(você)</b>' : '') + '</span><span class="pts">' + x.pontos + ' pts</span></div>'; };
+    var md = ['🥇', '🥈', '🥉'], linha = function (x, i) { return '<div class="l' + (i === meuI ? ' eu' : '') + '"><span class="pos">' + (md[i] || (i + 1) + 'º') + '</span><span data-colega-nome="' + esc(x.nome) + '" style="cursor:pointer">' + esc(x.nome) + (i === meuI ? ' <b>(você)</b>' : '') + '</span><span class="pts">' + x.pontos + ' pts</span></div>'; };
     h += '<div class="mt-rk">' + RK.dados.slice(0, 15).map(linha).join('') + '</div>';
     if (meuI >= 15) h += '<div class="mt-rk" style="margin-top:8px">' + linha(RK.dados[meuI], meuI) + '</div>';
     if (meuI >= 0) {

@@ -47,7 +47,7 @@
   var perfis={},oracoes={},oraOk=true,me=null,box=null,abertos={},tipo='recado',foto=null,adminSel=false;
   function admin(){return !!(window._isAdmin||((window.EBG_ACESSO||{}).estado||{}).admin);}
   function avatar(p){var pf=perfis[p.user_id]||{},f=pf.foto&&pf.status!=='reprovada'?pf.foto:'';
-    var core='<div class="mu-av"'+(f?' style="background:url('+E(f)+') center/cover;font-size:0"':'')+'>'+(f?'':E((p.user_name||'?')[0].toUpperCase()))+'</div>';
+    var core='<div class="mu-av" data-uid="'+E(p.user_id||'')+'"'+(f?' style="background:url('+E(f)+') center/cover;font-size:0"':'')+'>'+(f?'':E((p.user_name||'?')[0].toUpperCase()))+'</div>';
     var pl=p.selo==='prof'?'professor':pf.plano;return window.EBG_MOLDURA&&pl?EBG_MOLDURA.cerca(core,pl):core;}
   function post(p,cs,adm){
     var ab=abertos[p.id],mine=me&&p.user_id===me.id,pend=p.status==='pendente';
