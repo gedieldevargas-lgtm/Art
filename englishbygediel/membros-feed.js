@@ -245,6 +245,15 @@
     }
     return true;
   }
+  /* Comunidade sempre entre os 4 primeiros itens do menu (mesmo se a ordem salva mudar) */
+  function fixaPosicao() {
+    if (document.body.classList.contains('mi-edit')) return;
+    var f = $('nav-feed'); if (!f || !f.parentNode) return;
+    var ps = [].filter.call(f.parentNode.querySelectorAll('.nav-pill'), function (n) { return n === f || (!n.classList.contains('mi-oculto') && n.style.display !== 'none' && n.offsetParent !== null); });
+    var i = ps.indexOf(f);
+    if (i > 3 && ps[3]) ps[3].parentNode.insertBefore(f, ps[3]);
+  }
+  setInterval(fixaPosicao, 1200);
   var env = false;
   function envolver() {
     if (env || !window.goTo) return; env = true; var g0 = window.goTo;
