@@ -73,9 +73,10 @@
     var antigo = $('mm-sumidos'); if (!ok) { if (antigo) antigo.remove(); return; }
     var lim = Date.now() - DIAS * 864e5, l = ult.filter(function (x) { return new Date(x.ultimo).getTime() < lim; }).slice(0, 12);
     if (!l.length) { if (antigo) antigo.remove(); return; }
+    if (!window._wppSum) { window._wppSum = {}; try { var pr = await _sb.from('mi_perfis').select('user_id,whatsapp').in('user_id', l.map(function (x) { return x.user_id; })); (pr.data || []).forEach(function (x) { window._wppSum[x.user_id] = x.whatsapp; }); } catch (e) {} }
     var h = '<h3>😴 Alunos sumidos (+' + DIAS + ' dias)</h3>' + l.map(function (x) {
       var d = Math.floor((Date.now() - new Date(x.ultimo).getTime()) / 864e5), msg = 'Oi ' + String(x.nome || '').split(' ')[0] + '! Sumiu por aqui 😊 Tá tudo bem? Bora voltar pro inglês hoje com 5 minutinhos?';
-      return '<div class="li"><span class="tx"><b>' + esc(x.nome || x.email) + '</b><small>' + esc(x.email || '') + '</small></span><span class="chip mu">' + d + ' dias</span><a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">💬 Chamar</a></div>';
+      return '<div class="li"><span class="tx"><b>' + esc(x.nome || x.email) + '</b><small>' + esc(x.email || '') + '</small></span><span class="chip mu">' + d + ' dias</span><a target="_blank" rel="noopener" href="https://wa.me/' + String(window._wppSum[x.user_id] || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(msg) + '">💬 Chamar</a></div>';
     }).join('');
     if (!antigo) { antigo = document.createElement('div'); antigo.id = 'mm-sumidos'; antigo.className = 'cx'; pa.appendChild(antigo); }
     if (antigo.dataset.h !== h) { antigo.dataset.h = h; antigo.innerHTML = h; }
