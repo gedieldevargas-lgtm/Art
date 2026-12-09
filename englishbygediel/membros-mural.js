@@ -20,7 +20,7 @@
   +'.mu-v{width:14px;height:14px;flex:none}.mu-tag{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(212,178,92,.2);color:#f3e2a8;padding:2px 6px;border-radius:99px;white-space:nowrap}.mu-tag.or{background:rgba(120,160,255,.2);color:#cfe0ff}.mu-tag.pe{background:#d4b25c;color:#14261c}'
   +'.mu-tx{font-size:13.5px;line-height:1.55;color:#fbf5e4;margin:7px 0 6px;white-space:pre-wrap;word-break:break-word}.mu-img{max-width:100%;max-height:260px;border-radius:10px;display:block;margin:6px 0}'
   +'.mu-ac{display:flex;gap:12px;align-items:center}.mu-ac button{border:0;background:none;color:rgba(245,239,224,.7);font:inherit;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;padding:3px 0}.mu-ac button:hover{color:#f3e2a8}'
-  +'.mu-ac svg{width:15px;height:15px}.mu-cm{margin:6px 0 0 10px;padding-left:10px;border-left:2px solid rgba(212,178,92,.25)}.mu-c{padding:6px 0}.mu-c .mu-tx{margin:3px 0 0;font-size:12.5px}'
+  +'.mu-or{filter:grayscale(1);opacity:.75}.mu-or.on{filter:none;opacity:1;color:#f3e2a8!important}.mu-or span{font-size:12px}.mu .mf{flex:none}.mu-ac svg{width:15px;height:15px}.mu-cm{margin:6px 0 0 10px;padding-left:10px;border-left:2px solid rgba(212,178,92,.25)}.mu-c{padding:6px 0}.mu-c .mu-tx{margin:3px 0 0;font-size:12.5px}'
   +'.mu-nw{display:flex;gap:6px;margin-top:6px}.mu-nw input{flex:1;min-width:0;background:rgba(0,0,0,.22);border:1px solid rgba(212,178,92,.25);border-radius:99px;color:#fbf5e4;font:inherit;font-size:12.5px;padding:7px 12px}'
   +'.mu-aprova{display:flex;gap:6px;margin-top:6px}.mu-aprova button{border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}.mu-aprova .ok{background:#16a34a;color:#fff}.mu-aprova .no{background:#e11d48;color:#fff}'
   +'.mu-lock{text-align:center;padding:20px 14px;background:linear-gradient(180deg,#143a2b,#0f2c21);border:1px solid rgba(212,178,92,.3);border-radius:16px}.mu-lock svg{width:30px;height:30px;color:#d4b25c}.mu-lock b{display:block;font-size:15px;color:#fbf5e4;margin:6px 0 4px}.mu-lock p{margin:0 0 12px;font-size:12.5px;color:rgba(245,239,224,.75);line-height:1.5}'
@@ -44,15 +44,18 @@
   var sb=function(){return window._sb;};
   function ago(t){var s=(Date.now()-new Date(t).getTime())/1000;if(s<60)return 'agora';if(s<3600)return Math.floor(s/60)+' min';if(s<86400)return Math.floor(s/3600)+' h';if(s<604800)return Math.floor(s/86400)+' d';return new Date(t).toLocaleDateString('en-US');}
   function selo(x){return x.selo==='prof'?VER+'<span class="mu-tag">Professor</span>':VER;}
-  var me=null,box=null,abertos={},tipo='recado',foto=null,adminSel=false;
+  var perfis={},oracoes={},oraOk=true,me=null,box=null,abertos={},tipo='recado',foto=null,adminSel=false;
   function admin(){return !!(window._isAdmin||((window.EBG_ACESSO||{}).estado||{}).admin);}
+  function avatar(p){var pf=perfis[p.user_id]||{},f=pf.foto&&pf.status!=='reprovada'?pf.foto:'';
+    var core='<div class="mu-av"'+(f?' style="background:url('+E(f)+') center/cover;font-size:0"':'')+'>'+(f?'':E((p.user_name||'?')[0].toUpperCase()))+'</div>';
+    var pl=p.selo==='prof'?'professor':pf.plano;return window.EBG_MOLDURA&&pl?EBG_MOLDURA.cerca(core,pl):core;}
   function post(p,cs,adm){
     var ab=abertos[p.id],mine=me&&p.user_id===me.id,pend=p.status==='pendente';
-    return '<div class="mu-p'+(pend?' pend':'')+'" data-id="'+p.id+'"><div class="mu-top"><div class="mu-av">'+E((p.user_name||'?')[0].toUpperCase())+'</div><div style="min-width:0"><div class="mu-nm"><span>'+E(p.user_name||'Aluno')+'</span>'+selo(p)+(p.tipo&&p.tipo!=='recado'?'<span class="mu-tag'+(p.tipo==='oracao'?' or':'')+'">'+E(NOMET[p.tipo]||'')+'</span>':'')+'</div><div class="mu-dt">'+ago(p.created_at)+(pend?' · <b>em análise</b>':'')+'</div></div></div>'
+    return '<div class="mu-p'+(pend?' pend':'')+'" data-id="'+p.id+'"><div class="mu-top">'+avatar(p)+'<div style="min-width:0"><div class="mu-nm"><span>'+E(p.user_name||'Aluno')+'</span>'+selo(p)+(p.tipo&&p.tipo!=='recado'?'<span class="mu-tag'+(p.tipo==='oracao'?' or':'')+'">'+E(NOMET[p.tipo]||'')+'</span>':'')+'</div><div class="mu-dt">'+ago(p.created_at)+(pend?' · <b>em análise</b>':'')+'</div></div></div>'
       +'<div class="mu-tx">'+E(p.body)+'</div>'+(p.imagem?'<img class="mu-img" alt="" src="'+E(p.imagem)+'">':'')
       +(pend&&adm?'<div class="mu-aprova"><button class="ok" data-mu="aprovar">Aprovar</button><button class="no" data-mu="del">Remover</button></div>':'')
       +(pend&&!adm?'<div class="mu-dt">A foto aparece pra turma depois que o Gediel aprovar.</div>':'')
-      +'<div class="mu-ac"><button data-mu="abrir" aria-label="Comentários">'+ICO_C+(cs.length?cs.length:'Comentar')+'</button>'+((mine||adm)?'<button data-mu="del" aria-label="Apagar">'+ICO_X+'</button>':'')+'</div>'
+      +'<div class="mu-ac">'+(oraOk?'<button data-mu="orar" class="mu-or'+((oracoes[p.id]||{}).eu?' on':'')+'" aria-label="Orar junto">🙏<span>'+(((oracoes[p.id]||{}).n)||'')+'</span></button>':'')+'<button data-mu="abrir" aria-label="Comentários">'+ICO_C+(cs.length?cs.length:'Comentar')+'</button>'+((mine||adm)?'<button data-mu="del" aria-label="Apagar">'+ICO_X+'</button>':'')+'</div>'
       +(ab?'<div class="mu-cm">'+cs.map(function(c){return '<div class="mu-c" data-id="'+c.id+'"><div class="mu-nm"><span>'+E(c.user_name||'Aluno')+'</span>'+selo(c)+'<span class="mu-dt" style="font-weight:500">· '+ago(c.created_at)+'</span></div><div class="mu-tx">'+E(c.body)+'</div>'+((me&&c.user_id===me.id)||adm?'<div class="mu-ac"><button data-mu="del">'+ICO_X+'</button></div>':'')+'</div>';}).join('')
         +'<div class="mu-nw"><input maxlength="600" placeholder="Escreva um comentário"><button class="mu-btn" data-mu="com">Enviar</button></div></div>':'')
       +'</div>';
@@ -67,6 +70,9 @@
     }
     var rows=r.data||[],raiz=rows.filter(function(x){return !x.parent_id;}),filhos={};
     rows.filter(function(x){return x.parent_id;}).sort(function(a,b){return new Date(a.created_at)-new Date(b.created_at);}).forEach(function(c){(filhos[c.parent_id]=filhos[c.parent_id]||[]).push(c);});
+    try{var ids=[];rows.forEach(function(x){if(x.user_id&&ids.indexOf(x.user_id)<0)ids.push(x.user_id);});
+      if(ids.length){var pr=await sb().from('mi_perfis').select('user_id,foto,status,plano').in('user_id',ids);(pr.data||[]).forEach(function(x){perfis[x.user_id]=x;});}
+      var o=await sb().from('mi_mural_oracoes').select('post_id,user_id');oraOk=!o.error;oracoes={};(o.data||[]).forEach(function(x){var q=oracoes[x.post_id]=oracoes[x.post_id]||{n:0,eu:false};q.n++;if(me&&x.user_id===me.id)q.eu=true;});}catch(e){}
     var f=box.dataset.filtro||'';if(f)raiz=raiz.filter(function(x){return x.tipo===f;});
     // pendentes primeiro pro admin aprovar
     if(adm)raiz.sort(function(a,b){return (b.status==='pendente')-(a.status==='pendente');});
@@ -128,6 +134,9 @@
       else if(a==='foto')fi.click();
       else if(a==='semfoto'){foto=null;pv.hidden=true;pv.innerHTML='';}
       else if(a==='pub'){var t=el.querySelector('textarea');if(await enviar(t.value,null,b)){t.value='';foto=null;pv.hidden=true;pv.innerHTML='';}}
+      else if(a==='orar'){var id=p.dataset.id,q=oracoes[id]||{n:0,eu:false};
+        if(q.eu)await sb().from('mi_mural_oracoes').delete().eq('post_id',id).eq('user_id',me.id);else await sb().from('mi_mural_oracoes').insert({post_id:id});
+        desenhar();}
       else if(a==='abrir'){abertos[p.dataset.id]=!abertos[p.dataset.id];desenhar();}
       else if(a==='com'){var inp=b.parentNode.querySelector('input');if(await enviar(inp.value,p.dataset.id,b))inp.value='';}
       else if(a==='aprovar'){var r1=await sb().from('mi_mural').update({status:'ok'}).eq('id',p.dataset.id);if(r1.error&&window.toast)toast('Não consegui aprovar.');desenhar();}

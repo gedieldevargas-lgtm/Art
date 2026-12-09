@@ -85,9 +85,7 @@
   function compor(p){
     if(!p||!window.LIVES)return;
     var hero=p.querySelector('.th-hero');
-    var q=document.createElement('div');q.className='eom-q';
-    q.innerHTML=[['lives','lives','Lives'],['materiais','materiais','Materiais'],['devocionais','youtube','Devocionais'],['mural','eom','Mural'],['cristaos','culture','Filmes cristãos'],['spotify','sp-real','Spotify'],['planos','planos','Planos']]
-      .map(function(x){return '<button data-eq="'+x[0]+'">'+IC(x[1])+x[2]+'</button>';}).join('');
+    var q=document.createElement('div');q.className='eom-q';q.style.display='none';
     [].forEach.call(p.querySelectorAll('.uni-hero'),function(h){if(/devocional|ao vivo/i.test(h.textContent))h.remove();});
     var grid=document.createElement('div');grid.className='eom-grid';
     var main=document.createElement('div');main.className='eom-main';var side=document.createElement('div');side.className='eom-side';
@@ -160,4 +158,22 @@
   var g0=window.goTo;
   if(g0)window.goTo=function(p,el){var r=g0.call(this,p,el);document.body.classList.toggle('theme-eom',p==='eom');return r;};
   window.EBG_EOM={compor:compor,refresh:function(){var el=document.getElementById('eom-lv');if(!el)return;var n=document.createElement('div');n.innerHTML=lives();el.replaceWith(n.firstChild);if(window.tickCd)window.tickCd();}};
+
+  /* botões discretos: playlist do Spotify (com balão que aparece uma vez) + grupo do WhatsApp */
+  (function(){
+    var st=document.createElement('style');
+    st.textContent='#eom-fab{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;display:none;align-items:center;gap:8px}#eom-fab.on{display:flex}#eom-fab button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(243,226,168,.3);background:rgba(15,28,21,.85);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;opacity:.75;transition:opacity .2s,transform .2s}#eom-fab button:hover{opacity:1;transform:scale(1.08)}#eom-fab img{width:22px;height:22px}#eom-fab .tip{background:rgba(15,28,21,.92);color:#f3e2a8;border:1px solid rgba(243,226,168,.3);border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap;animation:eomtip 6s ease both;pointer-events:none}@keyframes eomtip{0%{opacity:0;transform:translateX(-8px)}10%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-8px)}}@media(min-width:900px){#eom-fab{bottom:20px}}';
+    document.head.appendChild(st);
+    var feito=false;
+    setInterval(function(){
+      var pn=document.getElementById('pane-eom'),ativo=!!(pn&&pn.classList.contains('active')),f=document.getElementById('eom-fab');
+      if(!f&&ativo&&window.IC){f=document.createElement('div');f.id='eom-fab';f.setAttribute('data-notr','1');
+        f.innerHTML='<button type="button" data-fab="sp" aria-label="Spotify" title="Ouça nossa playlist">'+IC('sp-real')+'</button><button type="button" data-fab="wa" aria-label="WhatsApp" title="Grupo no WhatsApp">'+IC('wa-real')+'</button>';
+        f.addEventListener('click',function(e){var b=e.target.closest('[data-fab]');if(!b)return;if(b.dataset.fab==='sp')spotify();else if(window.miGrupoEom)miGrupoEom();});
+        document.body.appendChild(f);}
+      if(f){f.classList.toggle('on',ativo);
+        if(ativo&&!feito){feito=true;try{if(sessionStorage.getItem('eom_tip'))return;sessionStorage.setItem('eom_tip','1');}catch(e){}
+          var t=document.createElement('span');t.className='tip';t.textContent='🎧 Ouça nossa playlist';f.insertBefore(t,f.firstChild);setTimeout(function(){t.remove();},6200);}}
+    },700);
+  })();
 })();

@@ -1233,12 +1233,9 @@
       var VERH='<svg class="th-selo" viewBox="0 0 24 24" aria-label="Membro verificado"><path d="M12 1.8l2.6 1.9 3.2-.1 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.1L12 22.2l-2.6-1.9-3.2.1-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.1z" fill="#d4b25c"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#14261c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       var sau=ehM?'<div class="th-sau"><span>Graça e paz, <b>'+E(nm0||'amigo(a)')+'</b></span>'+VERH+'<small>Que bom ter você nessa missão. 🙏</small></div>':'';
       membro=ehM;
-      return '<div class="th-hero th-eom"><span class="mi-logo th-marca" aria-hidden="true"></span>'+sau+'<div class="th-k" data-tx="eom-k">English on Mission</div>'
-        +'<h1 data-tx="eom-h1">Toda língua tem um propósito.<br><em>A sua tem uma missão.</em></h1>'
-        +'<p data-tx="eom-p">Inglês com a Bíblia: devocionais ao vivo, aulas, pregações, livros e uma comunidade que aprende junto.</p>'
-        +'<div class="th-ver" data-tx="eom-ver">“Ide por todo o mundo e pregai o evangelho a toda criatura.” <b>Marcos 16:15</b></div>'
-        +'<div class="th-cta">'+(membro?'':(cf.checkoutEom?'<a class="th-b1" target="_blank" rel="noopener" href="'+E(cf.checkoutEom)+'">Assinar o English on Mission</a>':''))
-        +'<button class="th-b2" data-th="grupo">'+IC('wa-real')+' Grupo no WhatsApp</button></div>'
+      var sau2=ehM?'<div class="th-sau" data-notr="1"><span>Welcome, <b>'+E(nm0||'friend')+'</b> 🙏</span>'+VERH+'</div>':'';
+      return '<div class="th-hero th-eom" style="padding:18px 20px;min-height:0"><span class="mi-logo th-marca" aria-hidden="true"></span>'+sau2
+        +(membro?'':(cf.checkoutEom?'<div class="th-cta"><a class="th-b1" target="_blank" rel="noopener" href="'+E(cf.checkoutEom)+'">Assinar o English on Mission</a></div>':''))
         +(EDIT?'<button class="admin-btn admin-btn-ghost admin-btn-sm" style="margin-top:12px" data-ed="menu-ed" data-k="eom">✏️ Nome, frase e acesso do menu</button>':'')
         +'<div class="th-nav"></div></div>';
     }
