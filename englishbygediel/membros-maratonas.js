@@ -89,7 +89,7 @@
     if (!perfil || !base) return false;
     var sec = document.createElement('div'); sec.className = 'nav-section'; sec.textContent = 'Maratonas';
     var p1 = document.createElement('div'); p1.className = 'nav-pill'; p1.id = 'mt10-nav'; p1.style.display = 'none';
-    p1.setAttribute('onclick', "goTo('mt10',this)"); p1.innerHTML = '<span class="nav-icon"><img class="ic3d" src="img/icons/bandeira.svg" alt="" draggable="false"></span><span>Maratona</span><span class="nav-badge">Turma</span>';
+    p1.setAttribute('onclick', "goTo('mt10',this)"); p1.innerHTML = '<span class="nav-icon"><img class="ic3d" src="img/icons/maratona.webp?v=2" alt="" draggable="false"></span><span>Maratona</span><span class="nav-badge">Turma</span>';
     var p2 = document.createElement('div'); p2.className = 'nav-pill'; p2.setAttribute('onclick', "goTo('maratonas',this)"); p2.style.display = 'none';
     p2.innerHTML = '<span class="nav-icon"><img class="ic3d" src="img/icons/calendario.svg" alt="" draggable="false"></span><span>Maratonas</span>';
     perfil.insertAdjacentElement('beforebegin', sec); sec.insertAdjacentElement('afterend', p1); p1.insertAdjacentElement('afterend', p2);
