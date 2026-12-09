@@ -1,0 +1,104 @@
+/* Meu perfil: topo da gaveta (menu) + painel do perfil. Toda foto do próprio aluno leva pra cá. */
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); };
+  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var U = null, posts = null, desde = null;
+  var sb = function () { return window._sb; };
+
+  function css() {
+    if ($('mi-perfil-css')) return;
+    var s = document.createElement('style'); s.id = 'mi-perfil-css';
+    s.textContent =
+      '#mi-meuperfil{display:flex;align-items:center;gap:11px;margin:10px 10px 4px;padding:10px 12px;border-radius:14px;background:var(--card,rgba(255,255,255,.05));border:1px solid var(--border);cursor:pointer}' +
+      '#mi-meuperfil .pa{width:42px;height:42px;border-radius:50%;flex:none;overflow:hidden;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--accent)}' +
+      '#mi-meuperfil .pa img{width:100%;height:100%;object-fit:cover}' +
+      '#mi-meuperfil .pn{font-weight:800;font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      '#mi-meuperfil .ps{font-size:11.5px;color:var(--fg3)}' +
+      '@media(min-width:681px){#mi-meuperfil{display:none}}' +
+      '#pane-perfil .pf{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px;padding-bottom:90px}' +
+      '#pane-perfil .pf-top{display:flex;gap:18px;align-items:center}' +
+      '#pane-perfil .pf-ava{width:92px;height:92px;border-radius:50%;flex:none;overflow:hidden;background:var(--accent);color:#fff;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;border:3px solid var(--accent);box-shadow:0 0 0 3px var(--bg)}' +
+      '#pane-perfil .pf-ava img{width:100%;height:100%;object-fit:cover}' +
+      '#pane-perfil .pf-nm{font-size:20px;font-weight:800}' +
+      '#pane-perfil .pf-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}' +
+      '#pane-perfil .pf-tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--card,rgba(255,255,255,.06));border:1px solid var(--border)}' +
+      '#pane-perfil .pf-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}' +
+      '#pane-perfil .pf-st div{text-align:center;padding:12px 6px;border-radius:14px;background:var(--card,rgba(255,255,255,.05));border:1px solid var(--border)}' +
+      '#pane-perfil .pf-st b{display:block;font-size:20px}#pane-perfil .pf-st span{font-size:11.5px;color:var(--fg3)}' +
+      '#pane-perfil h3{font-size:15px;font-weight:800;margin-bottom:8px}' +
+      '#pane-perfil .pf-po{padding:12px;border-radius:12px;background:var(--card,rgba(255,255,255,.05));border:1px solid var(--border);font-size:13.5px;margin-bottom:8px;white-space:pre-wrap;word-break:break-word}' +
+      '#pane-perfil .pf-po img{max-width:100%;border-radius:10px;margin-top:8px;display:block}' +
+      '#pane-perfil .pf-ed{font-size:12.5px;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;padding:0;margin-top:6px}';
+    document.head.appendChild(s);
+  }
+  function foto() { var p = window.EBG_FOTO && EBG_FOTO.perfil && EBG_FOTO.perfil(); return (p && p.status !== 'rejeitada' && p.foto) || (U && (U.user_metadata || {}).avatar_url) || ''; }
+  function nome() { return U ? ((U.user_metadata || {}).full_name || (U.user_metadata || {}).name || (U.email || '').split('@')[0]) : ''; }
+  function avaHtml() { var f = foto(); return f ? '<img src="' + esc(f) + '" alt="">' : esc((nome() || 'A').charAt(0).toUpperCase()); }
+
+  function gaveta() {
+    var sbar = document.querySelector('.sidebar'); if (!sbar) return;
+    var b = $('mi-meuperfil');
+    if (!b) {
+      b = document.createElement('div'); b.id = 'mi-meuperfil'; b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
+      var lg = sbar.querySelector('.sidebar-logo'); if (lg) lg.insertAdjacentElement('afterend', b); else sbar.insertBefore(b, sbar.firstChild);
+    }
+    b.innerHTML = '<div class="pa">' + avaHtml() + '</div><div style="min-width:0"><div class="pn">' + esc(nome() || 'Meu perfil') + '</div><div class="ps">Meu perfil</div></div>';
+  }
+  function abrir() {
+    var m = document.querySelector('.sidebar'); if (m) m.classList.remove('mi-open'); var sh = $('mi-shade'); if (sh) sh.classList.remove('on');
+    if (!$('pane-perfil')) montar();
+    window.goTo('perfil', null);
+  }
+  function montar() {
+    var home = $('pane-home'); if (!home || $('pane-perfil')) return;
+    var p = document.createElement('div'); p.className = 'pane'; p.id = 'pane-perfil'; home.parentNode.appendChild(p);
+    if (window.TITLES) TITLES.perfil = 'Meu perfil';
+  }
+  function tempo(d) {
+    var ini = new Date(d); if (isNaN(ini)) return ''; var m = Math.floor((Date.now() - ini) / 2629800000);
+    if (m < 1) { var dd = Math.max(1, Math.floor((Date.now() - ini) / 86400000)); return dd + (dd === 1 ? ' dia' : ' dias'); }
+    if (m < 12) return m + (m === 1 ? ' mês' : ' meses'); var a = Math.floor(m / 12), r = m % 12;
+    return a + (a === 1 ? ' ano' : ' anos') + (r ? ' e ' + r + (r === 1 ? ' mês' : ' meses') : '');
+  }
+  async function carregar() {
+    if (!U || !sb()) return;
+    try { var q = await sb().from('mi_perfis').select('aluno_desde').eq('user_id', U.id).maybeSingle(); desde = (q.data && q.data.aluno_desde) || null; } catch (e) {}
+    if (!desde) {
+      var cs = ((window.EBG_ACESSO || {}).estado || {}).compras || [], ds = cs.map(function (c) { return c.created_at; }).filter(Boolean).sort();
+      desde = ds[0] || U.created_at || null;
+    }
+    try { var r = await sb().from('mi_feed_posts').select('id,texto,midia_url,midia_tipo,created_at').eq('user_id', U.id).order('created_at', { ascending: false }).limit(30); posts = r.data || []; } catch (e) { posts = []; }
+    desenhar();
+  }
+  function desenhar() {
+    var el = $('pane-perfil'); if (!el) return;
+    var e = (window.MI_APP && MI_APP.eu && MI_APP.eu()) || {};
+    var tags = (e.nivel ? '<span class="pf-tag">' + esc(e.nivel) + '</span>' : '') + (e.intel ? '<span class="pf-tag">' + e.intel.ic + ' ' + esc(e.intel.nome) + '</span>' : '');
+    var po = (posts || []).map(function (x) { return '<div class="pf-po">' + esc(x.texto || '') + (x.midia_url && x.midia_tipo === 'imagem' ? '<img src="' + esc(x.midia_url) + '" alt="" loading="lazy">' : '') + '</div>'; }).join('');
+    el.innerHTML = '<div class="pf"><div class="pf-top"><div class="pf-ava">' + avaHtml() + '</div><div style="min-width:0"><div class="pf-nm">' + esc(nome()) + '</div><div class="pf-tags">' + (tags || '<span class="pf-tag">Faça o diagnóstico</span>') + '</div>' +
+      (desde ? '<div style="font-size:12.5px;color:var(--fg3);margin-top:6px">🎓 Aluno há ' + tempo(desde) + '</div>' : '') + '<button type="button" class="pf-ed" data-pf="foto">📷 Trocar foto</button></div></div>' +
+      '<div class="pf-st"><div><b>' + (e.seq || 0) + '</b><span>Dias seguidos</span></div><div><b>' + (e.aulas || 0) + '</b><span>Aulas vistas</span></div><div><b>' + (posts ? posts.length : '–') + '</b><span>Posts</span></div></div>' +
+      '<div><h3>Meus posts</h3>' + (po || '<div style="color:var(--fg3);font-size:13px">' + (posts ? 'Você ainda não postou. Conte uma vitória na Comunidade! 💬' : 'Carregando…') + '</div>') + '</div></div>';
+  }
+  document.addEventListener('click', function (ev) {
+    if (ev.target.closest('#mi-meuperfil') || ev.target.closest('[data-meu-perfil]') || ev.target.closest('#sidebar-ava')) { ev.preventDefault(); ev.stopPropagation(); abrir(); return; }
+    var t = ev.target.closest('#pane-perfil [data-pf="foto"]'); if (t && window.EBG_FOTO && EBG_FOTO.abrir) EBG_FOTO.abrir();
+  }, true);
+  document.addEventListener('keydown', function (ev) { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.id === 'mi-meuperfil') { ev.preventDefault(); abrir(); } });
+
+  var g0 = null;
+  function envolver() {
+    if (g0 || !window.goTo) return; g0 = window.goTo;
+    window.goTo = function (page) { if (page === 'perfil' && !$('pane-perfil')) montar(); var r = g0.apply(this, arguments); if (page === 'perfil') { desenhar(); carregar(); } return r; };
+  }
+  async function iniciar() {
+    css(); montar(); envolver();
+    var t = 0, iv = setInterval(async function () {
+      t++; if (!window._sb) { if (t > 60) clearInterval(iv); return; }
+      try { var r = await sb().auth.getSession(); if (r.data && r.data.session) { U = r.data.session.user; clearInterval(iv); gaveta(); setInterval(gaveta, 4000); } } catch (e) {}
+      if (t > 60) clearInterval(iv);
+    }, 500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();

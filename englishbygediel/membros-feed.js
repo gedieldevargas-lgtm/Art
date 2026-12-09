@@ -48,7 +48,7 @@
   function ava(uid, nome) {
     var p = perfis[uid]; var f = p && p.status !== 'rejeitada' && p.foto;
     if (!f && U && uid === U.id) f = (U.user_metadata || {}).avatar_url;
-    return '<div class="fd-ava">' + (f ? '<img src="' + esc(f) + '" alt="">' : inicial(nome || (p && p.nome))) + '</div>';
+    return '<div class="fd-ava' + (U && uid === U.id ? ' meu' : '') + '"' + (U && uid === U.id ? ' data-meu-perfil="1" style="cursor:pointer"' : '') + '>' + (f ? '<img src="' + esc(f) + '" alt="">' : inicial(nome || (p && p.nome))) + '</div>';
   }
   function linkar(t) {
     return esc(t).replace(/(https?:\/\/[^\s<]+)/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + (u.length > 48 ? u.slice(0, 46) + '…' : u) + '</a>'; });
@@ -166,12 +166,18 @@
       if (window.toast) toast('✅ Publicado!', '#10b981');
     } catch (e) { enviando = false; desenhar(); $('fd-tx').value = guard; $('fd-n').textContent = guard.length + '/600'; aviso(e.message || 'Não deu para publicar.'); }
   }
+  function pintarLike(id) {
+    var eu = !!meus[id], n = curt[id] || 0;
+    [].forEach.call(document.querySelectorAll('#pane-feed [data-fd="like"][data-id="' + id + '"]'), function (b) {
+      b.classList.toggle('on', eu); b.setAttribute('aria-pressed', eu); b.textContent = (eu ? '❤️' : '🤍') + ' ' + (n || '');
+    });
+  }
   async function curtir(id) {
     await usuario(); if (!U) return; var eu = !!meus[id];
     if (eu) { delete meus[id]; curt[id] = Math.max(0, (curt[id] || 1) - 1); } else { meus[id] = 1; curt[id] = (curt[id] || 0) + 1; }
-    desenhar();
+    pintarLike(id);
     var r = eu ? await _sb.from('mi_feed_likes').delete().eq('post_id', id).eq('user_id', U.id) : await _sb.from('mi_feed_likes').insert({ post_id: id, user_id: U.id });
-    if (r.error && !/duplicate/i.test(r.error.message || '')) { if (eu) { meus[id] = 1; curt[id] = (curt[id] || 0) + 1; } else { delete meus[id]; curt[id] = Math.max(0, (curt[id] || 1) - 1); } desenhar(); }
+    if (r.error && !/duplicate/i.test(r.error.message || '')) { if (eu) { meus[id] = 1; curt[id] = (curt[id] || 0) + 1; } else { delete meus[id]; curt[id] = Math.max(0, (curt[id] || 1) - 1); } pintarLike(id); }
   }
   async function apagar(id) {
     if (confRep !== 'del' + id) { confRep = 'del' + id; desenhar(); setTimeout(function () { if (confRep === 'del' + id) { confRep = null; desenhar(); } }, 4000); return; }
