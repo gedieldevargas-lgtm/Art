@@ -59,7 +59,7 @@
     var p = perfis[uid]; var f = p && p.status !== 'rejeitada' && p.foto, own = !!(U && uid === U.id);
     if (!f && own) f = (U.user_metadata || {}).avatar_url;
     var core = '<div class="fd-ava' + (own ? ' meu' : '') + '"' + (own ? ' data-meu-perfil="1" style="cursor:pointer"' : '') + '>' + (f ? '<img src="' + esc(f) + '" alt="">' : inicial(nome || (p && p.nome))) + '</div>';
-    var pl = own ? (window.EBG_ACESSO && EBG_ACESSO.plano && EBG_ACESSO.plano()) : (p && p.plano);
+    var pl = own ? (window.EBG_MOLDURA && EBG_MOLDURA.meus && EBG_MOLDURA.meus()) : (p && p.plano);
     return window.EBG_MOLDURA && pl ? EBG_MOLDURA.cerca(core, pl) : core;
   }
   function linkar(t) {
