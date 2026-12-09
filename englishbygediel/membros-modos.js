@@ -23,9 +23,9 @@
     '.mm-big div{display:flex;flex-direction:column;align-items:center;gap:6px}.mm-big:hover{transform:translateY(-4px) scale(1.012);box-shadow:0 18px 40px rgba(0,0,0,.28)}.mm-big:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.mm-big.ult{border-color:var(--accent)}' +
     '.mm-big svg{width:clamp(72px,12vw,110px);height:clamp(72px,12vw,110px);color:var(--accent)}.mm-big b{font-size:clamp(26px,4.4vw,38px);font-weight:800;letter-spacing:-.5px}.mm-big span{font-size:14px;color:var(--fg2);max-width:290px;line-height:1.5}' +
     '@media(max-width:720px){#mm-porta .grid{grid-template-columns:1fr}.mm-big{min-height:0;flex-direction:row;text-align:left;gap:16px;padding:22px}.mm-big svg{width:64px;height:64px;flex:none}.mm-big div{align-items:flex-start;gap:4px}}' +
-    '#mm-faixa{position:fixed;left:0;right:0;top:0;z-index:9000;display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));padding-top:max(8px,env(safe-area-inset-top,0px));background:var(--accent);color:#fff;font-size:13px;font-weight:700}' +
-    'body.mm-ed #mm-faixa{display:flex}body.mm-ed .app,body.mm-ed .layout,body.mm-ed .sidebar,body.mm-ed .main{margin-top:0}body.mm-ed{padding-top:46px}' +
-    '#mm-faixa button{border:0;border-radius:10px;padding:6px 12px;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer;background:rgba(255,255,255,.22);color:#fff}#mm-faixa button:hover{background:rgba(255,255,255,.36)}#mm-faixa .t{flex:1;min-width:120px}' +
+    '#mm-faixa{position:fixed;left:0;right:0;top:0;z-index:9000;display:none;align-items:center;gap:8px;flex-wrap:nowrap;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));padding-top:max(8px,env(safe-area-inset-top,0px));background:#14163a;color:#fff;font-size:14px;font-weight:800;border-bottom:2px solid var(--accent);box-shadow:0 4px 16px rgba(0,0,0,.35)}' +
+    'body.mm-ed #mm-faixa{display:flex}body.mm-ed .app,body.mm-ed .layout,body.mm-ed .sidebar,body.mm-ed .main{margin-top:0}body.mm-ed{padding-top:calc(56px + env(safe-area-inset-top,0px))}' +
+    '#mm-faixa button{border:0;border-radius:11px;padding:9px 13px;min-height:38px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;background:#fff;color:#14163a;white-space:nowrap}#mm-faixa button:hover{background:#e9edff}#mm-faixa button:first-child{background:var(--accent);color:#fff}#mm-faixa .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '#mm-prof .wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:16px}#mm-prof .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#mm-prof .hd h2{margin:0;flex:1;font-size:22px;font-weight:800}' +
     '.mm-b{border:1px solid var(--border);background:var(--surface2);color:var(--fg);border-radius:12px;padding:9px 14px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}.mm-b.p{background:var(--accent);color:#fff;border-color:transparent}.mm-b.s{padding:6px 11px;font-size:12.5px}' +
     '#mm-prof .mets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}#mm-prof .met{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px}#mm-prof .met small{display:block;font-size:12px;color:var(--fg2)}#mm-prof .met b{font-size:28px;font-weight:800}' +
@@ -50,7 +50,7 @@
 
   var faixa = document.createElement('div');
   faixa.id = 'mm-faixa';
-  faixa.innerHTML = '<button type="button" data-mm="inicio">← Início</button><span class="t">✏️ Modo editor · salva sozinho</span><button type="button" data-mm="acessos">Acessos e materiais</button><button type="button" data-mm="admin">Painel admin</button>';
+  faixa.innerHTML = '<button type="button" data-mm="inicio">← Início</button><span class="t">✏️ Editor</span><button type="button" data-mm="acessos">Acessos</button><button type="button" data-mm="admin">Admin</button>';
   document.body.appendChild(faixa);
 
   var prof = document.createElement('div'); prof.id = 'mm-prof';
