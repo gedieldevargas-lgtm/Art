@@ -87,13 +87,25 @@
   }, true);
   document.addEventListener('keydown', function (ev) { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.id === 'mi-meuperfil') { ev.preventDefault(); abrir(); } });
 
+  /* a foto fica em mi_perfis: mostra ela também no modal de Configurações e na bolinha do menu */
+  function sincFoto() {
+    var f = foto(); if (!f) return;
+    var big = $('set-ava-big'); if (big && !big.querySelector('img')) big.innerHTML = '<img src="' + esc(f) + '" alt="">';
+    var sa = $('sidebar-ava'); if (sa && !sa.querySelector('img')) sa.innerHTML = '<img src="' + esc(f) + '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+    try { if (window.profile && !window.profile.photoUrl) window.profile.photoUrl = f; } catch (e) {}
+  }
+  var o0 = null;
+  function envolverSet() {
+    if (o0 || !window.openSettings) return; o0 = window.openSettings;
+    window.openSettings = function () { var r = o0.apply(this, arguments); setTimeout(sincFoto, 30); setTimeout(sincFoto, 600); return r; };
+  }
   var g0 = null;
   function envolver() {
     if (g0 || !window.goTo) return; g0 = window.goTo;
     window.goTo = function (page) { if (page === 'perfil' && !$('pane-perfil')) montar(); var r = g0.apply(this, arguments); if (page === 'perfil') { desenhar(); carregar(); } return r; };
   }
   async function iniciar() {
-    css(); montar(); envolver();
+    css(); montar(); envolver(); envolverSet(); setInterval(function () { envolverSet(); sincFoto(); gaveta(); }, 3000);
     var t = 0, iv = setInterval(async function () {
       t++; if (!window._sb) { if (t > 60) clearInterval(iv); return; }
       try { var r = await sb().auth.getSession(); if (r.data && r.data.session) { U = r.data.session.user; clearInterval(iv); gaveta(); setInterval(gaveta, 4000); } } catch (e) {}
