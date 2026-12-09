@@ -3,7 +3,7 @@
   var E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
   var $=function(i){return document.getElementById(i);};
   var BASE=null,sig='';
-  var DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  var DIAS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   function ed(){return window.EBG_ED||{on:function(){return false;},cfg:function(){return {};},salvar:function(){return Promise.reject();}};}
   function cfg(){return ed().cfg()||{};}
   function dt(s){if(!s)return null;var m=String(s).match(/^(\d{4})-(\d\d)-(\d\d)/);return m?new Date(+m[1],+m[2]-1,+m[3]):null;}

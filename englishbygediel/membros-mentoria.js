@@ -23,13 +23,16 @@
   function meu() { return M.alunos[0] || null; }
   function encDe(a) { return M.enc.filter(function (e) { return e.mentoria_id === a.id; }); }
   function feitos(a) { return encDe(a).filter(function (e) { return e.status === 'feito'; }).length; }
-  function dt(iso) { var d = new Date(iso); var s = d.toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, ''); return s.charAt(0).toUpperCase() + s.slice(1) + ' · ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
-  var D3 = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], ORD = [1, 2, 3, 4, 5, 6, 0];
+  function dt(iso) { var d = new Date(iso); var s = d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, ''); return s.charAt(0).toUpperCase() + s.slice(1) + ' · ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); }
+  var D3 = (window.EBG_L ? window.EBG_L.D3 : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']), ORD = [1, 2, 3, 4, 5, 6, 0];
   function fixos(a, n) {            // próximas ocorrências dos dias/hora fixos da mentoria
     var out = [], d = a.dias || []; if (!d.length || !a.hora) return out;
     var hp = String(a.hora).split(':'), h = +hp[0], mi = +hp[1], hoje = new Date();
-    for (var i = 0; i < 28 && out.length < n; i++) {
+    var ini = a.inicio ? new Date(String(a.inicio).slice(0, 7) + '-01T00:00:00') : null, fim = a.fim ? (function (x) { var y = new Date(String(x).slice(0, 7) + '-01T00:00:00'); y.setMonth(y.getMonth() + 1); return y; })(a.fim) : null;
+    var z = ini && ini > hoje ? Math.ceil((ini - new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 864e5) : 0;
+    for (var i = z; i < z + 28 && out.length < n; i++) {
       var t = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + i, h, mi);
+      if (fim && t >= fim) break;
       if (d.indexOf(t.getDay()) >= 0 && t.getTime() > Date.now() - 90 * 60000) out.push(t);
     }
     return out;
@@ -38,6 +41,7 @@
   var ST = { pedido: ['🕓 Pedido enviado', '#d99a2b'], confirmado: ['✅ Confirmado', '#1b8f6b'], feito: ['✔ Feito', '#6b7a99'], cancelado: ['✕ Cancelado', '#c0504d'] };
 
   var css = document.createElement('style');
+  var CSS_FIX = '.mt-btn:not(.g),.mt-btn:not(.g):hover{color:#fff!important}';
   css.textContent =
     '#pane-mentoria .mt-wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px}' +
     '#pane-mentoria .mt-h1{font-size:26px;font-weight:800;letter-spacing:-.4px}#pane-mentoria .mt-sub{font-size:13.5px;color:var(--fg2);margin-top:-8px}' +
@@ -64,7 +68,7 @@
     '#mt-ov .bar b{flex:1;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mt-ov .bar button,#mt-ov .bar a{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;background:#fff;color:#0b5d46;text-decoration:none}' +
     '#mt-ov iframe{flex:1;border:0;width:100%;background:#000}' +
     '@media(max-width:560px){.mt-sala{flex-wrap:wrap;padding:16px}.mt-sala .ic{width:50px;height:50px}.mt-sala .t{font-size:19px}.mt-sala .go{width:100%;text-align:center}.mt-ed{grid-template-columns:1fr}}';
-  document.head.appendChild(css);
+  css.textContent += CSS_FIX; document.head.appendChild(css);
 
   var CAM = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="14" width="39" height="36" rx="9" fill="#fff"/><path d="M48 27l11-8c1.4-1 3 0 3 1.6v22.8c0 1.6-1.6 2.6-3 1.6l-11-8z" fill="#fff"/><circle cx="24.5" cy="32" r="7" fill="#1b8f6b"/></svg>';
 
