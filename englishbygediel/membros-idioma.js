@@ -43,7 +43,7 @@
     'Idioma': 'Language',
     'Aqui você troca o idioma da plataforma entre português e inglês. Quando terminar este tutorial, ela já fica toda em inglês pra você treinar. Dá pra voltar pro português quando quiser.': 'Here you switch the platform language between Portuguese and English. When this tutorial ends, everything switches to English so you can practice. You can go back to Portuguese anytime.'
   };
-  Object.assign(DIC, window.EBG_DIC1 || {}, window.EBG_DIC2 || {}, window.EBG_DIC3 || {}, window.EBG_DIC4 || {}, window.EBG_DIC5 || {}, window.EBG_DIC6 || {}, window.EBG_DIC7 || {});
+  Object.assign(DIC, window.EBG_DIC1 || {}, window.EBG_DIC2 || {}, window.EBG_DIC3 || {}, window.EBG_DIC4 || {}, window.EBG_DIC5 || {}, window.EBG_DIC6 || {}, window.EBG_DIC7 || {}, window.EBG_DIC8 || {});
   var SAUD = { 'Bom dia': 'Good morning', 'Boa tarde': 'Good afternoon', 'Boa noite': 'Good evening' };
   var RX = null;
   function montarRX() {
