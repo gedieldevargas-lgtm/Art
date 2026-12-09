@@ -39,10 +39,10 @@
   +'.eom-sem small{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#d4b25c}.eom-sem b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;color:#fbf5e4;line-height:1.2;margin:4px 0 6px}.eom-sem span{font-size:12.5px;color:rgba(245,239,224,.7)}'
   +'.th-vid .th{position:relative}.th-vid .th .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.22)}.th-vid .th .pl i{width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid #f3e2a8;display:flex;align-items:center;justify-content:center}.th-vid .th .pl svg{width:12px;height:12px;margin-left:2px}'
   +'@media(max-width:620px){.eom-sem{grid-template-columns:1fr}}.eom-side .eom-sem{grid-template-columns:1fr;gap:10px;margin-bottom:12px}.eom-side .eom-sem b{font-size:18px}body:not(.mi-edit) .eom-oculto{display:none!important}';
-  css.textContent+='.eom-cv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 12px}.eom-cv button{all:unset;box-sizing:border-box;cursor:pointer;display:block;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.25);border:1px solid rgba(243,226,168,.18);transition:transform .15s,box-shadow .15s}.eom-cv button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}'
+  css.textContent+='.eom-cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,300px));gap:10px;margin:2px 0 12px}.eom-cv button{all:unset;box-sizing:border-box;cursor:pointer;display:block;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.25);border:1px solid rgba(243,226,168,.18);transition:transform .15s,box-shadow .15s}.eom-cv button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}'
   +'.eom-cv .cp{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#1d4a36,#0e271d);display:flex;align-items:center;justify-content:center;font-size:38px}.eom-cv .cp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
   +'.eom-cv .cp i{position:absolute;left:8px;top:8px;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#f3e2a8;padding:4px 8px;border-radius:99px}'
-  +'.eom-cv .tx{padding:9px 11px}.eom-cv .tx b{display:block;font-size:13px;color:#fff;line-height:1.25}.eom-cv .tx small{font-size:11.5px;color:#f3e2a8;opacity:.8}.eom-cv button:only-child{grid-column:1/-1}.eom-cv button:only-child .cp{aspect-ratio:21/9}@media(max-width:520px){.eom-cv{grid-template-columns:1fr}}';
+  +'.eom-cv .tx{padding:9px 11px}.eom-cv .tx b{display:block;font-size:13px;color:#fff;line-height:1.25}.eom-cv .tx small{font-size:11.5px;color:#f3e2a8;opacity:.8}.eom-cv .cp{max-height:170px}@media(max-width:520px){.eom-cv{grid-template-columns:1fr}}';
   document.head.appendChild(css);
 
   function lista(){
@@ -56,10 +56,10 @@
   var PREV=null;
   function capas(){
     var L=lista().slice().sort(function(a,b){return a.nx-b.nx;})[0],h='';
-    if(PREV)h+='<button type="button" data-cv="prev"><div class="cp"><img alt="" src="https://i.ytimg.com/vi/'+PREV.id+'/hqdefault.jpg"><i>Live anterior</i></div><div class="tx"><b>'+E(PREV.titulo||'Devocional')+'</b><small>Assistir a gravação</small></div></button>';
-    if(L){var lv=L.lv,y=ytid(lv.link),img=lv.capa||'';
+    if(PREV)h+='<button type="button" data-cv="prev"><div class="cp"><img alt="" src="https://i.ytimg.com/vi/'+PREV.id+'/hqdefault.jpg"><i>Último devocional</i></div><div class="tx"><b>'+E(PREV.titulo||'Devocional')+'</b><small>Assistir a gravação</small></div></button>';
+    if(L&&(L.nx-Date.now()<=20*60000||window.isLiveNow(L.lv))){var lv=L.lv,y=ytid(lv.link),img=lv.capa||'';
       var hh=String(lv.startH).padStart(2,'0')+'h'+(lv.startM?String(lv.startM).padStart(2,'0'):'');
-      h+='<button type="button" data-cv="next"><div class="cp">'+(img?'<img alt="" src="'+E(img)+'" onerror="this.remove()">':E(lv.icon||'📺'))+'<i>Próxima live</i></div><div class="tx"><b>'+E(lv.title)+'</b><small>'+E(window.dayLabel(L.nx))+' às '+hh+' · link 15 min antes</small></div></button>';}
+      h+='<button type="button" data-cv="next"><div class="cp">'+(img?'<img alt="" src="'+E(img)+'" onerror="this.remove()">':E(lv.icon||'📺'))+'<i>Próxima live</i></div><div class="tx"><b>'+E(lv.title)+'</b><small>'+E(window.dayLabel(L.nx))+' às '+hh+'</small></div></button>';}
     return h?'<div class="eom-cv">'+h+'</div>':'';
   }
   async function carregarPrev(){
@@ -76,7 +76,7 @@
     return '<div class="eom-lv" id="eom-lv"><h3 data-tx="eom-lives">Lives</h3>'+capas()+lista().map(function(o,i){
       var lv=o.lv,agora=window.isLiveNow(lv),hh=String(lv.startH).padStart(2,'0')+'h'+(lv.startM?String(lv.startM).padStart(2,'0'):'');
       var bt=!livre(lv)?'<button class="eom-bt lk" data-eq="planos">Nos planos</button>'
-        :(agora||(o.nx-Date.now()<=15*60000&&o.nx-Date.now()>-1))?'<a class="eom-bt on" target="_blank" rel="noopener" href="'+E(lv.link)+'"><i></i>'+(agora?'Acontecendo agora':'Entrar na live')+'</a>'
+        :(agora||(o.nx-Date.now()<=20*60000&&o.nx-Date.now()>-1))?'<a class="eom-bt on" target="_blank" rel="noopener" href="'+E(lv.link)+'"><i></i>'+(agora?'Acontecendo agora':'Entrar na live')+'</a>'
         :'<button class="eom-bt ag" data-eq="lives">Ver Lives</button>';
       return '<div class="eom-lr'+(i===0?' first':'')+'" data-lid="'+E(lv.id)+'"><span class="ic"><img src="img/icons/lives.webp?v=2" alt="" style="width:26px;height:26px"></span><div style="min-width:0"><b>'+E(lv.title)+'</b>'
         +'<small>'+(agora?'Rolando agora':E(window.dayLabel(o.nx))+' às '+hh)+'</small>'+(agora?'':'<div class="lv-cd" data-at="'+o.nx.getTime()+'"></div>')+'</div>'+bt+'</div>';
