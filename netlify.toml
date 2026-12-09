@@ -8,3 +8,9 @@
 # cadastra sozinho os devocionais da playlist do YouTube na área de membros
 [functions."devocionais-sync"]
   schedule = "@hourly"
+
+# a página da área de membros sempre confere se tem versão nova (evita ficar com tela antiga guardada)
+[[headers]]
+  for = "/membros.html"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
