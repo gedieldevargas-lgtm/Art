@@ -3,6 +3,10 @@
    Fonte 2 (opcional): GIPHY — basta definir window.EBG_GIPHY_KEY no membros.html. */
 (function () {
   'use strict';
+  var GIPHY_KEY = ''; /* cole aqui a chave grátis do GIPHY (developers.giphy.com) */
+  var KEY = function () { return window.EBG_GIPHY_KEY || GIPHY_KEY; };
+  var GCATS = [['🔥', 'Em alta', ''], ['🎬', 'Filmes', 'movie scene reaction'], ['📺', 'Séries', 'tv show reaction'], ['😂', 'Memes', 'funny meme'], ['🎉', 'Parabéns', 'congratulations celebrate'], ['😮', 'Uau', 'wow shocked'], ['😭', 'Chorando', 'crying'], ['🤣', 'Rindo', 'laughing'], ['👏', 'Aplausos', 'applause clap'], ['😴', 'Cansado', 'tired sleepy'], ['💪', 'Treino', 'workout gym'], ['📚', 'Estudando', 'studying'], ['🙏', 'Obrigado', 'thank you'], ['❤️', 'Amor', 'love'], ['🤔', 'Pensando', 'thinking hmm'], ['😎', 'Cool', 'cool deal with it']];
+  var modo = 'emoji';
   var CATS = [
     ['🎉', 'Comemorar'], ['❤️', 'Amor'], ['🙏', 'Fé'], ['💪', 'Treino'], ['📚', 'Estudo'], ['😂', 'Humor'], ['😴', 'Cansaço'], ['🔥', 'Garra']
   ];
@@ -52,7 +56,7 @@
     var i = new Image(); i.alt = x.e; i.loading = 'lazy'; i.src = url(x.e); i.onerror = function () { b.textContent = x.e; }; b.appendChild(i); return b;
   }
   async function giphy(q, gd) {
-    var k = window.EBG_GIPHY_KEY; if (!k) return;
+    var k = KEY(); if (!k) return;
     try {
       var r = await fetch('https://api.giphy.com/v1/gifs/' + (q ? 'search' : 'trending') + '?api_key=' + encodeURIComponent(k) + '&limit=24&rating=g&lang=pt' + (q ? '&q=' + encodeURIComponent(q) : ''));
       var j = await r.json(); (j.data || []).forEach(function (g) {
@@ -63,18 +67,27 @@
   }
   function pintar(ov) {
     var q = ov.querySelector('input').value.trim(), gd = ov.querySelector('.gd'); gd.innerHTML = '';
+    if (modo === 'gif') {
+      var qq = q || (GCATS[cat < 0 ? 0 : cat] || ['', '', ''])[2]; if (cat >= 0 && !q) qq = GCATS[cat][2];
+      gd.style.gridTemplateColumns = 'repeat(2,1fr)'; giphy(qq, gd); return;
+    }
+    gd.style.gridTemplateColumns = '';
     var r = lista(q); r.forEach(function (x) { gd.appendChild(btnEmoji(x)); });
-    if (window.EBG_GIPHY_KEY && (q || cat < 0)) giphy(q, gd);
-    if (!r.length && !window.EBG_GIPHY_KEY) gd.innerHTML = '<div class="vz">Nada com "' + q.replace(/[<>&]/g, '') + '". Tente: festa, amor, treino, cansado, rindo…</div>';
+    if (!r.length) gd.innerHTML = '<div class="vz">Nada com "' + q.replace(/[<>&]/g, '') + '". Tente: festa, amor, treino, cansado, rindo…</div>';
+  }
+  function chips(ov) {
+    var L2 = modo === 'gif' ? GCATS.map(function (c) { return [c[0], c[1]]; }) : CATS;
+    ov.querySelector('.ct:not(.tabs)').innerHTML = (modo === 'gif' ? '' : '<button type="button" class="on" data-c="-1">⭐ Todos</button>') + L2.map(function (c, i) { return '<button type="button" data-c="' + i + '"' + (modo === 'gif' && i === 0 ? ' class="on"' : '') + '>' + c[0] + ' ' + c[1] + '</button>'; }).join('');
   }
   function abrir(fn) {
-    css(); cb = fn; cat = -1; var ov = document.createElement('div'); ov.id = 'gif-ov';
-    ov.innerHTML = '<div class="sh" role="dialog" aria-modal="true"><div class="gr"></div><input type="search" placeholder="Buscar: festa, amor, treino, cansado…" aria-label="Buscar GIF" autocomplete="off">' +
-      '<div class="ct"><button type="button" class="on" data-c="-1">⭐ Todos</button>' + CATS.map(function (c, i) { return '<button type="button" data-c="' + i + '">' + c[0] + ' ' + c[1] + '</button>'; }).join('') + '</div><div class="gd"></div></div>';
-    document.body.appendChild(ov); pintar(ov);
+    css(); cb = fn; modo = KEY() ? 'gif' : 'emoji'; cat = modo === 'gif' ? 0 : -1; var ov = document.createElement('div'); ov.id = 'gif-ov';
+    ov.innerHTML = '<div class="sh" role="dialog" aria-modal="true"><div class="gr"></div>' + (KEY() ? '<div class="ct tabs" style="padding:0 0 8px"><button type="button" data-m="gif" class="on">🎞️ GIFs</button><button type="button" data-m="emoji">😀 Emojis animados</button></div>' : '') + '<input type="search" placeholder="Buscar: surpresa, parabéns, filme…" aria-label="Buscar GIF" autocomplete="off">' +
+      '<div class="ct"></div><div class="gd"></div></div>';
+    document.body.appendChild(ov); chips(ov); pintar(ov);
     ov.addEventListener('click', function (e) {
       if (e.target === ov) return ov.remove();
-      var c = e.target.closest('[data-c]'); if (c) { cat = +c.dataset.c; [].forEach.call(ov.querySelectorAll('.ct button'), function (b) { b.classList.toggle('on', b === c); }); return pintar(ov); }
+      var mm = e.target.closest('[data-m]'); if (mm) { modo = mm.dataset.m; cat = modo === 'gif' ? 0 : -1; [].forEach.call(ov.querySelectorAll('[data-m]'), function (b) { b.classList.toggle('on', b === mm); }); chips(ov); return pintar(ov); }
+      var c = e.target.closest('[data-c]'); if (c) { cat = +c.dataset.c; [].forEach.call(ov.querySelectorAll('[data-c]'), function (b) { b.classList.toggle('on', b === c); }); return pintar(ov); }
       var b = e.target.closest('.gd button'); if (!b) return;
       var u = b.dataset.u || url(b.dataset.e);
       if (b.dataset.e) { var r = rec().filter(function (z) { return z !== b.dataset.e; }); r.unshift(b.dataset.e); LS.s('gif_rec', JSON.stringify(r.slice(0, 12))); }

@@ -49,6 +49,7 @@
   }
   document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('#ai-fab .ai-x');if(!x)return;e.stopPropagation();e.preventDefault();var f=document.getElementById('ai-fab');if(f)f.classList.add('oculto');try{localStorage.setItem('ai_fab_x','1');}catch(_){}},true);
   try{if(localStorage.getItem('ai_fab_x')){var f0=document.getElementById('ai-fab');if(f0)f0.classList.add('oculto');}}catch(_){}
+  setInterval(function(){var f=document.getElementById('ai-fab'),l=document.getElementById('login-screen');if(f&&!f.classList.contains('oculto')&&l&&getComputedStyle(l).display==='none'&&!f.classList.contains('show'))f.classList.add('show');},2000);
   var ttOrig=window.toggleTheme;if(ttOrig)window.toggleTheme=function(){ttOrig();iconesTopo();};
   var CTX_EN={'Em Casa':'At home','Acabei de acordar':'Just woke up','Vou pro banho':'Shower time','Prestes a dormir':'About to sleep','No carro':'In the car','No Transporte':'On the go','No Trabalho':'At work','Intervalo do almoço':'Lunch break','Lavando a louça':'Doing the dishes','Limpando a casa':'Cleaning up','Cozinhando':'Cooking','Caminhando':'Out walking','Na Academia':'At the gym','Na fila':'Waiting in line','No sofá':'Chilling on the couch','Só 5 minutos':'Just 5 minutes','Focado pra estudar':'Ready to study','Viajando':'Traveling','No mercado':'At the store','Na igreja':'At church','Com a família':'With family'};
   function acessos(){try{return parseInt(localStorage.getItem('mi_acessos')||'0',10)||0;}catch(e){return 0;}}

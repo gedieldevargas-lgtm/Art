@@ -3,7 +3,7 @@
   'use strict';
   var $ = function (i) { return document.getElementById(i); };
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var U = null, posts = null, desde = null;
+  var U = null, posts = null, desde = null, curt = {};
   var sb = function () { return window._sb; };
   var MF = { maratona: [0.5005, 0.5009, 0.3942], eom: [0.4971, 0.4982, 0.3988], genio: [0.4974, 0.5004, 0.3949], inteligente: [0.4979, 0.4982, 0.396], gratis: [0.5, 0.4983, 0.41] };
   var NOME = { gratis: '🌱 Grátis', inteligente: '🧠 Inteligente', genio: '⭐ Gênio', eom: '📖 English on Mission', maratona: '🏁 Maratona' };
@@ -40,7 +40,9 @@
       '#pane-perfil .pf-st div{text-align:center;padding:12px 6px;border-radius:14px;background:var(--card,rgba(255,255,255,.05));border:1px solid var(--border)}' +
       '#pane-perfil .pf-st b{display:block;font-size:20px}#pane-perfil .pf-st span{font-size:11.5px;color:var(--fg3)}' +
       '#pane-perfil h3{font-size:15px;font-weight:800;margin-bottom:8px}' +
-      '#pane-perfil .pf-po{padding:12px;border-radius:12px;background:var(--card,rgba(255,255,255,.05));border:1px solid var(--border);font-size:13.5px;margin-bottom:8px;white-space:pre-wrap;word-break:break-word}' +
+      '#pane-perfil .pf-po{display:flex;gap:10px;padding:8px;border-radius:12px;background:var(--card,rgba(255,255,255,.05));border:1px solid var(--border);font-size:13px;margin-bottom:6px;align-items:center}' +
+      '#pane-perfil .pf-po .th{width:64px;height:64px;border-radius:10px;overflow:hidden;flex:none;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:22px}#pane-perfil .pf-po .th img{width:100%;height:100%;object-fit:cover}' +
+      '#pane-perfil .pf-po .tx{min-width:0;flex:1}#pane-perfil .pf-po .tx>div:first-child{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}#pane-perfil .pf-po .mt{font-size:11.5px;color:var(--fg3);margin-top:3px;font-weight:700}' +
       '#pane-perfil .pf-po img{max-width:100%;border-radius:10px;margin-top:8px;display:block}' +
       '#pane-perfil .pf-ed{font-size:12.5px;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;padding:0;margin-top:6px}';
     document.head.appendChild(s);
@@ -83,13 +85,18 @@
       desde = ds[0] || U.created_at || null;
     }
     try { var r = await sb().from('mi_feed_posts').select('*').eq('user_id', U.id).order('criado', { ascending: false }).limit(30); posts = r.data || []; } catch (e) { posts = []; }
+    curt = {}; try { var ids = posts.map(function (x) { return x.id; }); if (ids.length) { var lk = await sb().from('mi_feed_likes').select('post_id').in('post_id', ids); (lk.data || []).forEach(function (l) { curt[l.post_id] = (curt[l.post_id] || 0) + 1; }); } } catch (e) {}
     desenhar();
   }
   function desenhar() {
     var el = $('pane-perfil'); if (!el) return;
     var e = (window.MI_APP && MI_APP.eu && MI_APP.eu()) || {};
     var tags = (e.nivel ? '<span class="pf-tag">' + esc(e.nivel) + '</span>' : '') + (e.intel ? '<span class="pf-tag">' + e.intel.ic + ' ' + esc(e.intel.nome) + '</span>' : '');
-    var po = (posts || []).map(function (x) { return '<div class="pf-po">' + esc(x.texto || '') + (x.midia_url && x.midia_tipo === 'imagem' ? '<img src="' + esc(x.midia_url) + '" alt="" loading="lazy">' : '') + '</div>'; }).join('');
+    var po = (posts || []).map(function (x) {
+      var img = x.midia_url && x.midia_tipo === 'imagem' ? '<img src="' + esc(x.midia_url) + '" alt="" loading="lazy">' : (x.midia_tipo === 'youtube' ? '<span class="pf-yt">▶</span>' : (x.midia_url ? '<span class="pf-yt">🎬</span>' : ''));
+      var n = curt[x.id] || 0, dt = x.criado ? new Date(x.criado).toLocaleDateString('en-US', { day: 'numeric', month: 'short' }) : '';
+      return '<div class="pf-po">' + (img ? '<div class="th">' + img + '</div>' : '') + '<div class="tx"><div>' + esc(x.texto || '') + '</div><div class="mt">' + (n ? '❤️ ' + n : '🤍 0') + (dt ? ' · ' + dt : '') + '</div></div></div>';
+    }).join('');
     var big = '<div class="pf-ava">' + avaHtml() + '</div>'; if (plano()) big = EBG_MOLDURA.cerca(big, plano());
     var pn = plano() ? '<span class="pf-tag">' + NOME[plano()] + '</span>' : '';
     el.innerHTML = '<div class="pf"><div class="pf-top">' + big + '<div style="min-width:0"><div class="pf-nm">' + esc(nome()) + '</div><div class="pf-tags">' + (tags || '<span class="pf-tag">Faça o diagnóstico</span>') + '</div>' +

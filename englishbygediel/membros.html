@@ -555,7 +555,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
     <div class="nav-section">Perfil</div>
     <div class="nav-pill" onclick="goTo('bussola',this)"><span class="nav-icon">🧭</span><span>Bússola CEFR</span></div>
     <div class="nav-pill" onclick="goTo('prisma',this)"><span class="nav-icon">🔷</span><span>Prisma de Talentos</span></div>
-    <div class="nav-pill" id="nav-suporte" onclick="aiToggle();var s=document.querySelector('.sidebar');if(s)s.classList.remove('mi-open');var sh=document.getElementById('mi-shade');if(sh)sh.classList.remove('on')"><span class="nav-icon" data-ic3d="1">💬</span><span>Suporte</span></div>
+    <div class="nav-pill" id="nav-suporte" onclick="aiToggle();var fb=document.getElementById('ai-fab');if(fb){fb.classList.remove('oculto');}try{localStorage.removeItem('ai_fab_x');}catch(e){};var s=document.querySelector('.sidebar');if(s)s.classList.remove('mi-open');var sh=document.getElementById('mi-shade');if(sh)sh.classList.remove('on')"><span class="nav-icon" data-ic3d="1">💬</span><span>Suporte</span></div>
     <div class="nav-pill" id="admin-nav" style="display:none" onclick="goTo('admin',this)"><span class="nav-icon">🛡️</span><span>Painel Admin</span></div>
   </div>
   <div class="sidebar-level">
@@ -2775,11 +2775,12 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-notif.js?v=3"></script>
 <script src="membros-plano.js?v=3"></script>
 <script src="membros-foto.js?v=4"></script>
-<script src="membros-gif.js?v=1"></script>
+<script src="membros-gif.js?v=2"></script>
 <script src="membros-capas.js?v=1"></script>
+<script src="membros-busca.js?v=1"></script>
 <script src="membros-feed.js?v=7"></script>
 <script src="membros-gamificacao.js?v=2"></script>
-<script src="membros-perfil.js?v=5"></script>
+<script src="membros-perfil.js?v=6"></script>
 <script src="membros-idioma-dic1.js?v=1"></script>
 <script src="membros-idioma-dic2.js?v=1"></script>
 <script src="membros-idioma.js?v=2"></script>
@@ -2801,7 +2802,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-links.js?v=1"></script>
 <script src="voz.js?v=2"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
-<script src="membros-app.js?v=202612091500"></script>
+<script src="membros-app.js?v=202612091600"></script>
 <script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>
