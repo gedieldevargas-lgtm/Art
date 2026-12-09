@@ -2085,7 +2085,7 @@ async function loadStudentModules(force){
       try{await _sb.auth.refreshSession();}catch(e6){}
       var r2=await _sb.from('mi_modules').select('*').order('ord').order('created_at');
       if(r2.error)throw r2.error;mods=r2.data||[];
-      if(!mods.length)throw new Error('lista de módulos veio vazia');
+      if(!mods.length){var ud=null;try{ud=(await _sb.auth.getUser()).data.user;}catch(e7){}throw new Error('0 módulos · '+(ud?ud.email:'sem login'));}
     }
     var l=await _sb.from('mi_lessons').select('id,module_id,published,youtube_url,release_at').order('ord');
     if(l.error)throw l.error;
