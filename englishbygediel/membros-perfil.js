@@ -3,7 +3,7 @@
   'use strict';
   var $ = function (i) { return document.getElementById(i); };
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var U = null, posts = null, desde = null, curt = {};
+  var U = null, posts = null, desde = null, curt = {}, conq = [];
   var sb = function () { return window._sb; };
   var MF = { maratona: [0.5005, 0.5009, 0.3942], eom: [0.4971, 0.4982, 0.3988], genio: [0.4974, 0.5004, 0.3949], inteligente: [0.4979, 0.4982, 0.396], gratis: [0.5, 0.4983, 0.41] };
   var NOME = { gratis: '🌱 Grátis', inteligente: '🧠 Inteligente', genio: '⭐ Gênio', eom: '📖 English on Mission', maratona: '🏁 Maratona' };
@@ -44,6 +44,7 @@
       '#pane-perfil .pf-po .th{width:64px;height:64px;border-radius:10px;overflow:hidden;flex:none;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:22px}#pane-perfil .pf-po .th img{width:100%;height:100%;object-fit:cover}' +
       '#pane-perfil .pf-po .tx{min-width:0;flex:1}#pane-perfil .pf-po .tx>div:first-child{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}#pane-perfil .pf-po .mt{font-size:11.5px;color:var(--fg3);margin-top:3px;font-weight:700}' +
       '#pane-perfil .pf-po img{max-width:100%;border-radius:10px;margin-top:8px;display:block}' +
+      '#pane-perfil .pf-cq{display:flex;gap:6px;flex-wrap:wrap}#pane-perfil .pf-c{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:rgba(245,179,1,.14);border:1px solid #f5b301;font-size:12px;font-weight:700}#pane-perfil .pf-c i{font-style:normal;font-size:15px}' +
       '#pane-perfil .pf-ed{font-size:12.5px;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;padding:0;margin-top:6px}';
     document.head.appendChild(s);
   }
@@ -85,6 +86,7 @@
       desde = ds[0] || U.created_at || null;
     }
     try { var r = await sb().from('mi_feed_posts').select('*').eq('user_id', U.id).order('criado', { ascending: false }).limit(30); posts = r.data || []; } catch (e) { posts = []; }
+    try { var cq = await sb().from('mi_conquistas').select('badge,concedido_em').eq('user_id', U.id); conq = cq.data || []; } catch (e) { conq = []; }
     curt = {}; try { var ids = posts.map(function (x) { return x.id; }); if (ids.length) { var lk = await sb().from('mi_feed_likes').select('post_id').in('post_id', ids); (lk.data || []).forEach(function (l) { curt[l.post_id] = (curt[l.post_id] || 0) + 1; }); } } catch (e) {}
     desenhar();
   }
@@ -102,7 +104,7 @@
     el.innerHTML = '<div class="pf"><div class="pf-top">' + big + '<div style="min-width:0"><div class="pf-nm">' + esc(nome()) + '</div><div class="pf-tags">' + (tags || '<span class="pf-tag">Faça o diagnóstico</span>') + '</div>' +
       (desde ? '<div style="font-size:12.5px;color:var(--fg3);margin-top:6px">🎓 Aluno há ' + tempo(desde) + '</div>' : '') + '<button type="button" class="pf-ed" data-pf="foto">📷 Trocar foto</button></div></div>' +
       '<div class="pf-st"><div><b>' + ((e.seq && e.seq.n) || 0) + '</b><span>Dias seguidos</span></div><div><b>' + (e.aulas || 0) + '</b><span>Aulas vistas</span></div><div><b>' + (posts ? posts.length : '–') + '</b><span>Posts</span></div></div>' +
-      '<div><h3>Meus posts</h3>' + (po || '<div style="color:var(--fg3);font-size:13px">' + (posts ? 'Você ainda não postou. Conte uma vitória na Comunidade! 💬' : 'Carregando…') + '</div>') + '</div></div>';
+      (conq.length && window.EBG_CONQ ? '<div><h3>Conquistas</h3><div class="pf-cq">' + conq.map(function (c) { var b = EBG_CONQ.POR[c.badge]; return b ? '<span class="pf-c" title="' + esc(b.nome) + '"><i>' + b.ic + '</i>' + esc(b.nome) + '</span>' : ''; }).join('') + '</div></div>' : '') + '<div><h3>Meus posts</h3>' + (po || '<div style="color:var(--fg3);font-size:13px">' + (posts ? 'Você ainda não postou. Conte uma vitória na Comunidade! 💬' : 'Carregando…') + '</div>') + '</div></div>';
   }
   document.addEventListener('click', function (ev) {
     if (ev.target.closest('#mi-meuperfil') || ev.target.closest('[data-meu-perfil]') || ev.target.closest('#sidebar-ava')) { ev.preventDefault(); ev.stopPropagation(); abrir(); return; }
