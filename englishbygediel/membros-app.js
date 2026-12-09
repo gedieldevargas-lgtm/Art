@@ -1134,7 +1134,19 @@
   var setUIOrig=window.setUserUI,pend=null;
   window.setUserUI=function(user){setUIOrig(user);pend=user;};
   var hideOrig=window.hideLogin;
-  window.hideLogin=function(){hideOrig();if(pend)entrar(pend);};
+  var hl=false;
+  window.hideLogin=function(){
+    if(hl)return;hl=true;window._miBoot=1;
+    var ls=document.getElementById('login-screen');if(ls)ls.classList.add('boot');   // some o formulário: fica só o "carregando" até a tela certa estar pronta
+    if(pend)entrar(pend);
+    var t0=Date.now();
+    (function esp(){
+      var tut=document.getElementById('mi-tut'),on=(ent&&ent.classList.contains('on'))||(tut&&getComputedStyle(tut).display!=='none');
+      if(on&&!esp.v){esp.v=Date.now();}
+      if((esp.v&&Date.now()-esp.v>140)||Date.now()-t0>750){hl=false;window._miBoot=0;hideOrig();if(ls)setTimeout(function(){ls.classList.remove('boot');},350);return;}
+      setTimeout(esp,50);
+    })();
+  };
   var showOrig=window.showLogin;
   if(showOrig)window.showLogin=function(){entrou=false;U=null;showOrig();};
   // sessão que já tinha sido restaurada antes deste arquivo carregar

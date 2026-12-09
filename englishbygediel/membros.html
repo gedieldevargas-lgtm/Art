@@ -496,6 +496,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 @media(max-width:680px){.sidebar{width:54px;min-width:54px}.logo-text,.logo-sub,.nav-pill span:not(.nav-icon),.nav-badge,.sidebar-level,.user-name,.user-sub,.nav-section{display:none}.nav-pill{justify-content:center;padding:10px 0;margin:1px 8px}.sidebar-footer{padding:8px}.user-chip{justify-content:center}.module-grid,.mat-grid{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}.game-apple-grid{grid-template-columns:repeat(4,1fr)}.game-app-sq{width:54px;height:54px;font-size:26px}}
 
 /* ── LOGIN SCREEN ─────────────────────── */
+#login-screen.boot>*{display:none!important}#login-screen.boot::after{content:'';width:42px;height:42px;border-radius:50%;border:3px solid rgba(127,140,200,.22);border-top-color:#4f6ef7;animation:bootspin .8s linear infinite}@keyframes bootspin{to{transform:rotate(360deg)}}
 #login-screen{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .3s}
 #login-screen.hiding{opacity:0;pointer-events:none}
 .login-box{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:40px 36px;max-width:390px;width:100%;box-shadow:var(--shadow-md);animation:fadeUp .4s cubic-bezier(.22,1,.36,1)}
@@ -518,7 +519,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 </style>
 
 <!-- LOGIN SCREEN -->
-<div id="login-screen">
+<div id="login-screen" class="boot">
   <div class="login-box">
     <div class="login-logo">🎓</div>
     <div class="login-brand">Método Inteligente</div>
@@ -1637,7 +1638,7 @@ var _sb=supabase.createClient(
 function showLogin(){
   var f=document.getElementById('ai-fab');if(f)f.classList.remove('show');
   var s=document.getElementById('login-screen');
-  s.style.display='flex';s.classList.remove('hiding');
+  s.style.display='flex';s.classList.remove('hiding');s.classList.remove('boot');
   document.getElementById('login-email').value='';
   document.getElementById('login-pass').value='';
   document.getElementById('login-err').classList.remove('show');
@@ -1694,12 +1695,14 @@ _sb.auth.onAuthStateChange(function(event,session){
 });
 
 // Init: verificar sessão salva no browser
+setTimeout(function(){var l=document.getElementById('login-screen');if(l&&l.classList.contains('boot')&&getComputedStyle(l).display!=='none'&&!window._miBoot)l.classList.remove('boot');},6000);
 (async function(){
   var res=await _sb.auth.getSession();
   if(res.data&&res.data.session){
     setUserUI(res.data.session.user);
     hideLogin();
   }
+  else{var ls0=document.getElementById('login-screen');if(ls0)ls0.classList.remove('boot');}
   // sem sessão → login-screen já está visível por padrão
 })();
 
@@ -2804,7 +2807,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-links.js?v=1"></script>
 <script src="voz.js?v=2"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
-<script src="membros-app.js?v=202612091600"></script>
+<script src="membros-app.js?v=202612091700"></script>
 <script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>
