@@ -266,5 +266,21 @@
     if (prof.classList.contains('on')) pintarProf();
   }, 200);
   setInterval(function () { if (prof.classList.contains('on') && !digitando()) carregarExtra(); }, 60000);
+
+  /* troca rápida de modo: pílula fixa no canto superior direito (só admin), visível em qualquer modo */
+  var troca = document.createElement('div'); troca.id = 'mm-troca';
+  troca.innerHTML = '<button type="button" data-mm="aluno" data-k="aluno" title="Modo aluno">' + EYE + '</button><button type="button" data-mm="professor" data-k="professor" title="Modo professor">' + DASH + '</button><button type="button" data-mm="editor" data-k="editor" title="Modo editor">' + PEN + '</button>';
+  document.body.appendChild(troca);
+  var tcss = document.createElement('style');
+  tcss.textContent = '#mm-troca{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(92px + env(safe-area-inset-right,0px));z-index:9200;display:none;gap:2px;padding:3px;border-radius:99px;background:rgba(20,22,30,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 14px rgba(0,0,0,.35);backdrop-filter:blur(8px)}' +
+    '#mm-troca.on{display:flex}#mm-troca button{width:30px;height:30px;padding:6px;border:0;border-radius:50%;background:transparent;color:#94a3b8;cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s}' +
+    '#mm-troca button svg{width:100%;height:100%}#mm-troca button:hover{color:#fff;background:rgba(255,255,255,.1)}#mm-troca button.at{background:var(--accent,#5b7bff);color:#fff}' +
+    '@media(max-width:640px){#mm-troca{right:calc(76px + env(safe-area-inset-right,0px))}#mm-troca button{width:28px;height:28px}}';
+  document.head.appendChild(tcss);
+  function atual() { return document.body.classList.contains('mm-ed') ? 'editor' : prof.classList.contains('on') ? 'professor' : (document.body.classList.contains('mm-sec') || ls('mi_modo_adm') === 'aluno') ? 'aluno' : ''; }
+  setInterval(function () {
+    var vis = admin() && !porta.classList.contains('on'); troca.classList.toggle('on', vis);
+    if (vis) { var a = atual(); [].forEach.call(troca.children, function (b) { b.classList.toggle('at', b.dataset.k === a); }); }
+  }, 250);
   window.EBG_MODOS = { abrir: abrirPorta, editor: entrarEditor, professor: entrarProfessor, aluno: entrarAluno };
 })();
