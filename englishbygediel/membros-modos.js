@@ -16,9 +16,9 @@
   var css = document.createElement('style');
   css.textContent =
     '#mm-porta,#mm-prof{position:fixed;inset:0;z-index:9990;display:none;overflow:auto;background:var(--bg);color:var(--fg);padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}' +
-    '#mm-porta.on,#mm-prof.on{display:block}#mm-porta .box{max-width:900px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:22px}' +
+    '#mm-porta.on,#mm-prof.on{display:block}#mm-porta .box{max-width:1100px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:22px}' +
     '#mm-porta h1{font-size:clamp(22px,4vw,30px);margin:0;text-align:center;font-weight:800}#mm-porta .oi{text-align:center;font-size:14px;color:var(--fg2);margin-bottom:-14px}' +
-    '#mm-porta .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}' +
+    '#mm-porta .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}' +
     '.mm-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:min(52vh,360px);border:1px solid var(--border);border-radius:28px;padding:28px 20px;background:var(--surface);color:var(--fg);font:inherit;text-align:center;cursor:pointer;box-shadow:var(--shadow,0 6px 20px rgba(0,0,0,.12));transition:transform .2s,box-shadow .2s}' +
     '.mm-big div{display:flex;flex-direction:column;align-items:center;gap:6px}.mm-big:hover{transform:translateY(-4px) scale(1.012);box-shadow:0 18px 40px rgba(0,0,0,.28)}.mm-big:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.mm-big.ult{border-color:var(--accent)}' +
     '.mm-big svg{width:clamp(72px,12vw,110px);height:clamp(72px,12vw,110px);color:var(--accent)}.mm-big b{font-size:clamp(26px,4.4vw,38px);font-weight:800;letter-spacing:-.5px}.mm-big span{font-size:14px;color:var(--fg2);max-width:290px;line-height:1.5}' +
@@ -37,13 +37,15 @@
   document.head.appendChild(css);
 
   var PEN = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 52l4-14L42 12a5 5 0 017 7L23 45z"/><path d="M38 16l8 8M12 52l14-4"/></svg>';
+  var EYE = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 32C12 18 22 12 32 12s20 6 28 20c-8 14-18 20-28 20S12 46 4 32z"/><circle cx="32" cy="32" r="9"/></svg>';
   var DASH = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="20" height="26" rx="4"/><rect x="36" y="10" width="20" height="14" rx="4"/><rect x="36" y="32" width="20" height="22" rx="4"/><rect x="8" y="44" width="20" height="10" rx="4"/></svg>';
 
   var porta = document.createElement('div');
   porta.id = 'mm-porta'; porta.setAttribute('role', 'dialog'); porta.setAttribute('aria-label', 'Escolha o modo');
   porta.innerHTML = '<div class="box"><div class="oi" id="mm-oi"></div><h1>Por onde você quer entrar?</h1><div class="grid">' +
     '<button type="button" class="mm-big" data-mm="editor">' + PEN + '<div><b>Modo editor</b><span>A plataforma como o aluno vê, mas você edita tudo e controla os acessos</span></div></button>' +
-    '<button type="button" class="mm-big" data-mm="professor">' + DASH + '<div><b>Modo professor</b><span>Seu painel: mentorandos, pedidos, sala e a operação</span></div></button></div></div>';
+    '<button type="button" class="mm-big" data-mm="professor">' + DASH + '<div><b>Modo professor</b><span>Seu painel: mentorandos, pedidos, sala e a operação</span></div></button>' +
+    '<button type="button" class="mm-big" data-mm="aluno">' + EYE + '<div><b>Modo aluno</b><span>A plataforma exatamente como o aluno vê, sem edição</span></div></button></div></div>';
   document.body.appendChild(porta);
 
   var faixa = document.createElement('div');
@@ -104,7 +106,7 @@
   }
 
   function abrirPorta() {
-    var u = ls('mi_modo_adm'); $('mm-oi').textContent = 'Olá, Gediel' + (u ? ' · último: ' + (u === 'editor' ? 'Modo editor' : 'Modo professor') : '');
+    var u = ls('mi_modo_adm'); $('mm-oi').textContent = 'Olá, Gediel' + (u ? ' · último: ' + (u === 'editor' ? 'Modo editor' : u === 'aluno' ? 'Modo aluno' : 'Modo professor') : '');
     porta.classList.add('on'); prof.classList.remove('on'); devolverPane(); document.body.classList.remove('mm-ed', 'mm-sec');
     if (window.MI_EDIT) MI_EDIT.ligar(false);
   }
@@ -113,12 +115,21 @@
     document.body.classList.add('mm-ed'); if (window.MI_EDIT) MI_EDIT.ligar(true);
   }
   function entrarProfessor() {
+    restaurarVolta();
     ls('mi_modo_adm', 'professor'); ss('mm_ok', '1'); porta.classList.remove('on'); document.body.classList.remove('mm-ed', 'mm-sec');
     if (window.MI_EDIT) MI_EDIT.ligar(false);
     prof.classList.add('on'); aba('painel'); carregarExtra().then(function () { pintarProf(true); });
     if (window.EBG_MENTORIA) EBG_MENTORIA.recarregar().then(function () { pintarProf(true); });
   }
-  function voltarPainel() { document.body.classList.remove('mm-sec'); prof.classList.add('on'); aba('painel'); }
+  function entrarAluno() {
+    ls('mi_modo_adm', 'aluno'); ss('mm_ok', '1'); porta.classList.remove('on'); prof.classList.remove('on'); devolverPane();
+    document.body.classList.remove('mm-ed'); if (window.MI_EDIT) MI_EDIT.ligar(false);
+    var b = volta.querySelector('button'); b.dataset.mm = 'inicio'; b.textContent = '← Início'; $('mm-volta-t').textContent = '👀 Vendo como o aluno';
+    document.body.classList.add('mm-sec');
+    try { var h = pillDe('home'); if (window.goTo) goTo('home', h || document.querySelector('.nav-pill')); } catch (e) {}
+  }
+  function restaurarVolta() { var b = volta.querySelector('button'); b.dataset.mm = 'painel-volta'; b.textContent = '← Painel do professor'; }
+  function voltarPainel() { restaurarVolta(); document.body.classList.remove('mm-sec'); prof.classList.add('on'); aba('painel'); }
 
   /* setores: abrem a página real da plataforma, com a barra "← Painel do professor" sempre no topo pra voltar */
   var SETORES = [
@@ -136,7 +147,7 @@
     { ic: '💬', t: 'Comunidade (feed)', a: 'pag', v: 'feed' }
   ];
   function pillDe(pg) { return [].filter.call(document.querySelectorAll('.nav-pill'), function (n) { return (n.getAttribute('onclick') || '').indexOf("'" + pg + "'") >= 0; })[0] || null; }
-  function sair(titulo) { prof.classList.remove('on'); devolverPane(); document.body.classList.add('mm-sec'); $('mm-volta-t').textContent = titulo || ''; }
+  function sair(titulo) { restaurarVolta(); prof.classList.remove('on'); devolverPane(); document.body.classList.add('mm-sec'); $('mm-volta-t').textContent = titulo || ''; }
   function setor(s) {
     if (s.a === 'aba') return aba(s.v);
     if (s.a === 'fn') { if (window.EBG_FOTO) EBG_FOTO.revisar(); return; }
@@ -227,6 +238,7 @@
     var a = t.dataset.mm;
     if (a === 'editor') entrarEditor();
     else if (a === 'professor') entrarProfessor();
+    else if (a === 'aluno') entrarAluno();
     else if (a === 'aba') aba(t.dataset.t);
     else if (a === 'setor') setor(SETORES[+t.dataset.i]);
     else if (a === 'painel-volta') voltarPainel();
@@ -255,5 +267,5 @@
     if (prof.classList.contains('on')) pintarProf();
   }, 200);
   setInterval(function () { if (prof.classList.contains('on') && !digitando()) carregarExtra(); }, 60000);
-  window.EBG_MODOS = { abrir: abrirPorta, editor: entrarEditor, professor: entrarProfessor };
+  window.EBG_MODOS = { abrir: abrirPorta, editor: entrarEditor, professor: entrarProfessor, aluno: entrarAluno };
 })();
