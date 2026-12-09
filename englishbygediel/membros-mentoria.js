@@ -24,7 +24,7 @@
   function encDe(a) { return M.enc.filter(function (e) { return e.mentoria_id === a.id; }); }
   function feitos(a) { return encDe(a).filter(function (e) { return e.status === 'feito'; }).length; }
   function dt(iso) { var d = new Date(iso); var s = d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, ''); return s.charAt(0).toUpperCase() + s.slice(1) + ' · ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); }
-  var D3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ORD = [1, 2, 3, 4, 5, 6, 0];
+  var D3 = (window.EBG_L ? window.EBG_L.D3 : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']), ORD = [1, 2, 3, 4, 5, 6, 0];
   function fixos(a, n) {            // próximas ocorrências dos dias/hora fixos da mentoria
     var out = [], d = a.dias || []; if (!d.length || !a.hora) return out;
     var hp = String(a.hora).split(':'), h = +hp[0], mi = +hp[1], hoje = new Date();

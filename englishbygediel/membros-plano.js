@@ -10,7 +10,7 @@
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
   var deIso = function (s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
-  var DSEM = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ORDEM = [1, 2, 3, 4, 5, 6, 0];
+  var DSEM = (window.EBG_L ? window.EBG_L.D3 : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']), ORDEM = [1, 2, 3, 4, 5, 6, 0];
   var fmt = function (d) { return pad(d.getDate()) + '/' + pad(d.getMonth() + 1); };
   var fmtL = function (d) { return d.toLocaleDateString('en-US', { day: 'numeric', month: 'long' }); };
 

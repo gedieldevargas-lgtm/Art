@@ -6,7 +6,7 @@
   var sb = function () { return window._sb; };
   var S = function () { return (window.EBG_ACESSO || {}).estado || {}; };
   var SITE = 'https://gedielcentral.netlify.app';
-  var D3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ORD = [1, 2, 3, 4, 5, 6, 0];
+  var D3 = (window.EBG_L ? window.EBG_L.D3 : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']), ORD = [1, 2, 3, 4, 5, 6, 0];
   var TIPOS = { particular: 'Mentoria particular', casal: 'Mentoria em casal', turma: 'Turma' };
   var M = { rows: [], ok: false };
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };

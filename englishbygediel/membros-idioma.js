@@ -119,13 +119,14 @@
     pintarBotao(); return true;
   }
   function definir(l, manual) {
-    lang = l === 'en' ? 'en' : 'pt'; LS.s('mi_lang', lang); if (manual) LS.s('mi_lang_manual', '1');
-    aplicar();
-    try { if (window.MI_APP && MI_APP.renderHome) MI_APP.renderHome(); } catch (e) {}
-    if (lang === 'en') varrer(document.body);
+    var novo = l === 'en' ? 'en' : 'pt'; if (novo === lang) return;
+    LS.s('mi_lang', novo); if (manual) LS.s('mi_lang_manual', '1');
+    try { sessionStorage.setItem('mi_lang_toast', manual ? '' : novo); } catch (e) {}
+    setTimeout(function () { location.reload(); }, manual ? 60 : 1600);   // recarrega: tudo (datas, menus, textos) nasce já no idioma escolhido, sem mistura
   }
   // chamado quando a pessoa termina o tutorial: vira inglês, a não ser que ela já tenha escolhido por conta própria
-  function depoisTour() { if (!LS.g('mi_lang_manual') && lang !== 'en') setTimeout(function () { definir('en', false); if (window.toast) toast('🇺🇸 Now the platform is in English! Tap the flag to switch back.', '#4f6ef7'); }, 400); }
+  function depoisTour() { if (!LS.g('mi_lang_manual') && lang !== 'en') setTimeout(function () { definir('en', false); }, 400); }
+  try { if (sessionStorage.getItem('mi_lang_toast') === 'en') { sessionStorage.removeItem('mi_lang_toast'); setTimeout(function () { if (window.toast) toast('🇺🇸 Now the platform is in English! Tap the flag to switch back.', '#4f6ef7'); }, 1800); } } catch (e) {}
   obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   var t = setInterval(function () { if (montar()) { clearInterval(t); if (lang === 'en') varrer(document.body); } }, 400);
   document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
