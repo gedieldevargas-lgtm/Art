@@ -2081,7 +2081,12 @@ async function loadStudentModules(force){
     var r=await _sb.from('mi_modules').select('*').order('ord').order('created_at');
     if(r.error)throw r.error;
     var mods=r.data||[];
-    if(!mods.length){var tc=null;try{tc=localStorage.getItem('mi_mods_cache');}catch(e4){}if(tc)throw new Error('lista de módulos veio vazia');renderStaticModules();return;}
+    if(!mods.length){   // vazio pra quem está logado = sessão velha/sem permissão: renova o login e tenta de novo (nunca mostra a lista trancada de mentira)
+      try{await _sb.auth.refreshSession();}catch(e6){}
+      var r2=await _sb.from('mi_modules').select('*').order('ord').order('created_at');
+      if(r2.error)throw r2.error;mods=r2.data||[];
+      if(!mods.length)throw new Error('lista de módulos veio vazia');
+    }
     var l=await _sb.from('mi_lessons').select('id,module_id,published,youtube_url,release_at').order('ord');
     if(l.error)throw l.error;
     var byMod={};(l.data||[]).forEach(function(x){byMod[x.module_id]=byMod[x.module_id]||{t:0,p:0};byMod[x.module_id].t++;if(isOpen(x))byMod[x.module_id].p++;});
@@ -2845,6 +2850,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-colega.js?v=1"></script>
 <script src="membros-offline.js?v=1"></script>
 <script src="membros-aula-extra.js?v=1"></script>
+<script src="membros-topo.js?v=1"></script>
 <script src="membros-modo.js?v=2"></script>
 <script src="membros-tutorial.js?v=4"></script>
 <script src="membros-links.js?v=1"></script>
