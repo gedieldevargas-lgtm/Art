@@ -30,36 +30,47 @@
   .mn-quando{font-size:.88rem}.mn-al{font-size:.78rem;color:var(--fg2);overflow-wrap:anywhere}
   .mn-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
   .mn-vazio{padding:28px;text-align:center;color:var(--fg2);border:1px dashed var(--border);border-radius:14px}
-  dialog#mnDlg{border:1px solid var(--border);border-radius:14px;background:var(--surface);color:inherit;padding:0;width:min(560px,94vw);max-height:92vh}
+  dialog#mnDlg{border:1px solid var(--border);border-radius:16px;background:var(--surface);color:inherit;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;overflow:hidden;position:fixed;inset:0;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  dialog#mnDlg[open]{display:flex;flex-direction:column}
   dialog#mnDlg::backdrop{background:rgba(0,0,0,.55)}
-  #mnDlg form{display:grid;gap:12px;padding:20px;max-height:92vh;overflow:auto}
-  #mnDlg h3{margin:0;font-size:1.15rem;font-weight:800}
+  #mnDlg form{display:flex;flex-direction:column;min-height:0;max-height:inherit;margin:0;width:100%;box-sizing:border-box}
+  #mnDlg .mn-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border);flex:none}
+  #mnDlg .mn-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:inherit;font-size:16px;cursor:pointer;flex:none}
+  #mnDlg .mn-corpo{display:grid;gap:12px;padding:16px 18px;overflow-y:auto;overflow-x:hidden;min-height:0;flex:1}
+  #mnDlg .mn-corpo>*,#mnDlg label{min-width:0}
+  #mnDlg h3{margin:0;font-size:1.1rem;font-weight:800}
   #mnDlg label{display:grid;gap:5px;font-size:.82rem;color:var(--fg2)}
-  #mnDlg input[type=text],#mnDlg input[type=time],#mnDlg select,#mnDlg textarea{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:9px 10px;color:inherit;font:inherit;font-size:.9rem}
-  #mnDlg textarea{min-height:84px;resize:vertical}
+  #mnDlg input[type=text],#mnDlg input[type=time],#mnDlg select,#mnDlg textarea{width:100%;box-sizing:border-box;min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:9px 10px;color:inherit;font:inherit;font-size:.9rem}
+  #mnDlg textarea{min-height:70px;resize:vertical}
   #mnDlg input[type=checkbox]{width:16px;height:16px;min-width:0;padding:0;margin:0;flex:none}
+  #mnDlg details{border:1px solid var(--border);border-radius:10px;padding:8px 12px}#mnDlg summary{cursor:pointer;font-size:.85rem;font-weight:700;color:var(--fg2)}#mnDlg details[open] summary{margin-bottom:10px}#mnDlg details>*:not(summary){margin-top:10px}
+  #mnDlg .mn-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:440px){#mnDlg .mn-row2{grid-template-columns:1fr}}
   .mn-dias{display:flex;gap:6px;flex-wrap:wrap}
   #mnDlg .mn-dias label{display:flex;flex-direction:row;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:6px 12px;cursor:pointer;color:inherit}
   #mnDlg label.mn-check{display:flex;flex-direction:row;align-items:center;gap:8px;color:inherit;font-size:.88rem}
   .mn-foto{display:flex;gap:12px;align-items:center}
-  .mn-rodape{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:4px}`;
+  .mn-rodape{display:flex;gap:8px;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--border);background:var(--surface);flex:none}.mn-rodape .admin-btn{flex:1}`;
   document.head.appendChild(css);
 
   const dlg = document.createElement('dialog');
   dlg.id = 'mnDlg';
   dlg.innerHTML = `<form method="dialog" id="mnForm">
-    <h3 id="mnTit">Nova mentoria</h3>
-    <label>Nome da mentoria<input type="text" id="mnNome" maxlength="120" placeholder="ex.: Camila, Evelyn & Rhian ou Turma Gabriel"></label>
+    <div class="mn-cab"><h3 id="mnTit">Nova mentoria</h3><button type="button" class="mn-x" id="mnX" aria-label="Fechar">✕</button></div>
+    <div class="mn-corpo">
+    <label>Nome da mentoria<input type="text" id="mnNome" maxlength="120" placeholder="ex.: Camila ou Turma Gabriel"></label>
     <label>Tipo<select id="mnTipo"><option value="particular">Particular (1 aluno)</option><option value="casal">Casal</option><option value="turma">Turma</option></select></label>
     <div><div style="font-size:.82rem;color:var(--fg2);margin-bottom:6px">Dias fixos da semana</div><div class="mn-dias" id="mnDias"></div></div>
     <label>Horário fixo<input type="time" id="mnHora"></label>
-    <label>E-mails dos alunos (um por linha). Só eles veem esta sala no app.<textarea id="mnEmails" placeholder="aluno@email.com"></textarea></label>
-    <label>Escolher aluno da plataforma (nome + foto)<select id="mnAluno"><option value="">— carregando alunos… —</option></select></label>
-    <label>Adicionar quem já comprou<select id="mnCompra"><option value="">— escolher e-mail —</option></select></label>
-    <div class="mn-foto"><span class="mn-av" id="mnPrev"></span><label style="flex:1">Foto<input type="file" id="mnFoto" accept="image/*"></label></div>
-    <label>Nome da sala no endereço (não mude depois de mandar o link)<input type="text" id="mnSala" maxlength="40"></label>
+    <label>Aluno da plataforma (nome + foto)<select id="mnAluno"><option value="">— carregando alunos… —</option></select></label>
+    <label>E-mails dos alunos (um por linha) — só eles veem a sala<textarea id="mnEmails" placeholder="aluno@email.com"></textarea></label>
+    <details><summary>Mais opções (foto, endereço, quem já comprou)</summary>
+      <label>Adicionar quem já comprou<select id="mnCompra"><option value="">— escolher e-mail —</option></select></label>
+      <div class="mn-foto"><span class="mn-av" id="mnPrev"></span><label style="flex:1">Foto<input type="file" id="mnFoto" accept="image/*"></label></div>
+      <label>Nome da sala no endereço (não mude depois de mandar o link)<input type="text" id="mnSala" maxlength="40"></label>
+    </details>
     <label class="mn-check"><input type="checkbox" id="mnAtivo" checked> Mentoria ativa (aparece para os alunos)</label>
     <p class="erro" id="mnErro"></p>
+    </div>
     <div class="mn-rodape"><button class="admin-btn admin-btn-ghost" type="button" id="mnCancela">Cancelar</button><button class="admin-btn admin-btn-primary" type="submit" id="mnSalva">Salvar</button></div>
   </form>`;
   document.body.appendChild(dlg);
@@ -159,7 +170,7 @@
   });
   $('#mnNome').addEventListener('input', () => { if (!ed && !$('#mnSala').dataset.manual) $('#mnSala').value = slug($('#mnNome').value); });
   $('#mnSala').addEventListener('input', e => { e.target.dataset.manual = '1'; });
-  $('#mnCancela').addEventListener('click', () => dlg.close());
+  $('#mnCancela').addEventListener('click', () => dlg.close()); $('#mnX').addEventListener('click', () => dlg.close());
   $('#mnFoto').addEventListener('change', e => {
     const f = e.target.files[0]; if (!f) return;
     const rd = new FileReader();
