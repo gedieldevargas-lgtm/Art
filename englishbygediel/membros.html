@@ -555,6 +555,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
     <div class="nav-section">Perfil</div>
     <div class="nav-pill" onclick="goTo('bussola',this)"><span class="nav-icon">🧭</span><span>Bússola CEFR</span></div>
     <div class="nav-pill" onclick="goTo('prisma',this)"><span class="nav-icon">🔷</span><span>Prisma de Talentos</span></div>
+    <div class="nav-pill" id="nav-suporte" onclick="aiToggle();var s=document.querySelector('.sidebar');if(s)s.classList.remove('mi-open');var sh=document.getElementById('mi-shade');if(sh)sh.classList.remove('on')"><span class="nav-icon" data-ic3d="1">💬</span><span>Suporte</span></div>
     <div class="nav-pill" onclick="openSettings()"><span class="nav-icon">⚙️</span><span>Configurações</span></div>
     <div class="nav-pill" id="admin-nav" style="display:none" onclick="goTo('admin',this)"><span class="nav-icon">🛡️</span><span>Painel Admin</span></div>
   </div>
@@ -2798,7 +2799,8 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-tutorial.js?v=4"></script>
 <script src="membros-links.js?v=1"></script>
 <script src="voz.js?v=2"></script>
-<script src="membros-app.js?v=202612091400"></script>
+<button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
+<script src="membros-app.js?v=202612091440"></script>
 <script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>

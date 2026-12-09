@@ -45,8 +45,10 @@
   function iconesTopo(){
     var th=document.getElementById('theme-toggle');if(th)th.innerHTML=IC(document.documentElement.getAttribute('data-theme')==='light'?'tema-claro':'tema-escuro');
     var bell=[].filter.call(document.querySelectorAll('.topbar .tb-btn'),function(b){return /🔔/.test(b.textContent);})[0];if(bell)bell.innerHTML=IC('sino')+'<span class="notif-dot"></span>';
-    var fab=document.getElementById('ai-fab');if(fab)fab.innerHTML=IC('suporte');
+    var fab=document.getElementById('ai-fab');if(fab)fab.innerHTML=IC('suporte')+'<span class="ai-x" role="button" aria-label="Esconder" title="Esconder">✕</span>';var ns=document.querySelector('#nav-suporte .nav-icon');if(ns&&!ns.querySelector('img'))ns.innerHTML=IC('suporte');
   }
+  document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('#ai-fab .ai-x');if(!x)return;e.stopPropagation();e.preventDefault();var f=document.getElementById('ai-fab');if(f)f.classList.add('oculto');try{localStorage.setItem('ai_fab_x','1');}catch(_){}},true);
+  try{if(localStorage.getItem('ai_fab_x')){var f0=document.getElementById('ai-fab');if(f0)f0.classList.add('oculto');}}catch(_){}
   var ttOrig=window.toggleTheme;if(ttOrig)window.toggleTheme=function(){ttOrig();iconesTopo();};
   var CTX_EN={'Em Casa':'At home','Acabei de acordar':'Just woke up','Vou pro banho':'Shower time','Prestes a dormir':'About to sleep','No carro':'In the car','No Transporte':'On the go','No Trabalho':'At work','Intervalo do almoço':'Lunch break','Lavando a louça':'Doing the dishes','Limpando a casa':'Cleaning up','Cozinhando':'Cooking','Caminhando':'Out walking','Na Academia':'At the gym','Na fila':'Waiting in line','No sofá':'Chilling on the couch','Só 5 minutos':'Just 5 minutes','Focado pra estudar':'Ready to study','Viajando':'Traveling','No mercado':'At the store','Na igreja':'At church','Com a família':'With family'};
   function acessos(){try{return parseInt(localStorage.getItem('mi_acessos')||'0',10)||0;}catch(e){return 0;}}
@@ -383,6 +385,11 @@
   '.th-ib:hover .ic3d,.th-ib:focus-visible .ic3d{transform:scale(1.1);filter:drop-shadow(0 12px 18px rgba(0,0,0,.55))}',
   /* botão de suporte: só a imagem */
   '#ai-fab{background:transparent!important;box-shadow:none!important;width:68px!important;height:68px!important;border-radius:25.4%!important;padding:0!important;overflow:visible}#ai-fab .ic3d{width:68px!important;height:68px!important;border-radius:25.4%;transition:transform .18s,filter .18s}#ai-fab:hover{transform:none!important}#ai-fab:hover .ic3d{transform:scale(1.1);filter:drop-shadow(0 12px 16px rgba(30,40,90,.5))}',
+  /* botão de suporte pequeno com (x) */
+  'html body #ai-fab{width:42px!important;height:42px!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;right:12px!important;border-radius:14px!important}html body #ai-fab .ic3d{width:42px!important;height:42px!important;border-radius:14px}',
+  '@media(min-width:681px){html body #ai-fab{bottom:20px!important;right:20px!important}}',
+  '#ai-fab .ai-x{position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:rgba(15,20,40,.85);color:#fff;font-size:10px;line-height:18px;text-align:center;font-weight:800;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.4)}',
+  '#ai-fab.oculto{display:none!important}',
   /* barra direita minimizável */
   '#rail-tg{position:fixed;top:84px;right:270px;z-index:40;width:26px;height:46px;border:1px solid var(--border);border-right:none;border-radius:12px 0 0 12px;background:var(--surface);color:var(--fg2);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);padding:0}',
   '#rail-tg:hover{color:var(--accent)}body.rail-off .right-rail{display:none!important}body.rail-off #rail-tg{right:0}',
