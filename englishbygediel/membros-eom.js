@@ -78,7 +78,7 @@
       var bt=!livre(lv)?'<button class="eom-bt lk" data-eq="planos">Nos planos</button>'
         :agora?'<a class="eom-bt on" target="_blank" rel="noopener" href="'+E(lv.link)+'"><i></i>Acontecendo agora</a>'
         :'<button class="eom-bt ag" data-eq="lives">Ver Lives</button>';
-      return '<div class="eom-lr'+(i===0?' first':'')+'" data-lid="'+E(lv.id)+'"><span class="ic"><img src="img/icons/lives.webp" alt="" style="width:26px;height:26px"></span><div style="min-width:0"><b>'+E(lv.title)+'</b>'
+      return '<div class="eom-lr'+(i===0?' first':'')+'" data-lid="'+E(lv.id)+'"><span class="ic"><img src="img/icons/lives.webp?v=2" alt="" style="width:26px;height:26px"></span><div style="min-width:0"><b>'+E(lv.title)+'</b>'
         +'<small>'+(agora?'Rolando agora':E(window.dayLabel(o.nx))+' às '+hh)+'</small>'+(agora?'':'<div class="lv-cd" data-at="'+o.nx.getTime()+'"></div>')+'</div>'+bt+'</div>';
     }).join('')+'</div>';
   }
