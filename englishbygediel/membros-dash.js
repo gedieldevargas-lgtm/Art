@@ -75,8 +75,9 @@
       var agora = Date.now(), ativos = 0, parados = 0, inativos = 0, nunca = 0, pend = 0;
       us.forEach(function (u) { var t = ultima(u), d = t ? Math.floor((agora - t) / DIA) : 9999; if (!u.email_confirmed_at) pend++; if (d < 7) ativos++; else if (d < 30) parados++; else inativos++; });
       var novos30 = us.filter(function (u) { return agora - new Date(u.created_at) < 30 * DIA; }).length;
+      var vistos = {}; compras = compras.filter(function (c) { var k = String(c.pedido || ''); if (/^manual-/i.test(k)) return false; if (k) { if (vistos[k]) return false; vistos[k] = 1; } return true; });
       var vend30 = compras.filter(function (c) { return agora - new Date(c.created_at) < 30 * DIA; });
-      var cadSem = porSemana(us.map(function (u) { return new Date(u.created_at); }), 8), venSem = porSemana(compras.map(function (c) { return new Date(c.created_at); }), 8), posDia = porDia(posts.map(function (p) { return new Date(p.criado); }), 14);
+      var entDia = porDia(us.map(ultima).filter(Boolean).map(function (t) { return new Date(t); }), 14), posDia = porDia(posts.map(function (p) { return new Date(p.criado); }), 14);
       var por = {}; vend30.forEach(function (c) { var k = c.produto || '—'; por[k] = (por[k] || 0) + 1; });
       var tops = Object.keys(por).sort(function (a, b) { return por[b] - por[a]; }).slice(0, 5), mxT = tops.length ? por[tops[0]] : 1;
       var rec = us.slice().sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); }).slice(0, 6);
@@ -95,8 +96,7 @@
         '<div class="ds-sec">Números</div><div class="ds-num">' +
         '<div class="ds-n"><b>' + us.length + '</b><small>Alunos no total</small></div><div class="ds-n"><b style="color:var(--green)">' + novos30 + '</b><small>Novos (30 dias)</small></div><div class="ds-n"><b style="color:var(--accent)">' + ativos + '</b><small>Ativos (7 dias)</small></div><div class="ds-n"><b style="color:var(--gold)">' + vend30.length + '</b><small>Vendas (30 dias)</small></div></div>' +
         '<div class="ds-sec">Gráficos</div><div class="ds-gr">' +
-        '<div class="ds-c"><h4>Novos alunos por semana</h4>' + barras(cadSem.v, cadSem.l, 'var(--green)') + '</div>' +
-        '<div class="ds-c"><h4>Vendas por semana</h4>' + barras(venSem.v, venSem.l, 'var(--gold)') + '</div>' +
+        '<div class="ds-c"><h4>Alunos que entraram (últimos 14 dias)</h4>' + barras(entDia.v, entDia.l, 'var(--green)') + '<small style="color:var(--fg3);font-size:11.5px">Conta a última vez que cada aluno abriu a plataforma.</small></div>' +
         '<div class="ds-c"><h4>Posts na comunidade (14 dias)</h4>' + barras(posDia.v, posDia.l, 'var(--accent)') + '</div>' +
         '<div class="ds-c"><h4>Como está a turma</h4><div class="ds-bar"><i style="width:' + (ativos / tot * 100) + '%;background:#22c55e"></i><i style="width:' + (parados / tot * 100) + '%;background:#f59e0b"></i><i style="width:' + (inativos / tot * 100) + '%;background:#ef4444"></i></div>' +
         '<div class="ds-lg"><span><i style="background:#22c55e"></i>Ativos ' + ativos + '</span><span><i style="background:#f59e0b"></i>Parados ' + parados + '</span><span><i style="background:#ef4444"></i>Inativos ' + inativos + '</span></div></div>' +
