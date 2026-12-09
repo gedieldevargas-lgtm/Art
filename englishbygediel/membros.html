@@ -2298,10 +2298,14 @@ async function loadComments(){
   var r=await _sb.from('mi_lesson_comments').select('*').eq('lesson_id',_stCurLes.id).order('created_at',{ascending:false});
   var u=(await _sb.auth.getUser()).data.user;var uid=u?u.id:null;
   var rows=r.data||[];window._lvRows=rows;
+  var curtidoPorProf={};
+  try{var ap=await _sb.from('mi_lesson_comments').select('user_id').eq('is_admin',true).limit(20);var admIds={};(ap.data||[]).forEach(function(x){admIds[x.user_id]=1;});
+    var lk=await _sb.from('mi_comment_likes').select('comment_id,user_id').in('comment_id',rows.map(function(c){return c.id;}));
+    (lk.data||[]).forEach(function(x){if(admIds[x.user_id])curtidoPorProf[x.comment_id]=1;});}catch(e){}
   if(!rows.length){el.innerHTML='<div class="admin-loading">Nenhum comentário ainda. Seja o primeiro!</div>';return;}
   var html='';
   rows.forEach(function(c){
-    html+='<div class="comment'+(c.is_admin?' prof':'')+'"><div class="cava">'+(c.is_admin?'👨‍🏫':esc((c.user_name||'?')[0].toUpperCase()))+'</div><div style="flex:1;min-width:0"><span class="cname">'+esc(c.user_name)+'</span>'+(c.is_admin?'<span class="prof-badge">PROFESSOR</span>':'')+'<span class="cdate">'+fmtDate(c.created_at)+'</span><div class="cbody">'+esc(c.body)+'</div></div>'
+    html+='<div class="comment'+(c.is_admin?' prof':'')+'"><div class="cava">'+(c.is_admin?'👨‍🏫':esc((c.user_name||'?')[0].toUpperCase()))+'</div><div style="flex:1;min-width:0"><span class="cname">'+esc(c.user_name)+'</span>'+(c.is_admin?'<span class="prof-badge">PROFESSOR</span>':'')+'<span class="cdate">'+fmtDate(c.created_at)+'</span><div class="cbody">'+esc(c.body)+'</div>'+(curtidoPorProf[c.id]?'<div style="font-size:11.5px;font-weight:800;color:#e0245e;margin-top:4px">❤️ Professor curtiu</div>':'')+'</div>'
       +((c.user_id===uid||window._isAdmin)?'<button class="cdel" onclick="delComment('+c.id+')">apagar</button>':'')+'</div>';
   });
   el.innerHTML=html;
@@ -2813,6 +2817,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-prof-com.js?v=1"></script>
 <script src="membros-dash.js?v=1"></script>
 <script src="membros-mat-aulas.js?v=1"></script>
+<script src="membros-busca.js?v=1"></script>
 <script src="membros-mentorias.js?v=4"></script>
 <script src="membros-tarefas.js?v=202611182"></script>
 <script src="prompts-dados.js?v=1"></script>
