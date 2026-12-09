@@ -416,7 +416,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 .quiz-opt .letter{width:22px;height:22px;border-radius:7px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
 .quiz-result{background:linear-gradient(135deg,#4f6ef7,#8b5cf6);color:#fff;border-radius:14px;padding:16px;text-align:center;font-weight:800;font-size:15px;margin-top:12px}
 .comment{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
-.comment .cava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#4f6ef7,#8b5cf6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.comment .mf{margin-right:4px}.comment .cava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#4f6ef7,#8b5cf6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
 .comment .cname{font-size:12px;font-weight:700}
 .comment .cdate{font-size:10px;color:var(--fg3);margin-left:6px}
 .comment .cbody{font-size:12px;line-height:1.6;margin-top:3px;white-space:pre-wrap}
@@ -2298,6 +2298,12 @@ async function loadComments(){
   var r=await _sb.from('mi_lesson_comments').select('*').eq('lesson_id',_stCurLes.id).order('created_at',{ascending:false});
   var u=(await _sb.auth.getUser()).data.user;var uid=u?u.id:null;
   var rows=r.data||[];window._lvRows=rows;
+  var perf={};
+  try{var ids=[];rows.forEach(function(c){if(c.user_id&&ids.indexOf(c.user_id)<0)ids.push(c.user_id);});
+    if(ids.length){var pr=await _sb.from('mi_perfis').select('user_id,foto,status,plano').in('user_id',ids);(pr.data||[]).forEach(function(x){perf[x.user_id]=x;});}}catch(e){}
+  function avatarC(c){var pf=perf[c.user_id]||{},f=pf.foto&&pf.status!=='reprovada'?pf.foto:'';
+    var core='<div class="cava"'+(f?' style="background:url('+esc(f)+') center/cover;font-size:0"':'')+'>'+(c.is_admin?(f?'':'👨‍🏫'):(f?'':esc((c.user_name||'?')[0].toUpperCase())))+'</div>';
+    var pl=c.is_admin?'professor':pf.plano;return window.EBG_MOLDURA&&pl?EBG_MOLDURA.cerca(core,pl):core;}
   var curtidoPorProf={};
   try{var ap=await _sb.from('mi_lesson_comments').select('user_id').eq('is_admin',true).limit(20);var admIds={};(ap.data||[]).forEach(function(x){admIds[x.user_id]=1;});
     var lk=await _sb.from('mi_comment_likes').select('comment_id,user_id').in('comment_id',rows.map(function(c){return c.id;}));
@@ -2305,7 +2311,7 @@ async function loadComments(){
   if(!rows.length){el.innerHTML='<div class="admin-loading">Nenhum comentário ainda. Seja o primeiro!</div>';return;}
   var html='';
   rows.forEach(function(c){
-    html+='<div class="comment'+(c.is_admin?' prof':'')+'"><div class="cava">'+(c.is_admin?'👨‍🏫':esc((c.user_name||'?')[0].toUpperCase()))+'</div><div style="flex:1;min-width:0"><span class="cname">'+esc(c.user_name)+'</span>'+(c.is_admin?'<span class="prof-badge">PROFESSOR</span>':'')+'<span class="cdate">'+fmtDate(c.created_at)+'</span><div class="cbody">'+esc(c.body)+'</div>'+(curtidoPorProf[c.id]?'<div style="font-size:11.5px;font-weight:800;color:#e0245e;margin-top:4px">❤️ Professor curtiu</div>':'')+'</div>'
+    html+='<div class="comment'+(c.is_admin?' prof':'')+'">'+avatarC(c)+'<div style="flex:1;min-width:0"><span class="cname">'+esc(c.user_name)+'</span>'+(c.is_admin?'<span class="prof-badge">PROFESSOR</span>':'')+'<span class="cdate">'+fmtDate(c.created_at)+'</span><div class="cbody">'+esc(c.body)+'</div>'+(curtidoPorProf[c.id]?'<div style="font-size:11.5px;font-weight:800;color:#e0245e;margin-top:4px">❤️ Professor curtiu</div>':'')+'</div>'
       +((c.user_id===uid||window._isAdmin)?'<button class="cdel" onclick="delComment('+c.id+')">apagar</button>':'')+'</div>';
   });
   el.innerHTML=html;
