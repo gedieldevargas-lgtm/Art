@@ -57,9 +57,9 @@
   function capas(){
     var L=lista().slice().sort(function(a,b){return a.nx-b.nx;})[0],h='';
     if(PREV)h+='<button type="button" data-cv="prev"><div class="cp"><img alt="" src="https://i.ytimg.com/vi/'+PREV.id+'/hqdefault.jpg"><i>Live anterior</i></div><div class="tx"><b>'+E(PREV.titulo||'Devocional')+'</b><small>Assistir a gravação</small></div></button>';
-    if(L){var lv=L.lv,y=ytid(lv.link),img=lv.capa||(PREV?'https://i.ytimg.com/vi/'+PREV.id+'/hqdefault.jpg':'')||(y?'https://i.ytimg.com/vi/'+y+'/hqdefault.jpg':'');
+    if(L){var lv=L.lv,y=ytid(lv.link),img=lv.capa||'';
       var hh=String(lv.startH).padStart(2,'0')+'h'+(lv.startM?String(lv.startM).padStart(2,'0'):'');
-      h+='<button type="button" data-cv="next"><div class="cp">'+(img?'<img alt="" src="'+E(img)+'" onerror="this.remove()">':E(lv.icon||'📺'))+'<i>Próxima live</i></div><div class="tx"><b>'+E(lv.title)+'</b><small>'+E(window.dayLabel(L.nx))+' às '+hh+'</small></div></button>';}
+      h+='<button type="button" data-cv="next"><div class="cp">'+(img?'<img alt="" src="'+E(img)+'" onerror="this.remove()">':E(lv.icon||'📺'))+'<i>Próxima live</i></div><div class="tx"><b>'+E(lv.title)+'</b><small>'+E(window.dayLabel(L.nx))+' às '+hh+' · link 15 min antes</small></div></button>';}
     return h?'<div class="eom-cv">'+h+'</div>':'';
   }
   async function carregarPrev(){
@@ -76,7 +76,7 @@
     return '<div class="eom-lv" id="eom-lv"><h3 data-tx="eom-lives">Lives</h3>'+capas()+lista().map(function(o,i){
       var lv=o.lv,agora=window.isLiveNow(lv),hh=String(lv.startH).padStart(2,'0')+'h'+(lv.startM?String(lv.startM).padStart(2,'0'):'');
       var bt=!livre(lv)?'<button class="eom-bt lk" data-eq="planos">Nos planos</button>'
-        :agora?'<a class="eom-bt on" target="_blank" rel="noopener" href="'+E(lv.link)+'"><i></i>Acontecendo agora</a>'
+        :(agora||(o.nx-Date.now()<=15*60000&&o.nx-Date.now()>-1))?'<a class="eom-bt on" target="_blank" rel="noopener" href="'+E(lv.link)+'"><i></i>'+(agora?'Acontecendo agora':'Entrar na live')+'</a>'
         :'<button class="eom-bt ag" data-eq="lives">Ver Lives</button>';
       return '<div class="eom-lr'+(i===0?' first':'')+'" data-lid="'+E(lv.id)+'"><span class="ic"><img src="img/icons/lives.webp?v=2" alt="" style="width:26px;height:26px"></span><div style="min-width:0"><b>'+E(lv.title)+'</b>'
         +'<small>'+(agora?'Rolando agora':E(window.dayLabel(o.nx))+' às '+hh)+'</small>'+(agora?'':'<div class="lv-cd" data-at="'+o.nx.getTime()+'"></div>')+'</div>'+bt+'</div>';
