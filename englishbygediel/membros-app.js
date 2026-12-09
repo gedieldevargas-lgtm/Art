@@ -1929,6 +1929,7 @@
     home.forEach(function(h){var el=document.querySelector(h[1]);if(el&&el.offsetParent!==null||(el&&h[0]==='#duvida'))p.push({k:h[0],t:h[2],d:tourTexto(h[0],h[2]),el:el,kick:'Tela inicial'});});
     if(celular()&&$('mi-bnav'))p.push({k:'#bnav',t:'Barra de atalhos',d:tourTexto('#bnav','Barra de atalhos'),el:$('mi-bnav'),kick:'Navegação'});
     menus.forEach(function(m){p.push({k:m.k,t:m.lb,d:tourTexto(m.k,m.lb),el:m.el,menu:true,kick:'Menu'});});
+    var lg=$('lang-btn');if(lg)p.push({k:'#idioma',t:'Idioma',d:'Aqui você troca o idioma da plataforma entre português e inglês. Quando terminar este tutorial, ela já fica toda em inglês pra você treinar. Dá pra voltar pro português quando quiser.',el:lg,kick:'Novidade'});
     return p;
   }
   // usados pela largada da maratona (membros-maratonas.js)
@@ -1967,6 +1968,7 @@
   }
   function tourFim(){
     if(!T)return;
+    if(T.modo==='todos'&&T.i>=T.p.length-1&&window.EBG_LANG)EBG_LANG.depoisTour();
     menusAtuais().forEach(function(m){if(ST.tour.indexOf(m.k)<0)ST.tour.push(m.k);});salvar();
     T=null;tv.classList.remove('on');tv.innerHTML='';gaveta(false);
   }
