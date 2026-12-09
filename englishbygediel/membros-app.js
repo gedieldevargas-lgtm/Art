@@ -725,6 +725,7 @@
     var L=window.LIVES||[];
     L.forEach(function(lv){
       if(lv.id==='series'){lv.title='Culture English · Séries e Filmes';lv.sub='Toda 2ª terça-feira do mês · começa 12/01 · 1h';lv.nth=2;lv.day=2;lv.startDate=new Date(2027,0,1);}
+      if(lv.id==='b1b2'){lv.sub='Nível intermediário · toda quinta-feira · começa 14/01 · 1h';lv.startDate=new Date(2027,0,14);}
       if(lv.id==='devocional'){lv.sub='Todo sábado · grátis · o link abre aqui, só nas Lives';lv.free=true;}
       if(lv.id==='series')lv.free=true;
     });
