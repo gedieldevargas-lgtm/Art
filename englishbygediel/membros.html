@@ -376,6 +376,11 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 .lesson-item .lt{font-size:13px;font-weight:700}
 .lesson-item .ls{font-size:11px;color:var(--fg3);margin-top:2px;display:flex;gap:10px;flex-wrap:wrap}
 .lesson-item.locked{opacity:.75}
+#lv-box{position:absolute;right:10px;bottom:56px;width:min(300px,64%);display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:3}
+.lv-c{display:flex;gap:8px;align-items:flex-start;background:rgba(15,16,24,.46);backdrop-filter:blur(4px);color:#fff;border-radius:14px;padding:7px 10px;font-size:12.5px;line-height:1.35;animation:lvin .35s ease-out both;transition:opacity .9s,transform .9s}
+.lv-c.out{opacity:0;transform:translateY(-8px)}
+.lv-c b{display:block;font-size:11px;opacity:.8}.lv-c span{word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes lvin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .player-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--shadow)}
 .player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .waiting-box{width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 18% 22%, #d2e6ff 0%, #6fa5ff 22%, #3060d0 46%, #0c1a60 70%, #040b28 100%)}
@@ -1056,8 +1061,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
       <div class="adm-section">Descrição da aula</div>
       <textarea class="admin-inp" id="adm-les-desc" rows="4" placeholder="O que o aluno vai aprender, o que praticar depois, links úteis..."></textarea>
       <div style="font-size:11px;color:var(--fg3);margin:-4px 0 10px">📘 Para colocar o livro interativo ao lado do vídeo, coloque "Unit 1", "Unit 2"… no título da aula: o livro e o PDF aparecem sozinhos. (Ou escreva numa linha da descrição: <b>livro: unit-01</b>.)</div>
-      <div class="adm-section">Quiz · 5 perguntas · marque a alternativa correta</div>
-      <div id="adm-quiz-builder"></div>
+      <div id="adm-quiz-builder" style="display:none"></div>
       <div class="adm-section">💬 Comentários desta aula</div>
       <div id="adm-les-comments" style="max-height:260px;overflow-y:auto"><div class="admin-loading">—</div></div>
       <div class="comment-box" style="margin-top:8px"><textarea class="admin-inp" id="adm-les-com-txt" rows="2" placeholder="Comentar nesta aula como professor..."></textarea><button class="admin-btn admin-btn-primary admin-btn-sm" onclick="admLesComment()">Publicar</button></div>
@@ -2129,7 +2133,6 @@ async function openModule(modId){
       +(op&&!vistaDe(l.id)?'<span style="color:var(--green);font-weight:700">▶ Disponível</span>':relFuture(l)?'<span style="color:var(--accent);font-weight:700">📅 Libera '+fmtRel(l)+'</span>':'<span style="color:var(--gold);font-weight:700">⏳ Em breve</span>')
       +(!op&&votes[l.id]?'<span>🙋 '+votes[l.id]+' esperando</span>':'')
       +(reacts[l.id]?'<span>'+reacts[l.id]+' reaç'+(reacts[l.id]>1?'ões':'ão')+'</span>':'')
-      +(q?'<span>🧩 Quiz '+q.score+'/'+q.total+'</span>':(l.quiz&&l.quiz.length?'<span>🧩 Quiz</span>':''))
       +'</div></div><div style="color:var(--fg3)">›</div></div>';
   });
   v.innerHTML=head+html+'</div>';
@@ -2164,7 +2167,7 @@ async function renderLesson(){
   var id=ytId(l.youtube_url);
   var livroId=livroDaAula(l);
   if(isOpen(l)){
-    var player=id?'<div class="player-wrap"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+    var player=id?'<div class="player-wrap"><iframe id="les-yt" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><div id="lv-box" aria-hidden="true"></div></div>'
       :'<div class="player-wrap" style="display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(80% 80% at 70% 20%,#3b2a8f,#0d0b16);padding:20px"><div><div style="font-size:46px">🎧</div><div style="font-weight:800;font-size:18px">Aula de listening</div><div style="opacity:.8;font-size:13px;margin-top:4px">O áudio e os exercícios estão no livro da aula'+(livroId?' ao lado':'')+'.</div></div></div>';
     html+=livroId?'<div class="aula-grid"><div class="aula-video">'+player+'</div><aside class="aula-livro" id="aula-livro"></aside></div>':player;
   }else{
@@ -2174,6 +2177,7 @@ async function renderLesson(){
       +'<div class="s">'+(votes.length?'<strong>'+votes.length+'</strong> '+(votes.length===1?'pessoa está esperando':'pessoas estão esperando')+' por ela':'Seja o primeiro a pedir essa aula')+'</div>'
       +'<button class="vote-btn '+(myVote?'on':'')+'" onclick="toggleVote()">'+(myVote?'✅ Você está esperando':'🙋 Estou esperando por essa aula')+'</button></div></div>';
   }
+  html+='<div class="lesson-desc" style="margin-top:14px">'+(descSemLivro(l.description)?esc(descSemLivro(l.description)):'<span style="color:var(--fg3)">Sem descrição ainda.</span>')+'</div>'+botoesDaAula(l.description);
   if(isOpen(l))html+='<div style="margin-top:12px"><button type="button" id="btn-vista" class="vote-btn'+(vistaDe(l.id)?' on':'')+'" onclick="altVista()">'+(vistaDe(l.id)?'✓ Aula assistida':'Marcar como assistida')+'</button></div>';
   html+=lessonNav();
   // professor vê o livro mesmo antes da aula liberar
@@ -2182,16 +2186,9 @@ async function renderLesson(){
   html+='<div class="react-row">';
   REACT_EMOJIS.forEach(function(e){html+='<button class="react-btn '+(myReact===e?'on':'')+'" onclick="toggleReact(\''+e+'\')">'+e+(rc[e]?'<span class="cnt">'+rc[e]+'</span>':'')+'</button>';});
   html+='<span style="font-size:11px;color:var(--fg3);align-self:center;margin-left:4px">'+(reacts.length?reacts.length+' aluno'+(reacts.length>1?'s avaliaram':' avaliou'):'Como foi essa aula pra você?')+'</span></div>';
-  // abas
-  var hasQuiz=l.quiz&&l.quiz.length>0;
-  html+='<div class="lesson-tabs">'
-    +'<button class="lesson-tab '+(_stLesTab==='desc'?'active':'')+'" data-t="desc" onclick="lesTab(\'desc\')">📝 Descrição</button>'
-    +(hasQuiz?'<button class="lesson-tab '+(_stLesTab==='quiz'?'active':'')+'" data-t="quiz" onclick="lesTab(\'quiz\')">🧩 Quiz</button>':'')
-    +'<button class="lesson-tab '+(_stLesTab==='coment'?'active':'')+'" data-t="coment" onclick="lesTab(\'coment\')">💬 Comentários</button></div>';
-  html+='<div class="lesson-panel '+(_stLesTab==='desc'?'active':'')+'" id="les-p-desc"><div class="lesson-desc">'+(descSemLivro(l.description)?esc(descSemLivro(l.description)):'<span style="color:var(--fg3)">Sem descrição ainda.</span>')+'</div>'+botoesDaAula(l.description)+'</div>';
-  html+='<div class="lesson-panel '+(_stLesTab==='quiz'?'active':'')+'" id="les-p-quiz">'+(hasQuiz?renderQuiz(l):'')+'</div>';
-  html+='<div class="lesson-panel '+(_stLesTab==='coment'?'active':'')+'" id="les-p-coment"><div id="les-comments"><div class="admin-loading">Carregando comentários...</div></div>'
-    +'<div class="comment-box"><textarea class="admin-inp" id="les-comment-txt" placeholder="Deixa sua dúvida ou comentário sobre a aula..."></textarea><button class="admin-btn admin-btn-primary" onclick="postComment()">Comentar</button></div></div>';
+  // descrição (logo abaixo do vídeo) e comentários no final
+  html+='<div class="sec-hd" style="margin:22px 0 8px;font-weight:800">💬 Comentários</div><div id="les-comments"><div class="admin-loading">Carregando comentários...</div></div>'
+    +'<div class="comment-box"><textarea class="admin-inp" id="les-comment-txt" placeholder="Deixa sua dúvida ou comentário sobre a aula..."></textarea><button class="admin-btn admin-btn-primary" onclick="postComment()">Comentar</button></div>';
   v.innerHTML=html;
   if(livroId&&(isOpen(l)||window._isAdmin))abrirLivroAula(livroId);
   loadComments();
@@ -2280,11 +2277,27 @@ async function quizSubmit(){
   if(u){await _sb.from('mi_quiz_results').upsert({lesson_id:l.id,user_id:u.id,score:score,total:total,created_at:new Date().toISOString()});}
 }
 
+/* comentários flutuando sobre o vídeo (estilo live) quando o aluno dá play */
+var _lvT=null,_lvI=0;
+function lvStop(){clearInterval(_lvT);_lvT=null;}
+function lvShow(){var box=document.getElementById('lv-box'),rows=window._lvRows||[];if(!box||!rows.length){lvStop();return;}
+  var c=rows[_lvI%rows.length];_lvI++;
+  var d=document.createElement('div');d.className='lv-c';d.innerHTML='<div><b>'+esc(c.user_name||'')+(c.is_admin?' 👨‍🏫':'')+'</b><span>'+esc(c.body||'')+'</span></div>';
+  box.appendChild(d);while(box.children.length>3)box.removeChild(box.firstChild);
+  setTimeout(function(){d.classList.add('out');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},950);},6500);}
+function lvStart(){if(_lvT)return;_lvI=0;lvShow();_lvT=setInterval(lvShow,3200);}
+window.addEventListener('message',function(e){
+  var f=document.getElementById('les-yt');if(!f||e.source!==f.contentWindow)return;
+  var d=e.data;if(typeof d==='string'){try{d=JSON.parse(d);}catch(_){return;}}if(!d)return;
+  var st=d.event==='onStateChange'?d.info:(d.event==='infoDelivery'&&d.info&&d.info.playerState!=null?d.info.playerState:null);
+  if(st===1)lvStart();else if(st===2||st===0)lvStop();
+});
+document.addEventListener('load',function(e){var f=e.target;if(f&&f.id==='les-yt'){lvStop();try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*');}catch(_){}}},true);
 async function loadComments(){
   var el=document.getElementById('les-comments');if(!el)return;
   var r=await _sb.from('mi_lesson_comments').select('*').eq('lesson_id',_stCurLes.id).order('created_at',{ascending:false});
   var u=(await _sb.auth.getUser()).data.user;var uid=u?u.id:null;
-  var rows=r.data||[];
+  var rows=r.data||[];window._lvRows=rows;
   if(!rows.length){el.innerHTML='<div class="admin-loading">Nenhum comentário ainda. Seja o primeiro!</div>';return;}
   var html='';
   rows.forEach(function(c){
@@ -2776,7 +2789,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-porta.js?v=8"></script>
 <script src="membros-mentoria.js?v=9b"></script>
 <script src="membros-notif.js?v=3"></script>
-<script src="membros-plano.js?v=5"></script>
+<script src="membros-plano.js?v=6"></script>
 <script src="membros-foto.js?v=4"></script>
 <script src="membros-gif.js?v=2"></script>
 <script src="membros-capas.js?v=1"></script>
@@ -2793,7 +2806,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-idioma-dic5.js?v=1"></script>
 <script src="membros-idioma-dic6.js?v=1"></script>
 <script src="membros-idioma-dic7.js?v=2"></script>
-<script src="membros-idioma.js?v=5"></script>
+<script src="membros-idioma.js?v=6"></script>
 <script src="membros-modos.js?v=13"></script>
 <script src="membros-tema.js?v=2"></script>
 <script src="membros-prof-com.js?v=1"></script>

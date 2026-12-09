@@ -59,7 +59,7 @@
     [/^Bom começo: mais tarefas feitas que (no mês passado|na semana passada|ontem)\.$/, function (m, w) { return 'Good start: more tasks done than ' + PER[w] + '.'; }],
     [/^(Bom dia|Boa tarde|Boa noite)(.*)$/, function (m, a, b) { return SAUD[a] + b; }],
     [/^(\d+) dias?$/i, '$1 days'], [/^(\d+) aulas?$/i, '$1 lessons'], [/^Libera (.+)$/, 'Opens $1'], [/^📅 Libera (.+)$/, '📅 Opens $1'], [/^(\d+) min$/, '$1 min'],
-    [/^Passo (\d+) de (\d+)$/i, 'Step $1 of $2']
+    [/^Passo (\d+) de (\d+)$/i, 'Step $1 of $2'], [/^Semana (\d+)$/i, 'Week $1'], [/^Sessão (\d+)$/i, 'Session $1']
   ];
   var LS = { g: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, s: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   var lang = LS.g('mi_lang') === 'en' ? 'en' : 'pt', orig = new Map(), busy = false;   // orig: nó → [texto em português]
