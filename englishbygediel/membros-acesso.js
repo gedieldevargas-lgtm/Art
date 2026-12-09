@@ -196,6 +196,12 @@
     S.programa=(S.cfg.programa||[]).concat(['Plano Inteligente']).some(tem);   // turma da maratona entra com produto "Plano Inteligente"
     S.tudo=((S.cfg.planos&&S.cfg.planos.tudo)||['Plano Gênio','Plano Instituição']).some(tem);   // Gênio / Instituição: libera tudo
     if(S.tudo)S.programa=true;
+    // quem o Gediel escolheu pra Maratona entra no Programa mesmo sem a compra "Plano Inteligente" no cadastro (dentro do prazo da maratona)
+    if(!S.programa){try{
+      var mm=await sb.from('maratona_membros').select('email,created_at').ilike('email',(u.email||'').toLowerCase()).maybeSingle();
+      if(mm.data){var fimM=new Date(mm.data.created_at||Date.now());fimM.setMonth(fimM.getMonth()+(Object.assign({maratonaMeses:10},S.cfg.validade||{}).maratonaMeses||10));
+        if(Date.now()<=fimM.getTime()){S.programa=true;S.viaMaratona=true;}}
+    }catch(e){}}
     S.pronto=true;pintar();avisarVencido();irDireto();
   }
   function pintar(){
