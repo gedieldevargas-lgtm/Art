@@ -5,11 +5,12 @@
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var U = null, posts = null, desde = null, curt = {}, conq = [];
   var sb = function () { return window._sb; };
-  var MF = { maratona: [0.5005, 0.5009, 0.3942], eom: [0.4971, 0.4982, 0.3988], genio: [0.4974, 0.5004, 0.3949], inteligente: [0.4979, 0.4982, 0.396], gratis: [0.5, 0.4983, 0.41] };
-  var NOME = { gratis: '🌱 Grátis', inteligente: '🧠 Inteligente', genio: '⭐ Gênio', eom: '📖 English on Mission', maratona: '🏁 Maratona' };
+  var MF = { maratona: [0.5005, 0.5009, 0.3942], eom: [0.4971, 0.4982, 0.3988], genio: [0.4974, 0.5004, 0.3949], inteligente: [0.4979, 0.4982, 0.396], gratis: [0.5, 0.4983, 0.41], professor: [0.5, 0.4983, 0.41] };
+  var NOME = { gratis: '🌱 Grátis', inteligente: '🧠 Inteligente', genio: '⭐ Gênio', eom: '📖 English on Mission', maratona: '🏁 Maratona', professor: '🎓 Professor' };
   /* moldura 3D em volta da foto: a cor/emblema vem do plano */
   window.EBG_MOLDURA = { nomes: NOME, cerca: function (core, plano) { return MF[plano] ? '<span class="mf" data-pl="' + plano + '">' + core + '</span>' : core; } };
-  function plano() { return window.EBG_ACESSO && EBG_ACESSO.plano ? EBG_ACESSO.plano() : null; }
+  function prof() { return !!(window._isAdmin || ((window.EBG_ACESSO || {}).estado || {}).admin); }
+  function plano() { if (prof()) return 'professor'; return window.EBG_ACESSO && EBG_ACESSO.plano ? EBG_ACESSO.plano() : null; }
   var salvou = null;
   async function salvarPlano() {
     var pl = plano(); if (!pl || !U || salvou === pl || !sb()) return;
@@ -20,7 +21,7 @@
     if ($('mi-perfil-css')) return;
     var s = document.createElement('style'); s.id = 'mi-perfil-css';
     s.textContent =
-      '.mf{position:relative;display:inline-flex;flex:none;margin:4px;border-radius:50%;--c:#94a3b8}.mf[data-pl=inteligente]{--c:#5b7bff}.mf[data-pl=genio]{--c:#f5b301}.mf[data-pl=eom]{--c:#22c55e}.mf[data-pl=maratona]{--c:#ef4444}' +
+      '.mf{position:relative;display:inline-flex;flex:none;margin:4px;border-radius:50%;--c:#94a3b8}.mf[data-pl=inteligente]{--c:#5b7bff}.mf[data-pl=genio]{--c:#f5b301}.mf[data-pl=eom]{--c:#22c55e}.mf[data-pl=maratona]{--c:#ef4444}.mf[data-pl=professor]{--c:#a855f7}' +
       '.mf::before,.mf::after{content:"";position:absolute;inset:-3px;border-radius:50%;pointer-events:none}' +
       '.mf::before{border:1.5px solid var(--c);opacity:.55}' +
       '.mf::after{padding:1.5px;background:conic-gradient(from 0deg,transparent 0 62%,var(--c) 82%,#fff 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mfgira 4.5s linear infinite;filter:drop-shadow(0 0 3px var(--c))}' +
@@ -96,7 +97,7 @@
   function desenhar() {
     var el = $('pane-perfil'); if (!el) return;
     var e = (window.MI_APP && MI_APP.eu && MI_APP.eu()) || {};
-    var tags = (e.nivel ? '<span class="pf-tag">' + esc(e.nivel) + '</span>' : '') + (e.intel ? '<span class="pf-tag">' + e.intel.ic + ' ' + esc(e.intel.nome) + '</span>' : '');
+    var tags = prof() ? '<span class="pf-tag">🎓 Professor</span><span class="pf-tag">Usuário da plataforma</span>' : ((e.nivel ? '<span class="pf-tag">' + esc(e.nivel) + '</span>' : '') + (e.intel ? '<span class="pf-tag">' + e.intel.ic + ' ' + esc(e.intel.nome) + '</span>' : ''));
     var po = (posts || []).map(function (x) {
       var img = x.midia_url && x.midia_tipo === 'imagem' ? '<img src="' + esc(x.midia_url) + '" alt="" loading="lazy">' : (x.midia_tipo === 'youtube' ? '<span class="pf-yt">▶</span>' : (x.midia_url ? '<span class="pf-yt">🎬</span>' : ''));
       var n = curt[x.id] || 0, dt = x.criado ? new Date(x.criado).toLocaleDateString('en-US', { day: 'numeric', month: 'short' }) : '';
@@ -105,7 +106,7 @@
     var big = '<div class="pf-ava">' + avaHtml() + '</div>'; if (plano()) big = EBG_MOLDURA.cerca(big, plano());
     var pn = plano() ? '<span class="pf-tag">' + NOME[plano()] + '</span>' : '';
     el.innerHTML = '<div class="pf"><div class="pf-top">' + big + '<div style="min-width:0"><div class="pf-nm">' + esc(nome()) + '</div><div class="pf-tags">' + (tags || '<span class="pf-tag">Faça o diagnóstico</span>') + '</div>' +
-      (desde ? '<div style="font-size:12.5px;color:var(--fg3);margin-top:6px">🎓 Aluno há ' + tempo(desde) + '</div>' : '') + '<button type="button" class="pf-ed" data-pf="foto">📷 Trocar foto</button></div></div>' +
+      (desde && !prof() ? '<div style="font-size:12.5px;color:var(--fg3);margin-top:6px">🎓 Aluno há ' + tempo(desde) + '</div>' : '') + '<button type="button" class="pf-ed" data-pf="foto">📷 Trocar foto</button></div></div>' +
       '<div class="pf-st"><div><b>' + ((e.seq && e.seq.n) || 0) + '</b><span>Dias seguidos</span></div><div><b>' + (e.aulas || 0) + '</b><span>Aulas vistas</span></div><div><b>' + (posts ? posts.length : '–') + '</b><span>Posts</span></div></div>' +
       (conq.length && window.EBG_CONQ ? '<div><h3>Conquistas</h3><div class="pf-cq">' + conq.map(function (c) { var b = EBG_CONQ.POR[c.badge]; return b ? '<span class="pf-c" title="' + esc(b.nome) + '"><i>' + b.ic + '</i>' + esc(b.nome) + '</span>' : ''; }).join('') + '</div></div>' : '') + '<div><h3>Meus posts</h3>' + (po || '<div style="color:var(--fg3);font-size:13px">' + (posts ? 'Você ainda não postou. Conte uma vitória na Comunidade! 💬' : 'Carregando…') + '</div>') + '</div></div>';
   }
