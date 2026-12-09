@@ -283,5 +283,5 @@
   }
 
   sb.auth.onAuthStateChange(function(ev,s){if(s&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION'))setTimeout(carregar,0);if(ev==='SIGNED_OUT'){S.ok=false;S.admin=false;}});
-  window.EBG_ACESSO={estado:S,recarregar:carregar};
+  window.EBG_ACESSO={estado:S,recarregar:carregar,plano:function(){if(!S.pronto)return null;if(S.admin||S.tudo)return 'genio';if(S.viaMaratona)return 'maratona';if(S.programa)return 'inteligente';if(temEom())return 'eom';return 'gratis';}};
 })();

@@ -5,20 +5,33 @@
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var U = null, posts = null, desde = null;
   var sb = function () { return window._sb; };
+  var MF = { maratona: [0.5005, 0.5009, 0.3942], eom: [0.4971, 0.4982, 0.3988], genio: [0.4974, 0.5004, 0.3949], inteligente: [0.4979, 0.4982, 0.396], gratis: [0.5, 0.4983, 0.41] };
+  var NOME = { gratis: '🌱 Grátis', inteligente: '🧠 Inteligente', genio: '⭐ Gênio', eom: '📖 English on Mission', maratona: '🏁 Maratona' };
+  /* moldura 3D em volta da foto: a cor/emblema vem do plano */
+  window.EBG_MOLDURA = { nomes: NOME, cerca: function (core, plano) {
+    var m = MF[plano]; if (!m) return core; var F = 100 / (2 * m[2] * 0.92);
+    return '<span class="mf" data-pl="' + plano + '">' + core + '<img class="mf-fr" alt="" draggable="false" src="img/frames/' + plano + '.png?v=1" style="width:' + F.toFixed(1) + '%;height:' + F.toFixed(1) + '%;left:' + (50 - (m[0] - 0.5) * F + 0).toFixed(2) + '%;top:' + (50 - (m[1] - 0.5) * F).toFixed(2) + '%;transform:translate(-50%,-50%)"></span>'; } };
+  function plano() { return window.EBG_ACESSO && EBG_ACESSO.plano ? EBG_ACESSO.plano() : null; }
+  var salvou = null;
+  async function salvarPlano() {
+    var pl = plano(); if (!pl || !U || salvou === pl || !sb()) return;
+    try { var r = await sb().from('mi_perfis').update({ plano: pl }).eq('user_id', U.id); if (!r.error) salvou = pl; else salvou = pl; } catch (e) {}
+  }
 
   function css() {
     if ($('mi-perfil-css')) return;
     var s = document.createElement('style'); s.id = 'mi-perfil-css';
     s.textContent =
+      '.mf{position:relative;display:inline-flex;flex:none;margin:6px;vertical-align:middle}.mf-fr{position:absolute;pointer-events:none;max-width:none!important;z-index:2}' +
       '#mi-meuperfil{display:flex;align-items:center;gap:11px;margin:10px 10px 4px;padding:10px 12px;border-radius:14px;background:var(--card,rgba(255,255,255,.05));border:1px solid var(--border);cursor:pointer}' +
-      '#mi-meuperfil .pa{width:42px;height:42px;border-radius:50%;flex:none;overflow:hidden;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--accent)}' +
+      '#mi-meuperfil .mf{margin:6px 8px 6px 6px}#mi-meuperfil .pa{width:34px;height:34px;border-radius:50%;flex:none;overflow:hidden;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;border:0}' +
       '#mi-meuperfil .pa img{width:100%;height:100%;object-fit:cover}' +
       '#mi-meuperfil .pn{font-weight:800;font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
       '#mi-meuperfil .ps{font-size:11.5px;color:var(--fg3)}' +
       '#mi-meuperfil:hover{border-color:var(--accent)}@media(max-width:680px){#nav-config{justify-content:flex-start!important}}' +
       '#pane-perfil .pf{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px;padding-bottom:90px}' +
       '#pane-perfil .pf-top{display:flex;gap:18px;align-items:center}' +
-      '#pane-perfil .pf-ava{width:92px;height:92px;border-radius:50%;flex:none;overflow:hidden;background:var(--accent);color:#fff;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;border:3px solid var(--accent);box-shadow:0 0 0 3px var(--bg)}' +
+      '#pane-perfil .pf .mf{margin:16px}#pane-perfil .pf-ava{width:92px;height:92px;border-radius:50%;flex:none;overflow:hidden;background:var(--accent);color:#fff;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;border:0}' +
       '#pane-perfil .pf-ava img{width:100%;height:100%;object-fit:cover}' +
       '#pane-perfil .pf-nm{font-size:20px;font-weight:800}' +
       '#pane-perfil .pf-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}' +
@@ -43,7 +56,8 @@
       b = document.createElement('div'); b.id = 'mi-meuperfil'; b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
       var lg = sbar.querySelector('.sidebar-logo'); if (lg) lg.insertAdjacentElement('afterend', b); else sbar.insertBefore(b, sbar.firstChild);
     }
-    b.innerHTML = '<div class="pa">' + avaHtml() + '</div><div style="min-width:0"><div class="pn">' + esc(nome() || 'Meu perfil') + '</div><div class="ps">Meu perfil</div></div>';
+    var pa = '<div class="pa">' + avaHtml() + '</div>'; if (plano()) pa = EBG_MOLDURA.cerca(pa, plano());
+    b.innerHTML = pa + '<div style="min-width:0"><div class="pn">' + esc(nome() || 'Meu perfil') + '</div><div class="ps">Meu perfil</div></div>';
   }
   function abrir() {
     var m = document.querySelector('.sidebar'); if (m) m.classList.remove('mi-open'); var sh = $('mi-shade'); if (sh) sh.classList.remove('on');
@@ -68,7 +82,7 @@
       var cs = ((window.EBG_ACESSO || {}).estado || {}).compras || [], ds = cs.map(function (c) { return c.created_at; }).filter(Boolean).sort();
       desde = ds[0] || U.created_at || null;
     }
-    try { var r = await sb().from('mi_feed_posts').select('id,texto,midia_url,midia_tipo,created_at').eq('user_id', U.id).order('created_at', { ascending: false }).limit(30); posts = r.data || []; } catch (e) { posts = []; }
+    try { var r = await sb().from('mi_feed_posts').select('*').eq('user_id', U.id).order('criado', { ascending: false }).limit(30); posts = r.data || []; } catch (e) { posts = []; }
     desenhar();
   }
   function desenhar() {
@@ -76,9 +90,11 @@
     var e = (window.MI_APP && MI_APP.eu && MI_APP.eu()) || {};
     var tags = (e.nivel ? '<span class="pf-tag">' + esc(e.nivel) + '</span>' : '') + (e.intel ? '<span class="pf-tag">' + e.intel.ic + ' ' + esc(e.intel.nome) + '</span>' : '');
     var po = (posts || []).map(function (x) { return '<div class="pf-po">' + esc(x.texto || '') + (x.midia_url && x.midia_tipo === 'imagem' ? '<img src="' + esc(x.midia_url) + '" alt="" loading="lazy">' : '') + '</div>'; }).join('');
-    el.innerHTML = '<div class="pf"><div class="pf-top"><div class="pf-ava">' + avaHtml() + '</div><div style="min-width:0"><div class="pf-nm">' + esc(nome()) + '</div><div class="pf-tags">' + (tags || '<span class="pf-tag">Faça o diagnóstico</span>') + '</div>' +
+    var big = '<div class="pf-ava">' + avaHtml() + '</div>'; if (plano()) big = EBG_MOLDURA.cerca(big, plano());
+    var pn = plano() ? '<span class="pf-tag">' + NOME[plano()] + '</span>' : '';
+    el.innerHTML = '<div class="pf"><div class="pf-top">' + big + '<div style="min-width:0"><div class="pf-nm">' + esc(nome()) + '</div><div class="pf-tags">' + (tags || '<span class="pf-tag">Faça o diagnóstico</span>') + '</div>' +
       (desde ? '<div style="font-size:12.5px;color:var(--fg3);margin-top:6px">🎓 Aluno há ' + tempo(desde) + '</div>' : '') + '<button type="button" class="pf-ed" data-pf="foto">📷 Trocar foto</button></div></div>' +
-      '<div class="pf-st"><div><b>' + (e.seq || 0) + '</b><span>Dias seguidos</span></div><div><b>' + (e.aulas || 0) + '</b><span>Aulas vistas</span></div><div><b>' + (posts ? posts.length : '–') + '</b><span>Posts</span></div></div>' +
+      '<div class="pf-st"><div><b>' + ((e.seq && e.seq.n) || 0) + '</b><span>Dias seguidos</span></div><div><b>' + (e.aulas || 0) + '</b><span>Aulas vistas</span></div><div><b>' + (posts ? posts.length : '–') + '</b><span>Posts</span></div></div>' +
       '<div><h3>Meus posts</h3>' + (po || '<div style="color:var(--fg3);font-size:13px">' + (posts ? 'Você ainda não postou. Conte uma vitória na Comunidade! 💬' : 'Carregando…') + '</div>') + '</div></div>';
   }
   document.addEventListener('click', function (ev) {
@@ -105,7 +121,7 @@
     window.goTo = function (page) { if (page === 'perfil' && !$('pane-perfil')) montar(); var r = g0.apply(this, arguments); if (page === 'perfil') { desenhar(); carregar(); } return r; };
   }
   async function iniciar() {
-    css(); montar(); envolver(); envolverSet(); setInterval(function () { envolverSet(); sincFoto(); gaveta(); }, 3000);
+    css(); montar(); envolver(); envolverSet(); setInterval(function () { envolverSet(); sincFoto(); gaveta(); salvarPlano(); }, 3000);
     var t = 0, iv = setInterval(async function () {
       t++; if (!window._sb) { if (t > 60) clearInterval(iv); return; }
       try { var r = await sb().auth.getSession(); if (r.data && r.data.session) { U = r.data.session.user; clearInterval(iv); gaveta(); setInterval(gaveta, 4000); } } catch (e) {}

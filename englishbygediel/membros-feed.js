@@ -38,7 +38,14 @@
     '.fd-lk{border:0;background:var(--surface2);color:var(--fg2);border-radius:99px;padding:7px 13px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;transition:transform .15s,box-shadow .15s}.fd-lk:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.1)}' +
     '.fd-lk.on{background:rgba(239,68,68,.13);color:#ef4444}' +
     '.fd-mini{border:0;background:none;color:var(--fg3);font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:6px 8px;border-radius:8px}.fd-mini:hover{background:var(--surface2);color:var(--fg)}' +
-    '.fd-vazio{text-align:center;color:var(--fg2);font-size:14px;padding:30px 10px}';
+    '.fd-vazio{text-align:center;color:var(--fg2);font-size:14px;padding:30px 10px}' +
+    /* compacto: menos margem, mídia num tamanho padrão */
+    '#pane-feed .fd{max-width:560px;gap:8px}#pane-feed .fd h2{font-size:18px}#pane-feed .fd .sub{display:none}' +
+    '.fd-box{padding:10px 12px!important;border-radius:14px}.fd-post{gap:8px}.fd-post .col{gap:5px}.fd-ava{width:34px;height:34px;font-size:14px}' +
+    '.fd-post .mf,.fd-comp .mf{margin:4px}.fd-top{gap:6px}.fd-top b{font-size:13.5px}.fd-tx{font-size:14px;line-height:1.4}.fd-post.auto{border-left-width:3px}' +
+    '.fd-med img,.fd-med video{width:auto;max-width:100%;max-height:240px;aspect-ratio:auto;object-fit:cover;border-radius:12px}' +
+    '.fd-med .yt{max-width:380px}.fd-prev img,.fd-prev video{max-height:160px}' +
+    '.fd-lk{padding:5px 11px;font-size:12.5px}.fd-act{gap:4px}';
   document.head.appendChild(css);
 
   var inicial = function (n) { return esc(String(n || '?').trim().charAt(0).toUpperCase() || '?'); };
@@ -49,9 +56,11 @@
   };
   var ehAdmin = function () { return !!(window._isAdmin || S().admin); };
   function ava(uid, nome) {
-    var p = perfis[uid]; var f = p && p.status !== 'rejeitada' && p.foto;
-    if (!f && U && uid === U.id) f = (U.user_metadata || {}).avatar_url;
-    return '<div class="fd-ava' + (U && uid === U.id ? ' meu' : '') + '"' + (U && uid === U.id ? ' data-meu-perfil="1" style="cursor:pointer"' : '') + '>' + (f ? '<img src="' + esc(f) + '" alt="">' : inicial(nome || (p && p.nome))) + '</div>';
+    var p = perfis[uid]; var f = p && p.status !== 'rejeitada' && p.foto, own = !!(U && uid === U.id);
+    if (!f && own) f = (U.user_metadata || {}).avatar_url;
+    var core = '<div class="fd-ava' + (own ? ' meu' : '') + '"' + (own ? ' data-meu-perfil="1" style="cursor:pointer"' : '') + '>' + (f ? '<img src="' + esc(f) + '" alt="">' : inicial(nome || (p && p.nome))) + '</div>';
+    var pl = own ? (window.EBG_ACESSO && EBG_ACESSO.plano && EBG_ACESSO.plano()) : (p && p.plano);
+    return window.EBG_MOLDURA && pl ? EBG_MOLDURA.cerca(core, pl) : core;
   }
   function linkar(t) {
     return esc(t).replace(/(https?:\/\/[^\s<]+)/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + (u.length > 48 ? u.slice(0, 46) + '…' : u) + '</a>'; });
@@ -76,8 +85,9 @@
     var uids = Object.keys(us);
     var res = await Promise.all([
       ids.length ? _sb.from('mi_feed_likes').select('post_id,user_id').in('post_id', ids) : Promise.resolve({ data: [] }),
-      uids.length ? _sb.from('mi_perfis').select('user_id,nome,foto,status').in('user_id', uids) : Promise.resolve({ data: [] })
+      uids.length ? _sb.from('mi_perfis').select('user_id,nome,foto,status,plano').in('user_id', uids) : Promise.resolve({ data: [] })
     ]);
+    if (res[1] && res[1].error && uids.length) res[1] = await _sb.from('mi_perfis').select('user_id,nome,foto,status').in('user_id', uids);
     if (!maisUm) { curt = {}; meus = {}; }
     ((res[0] && res[0].data) || []).forEach(function (l) { curt[l.post_id] = (curt[l.post_id] || 0) + 1; if (U && l.user_id === U.id) meus[l.post_id] = 1; });
     ((res[1] && res[1].data) || []).forEach(function (p) { perfis[p.user_id] = p; });
