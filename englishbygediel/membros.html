@@ -1171,7 +1171,6 @@ renderLives();setInterval(function(){renderLives();},30000);
 // ═══════════════════════════ MÓDULOS ═══════════════════════════
 var MODULES=['Orientação','Diagnóstico & Personalização','Sons & Pronúncia','Vocabulário Essencial','Gramática A1','Gramática A2–B1','Conversação A1–A2','Conversação B1','Listening & Compreensão','Phrasal Verbs','Idioms & Expressões','Inglês pela Música','Inglês por Séries','Business English','Escrita em Inglês'];
 var MODSUB=['3 aulas','3 aulas','8 aulas · A1–B1','8 aulas · A1–A2','8 aulas · A1','8 aulas · A2–B1','5 aulas','4 aulas · B1','5 aulas · A2–B1','6 aulas · B1','5 aulas · B1–B2','4 aulas · Todos','4 aulas · A2–B2','5 aulas · B1–B2','3 aulas · A2–B2'];
-renderStaticModules();
 
 // ═══════════════════════════ JOGOS — APPLE ICONS ═══════════════════════════
 var GAMES=[
@@ -2064,7 +2063,11 @@ async function loadStudentModules(force){
   if(_stMods&&!force&&Date.now()-_stT<20000)return;
   if(_stBusy)return _stBusy;
   var g=document.getElementById('modules-grid');
-  if(g&&!g.children.length)g.innerHTML=_modSkel();
+  if(g&&!g.children.length){   // 1ª pintura: última lista boa (capas novas na hora); sem cache, só o esqueleto. Nunca a lista estática trancada.
+    var c0=null;try{c0=JSON.parse(localStorage.getItem('mi_mods_cache')||'null');}catch(e5){}
+    if(c0&&c0.mods&&c0.mods.length){var h0=_modHtml(c0.mods,c0.byMod||{}).html;g.innerHTML=h0;g.dataset.sig=h0;_stMods=_stMods||c0.mods;}
+    else g.innerHTML=_modSkel();
+  }
   _stBusy=(async function(){
   try{
     var r=await _sb.from('mi_modules').select('*').order('ord').order('created_at');
