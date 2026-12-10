@@ -1014,7 +1014,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     return { n, cada: (v / n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }), cheio: txt }; };
   const resumo = t => { const s = String(t || '').replace(/\s+/g, ' ').trim(); if (!s) return ''; const f = (s.match(/^.*?[.!?](?=\s|$)/) || [s])[0]; return f.length > 78 ? f.slice(0, 75).replace(/\s+\S*$/, '') + '…' : f; };
   const cardPost = (k, sub) => { const m = itens[k]; const pc = parcelado(m);
-    const foto = m.img && !/logo-/.test(m.img) ? `<img src="${esc(m.img)}" alt="" loading="lazy">` : `<span class="letra grad g${[...k].reduce((a, c) => a + c.charCodeAt(0), 0) % 6}"><span>${esc(m.cat === 'Comunidade' ? 'Grupo' : m.cat)}</span></span>`;
+    const foto = m.img && !/logo-/.test(m.img) ? `<img src="${esc(m.img)}" alt="" loading="lazy" decoding="async">` : `<span class="letra grad g${[...k].reduce((a, c) => a + c.charCodeAt(0), 0) % 6}"><span>${esc(m.cat === 'Comunidade' ? 'Grupo' : m.cat)}</span></span>`;
     const selo = m.membros ? '<span class="selo tranca">🔒 No programa</span>' : m.gratis ? '<span class="selo gratis">Grátis</span>' : m.preco && typeof m.preco === 'string' ? `<span class="selo">${esc(pc ? pc.n + 'x ' + pc.cada : m.preco)}</span>` : m.pago ? '<span class="selo">Novo</span>' : '';
     return `<button class="post t3d" data-abrir="${esc(k)}"><span class="brilho"></span>${selo}<span class="foto">${foto}</span>
       <span class="rodape"><span>${esc(m.aluno ? '“' + m.titulo + '”' : m.titulo)}<small>${esc(m.linha || resumo(m.sinopse) || sub(m))}</small></span><i class="seta">${SETA}</i></span></button>`; };
@@ -1030,7 +1030,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     const lista = [...todos.filter(k => doM(k) === 0), ...base, ...todos].filter((k, i, a) => a.indexOf(k) === i).slice(0, 3);
     depDestacados = new Set(lista);
     const sec = $('#depoimentos'); if (!sec) return; sec.hidden = !lista.length;
-    $('#depGrade').innerHTML = lista.map(k => { const m = itens[k]; return `<button class="vid" type="button" data-abrir="${esc(k)}" aria-label="Assistir: ${esc(m.nome || m.titulo)}"><img src="${esc(m.img || yt(m.video))}" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="leg"><b>“${esc(m.titulo)}”</b><small>${esc(m.nome || '')}</small></span></button>`; }).join('');
+    $('#depGrade').innerHTML = lista.map(k => { const m = itens[k]; return `<button class="vid" type="button" data-abrir="${esc(k)}" aria-label="Assistir: ${esc(m.nome || m.titulo)}"><img src="${esc(m.img || yt(m.video))}" alt="" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="leg"><b>“${esc(m.titulo)}”</b><small>${esc(m.nome || '')}</small></span></button>`; }).join('');
   }
   const incluiHtml = lista => lista.map(x => `<li${/^\[PREENCHER/i.test(x) ? ' class="falta"' : ''}>${esc(x)}</li>`).join('');
   // bloco da Aula Secreta: capa, o que leva, preço, garantia e compra
@@ -1041,7 +1041,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     const linhas = String(m.sinopse || '').split('\n').map(x => x.trim()).filter(Boolean);
     const inclui = (m.inclui || []).length ? m.inclui : ['[PREENCHER: o que a pessoa leva na Aula Secreta (formato, duração, o que aprende)]', '[PREENCHER: item 2]', '[PREENCHER: item 3]'];
     const u = m.cta && m.cta.acao === 'link' ? m.cta.href : '', quiz = https(CFG.quizAulaSecreta);
-    $('#asCaixa').innerHTML = `<div class="prod-capa"><button type="button" data-abrir="${esc(k)}" aria-label="Ver detalhes da Aula Secreta">${m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy">` : ''}</button></div>
+    $('#asCaixa').innerHTML = `<div class="prod-capa"><button type="button" data-abrir="${esc(k)}" aria-label="Ver detalhes da Aula Secreta">${m.img ? `<img src="${esc(m.img)}" alt="" loading="lazy" decoding="async">` : ''}</button></div>
       <div class="prod-txt"><span class="rotulo">${esc(S3.aulaSecretaRotulo || 'Porta de entrada')}</span><h2 class="serif">${esc(m.titulo)}</h2>${linhas.length === 1 ? `<p class="prod-linha">${esc(linhas[0])}</p>` : m.linha ? `<p class="prod-linha">${esc(m.linha)}</p>` : ''}
       <ul class="inclui">${incluiHtml(inclui)}</ul>
       <div class="prod-preco"><b>${esc(String(m.preco || '').replace(/,00$/, ''))}</b><span>pagamento único</span></div>
@@ -1056,7 +1056,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     const MR2 = window.EBG_MARATONAS, rodandoAgora = MR2 ? MR2.lista.filter(x => MR2.status(x) === 'andamento').slice(-1)[0] : null;
     const MA2 = { titulo: rodandoAgora ? rodandoAgora.nome : ((H.maratona || {}).ativo !== false ? (H.maratona || {}).titulo : '') };
     const precoTxt = pp ? pp.atual : (m.preco && m.preco.parcelas) || '';
-    $('#pgCaixa').innerHTML = `<div class="prod-capa"><button type="button" data-abrir="mentoria" aria-label="Assistir à apresentação do Programa">${capa ? `<img src="${esc(capa)}" alt="" loading="lazy">` : ''}${m.video ? '<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>' : ''}</button></div>
+    $('#pgCaixa').innerHTML = `<div class="prod-capa"><button type="button" data-abrir="mentoria" aria-label="Assistir à apresentação do Programa">${capa ? `<img src="${esc(capa)}" alt="" loading="lazy" decoding="async">` : ''}${m.video ? '<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>' : ''}</button></div>
       <div class="prod-txt"><span class="rotulo">${esc(S3.programaRotulo || 'Acompanhamento de perto')}</span><h2 class="serif">${esc(m.titulo)}</h2>${m.sinopse ? `<p class="prod-linha">${esc(m.sinopse)}</p>` : ''}
       ${m.inclui.length ? `<ul class="inclui">${incluiHtml(m.inclui)}</ul>` : ''}
       ${pp && pp.promo ? `<div class="pg-bf"><span class="p-bf-nome">🔥 ${esc(pp.pl.promoNome || 'Promoção')}</span><span class="p-bf-cont" data-fim="${esc(pp.pl.promoAte)}T23:59:59"></span></div>` : ''}
@@ -1113,7 +1113,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     const lista = (H[tipo] || []).filter(x => x && x.ativo !== false && x.titulo && jogavel(x.link));
     $('#' + idSec).hidden = !lista.length; if (!lista.length) return;
     txt('#' + titulo, (H.secoes || {})[tipo]); $('#' + idConta).textContent = lista.length + (tipo === 'jogos' ? ' jogos' : ' simuladores');
-    const um = lista.map((x, i) => `<button class="jogo t3d" type="button" data-jogo="${tipo}:${(H[tipo] || []).indexOf(x)}" aria-label="${esc(x.titulo)}"><span class="jogo-ico ${x.img ? '' : 'grad g' + (i % 5 + 1)}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : `<span>${esc(x.icone || '🎮')}</span>`}</span><b>${esc(x.titulo)}</b></button>`).join('');
+    const um = lista.map((x, i) => `<button class="jogo t3d" type="button" data-jogo="${tipo}:${(H[tipo] || []).indexOf(x)}" aria-label="${esc(x.titulo)}"><span class="jogo-ico ${x.img ? '' : 'grad g' + (i % 5 + 1)}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async">` : `<span>${esc(x.icone || '🎮')}</span>`}</span><b>${esc(x.titulo)}</b></button>`).join('');
     const copias = Math.max(1, Math.ceil(1500 / (lista.length * 102)));
     $('#' + idLoop).innerHTML = `<div class="loop-faixa" style="--dur:${Math.max(24, lista.length * copias * 3.2)}s">${um.repeat(copias * 2)}</div>`;
   }
@@ -1124,7 +1124,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     const passos = String(x.comoJogar || '').split('\n').map(s => s.trim()).filter(Boolean);
     const u = https(x.link) || (/^[\w-]+\.html([?#].*)?$/.test(x.link || '') ? x.link : ''), fora = /^https?:/i.test(u);
     $('#ficha').innerHTML = `<span class="alca"></span><button class="voltar" type="button" data-fechar>← Voltar</button><button class="fechar" data-fechar aria-label="Fechar">✕</button>
-      <div class="ficha-jogo"><span class="jogo-ico grad g${(+i % 5) + 1}">${x.img ? `<img src="${esc(x.img)}" alt="">` : `<span>${esc(x.icone || '🎮')}</span>`}</span>
+      <div class="ficha-jogo"><span class="jogo-ico grad g${(+i % 5) + 1}">${x.img ? `<img src="${esc(x.img)}" alt="" decoding="async">` : `<span>${esc(x.icone || '🎮')}</span>`}</span>
         <div><h3 class="serif" id="fichaTitulo" style="font-size:26px;line-height:1.05">${esc(x.titulo)}</h3>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</div></div>
       <div class="ficha-corpo">${x.sinopse ? `<p>${esc(x.sinopse)}</p>` : ''}
         ${passos.length ? `<ul>${passos.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
@@ -1215,7 +1215,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     return [...meus, ...gratis, ...afil];
   })();
   const precoCurto = x => /^R\$|^Gr[aá]tis/i.test(x.preco || '') ? x.preco.replace(/,00$/, '') : 'ver';
-  const miniLoja = (x, i) => x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="letra grad g${i % 6}"></span>`;
+  const miniLoja = (x, i) => x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="letra grad g${i % 6}"></span>`;
   // a coluna lateral da loja distrai: fica desligada (liga com lojinha.coluna = true no editor)
   if (LJ.ativo !== false && LJ.coluna === true && lojaItens.length) {
     document.body.classList.add('tem-rail'); $('#rail').hidden = false; txt('#railNome', LJ.rail || 'Achados');
@@ -1243,7 +1243,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     $('#atalhos').innerHTML = lista.map(a => {
       const p = precoDe(a), tag = a.ir === 'link' ? 'a' : 'button';
       const attrs = a.ir === 'link' ? `href="${esc(https(a.url))}" target="_blank" rel="noopener" data-item="atalho:${esc(a.titulo)}"` : a.ir === 'login' ? 'data-login' : `data-ir="#${esc(a.ir || 'gratis')}"`;
-      return `<${tag} ${a.ir === 'link' ? '' : 'type="button" '}class="atalho t3d" ${attrs}>${a.img ? `<img src="${esc(a.img)}" alt="">` : ''}<span class="brilho"></span><span class="pop"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor">${ICO_AT[a.icone] || ICO_AT.estrela}</svg></span><strong>${esc(a.titulo)}</strong>${a.texto ? `<span class="at-tx">${esc(a.texto)}</span>` : a.sub ? `<small>${esc(a.sub)}</small>` : ''}${p.preco ? `<span class="at-chip">${p.promo ? `<i>${esc(p.promoNome)}</i>` : ''}${p.html}</span>` : ''}</span></${tag}>`;
+      return `<${tag} ${a.ir === 'link' ? '' : 'type="button" '}class="atalho t3d" ${attrs}>${a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy" decoding="async">` : ''}<span class="brilho"></span><span class="pop"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor">${ICO_AT[a.icone] || ICO_AT.estrela}</svg></span><strong>${esc(a.titulo)}</strong>${a.texto ? `<span class="at-tx">${esc(a.texto)}</span>` : a.sub ? `<small>${esc(a.sub)}</small>` : ''}${p.preco ? `<span class="at-chip">${p.promo ? `<i>${esc(p.promoNome)}</i>` : ''}${p.html}</span>` : ''}</span></${tag}>`;
     }).join('');
   }
   function desenharEscada() {
@@ -1269,7 +1269,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     const grupos = ['Tudo', ...new Set(lojaItens.map(x => x.grupo))];
     $('#lojaFiltros').innerHTML = grupos.map(g => `<button class="filtro" aria-pressed="${g === lojaFiltro}" data-lojafiltro="${esc(g)}">${esc(g)}</button>`).join('');
     $('#lojaGrade').innerHTML = lojaItens.map((x, i) => [x, i]).filter(([x]) => lojaFiltro === 'Tudo' || x.grupo === lojaFiltro).map(([x, i]) => {
-      const dentro = `<span class="lj-foto">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="letra grad g${i % 6}"><span>${esc(x.grupo)}</span></span>`}</span>
+      const dentro = `<span class="lj-foto">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="letra grad g${i % 6}"><span>${esc(x.grupo)}</span></span>`}</span>
         <span class="corpo"><small>${esc(x.loja || x.grupo)}</small><b>${esc(x.titulo)}</b>${x.desc ? `<span class="desc">${esc(x.desc)}</span>` : ''}
         <span class="preco">${esc(x.preco || (x.afiliado ? 'Ver preço na loja' : ''))}</span>
         <span class="ir">${x.afiliado ? 'Ver na ' + esc(x.loja || 'loja') + ' ↗' : x.grupo === 'Grátis' ? 'Pegar grátis' : 'Ver detalhes'}</span></span>`;
@@ -1310,7 +1310,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   function ofertaAulaSecreta(k) {
     const k2 = aulaSecretaId(); if (!k2 || k2 === k) return '';
     const a = itens[k2], u = a.cta && a.cta.acao === 'link' ? a.cta.href : '', pr = String(a.preco || '').replace(/,00$/, '');
-    return `<div class="oferta">${a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy">` : ''}<div><b>Quer ir além do material grátis?</b><small>${esc(a.titulo)}${pr ? ' · ' + esc(pr) : ''}</small></div>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" data-checkout="${esc(k2)}">Quero a Aula Secreta${pr ? ' por ' + esc(pr) : ''}</a>` : `<button type="button" data-abrir="${esc(k2)}">Ver a Aula Secreta</button>`}</div>`;
+    return `<div class="oferta">${a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy" decoding="async">` : ''}<div><b>Quer ir além do material grátis?</b><small>${esc(a.titulo)}${pr ? ' · ' + esc(pr) : ''}</small></div>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" data-checkout="${esc(k2)}">Quero a Aula Secreta${pr ? ' por ' + esc(pr) : ''}</a>` : `<button type="button" data-abrir="${esc(k2)}">Ver a Aula Secreta</button>`}</div>`;
   }
   function abrir(k) {
     DADOS.evento('ficha', k, (itens[k] || {}).titulo);
@@ -1323,7 +1323,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     const midia = ig ? `<iframe src="https://www.instagram.com/${/^reels?$/i.test(ig[1]) ? 'reel' : ig[1].toLowerCase()}/${esc(ig[2])}/embed" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" title="Vídeo do Instagram"></iframe>`
       : tk ? `<iframe src="https://www.tiktok.com/embed/v2/${esc(tk[1])}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Vídeo do TikTok"></iframe>`
       : m.video ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(m.video)}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="Vídeo"></iframe>`
-      : m.img ? `<img src="${esc(m.img)}" alt="">` : '';
+      : m.img ? `<img src="${esc(m.img)}" alt="" decoding="async">` : '';
     const botao = (c, cls) => {
       if (!c) return '';
       if (c.acao === 'aplicar' || c.acao === 'ir') return `<button class="${cls}" data-ir="${esc(c.href || '#programa')}" data-fechar>${esc(c.rotulo)}</button>`;
@@ -1339,9 +1339,9 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     if (m.pago) {
       try { window.dispatchEvent(new CustomEvent('ebg:produto', { detail: { id: k, nome: m.titulo, valor: valorPreco(m.preco) } })); } catch (e) {}
       const S5 = H.secoes || {}, asId = aulaSecretaId(), ehAula = k === asId;
-      const capa = m.img ? `<div class="ficha-img prod-hero" style="--capa:url('${esc(m.img)}')"><img src="${esc(m.img)}" alt="" id="fichaCapa" onload="if(this.naturalWidth>this.naturalHeight*1.2)this.classList.add('larga')"></div>` : '';
+      const capa = m.img ? `<div class="ficha-img prod-hero" style="--capa:url('${esc(m.img)}')"><img src="${esc(m.img)}" alt="" decoding="async" id="fichaCapa" onload="if(this.naturalWidth>this.naturalHeight*1.2)this.classList.add('larga')"></div>` : '';
       const pags = (m.paginas || []).slice(0, 3);
-      const porDentro = `<h4 class="sub">${esc(S5.porDentro || 'Por dentro')}</h4><div class="dentro-lista">${pags.length ? pags.map((u, i) => `<button type="button" class="pg" data-galeria="${esc(u)}" aria-label="Ver página ${i + 1}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('') : [1, 2, 3].map(i => `<span class="pg falta-pg">[PREENCHER: imagem de página interna ${i}]</span>`).join('')}</div>`;
+      const porDentro = `<h4 class="sub">${esc(S5.porDentro || 'Por dentro')}</h4><div class="dentro-lista">${pags.length ? pags.map((u, i) => `<button type="button" class="pg" data-galeria="${esc(u)}" aria-label="Ver página ${i + 1}"><img src="${esc(u)}" alt="" loading="lazy" decoding="async"></button>`).join('') : [1, 2, 3].map(i => `<span class="pg falta-pg">[PREENCHER: imagem de página interna ${i}]</span>`).join('')}</div>`;
       const dentro = `<h4 class="sub">${esc(S5.dentroTitulo || 'O que tem dentro')}</h4><ul class="inclui">${incluiHtml((m.inclui || []).length ? m.inclui : ['[PREENCHER: o que tem dentro]'])}</ul>`;
       const praQuem = `<h4 class="sub">${esc(S5.praQuemTitulo || 'Pra quem é')}</h4><p class="pra-quem${/^\[PREENCHER/i.test(m.praQuem || '') ? ' falta' : ''}">${esc(m.praQuem || '[PREENCHER: pra quem é]')}</p>`;
       const prTxt = String(m.preco || '').replace(/,00$/, '');
@@ -1360,7 +1360,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
           <div class="garantia">🛡️ ${esc(S5.garantia || 'Garantia de 7 dias')}</div>
           <div class="botoes">${comprar}${botao(m.cta2, 'b2')}</div>
           ${alem}
-          ${(m.combina || []).filter(id => itens[id] && id !== k).length ? `<div class="combina"><h4>Combina com</h4><div class="combina-lista">${(m.combina || []).filter(id => itens[id] && id !== k).map(id => `<button class="combina-item" type="button" data-abrir="${esc(id)}">${itens[id].img ? `<img src="${esc(itens[id].img)}" alt="" loading="lazy">` : ''}<span>${esc(itens[id].titulo)}${typeof itens[id].preco === 'string' && itens[id].preco ? `<small>${esc(itens[id].preco)}</small>` : ''}</span></button>`).join('')}</div></div>` : ''}
+          ${(m.combina || []).filter(id => itens[id] && id !== k).length ? `<div class="combina"><h4>Combina com</h4><div class="combina-lista">${(m.combina || []).filter(id => itens[id] && id !== k).map(id => `<button class="combina-item" type="button" data-abrir="${esc(id)}">${itens[id].img ? `<img src="${esc(itens[id].img)}" alt="" loading="lazy" decoding="async">` : ''}<span>${esc(itens[id].titulo)}${typeof itens[id].preco === 'string' && itens[id].preco ? `<small>${esc(itens[id].preco)}</small>` : ''}</span></button>`).join('')}</div></div>` : ''}
           <button class="copiar" type="button" data-copiar="${esc(k)}">🔗 Copiar link deste material</button>
         </div>`;
       abrirCamada();
@@ -1377,7 +1377,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
         ${m.pago && !m.cta ? '<p class="preco"><small>Link de compra em breve.</small></p>' : ''}
         <div class="botoes">${m.gratis && (m.cta || m.cta2) && precisaLead() ? `<button class="b1" type="button" data-liberar="${esc(k)}">🔒 Liberar grátis com nome e WhatsApp</button>` : botao(m.cta, 'b1') + botao(m.cta2, 'b2')}${m.aluno ? `<button class="b1" data-ir="#programa" data-fechar>${esc(H.secoes.botaoAluno || 'Quero esse resultado')}</button>` : ''}</div>
         ${m.gratis && (m.cta || m.cta2) && !precisaLead() ? `<span class="liberado">✅ Liberado pra você. Toque no botão pra abrir.</span>${ofertaAulaSecreta(k)}` : ''}
-        ${(m.combina || []).filter(id => itens[id] && id !== k).length ? `<div class="combina"><h4>Combina com</h4><div class="combina-lista">${(m.combina || []).filter(id => itens[id] && id !== k).map(id => `<button class="combina-item" type="button" data-abrir="${esc(id)}">${itens[id].img ? `<img src="${esc(itens[id].img)}" alt="" loading="lazy">` : ''}<span>${esc(itens[id].titulo)}${typeof itens[id].preco === 'string' && itens[id].preco ? `<small>${esc(itens[id].preco)}</small>` : ''}</span></button>`).join('')}</div></div>` : ''}
+        ${(m.combina || []).filter(id => itens[id] && id !== k).length ? `<div class="combina"><h4>Combina com</h4><div class="combina-lista">${(m.combina || []).filter(id => itens[id] && id !== k).map(id => `<button class="combina-item" type="button" data-abrir="${esc(id)}">${itens[id].img ? `<img src="${esc(itens[id].img)}" alt="" loading="lazy" decoding="async">` : ''}<span>${esc(itens[id].titulo)}${typeof itens[id].preco === 'string' && itens[id].preco ? `<small>${esc(itens[id].preco)}</small>` : ''}</span></button>`).join('')}</div></div>` : ''}
         ${k !== 'mentoria' ? `<button class="copiar" type="button" data-copiar="${esc(k)}">🔗 Copiar link deste material</button>` : ''}
       </div>`;
     abrirCamada();
@@ -1409,7 +1409,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   if (MA.flutuar === true && MA.titulo) {
     const el = document.createElement('button');
     el.type = 'button'; el.className = 'mara'; el.id = 'mara'; el.setAttribute('aria-label', `${MA.rotulo || ''} ${MA.titulo}`);
-    el.innerHTML = `${MA.foto ? `<img src="${esc(MA.foto)}" alt="">` : ''}<span class="m-txt"><span class="m-rot"><i></i>${esc(MA.rotulo || 'Maratona')}${MA.selo ? ' · ' + esc(MA.selo) : ''}</span>
+    el.innerHTML = `${MA.foto ? `<img src="${esc(MA.foto)}" alt="" decoding="async">` : ''}<span class="m-txt"><span class="m-rot"><i></i>${esc(MA.rotulo || 'Maratona')}${MA.selo ? ' · ' + esc(MA.selo) : ''}</span>
       <span class="m-tit">${esc(MA.titulo)}</span><span class="m-det">${esc(MA.detalhe || '')}</span><span class="m-conta" id="maConta"></span></span><span class="m-x" data-mara-x aria-label="Minimizar">✕</span>`;
     document.body.appendChild(el);
     try { if (sessionStorage.getItem('mara:mini')) el.classList.add('mini'); } catch (e) {}
@@ -1426,7 +1426,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     ultimoFoco = document.activeElement;
     const u = maLink(), fora = /^https?:/i.test(u);
     $('#ficha').innerHTML = `<span class="alca"></span><button class="voltar" type="button" data-fechar>← Voltar</button><button class="fechar" data-fechar aria-label="Fechar">✕</button>
-      ${MA.img ? `<div class="ficha-img" style="aspect-ratio:auto"><img class="mara-arte" src="${esc(MA.img)}" alt="${esc(MA.titulo)}"></div>` : ''}
+      ${MA.img ? `<div class="ficha-img" style="aspect-ratio:auto"><img class="mara-arte" src="${esc(MA.img)}" alt="${esc(MA.titulo)}" decoding="async"></div>` : ''}
       <div class="ficha-corpo"><h3 class="serif" id="fichaTitulo">${esc(MA.titulo)}</h3>
         <div class="metas">${[MA.rotulo, MA.selo, MA.detalhe].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
         <p>${esc(MA.texto || MA.sub || '')}</p>
@@ -1444,7 +1444,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     const fora = /^https?:/i.test(url);
     ultimoFoco = document.activeElement;
     $('#ficha').innerHTML = `<span class="alca"></span><button class="voltar" type="button" data-fechar>← Voltar</button><button class="fechar" data-fechar aria-label="Fechar">✕</button>
-      <div class="login-corpo"><img class="avatar" src="${esc(TP.avatar)}" alt=""><h3 class="serif" id="fichaTitulo">${esc(MB.titulo || 'Área de membros')}</h3><p>${esc(MB.texto)}</p>
+      <div class="login-corpo"><img class="avatar" src="${esc(TP.avatar)}" alt="" decoding="async"><h3 class="serif" id="fichaTitulo">${esc(MB.titulo || 'Área de membros')}</h3><p>${esc(MB.texto)}</p>
         <div class="botoes"><a class="b1" href="${esc(url)}"${fora ? ' target="_blank" rel="noopener"' : ''}>${esc(MB.botao || 'Entrar')}</a>
           <button class="b2" data-ir="#programa" data-fechar>${esc(MB.semConta || 'Ainda não sou aluno')}</button></div></div>`;
     abrirCamada();
@@ -1471,7 +1471,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   function pedirContato(ctx) {
     depoisDoContato = ctx.depois || null;
     const fi = $('#folhaItem'); fi.hidden = !ctx.titulo;
-    fi.innerHTML = ctx.titulo ? `${ctx.img ? `<img src="${esc(ctx.img)}" alt="">` : ''}<div><b>${esc(ctx.titulo)}</b>${ctx.sub ? `<small>${esc(ctx.sub)}</small>` : ''}</div>` : '';
+    fi.innerHTML = ctx.titulo ? `${ctx.img ? `<img src="${esc(ctx.img)}" alt="" decoding="async">` : ''}<div><b>${esc(ctx.titulo)}</b>${ctx.sub ? `<small>${esc(ctx.sub)}</small>` : ''}</div>` : '';
     txt('#folhaTitulo', ctx.cab || E.contatoTitulo || 'Antes de liberar'); txt('#folhaTexto', ctx.texto || E.contatoTexto || ''); txt('#folhaBotao', ctx.botao || E.contatoBotao || 'Liberar');
     $('#folha').classList.add('on');
     setTimeout(() => { const i = $('#folha input'); if (i && !matchMedia('(pointer:coarse)').matches) i.focus({ preventScroll: true }); }, 60);

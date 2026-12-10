@@ -223,15 +223,16 @@
   }
 
   // reduz a foto no navegador e envia pra pasta 'capas' do Supabase. webp mantém a transparência das fotos sem fundo.
+  // 600px: o maior tamanho que uma capa realmente aparece no Hub (cards ~230x300); acima disso só pesa mais sem ficar mais nítido.
   function reduzir(arquivo) {
     return new Promise((ok, falha) => {
       const img = new Image();
       img.onload = () => {
-        const escala = Math.min(1, 1600 / Math.max(img.width, img.height));
+        const escala = Math.min(1, 600 / Math.max(img.width, img.height));
         const cv = document.createElement('canvas');
         cv.width = Math.round(img.width * escala); cv.height = Math.round(img.height * escala);
         cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-        cv.toBlob(b => (b ? ok(b) : falha(new Error('imagem'))), 'image/webp', 0.88);
+        cv.toBlob(b => (b ? ok(b) : falha(new Error('imagem'))), 'image/webp', 0.8);
         URL.revokeObjectURL(img.src);
       };
       img.onerror = () => falha(new Error('imagem'));
@@ -241,7 +242,7 @@
   async function enviarFoto(sb, arq) {
     const blob = await reduzir(arq);
     const nome = `hub/${crypto.randomUUID()}.webp`;
-    const { error } = await sb.storage.from('capas').upload(nome, blob, { contentType: 'image/webp', upsert: false });
+    const { error } = await sb.storage.from('capas').upload(nome, blob, { contentType: 'image/webp', upsert: false, cacheControl: '31536000' });
     if (error) throw error;
     return sb.storage.from('capas').getPublicUrl(nome).data.publicUrl;
   }
