@@ -4,7 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plataforma Inteligente</title>
 <script>try{if(localStorage.getItem('mi_adm_ok')==='1'&&!/[?&](modo|porta)=/.test(location.search)&&!sessionStorage.getItem('mm_ok')){document.documentElement.classList.add('mm-pre');setTimeout(function(){document.documentElement.classList.remove('mm-pre')},4000)}}catch(e){}</script>
-<style>html.mm-pre body>*:not(#mm-porta){visibility:hidden}</style>
+<style>html.mm-pre body>*:not(#mm-porta){visibility:hidden}.task-spk{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:6px;vertical-align:middle;border:0;border-radius:50%;background:rgba(79,110,247,.14);color:#4f6ef7;cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s}.task-spk:hover{transform:scale(1.1);box-shadow:0 4px 10px rgba(79,110,247,.3)}.task-spk.on{background:#4f6ef7;color:#fff}
+</style>
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <meta name="theme-color" content="#000818">
 <link rel="apple-touch-icon" href="img/app-180.png?v=2">
@@ -1539,6 +1540,21 @@ function chkMarTask(el,key,i){
   el.textContent=el.classList.contains('chk')?'✓':'';
 }
 function chkTask(el){el.classList.toggle('chk');el.textContent=el.classList.contains('chk')?'✓':'';}
+var _taSp='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function taskFalar(btn,txt){try{if(window.miFalar)miFalar(txt);else{var u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}
+  if(btn){btn.classList.add('on');setTimeout(function(){btn.classList.remove('on');},1400);}}
+function taskAudio(st){
+  var tx=String(st).replace(/<[^>]*>/g,'').trim(),out=[];
+  var pt=/[áàâãéêíóôõúçÁÉÍÓÚÇ]|\b(você|voc|para|pra|que|com|uma|um|os|as|do|da|de|em|no|na|toque|abra|escolha|fale|leia|abrir|copiar|cole|marque|tarefa|aula|cada|vezes)\b/i;
+  var m=tx.match(/^(.+?) = (.+)$/);
+  if(m&&!pt.test(m[1]))out.push(m[1]);
+  else{
+    var q,re=/"([^"]{2,})"/g;
+    while((q=re.exec(tx))){var f=q[1].replace(/[…]+$/,'').trim();if(f&&!pt.test(f))out.push(f);}
+    if(!out.length){var p=tx.match(/^(Leia|Copie|Pergunte|Diga|Fale|Repita|Escreva a frase)\s*:\s*(.+)$/i);if(p&&!pt.test(p[2]))out.push(p[2]);}
+  }
+  return out.map(function(e){return ' <button type="button" class="task-spk" aria-label="Ouvir" title="Ouvir" data-t="'+e.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" onclick="taskFalar(this,this.getAttribute(\'data-t\'))">'+_taSp+'</button>';}).join('');
+}
 var _curTask=null;
 function openTask(key,i){
   var t=(CTX_TASKS[key]||[])[i];if(!t)return;var inf=t.info||(t.ref?(TASK_INFO[t.ref[0]]||[])[t.ref[1]]:(TASK_INFO[key]||[])[i]);
@@ -1547,7 +1563,7 @@ function openTask(key,i){
   var h='<div style="font-size:12px;color:var(--fg2);line-height:1.7;background:rgba(79,110,247,.06);border:1px solid rgba(79,110,247,.15);border-radius:12px;padding:10px 12px">💡 '+(inf?inf.why:t.sub)+'</div>';
   if(inf){
     h+='<div class="adm-section">Como fazer</div><ol style="font-size:12.5px;line-height:1.9;padding-left:20px;margin:0">';
-    inf.steps.forEach(function(st){h+='<li>'+st+'</li>';});h+='</ol>';
+    inf.steps.forEach(function(st){h+='<li>'+st+taskAudio(st)+'</li>';});h+='</ol>';
     if(inf.links&&inf.links.length){
       h+='<div class="adm-section">Conteúdo pra usar agora</div><div>';
       inf.links.forEach(function(l){
@@ -2857,7 +2873,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-links.js?v=1"></script>
 <script src="voz.js?v=2"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
-<script src="membros-app.js?v=202612092200"></script>
+<script src="membros-app.js?v=202612101420"></script>
 <script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>
