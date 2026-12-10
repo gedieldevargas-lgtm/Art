@@ -1545,7 +1545,7 @@ function taskFalar(btn,txt){try{if(window.miFalar)miFalar(txt);else{var u=new Sp
   if(btn){btn.classList.add('on');setTimeout(function(){btn.classList.remove('on');},1400);}}
 function taskAudio(st){
   var tx=String(st).replace(/<[^>]*>/g,'').trim(),out=[];
-  var pt=/[áàâãéêíóôõúçÁÉÍÓÚÇ]|\b(você|voc|para|pra|que|com|uma|um|os|as|do|da|de|em|no|na|toque|abra|escolha|fale|leia|abrir|copiar|cole|marque|tarefa|aula|cada|vezes)\b/i;
+  var pt=/[áàâãéêíóôõúçÁÉÍÓÚÇ]|\b(você|voc|para|pra|que|com|uma|um|os|as|do|da|de|em|no|na|toque|abra|escolha|fale|leia|abrir|copiar|cole|marque|tarefa|aula|cada|vezes|agora|jogar|ouvir|seu|sua|meu|minha|mais|hoje)\b/i;
   var m=tx.match(/^(.+?) = (.+)$/);
   if(m&&!pt.test(m[1]))out.push(m[1]);
   else{
