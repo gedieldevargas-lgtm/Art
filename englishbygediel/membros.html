@@ -1562,6 +1562,8 @@ function openTask(key,i){
   document.getElementById('task-modal-title').textContent=t.icon+' '+t.title;
   var h='<div style="font-size:12px;color:var(--fg2);line-height:1.7;background:rgba(79,110,247,.06);border:1px solid rgba(79,110,247,.15);border-radius:12px;padding:10px 12px">💡 '+(inf?inf.why:t.sub)+'</div>';
   if(inf){
+    var _ia=(inf.links||[]).some(function(l){return l.u==='#prompts';})||/chatgpt|claude|\bIA\b|prompt/i.test(inf.steps.join(' '));
+    if(_ia)h+='<div style="margin-top:10px;font-size:12.5px;line-height:1.6;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);border-radius:12px;padding:10px 12px">🎙️ <b>Essa prática é por VOZ.</b> Use o modo de voz da IA e responda falando. Ela fala a pergunta em inglês, traduz pro português pra você conferir e ajuda a montar a resposta. Seu nível já vai no prompt.</div>';
     h+='<div class="adm-section">Como fazer</div><ol style="font-size:12.5px;line-height:1.9;padding-left:20px;margin:0">';
     inf.steps.forEach(function(st){h+='<li>'+st+taskAudio(st)+'</li>';});h+='</ol>';
     if(inf.links&&inf.links.length){
@@ -2850,10 +2852,10 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-busca.js?v=1"></script>
 <script src="membros-planilha.js?v=1"></script>
 <script src="membros-mentorias.js?v=4"></script>
-<script src="membros-tarefas.js?v=202611182"></script>
+<script src="membros-tarefas.js?v=202612101"></script>
 <script src="prompts-dados.js?v=1"></script>
 <script src="membros-ebooks.js?v=2"></script>
-<script src="membros-prompts.js?v=2"></script>
+<script src="membros-prompts.js?v=3"></script>
 <script src="filmes-dados.js?v=1"></script>
 <script src="filmes-cristaos.js?v=1"></script>
 <script src="membros-filmes.js?v=9"></script>
