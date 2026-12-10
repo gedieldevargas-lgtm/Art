@@ -64,9 +64,11 @@
     <label>Horário fixo<input type="time" id="mnHora"></label>
     <div class="mn-row2"><label>WhatsApp<input type="text" id="mnWpp" inputmode="tel" placeholder="(19) 99999-9999"></label><label>Nível<select id="mnNivel"><option value="">—</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label></div>
     <label>Objetivo<input type="text" id="mnObj" maxlength="200" placeholder="ex.: entrevista de emprego, viagem, conversação"></label>
+    <label>Sala de uma live do menu Lives? (o professor entra pela Mentoria, o aluno pela Live)<select id="mnLive"><option value="">Não, é só mentoria</option><option value="a1a2">Interação A1/A2 · quinta 18h30</option><option value="b1b2">Conversação B1/B2 · quinta 19h30</option><option value="series">Inglês com Séries e Filmes · terça 19h</option></select></label>
     <label>Acesso à plataforma<select id="mnAcesso"><option value="">Não mexer</option><option value="Plano Inteligente">Liberar o Programa (Plano Inteligente)</option><option value="Plano Gênio">Liberar tudo (Plano Gênio)</option></select></label>
     <div class="mn-row2"><label>Início (mês/ano)<input type="month" id="mnIni"></label><label>Fim (mês/ano)<input type="month" id="mnFim"></label></div>
     <div><button type="button" class="admin-btn admin-btn-ghost" id="mnVerLista" style="width:100%">👥 Escolher na lista de alunos do Programa</button>
+      <button type="button" class="admin-btn admin-btn-ghost" id="mnTodosPlano" style="width:100%;margin-top:6px">✅ Pôr todos do Plano Inteligente em diante</button>
       <div id="mnLista2" hidden style="margin-top:8px"><input type="text" id="mnBusca" placeholder="Buscar por nome ou e-mail…" style="margin-bottom:8px"><div id="mnAlunosBox" style="max-height:230px;overflow:auto;display:grid;gap:6px"></div></div></div>
     <select id="mnAluno" hidden></select>
     <label>E-mails dos alunos (um por linha) — só eles veem a sala<textarea id="mnEmails" placeholder="aluno@email.com"></textarea></label>
@@ -119,7 +121,7 @@
     $('#mnTit').textContent = m ? 'Editar mentoria' : 'Nova mentoria';
     $('#mnNome').value = m ? m.nome : ''; $('#mnTipo').value = m ? m.tipo : 'particular';
     $('#mnHora').value = (m && m.hora) || ''; $('#mnIni').value = (m && m.inicio) ? String(m.inicio).slice(0,7) : ''; $('#mnFim').value = (m && m.fim) ? String(m.fim).slice(0,7) : ''; $('#mnLista2').hidden = true; $('#mnWpp').value = (m && m.whatsapp) || ''; $('#mnAcesso').value = ''; $('#mnNivel').value = (m && m.nivel) || ''; $('#mnObj').value = (m && m.objetivo) || ''; $('#mnEmails').value = m ? (m.emails || []).join('\n') : '';
-    $('#mnSala').value = m ? m.sala : ''; $('#mnAtivo').checked = m ? !!m.ativo : true;
+    $('#mnLive').value = (m && m.live_id) || ''; $('#mnSala').value = m ? m.sala : ''; $('#mnAtivo').checked = m ? !!m.ativo : true;
     $$dias().forEach(i => { i.checked = !!(m && (m.dias || []).includes(+i.value)); });
     $('#mnPrev').style.backgroundImage = foto ? `url(${foto})` : ''; $('#mnPrev').textContent = foto ? '' : '📷';
     $('#mnErro').textContent = ''; $('#mnFoto').value = '';
@@ -180,6 +182,11 @@
   }
   $('#mnVerLista').addEventListener('click', async () => { const b = $('#mnLista2'); b.hidden = !b.hidden; if (!b.hidden) { $('#mnAlunosBox').innerHTML = '<p class="sub">Carregando…</p>'; await alunosCarregar(); desenhaAlunos(); } });
   $('#mnBusca').addEventListener('input', desenhaAlunos);
+  $('#mnTodosPlano').addEventListener('click', () => {
+    const ok = /inteligente|g[eê]nio|institui/i, set = new Set(emailsDe($('#mnEmails').value));
+    compras.forEach(c => { const e = String(c.email || '').toLowerCase(); if (e && ok.test(c.produto || '')) set.add(e); });
+    $('#mnEmails').value = [...set].join('\n'); aviso(set.size + ' alunos na lista. Toque em Salvar.'); if (window.toast) toast('✅ ' + set.size + ' alunos na lista. Salve pra valer.', '#10b981');
+  });
   $('#mnAlunosBox').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; const sel = $('#mnAluno'); sel.innerHTML = `<option value="${esc(b.dataset.id)}"></option>`; sel.value = b.dataset.id; sel.dispatchEvent(new Event('change')); desenhaAlunos(); });
   const $$dias = () => [...document.querySelectorAll('#mnDias input')];
 
@@ -206,7 +213,7 @@
     ev.preventDefault();
     const nome = $('#mnNome').value.trim(), sala = slug($('#mnSala').value || nome);
     if (!nome) { $('#mnErro').textContent = 'Escreva o nome da mentoria.'; return; }
-    const linha = { nome, tipo: $('#mnTipo').value, emails: emailsDe($('#mnEmails').value), dias: $$dias().filter(i => i.checked).map(i => +i.value), hora: $('#mnHora').value || null, whatsapp: $('#mnWpp').value.replace(/[^\d+]/g, '') || null, inicio: $('#mnIni').value ? $('#mnIni').value + '-01' : null, fim: $('#mnFim').value ? $('#mnFim').value + '-01' : null, foto: foto || null, sala, ativo: $('#mnAtivo').checked };
+    const linha = { nome, tipo: $('#mnTipo').value, emails: emailsDe($('#mnEmails').value), dias: $$dias().filter(i => i.checked).map(i => +i.value), hora: $('#mnHora').value || null, whatsapp: $('#mnWpp').value.replace(/[^\d+]/g, '') || null, inicio: $('#mnIni').value ? $('#mnIni').value + '-01' : null, fim: $('#mnFim').value ? $('#mnFim').value + '-01' : null, foto: foto || null, sala, ativo: $('#mnAtivo').checked, live_id: $('#mnLive').value || null };
     if (ed && ed.sala !== sala) linha.k = null;      // endereço novo = link novo
     $('#mnSalva').disabled = true;
     const r = ed ? await sbf().from('mi_mentorias').update(linha).eq('id', ed.id) : await sbf().from('mi_mentorias').insert(linha).select('id').single();

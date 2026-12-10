@@ -9,7 +9,7 @@
   var sb = function () { return window._sb; };
   var S = function () { return (window.EBG_ACESSO || {}).estado || {}; };
   var $ = function (id) { return document.getElementById(id); };
-  var M = { ok: false, erro: '', alunos: [], enc: [], pres: {}, email: '', edit: null, encOk: false };
+  var M = { lives: [], ok: false, erro: '', alunos: [], enc: [], pres: {}, email: '', edit: null, encOk: false };
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var norm = function (x) { return String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
   var tx = function (m, c) { if (window.toast) toast(m, c); };
@@ -19,7 +19,7 @@
     var s = S(), lista = (s.cfg && s.cfg.mentoria) || ['Plano Gênio'];
     return (s.compras || []).some(function (c) { return lista.some(function (t) { return norm(c.produto).indexOf(norm(t)) >= 0; }); });
   }
-  function tem() { return admin() || (M.ok && M.alunos.length > 0) || (S().ok && genio()); }
+  function tem() { return admin() || (M.ok && M.alunos.length > 0); }
   function meu() { return M.alunos[0] || null; }
   function encDe(a) { return M.enc.filter(function (e) { return e.mentoria_id === a.id; }); }
   function feitos(a) { return encDe(a).filter(function (e) { return e.status === 'feito'; }).length; }
@@ -79,19 +79,22 @@
     var a = await q.order('nome');
     if (a.error) { M.ok = false; M.erro = a.error.message; return; }
     var e = await sb().from('mi_mentoria_encontros').select('*').order('inicio');
+    var _todas = a.data || [], _eu = M.email; M.lives = _todas.filter(function (x) { return x.live_id; });
+    if (!admin()) _todas = _todas.filter(function (x) { return (x.emails || []).map(function (y) { return String(y).toLowerCase(); }).indexOf(_eu) >= 0; });
+    a.data = _todas;
     M.ok = true; M.alunos = a.data || []; M.encOk = !e.error; M.enc = e.data || [];
     if (admin()) { var nt = await sb().from('mi_mentoria_notas').select('*'); var mp = {}; ((nt && nt.data) || []).forEach(function (n) { mp[n.mentoria_id] = n; }); M.alunos.forEach(function (x) { var n = mp[x.id] || {}; x.nivel = n.nivel || null; x.objetivo = n.objetivo || null; x.notas = n.notas || null; }); }
     if (admin()) { try { var pp = await sb().from('mi_perfis').select('user_id,foto,status,plano'); (pp.data || []).forEach(function (x) { PERF[x.user_id] = x; }); } catch (e) {} }
-    if (admin()) { var _sem = M.alunos.filter(function (x) { return !x.k && x.ativo !== false && x.sala; }); for (var _i = 0; _i < _sem.length; _i++) await garantirK(_sem[_i]); }
+    if (admin()) { var _sem = M.alunos.concat(M.lives).filter(function (x) { return !x.k && x.ativo !== false && x.sala; }); for (var _i = 0; _i < _sem.length; _i++) await garantirK(_sem[_i]); }
     await pingar();
   }
   async function pingar() {
-    var ids = M.alunos.filter(function (a) { return a.ativo !== false; }).map(function (a) { return a.sala; }).filter(Boolean);
+    var ids = M.alunos.concat(M.lives).filter(function (a) { return a.ativo !== false; }).map(function (a) { return a.sala; }).filter(Boolean).filter(function (v, i, r) { return r.indexOf(v) === i; });
     if (!ids.length) return;
     var antes = Object.assign({}, M.pres);
     try { var r = await fetch('/.netlify/functions/sala-ping?salas=' + encodeURIComponent(ids.join(',')), { cache: 'no-store' }); M.pres = r.ok ? await r.json() : {}; } catch (e) { M.pres = {}; }
     if (!admin()) { M.alunos.forEach(function (a) { if (a.sala && !antes[a.sala] && M.pres[a.sala]) tx('🟢 Gediel entrou na sala de mentoria', '#10b981'); }); }
-    desenhar();
+    desenhar(); try { if (window.renderLives) renderLives(); } catch (e) {}
   }
   var on = function (a) { return !!(a && a.sala && M.pres[a.sala] > 0); };
 
@@ -320,13 +323,15 @@
     if (!ini) { ini = true; carregar().then(desenhar); }
     montar();
   }, 600);
-  setInterval(function () { if (ini && !document.hidden && (tem())) pingar(); }, 25000);
+  setInterval(function () { if (ini && !document.hidden && (tem() || M.lives.length)) pingar(); }, 25000);
   document.addEventListener('visibilitychange', function () { if (ini && !document.hidden) pingar(); });
   window.EBG_MENTORIA = {
     registrar: registrar, recarregar: function () { return carregar().then(desenhar); },
     // usado pelo Modo professor (membros-modos.js)
     dados: function () { return { alunos: M.alunos, enc: M.enc, pres: M.pres, ok: M.ok }; },
     minhaSala: function () { abrirSala(SALA + '?prof', 'Minha sala'); },
+    liveSala: function (id) { var r = M.lives.filter(function (x) { return x.live_id === id && x.ativo !== false && x.k; })[0]; return r ? { on: on(r) } : null; },
+    entrarLive: function (id) { var r = M.lives.filter(function (x) { return x.live_id === id; })[0]; if (!r || !r.k) return tx('A sala ainda está sendo preparada.', '#ef4444'); abrirSala(linkDe(r), r.nome); },
     decidir: decidir, avatar: avatar, dt: dt, fixos: fixos, encDe: encDe, feitos: feitos, on: on
   };
 })();
