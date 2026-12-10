@@ -17,7 +17,7 @@
       if(b)b.remove();
       b=document.createElement('button');b.id='eom-bib';b.type='button';b.setAttribute('data-notr','1');b.setAttribute('aria-label','Linear Bible');
       b.innerHTML='<img src="img/biblia-linear.png" alt="">';
-      b.onclick=function(){if(window.EBG_PORTA&&EBG_PORTA.biblia)EBG_PORTA.biblia();else location.href='https://claude.ai/artifact/GfuWjsev8fY2PWcj8MXMAk';};
+      b.onclick=function(){if(window.EBG_PORTA&&EBG_PORTA.biblia)EBG_PORTA.biblia();else location.href='https://biblia-bilingue-eom.netlify.app/';};
       pn.appendChild(b);}
     /* centraliza na altura do card de boas-vindas, por cima dele */
     b.style.top=(h.offsetTop+h.offsetHeight/2-b.offsetHeight/2)+'px';
