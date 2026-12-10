@@ -82,6 +82,14 @@
     var _todas = a.data || [], _eu = M.email; M.lives = _todas.filter(function (x) { return x.live_id; });
     if (!admin()) _todas = _todas.filter(function (x) { return (x.emails || []).map(function (y) { return String(y).toLowerCase(); }).indexOf(_eu) >= 0; });
     a.data = _todas;
+    if (admin() && window.LIVES) {
+      var _fx = (window.LIVES || []).filter(function (lv) { return lv.type === 'meet' && !_todas.some(function (x) { return x.live_id === lv.id; }); });
+      for (var _j = 0; _j < _fx.length; _j++) {
+        var lv0 = _fx[_j], pd = function (n) { return String(n).padStart(2, '0'); };
+        var ri = await sb().from('mi_mentorias').insert({ nome: lv0.title, tipo: 'turma', emails: [], dias: [lv0.day], hora: pd(lv0.startH) + ':' + pd(lv0.startM), sala: 'live-' + lv0.id, live_id: lv0.id, ativo: true }).select().single();
+        if (ri.data) { _todas.push(ri.data); M.lives.push(ri.data); a.data = _todas; }
+      }
+    }
     M.ok = true; M.alunos = a.data || []; M.encOk = !e.error; M.enc = e.data || [];
     if (admin()) { var nt = await sb().from('mi_mentoria_notas').select('*'); var mp = {}; ((nt && nt.data) || []).forEach(function (n) { mp[n.mentoria_id] = n; }); M.alunos.forEach(function (x) { var n = mp[x.id] || {}; x.nivel = n.nivel || null; x.objetivo = n.objetivo || null; x.notas = n.notas || null; }); }
     if (admin()) { try { var pp = await sb().from('mi_perfis').select('user_id,foto,status,plano'); (pp.data || []).forEach(function (x) { PERF[x.user_id] = x; }); } catch (e) {} }
@@ -199,11 +207,16 @@
     }).join('') + '</div>';
   }
   function htmlAdmin() {
-    var ativos = M.alunos.filter(function (a) { return a.ativo !== false; }), inativos = M.alunos.filter(function (a) { return a.ativo === false; });
+    var fixas = M.alunos.filter(function (a) { return a.live_id; }), base = M.alunos.filter(function (a) { return !a.live_id; });
+    var ativos = base.filter(function (a) { return a.ativo !== false; }), inativos = base.filter(function (a) { return a.ativo === false; });
     var online = ativos.filter(on).length;
     var h = '<div class="mt-wrap"><div class="mt-h1">Central das Mentorias</div><div class="mt-sub"><b>' + ativos.length + '</b> ativos · ' + inativos.length + ' inativos · <span style="color:#1b8f6b;font-weight:700">🟢 ' + online + ' com gente na sala agora</span></div>' + pedidos() +
       '<button type="button" class="mt-sala" data-mt="minha"><span class="ic">' + CAM + '</span><span class="tt"><span class="t">Minha sala</span><span class="s">Abre a sala da Central aqui dentro, já logado (sem senha)</span></span><span class="go">Abrir</span></button>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="mt-btn s" data-mt="novo">＋ Novo mentorando</button><button type="button" class="mt-btn s g" data-mt="importar">⬇ Importar da Central</button></div>';
+    if (fixas.length) h += '<div class="mt-grp">📺 Lives fixas · alunos do Plano Inteligente em diante entram pelo menu Lives, 5 min antes</div>' + fixas.map(function (a) {
+      return '<div class="mt-al" data-id="' + a.id + '"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><b>' + esc(a.nome) + '</b><div class="meta">' + esc(diasTxt(a)) + ' às ' + esc(a.hora || '') + '</div></div><span class="meta">' + (on(a) ? '<b style="color:#1b8f6b">🟢 na sala agora</b>' : '<span class="mt-dot" style="display:inline-block"></span> sala vazia') + '</span></div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="mt-btn s" data-mt="prof">▶ Entrar na sala</button></div></div>';
+    }).join('');
     Object.keys(TIPOG).forEach(function (g) {
       var l = ativos.filter(function (a) { return a.tipo === g; });
       if (l.length) h += '<div class="mt-grp">' + ({ particular: 'Individual', casal: 'Casais', turma: 'Turma' })[g] + '</div>' + l.map(cartao).join('');
