@@ -99,7 +99,7 @@
     var minha = U && p.user_id === U.id, pode = minha || ehAdmin(), midia = '';
     if (p.midia_tipo === 'imagem') midia = '<img class="fd-zoom" data-full="' + esc(p.midia_url) + '" src="' + esc(p.midia_url) + '" alt="Foto do post" loading="lazy" style="cursor:zoom-in">';
     else if (p.midia_tipo === 'video') midia = '<video src="' + esc(p.midia_url) + '" controls preload="metadata" playsinline></video>';
-    else if (p.midia_tipo === 'youtube') midia = '<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(p.midia_url) + '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen title="Vídeo"></iframe></div>';
+    else if (p.midia_tipo === 'youtube') midia = '<div class="yt"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/' + esc(p.midia_url) + '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen title="Vídeo"></iframe></div>';
     var n = curt[p.id] || 0, eu = !!meus[p.id], TG = { streak: '🔥 Ofensiva', feedback: '⭐ Avaliação', comentario: '💬 Comentário', voto: '🙋 Esperando', compra: '🛒 Novo material', prova: '📸 Prova do dia', conquista: '🏆 Conquista' }, tag = TG[p.tipo || ''];
     return '<div class="fd-box hv fd-post' + (tag ? ' auto' : '') + '"' + (p.pts ? ' data-pts="+' + p.pts + ' pts"' : '') + ' data-p="' + p.id + '">' + ava(p.user_id, p.nome) + '<div class="col">' +
       (tag ? '<div class="fd-tag">' + tag + '</div>' : '') + '<div class="fd-top"><b>' + esc(p.nome || (perfis[p.user_id] || {}).nome || 'Aluno') + '</b><small>' + quando(p.criado) + '</small></div>' +

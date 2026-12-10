@@ -125,7 +125,7 @@
     var x = (posts || []).filter(function (p) { return String(p.id) === String(id); })[0]; if (!x) return; fechaLb();
     var m = '';
     if (x.midia_url && x.midia_tipo === 'imagem') m = '<img src="' + esc(x.midia_url) + '" alt="">';
-    else if (x.midia_tipo === 'youtube' && ytId(x.midia_url)) m = '<iframe src="https://www.youtube-nocookie.com/embed/' + ytId(x.midia_url) + '" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" allowfullscreen></iframe>';
+    else if (x.midia_tipo === 'youtube' && ytId(x.midia_url)) m = '<iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/' + ytId(x.midia_url) + '" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" allowfullscreen></iframe>';
     else if (x.midia_url) m = '<video src="' + esc(x.midia_url) + '" controls playsinline></video>';
     var n = curt[x.id] || 0, dt = x.criado ? new Date(x.criado).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
     var l = document.createElement('div'); l.id = 'pf-lb';

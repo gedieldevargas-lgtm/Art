@@ -79,7 +79,7 @@
   }
   document.addEventListener('click',function(e){
     var d=e.target.closest('.dev[data-vid]');if(!d)return;
-    ov.innerHTML='<div class="pw" style="max-width:780px;padding:14px"><div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000"><iframe style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(d.dataset.vid)+'?autoplay=1&rel=0"></iframe></div>'
+    ov.innerHTML='<div class="pw" style="max-width:780px;padding:14px"><div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000"><iframe referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(d.dataset.vid)+'?autoplay=1&rel=0"></iframe></div>'
       +'<h3 style="font-size:15px;margin:12px 0 0">'+esc(d.querySelector('b').textContent)+'</h3><button class="nao" data-fechar>Fechar</button></div>';
     ov.classList.add('open');
   });

@@ -2172,7 +2172,7 @@ async function renderLesson(){
   var id=ytId(l.youtube_url);
   var livroId=livroDaAula(l);
   if(isOpen(l)){
-    var player=id?'<div class="player-wrap"><iframe id="les-yt" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><div id="lv-box" aria-hidden="true"></div></div>'
+    var player=id?'<div class="player-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" id="les-yt" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><div id="lv-box" aria-hidden="true"></div></div>'
       :'<div class="player-wrap" style="display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(80% 80% at 70% 20%,#3b2a8f,#0d0b16);padding:20px"><div><div style="font-size:46px">🎧</div><div style="font-weight:800;font-size:18px">Aula de listening</div><div style="opacity:.8;font-size:13px;margin-top:4px">O áudio e os exercícios estão no livro da aula'+(livroId?' ao lado':'')+'.</div></div></div>';
     html+=livroId?'<div class="aula-grid"><div class="aula-video">'+player+'</div><aside class="aula-livro" id="aula-livro"></aside></div>':player;
   }else{
@@ -2857,7 +2857,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-links.js?v=1"></script>
 <script src="voz.js?v=2"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
-<script src="membros-app.js?v=202612091930"></script>
+<script src="membros-app.js?v=202612092200"></script>
 <script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>
