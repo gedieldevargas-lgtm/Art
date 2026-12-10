@@ -25,11 +25,14 @@
   async function carregarVendas() {
     const out = [];
     for (let de = 0; de < 20000; de += 1000) {
-      const { data, error } = await sb.from('vendas').select('produto,produto_id,status,valor,created_at').range(de, de + 999);
+      const { data, error } = await sb.from('vendas').select('pedido,produto,produto_id,status,valor,created_at').range(de, de + 999);
       if (error) return out;
       out.push(...data); if (data.length < 1000) break;
     }
-    return out;
+    // o "pedido" já é único no banco (vendas.sql), mas nunca conta a mesma venda duas vezes aqui também
+    const vistas = new Map();
+    out.forEach(v => { const k = v.pedido || `${v.produto_id || ''}|${v.produto || ''}|${v.created_at || ''}`; if (!vistas.has(k)) vistas.set(k, v); });
+    return [...vistas.values()];
   }
   async function carregarHub() {
     const { data } = await sb.from('site_config').select('dados').eq('id', 'hub').maybeSingle();
@@ -38,18 +41,34 @@
     linkHub = new Map(); cards.forEach(c => { linkHub.set(c.id, c.link || ''); linkHub.set(norm(c.titulo), c.link || ''); });
   }
 
+  // a Kiwify às vezes lista o mesmo produto 2x (cadastro antigo + novo, nomes iguais, IDs diferentes):
+  // junta num grupo só, por nome normalizado, pra uma venda não ser contada em duas linhas da tabela.
+  function agruparProdutos(brutos) {
+    const m = new Map();
+    brutos.forEach(p => {
+      const k = norm(p.nome) || ('id:' + p.id);
+      if (!m.has(k)) { m.set(k, { ...p, ids: new Set([p.id].filter(Boolean)) }); return; }
+      const g = m.get(k);
+      if (p.id) g.ids.add(p.id);
+      if (g.preco == null && p.preco != null) g.preco = p.preco;
+      if (!g.link && p.link) g.link = p.link;
+      if (!g.capa && p.capa) g.capa = p.capa;
+    });
+    return [...m.values()];
+  }
+
   function desenhar() {
     const box = $('#kiwifyLista');
     // produtos vindos da API; se ainda não buscou, mostra os que já apareceram nas vendas
-    let lista = produtos.slice();
+    let lista = agruparProdutos(produtos);
     if (!lista.length) {
-      const m = new Map(); vendas.forEach(v => { const k = v.produto_id || norm(v.produto); if (k && !m.has(k)) m.set(k, { id: v.produto_id || '', nome: v.produto, preco: null, status: 'com vendas', link: '' }); });
+      const m = new Map(); vendas.forEach(v => { const k = v.produto_id || norm(v.produto); if (k && !m.has(k)) m.set(k, { id: v.produto_id || '', nome: v.produto, preco: null, status: 'com vendas', link: '', ids: new Set([v.produto_id].filter(Boolean)) }); });
       lista = [...m.values()];
     }
     if (!lista.length) { box.innerHTML = '<p class="vazio">Toque em "Buscar produtos da Kiwify". Se aparecer erro, falta colocar as chaves da API da Kiwify no Netlify (passo a passo no Claude).</p>'; return; }
     const pagos = v => v.status === 'paid' || v.status === 'approved';
     const linhas = lista.map(p => {
-      const dele = vendas.filter(v => (p.id && v.produto_id === p.id) || norm(v.produto) === norm(p.nome));
+      const dele = vendas.filter(v => (v.produto_id && p.ids.has(v.produto_id)) || norm(v.produto) === norm(p.nome));
       const ok = dele.filter(pagos);
       return { p, qtd: ok.length, receita: ok.reduce((a, v) => a + Number(v.valor || 0), 0), reemb: dele.filter(v => /refund|charge/.test(v.status || '')).length };
     }).sort((a, b) => b.receita - a.receita);
@@ -58,7 +77,7 @@
       <div class="tabela-wrap"><table class="tabela"><thead><tr><th>Produto</th><th>Preço</th><th>Status</th><th>Vendas</th><th>Faturado</th><th>Reemb.</th><th>Link de compra</th><th>No Hub</th></tr></thead><tbody>
       ${linhas.map(({ p, qtd, receita, reemb }) => {
         const ja = noHub.has('k-' + p.id) || noHub.has(norm(p.nome));
-        return `<tr><td><strong>${esc(p.nome)}</strong>${p.tipo ? `<small>${esc(p.tipo)}</small>` : ''}</td><td>${p.preco != null ? real(p.preco > 1000 ? p.preco / 100 : p.preco) : '—'}</td>
+        return `<tr><td><strong>${esc(p.nome)}</strong>${p.tipo ? `<small>${esc(p.tipo)}</small>` : ''}${p.ids.size > 1 ? `<small>${p.ids.size} cadastros juntados na Kiwify</small>` : ''}</td><td>${p.preco != null ? real(p.preco > 1000 ? p.preco / 100 : p.preco) : '—'}</td>
           <td>${esc(p.status || '')}</td><td>${qtd}</td><td>${real(receita)}</td><td>${reemb || ''}</td>
           <td><input class="link-compra" data-chave="${esc(p.id || p.nome)}" value="${esc(digitados[p.id || p.nome] ?? (linkHub.get('k-' + p.id) || linkHub.get(norm(p.nome)) || p.link || ''))}" placeholder="https://pay.kiwify.com.br/…" style="min-width:210px"></td>
           <td>${ja ? '<span class="selo">já está</span>' : `<button class="botao" type="button" data-por-hub="${esc(p.id || p.nome)}">Colocar no Hub</button>`}</td></tr>`;
