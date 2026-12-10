@@ -124,9 +124,9 @@
     return new Promise(function (ok, no) {
       var fr = new FileReader(); fr.onerror = no;
       fr.onload = function () { var i = new Image(); i.onerror = no; i.onload = function () {
-        var k = Math.min(1, 1280 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas');
+        var k = Math.min(1, 1800 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas');
         c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
-        c.toBlob(function (b) { b ? ok(b) : no(new Error('blob')); }, 'image/jpeg', 0.8); }; i.src = fr.result; };
+        c.toBlob(function (b) { b ? ok(b) : no(new Error('blob')); }, 'image/jpeg', 0.86); }; i.src = fr.result; };
       fr.readAsDataURL(file);
     });
   }
@@ -146,6 +146,8 @@
         try { blob = await comprimir(arq); pv.hidden = false; pv.innerHTML = '<img alt="Prévia da foto">'; pv.firstChild.src = URL.createObjectURL(blob); bt.textContent = '🚀 Postar na Comunidade'; bt.dataset.a = 'postar'; }
         catch (e) { if (window.toast) toast('Não consegui abrir essa foto', '#ef4444'); }
       });
+      var _colar = function (e) { if (!document.body.contains(ov)) return document.removeEventListener('paste', _colar); var l = [].slice.call((e.clipboardData && e.clipboardData.files) || []).filter(function (x) { return /^image\//.test(x.type); })[0]; if (!l) return; e.preventDefault(); var dt = new DataTransfer(); dt.items.add(l); f.files = dt.files; f.dispatchEvent(new Event('change')); };
+      document.addEventListener('paste', _colar);
       ov.addEventListener('click', async function (e) {
         var a = e.target.closest('[data-a]'); if (!a) return;
         if (a.dataset.a === 'pular') return ov.remove();
