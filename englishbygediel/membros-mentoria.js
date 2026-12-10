@@ -173,7 +173,7 @@
       '<div class="meta">' + (ped ? '<b style="color:#d99a2b">🕓 ' + ped + ' pedido' + (ped > 1 ? 's' : '') + ' esperando você</b> · ' : '') + (prox ? 'Próximo: ' + esc(dt(prox.inicio)) : (fx ? 'Próximo fixo: ' + esc(dt(fx.toISOString())) : 'Sem encontro marcado')) + '</div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="mt-btn s" data-mt="prof">▶ Entrar na sala com ' + esc((a.nome || '').split(' ')[0]) + '</button>' +
       '<button type="button" class="mt-btn s g" data-mt="copiar">🔗 Link</button><button type="button" class="mt-btn s g" data-mt="editar">' + (aberto ? 'Fechar' : 'Detalhes') + '</button>' +
-      '<button type="button" class="mt-btn s g" data-mt="edit-m">✎ Editar</button><button type="button" class="mt-btn s g" data-mt="status">' + (a.ativo === false ? '▶ Reativar' : '⏸ Pausar') + '</button></div>' +
+      '<button type="button" class="mt-btn s g" data-mt="edit-m">✎ Editar</button><button type="button" class="mt-btn s g" data-mt="status">' + (a.ativo === false ? '▶ Reativar' : '⏸ Pausar') + '</button><button type="button" class="mt-btn s g" data-mt="apagar" style="color:#d64545">' + (M.apagar === a.id ? 'Toque de novo pra apagar' : '🗑 Apagar') + '</button></div>' +
       ((a.emails || []).length ? '' : '<div class="meta" style="color:#d99a2b">⚠ Sem e-mail de aluno: ele ainda não vê a sala no app. Toque em ✎ Editar.</div>');
     if (aberto) {
       var v = function (x) { return esc(a[x] == null ? '' : a[x]); };
@@ -256,6 +256,13 @@
       var F = window.EBG_MENTORIAS_FORM;
       if (!F) return tx('O formulário ainda não carregou. Recarregue a página (Cmd+Shift+R).', '#ef4444');
       if (a === 'novo') F.novo(); else if (a === 'importar') F.importar(); else F.editar(al.id);
+    }
+    if (a === 'apagar' && al) {
+      if (M.apagar !== al.id) { M.apagar = al.id; desenhar(true); setTimeout(function () { if (M.apagar === al.id) { M.apagar = null; desenhar(true); } }, 5000); return; }
+      M.apagar = null;
+      var rd = await sb().from('mi_mentorias').delete().eq('id', al.id);
+      if (rd.error) return tx('Não apagou 😕 ' + rd.error.message, '#ef4444');
+      M.alunos = M.alunos.filter(function (x) { return x.id !== al.id; }); tx('🗑 ' + al.nome + ' apagado', '#10b981'); desenhar(true); return;
     }
     if (a === 'status' && al) {
       var nv = al.ativo === false;
