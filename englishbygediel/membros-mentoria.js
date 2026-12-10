@@ -83,7 +83,7 @@
     if (!admin()) _todas = _todas.filter(function (x) { return (x.emails || []).map(function (y) { return String(y).toLowerCase(); }).indexOf(_eu) >= 0; });
     a.data = _todas;
     if (admin() && window.LIVES) {
-      var _fx = (window.LIVES || []).filter(function (lv) { return lv.type === 'meet' && !_todas.some(function (x) { return x.live_id === lv.id; }); });
+      var _fx = (window.LIVES || []).filter(function (lv) { return (lv.id === 'a1a2' || lv.id === 'b1b2') && !_todas.some(function (x) { return x.live_id === lv.id; }); });
       for (var _j = 0; _j < _fx.length; _j++) {
         var lv0 = _fx[_j], pd = function (n) { return String(n).padStart(2, '0'); };
         var ri = await sb().from('mi_mentorias').insert({ nome: lv0.title, tipo: 'turma', emails: [], dias: [lv0.day], hora: pd(lv0.startH) + ':' + pd(lv0.startM), sala: 'live-' + lv0.id, live_id: lv0.id, ativo: true }).select().single();

@@ -64,7 +64,7 @@
     <label>Horário fixo<input type="time" id="mnHora"></label>
     <div class="mn-row2"><label>WhatsApp<input type="text" id="mnWpp" inputmode="tel" placeholder="(19) 99999-9999"></label><label>Nível<select id="mnNivel"><option value="">—</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label></div>
     <label>Objetivo<input type="text" id="mnObj" maxlength="200" placeholder="ex.: entrevista de emprego, viagem, conversação"></label>
-    <label>Sala de uma live do menu Lives? (o professor entra pela Mentoria, o aluno pela Live)<select id="mnLive"><option value="">Não, é só mentoria</option><option value="a1a2">Interação A1/A2 · quinta 18h30</option><option value="b1b2">Conversação B1/B2 · quinta 19h30</option><option value="series">Inglês com Séries e Filmes · terça 19h</option></select></label>
+    <label>Sala de uma live do menu Lives? (o professor entra pela Mentoria, o aluno pela Live)<select id="mnLive"><option value="">Não, é só mentoria</option><option value="a1a2">Interação A1/A2 · quinta 18h30</option><option value="b1b2">Conversação B1/B2 · quinta 19h30</option></select></label>
     <label>Acesso à plataforma<select id="mnAcesso"><option value="">Não mexer</option><option value="Plano Inteligente">Liberar o Programa (Plano Inteligente)</option><option value="Plano Gênio">Liberar tudo (Plano Gênio)</option></select></label>
     <div class="mn-row2"><label>Início (mês/ano)<input type="month" id="mnIni"></label><label>Fim (mês/ano)<input type="month" id="mnFim"></label></div>
     <div><button type="button" class="admin-btn admin-btn-ghost" id="mnVerLista" style="width:100%">👥 Escolher na lista de alunos do Programa</button>

@@ -810,7 +810,7 @@
       var f=function(d){return d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';},en=new Date(nx);en.setHours(lv.endH,lv.endM,0,0);
       var rr=lv.nth?'RRULE:FREQ=MONTHLY;BYDAY='+lv.nth+DSN[lv.day]:'RRULE:FREQ=WEEKLY;BYDAY='+DSN[lv.day];
       return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(lv.title+' · Gediel')+'&dates='+f(nx)+'/'+f(en)+'&recur='+encodeURIComponent(rr)
-        +'&details='+encodeURIComponent(lv.type==='grupo'?'O link é revelado no grupo do WhatsApp do English on Mission.':'Link: '+lv.link);
+        +'&details='+encodeURIComponent(lv.type==='grupo'?'O link é revelado no grupo do WhatsApp do English on Mission.':(['a1a2','b1b2'].indexOf(lv.id)>=0?'Entre pela plataforma, no menu Lives, 5 min antes.':'Link: '+lv.link));
     }
     function livreLive(lv){var S=AS();if(lv.free||!S.ok||souAdmin()||S.programa||S.tudo)return true;var ex=(S.cfg&&S.cfg.livesPlanos)||[];return ex.some(function(t){return temProduto(t);});}
     window.EBG_LIVRE=livreLive;
@@ -820,10 +820,11 @@
       var c=document.getElementById('live-cards-container');if(!c)return;
       c.innerHTML=(window.LIVES||[]).map(function(lv){return {lv:lv,nx:nextOccurrence(lv)};}).sort(function(a,b){return a.nx-b.nx;}).map(function(o){
         var lv=o.lv,nx=o.nx,now=isLiveNow(lv),hh=String(lv.startH).padStart(2,'0')+'h'+String(lv.startM).padStart(2,'0');
-        var trancada=!livreLive(lv),sala=(window.EBG_MENTORIA&&EBG_MENTORIA.liveSala)?EBG_MENTORIA.liveSala(lv.id):null;
+        var own=['a1a2','b1b2'].indexOf(lv.id)>=0,trancada=!livreLive(lv),sala=(window.EBG_MENTORIA&&EBG_MENTORIA.liveSala)?EBG_MENTORIA.liveSala(lv.id):null;
         var bt=trancada?'<button class="live-btn live-btn-lock" onclick="go2(\'planos\')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Dentro dos planos · ver planos</button>'
           :(sala&&(now||sala.on||(nx-Date.now()<5*60000&&nx>Date.now())))?'<button class="live-btn live-btn-on" onclick="EBG_MENTORIA.entrarLive(\''+lv.id+'\')">'+(sala.on?'🟢 ':'')+'Entrar na sala</button>'
           :(sala&&!now)?'<button class="live-btn live-btn-off" disabled>A sala abre 5 min antes</button>'
+          :own?'<button class="live-btn live-btn-off" disabled>'+(now?'Sala sendo preparada…':'A sala abre 5 min antes')+'</button>'
           :now?'<a href="'+lv.link+'" target="_blank" rel="noopener" class="live-btn live-btn-on">'+(lv.type==='youtube'?'▶ Assistir no YouTube':'Entrar no Meet')+'</a>'
           :'<button class="live-btn live-btn-off" disabled>O link abre na hora</button>';
         return '<div class="live-card'+(now?' is-live':'')+'" data-lid="'+E(lv.id)+'"><div class="live-top"><div class="live-icon '+lv.iconClass+'">'+lv.icon+'</div><div class="live-info"><div class="live-title">'+lv.title+'</div><div class="live-sub">'+lv.sub+'</div>'
