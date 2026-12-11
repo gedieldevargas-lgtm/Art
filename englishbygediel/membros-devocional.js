@@ -47,7 +47,7 @@
     '#mi-dvc .sp{position:fixed;border-radius:20px;box-shadow:0 0 0 9999px rgba(6,14,10,.78),0 0 0 4px #f3e2a8;transition:all .3s;pointer-events:none}' +
     '#mi-dvc .sh{position:fixed;left:0;right:0;bottom:0;pointer-events:auto;background:#fbf5e4;color:#17261f;border-radius:26px 26px 0 0;padding:20px max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));box-shadow:0 -14px 40px rgba(0,0,0,.45)}' +
     '#mi-dvc .sh .in{max-width:520px;margin:0 auto}#mi-dvc .sh h3{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:800}#mi-dvc .sh p{font-size:17px;line-height:1.45;margin:0 0 12px;color:#33433b}#mi-dvc .sh .dv-p{height:60px;font-size:20px}#mi-dvc .sh .dv-k{min-height:44px;padding:6px}#mi-dvc .sh p b{color:#14261c}' +
-    '#mi-dvc .sh .dv-a{display:grid;gap:8px}' +
+    '#mi-dvc .sh .dv-a{display:grid;gap:8px}#mi-dvc .sh.top{top:0;bottom:auto;border-radius:0 0 26px 26px;padding-top:max(18px,env(safe-area-inset-top));box-shadow:0 14px 40px rgba(0,0,0,.45)}' +
     /* player */
     '#mi-dvp{z-index:9650;flex-direction:column;background:#0a1c14;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}' +
     '#mi-dvp .bar{display:flex;align-items:center;gap:12px;margin-bottom:10px}#mi-dvp .bar b{color:#f3e2a8;font-size:18px;line-height:1.2}' +
@@ -77,9 +77,8 @@
     var nome = primeiroNome(), mail = U && U.email || '';
     return [
       { ic: '🙏', t: 'Bem-vindo(a)' + (nome ? ', ' + E(nome) : '') + '!', x: 'Seu acesso grátis está pronto.<br><br>Em <b>poucos passos</b> eu mostro onde fica o botão pra entrar na live do <b>Devocional</b>.', b: 'Vamos lá' },
-      { img: 'lives.webp', t: 'Procure este ícone', x: 'No <b>menu de baixo</b> da tela, procure o ícone da <b>TV</b>, chamado <b>Lives</b>.<br><br>É ali que fica a live de todo <b>sábado (Saturday)</b>, às <b>9h</b>.', b: 'Me mostre onde', acao: 'coach' },
-      { ic: '📅', t: 'Não esqueça de sábado', x: 'Ponha na agenda do celular pra receber o aviso.<br><br>Pra voltar, é só abrir o site e entrar com este e-mail e a senha que você criou:<div class="dv-em">' + E(mail) + '</div>', b: 'Entendi', agenda: true },
-      { ic: '📲', t: 'Deixe como app no celular', x: 'Ponha um <b>ícone na tela do celular</b>, como um aplicativo. Fica a um toque, sem digitar o endereço.', b: 'Me ensine como', acao: 'instalar', alt: ['Agora não', 'prox'] },
+      { img: 'lives.webp', t: 'Procure este ícone', x: 'No <b>menu de baixo</b> da tela, procure o ícone da <b>TV</b>, chamado <b>Lives</b>.<br><br>É ali que fica a live de todo <b>sábado (Saturday)</b>, às <b>9h</b>.', b: 'Me mostre onde', acao: 'icone' },
+      { ic: '📲', t: 'Deixe como app no celular', x: 'Ponha um <b>ícone na tela do celular</b>, como um aplicativo. Fica a um toque, sem digitar o endereço.<br><br>Pra entrar de novo, use este e-mail e a senha que você criou:<div class="dv-em">' + E(mail) + '</div>', b: 'Me ensine como', acao: 'instalar', alt: ['Agora não', 'prox'] },
       { ic: '🧭', t: 'Quer conhecer o resto?', x: 'A plataforma tem mais coisas. Vou mostrar <b>em 30 segundos</b> o que já é seu e o que existe nos planos.', b: 'Mostrar rapidinho', alt: ['Já entendi, quero ir pra live', 'fim'] },
       { ic: '🎁', t: 'O que já é seu, de graça', x: L([['✝️', '<b>Devocional</b> ao vivo, todo sábado'], ['🎬', '<b>Culture English</b> ao vivo (começa em janeiro)'], ['🎮', '<b>Jogos</b> pra praticar inglês'], ['📚', '<b>Materiais gratuitos</b>'], ['🧭', '<b>Bússola:</b> descubra seu nível de inglês']]), b: 'Próximo' },
       { ic: '🔒', t: 'O que existe nos planos', x: 'Aparece com cadeado no menu. Você só olha, sem compromisso:' + L([['🎓', '<b>Aulas</b> e checklist de estudo diário'], ['💬', '<b>Lives de conversação</b> (A1/A2 e B1/B2)'], ['🙏', '<b>Mural</b>, devocionais gravados e pregações'], ['📘', '<b>E-books</b> e mini cursos']], true), b: 'Próximo' },
@@ -103,6 +102,7 @@
     var b = e.target.closest('[data-dv]'); if (!b) return; var a = b.dataset.dv;
     if (a === 'prox') mostrar(Math.min(passo + 1, lista.length - 1));
     else if (a === 'volta') mostrar(Math.max(passo - 1, 0));
+    else if (a === 'icone') icone();
     else if (a === 'coach') coach();
     else if (a === 'instalar') { if (window.EBG_INSTALAR) EBG_INSTALAR.abrir(function (r) { if (r === 'ok') mostrar(Math.min(passo + 1, lista.length - 1)); }); else mostrar(Math.min(passo + 1, lista.length - 1)); }
     else if (a === 'fim') terminar('gratis', true);
@@ -112,6 +112,31 @@
 
   /* ───────── passo 2: aponta o card real na página Lives ───────── */
   var coachT = null;
+
+  /* ───────── passo 1b: mostra o ícone Lives no menu, antes de abrir a página ───────── */
+  function icone() {
+    ov.classList.remove('on'); ir('home');
+    var n = 0;
+    (function achar() {
+      var el = document.querySelector('.bottom-nav [data-bn="lives"], [data-bn="lives"]');
+      var ok = el && el.getBoundingClientRect().width > 0;
+      if (!ok) el = [].filter.call(document.querySelectorAll('.nav-pill'), function (x) { return (x.getAttribute('onclick') || '').indexOf("'lives'") >= 0 && x.getBoundingClientRect().width > 0; })[0];
+      if (!el && n++ < 25) { setTimeout(achar, 200); return; }
+      iconeMostrar(el);
+    })();
+  }
+  function iconeMostrar(el) {
+    co.innerHTML = '<div class="sp" id="dvc-sp" style="display:none"></div><div class="sh top"><div class="in"><h3>Este é o ícone 👇</h3>' +
+      '<p>Lá embaixo, no <b>menu</b>: a <b>TV</b> chamada <b>Lives</b>. Toque nela sempre que quiser entrar na live.</p>' +
+      '<div class="dv-a"><button class="dv-p" data-c="lives">Abrir as Lives</button><button class="dv-k" data-c="volta">← Voltar</button></div></div></div>';
+    co.classList.add('on');
+    function pos() {
+      var sp = $('dvc-sp'); if (!sp) return; if (!el || !document.body.contains(el)) { sp.style.display = 'none'; return; }
+      var r = el.getBoundingClientRect(), pad = 8; sp.style.display = 'block';
+      sp.style.left = (r.left - pad) + 'px'; sp.style.top = (r.top - pad) + 'px'; sp.style.width = (r.width + pad * 2) + 'px'; sp.style.height = (r.height + pad * 2) + 'px';
+    }
+    pos(); setTimeout(pos, 150); clearInterval(coachT); coachT = setInterval(pos, 400);
+  }
   function coach() {
     ov.classList.remove('on'); ir('lives');
     var n = 0;
@@ -146,7 +171,8 @@
   co.addEventListener('click', function (e) {
     var b = e.target.closest('[data-c]'); if (!b) return; clearInterval(coachT);
     co.classList.remove('on'); co.innerHTML = '';
-    if (b.dataset.c === 'volta') { ir('home'); mostrar(passo); } else mostrar(Math.min(passo + 1, lista.length - 1));
+    if (b.dataset.c === 'lives') coach();
+    else if (b.dataset.c === 'volta') { ir('home'); mostrar(passo); } else mostrar(Math.min(passo + 1, lista.length - 1));
   });
 
   /* ───────── fim: guarda a escolha e leva pra onde a pessoa quis ───────── */
