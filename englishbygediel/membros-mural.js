@@ -13,7 +13,7 @@
   +'.mu-ft{border:1px solid rgba(212,178,92,.3);background:none;color:#f3e2a8;border-radius:10px;width:36px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.mu-ft svg{width:18px;height:18px}'
   +'.mu-btn{border:0;background:#d4b25c;color:#14261c;font:inherit;font-size:12.5px;font-weight:800;padding:8px 16px;border-radius:99px;cursor:pointer}.mu-btn:disabled{opacity:.5;cursor:default}.mu-btn:hover:not(:disabled){box-shadow:0 6px 16px -6px #d4b25c}'
   +'.mu-prev{position:relative;margin-top:8px;display:inline-block}.mu-prev img{max-width:100%;max-height:120px;border-radius:10px;display:block}.mu-prev button{position:absolute;top:4px;right:4px;border:0;background:rgba(0,0,0,.6);color:#fff;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:12px;line-height:1}'
-  +'.mu-lista{max-height:560px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(212,178,92,.4) transparent}'
+  +'.mu-lista{max-height:min(75vh,760px);overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(212,178,92,.4) transparent}'
   +'.mu-p{background:linear-gradient(180deg,#143a2b,#0f2c21);border:1px solid rgba(212,178,92,.18);border-radius:14px;padding:10px 12px;margin-bottom:8px}.mu-p.pend{border-style:dashed;border-color:#d4b25c}'
   +'.mu-top{display:flex;align-items:center;gap:8px}.mu-av{width:30px;height:30px;border-radius:50%;background:#d4b25c;color:#14261c;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-size:13px}'
   +'.mu-nm{font-weight:800;font-size:13px;color:#fbf5e4;display:flex;align-items:center;gap:4px;min-width:0}.mu-nm>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mu-dt{font-size:11px;color:rgba(245,239,224,.55)}'
@@ -68,7 +68,7 @@
       var msg=/relation|does not exist|schema cache/i.test(r.error.message||'')?(adm?'Rode o arquivo supabase/mural-eom.sql no Supabase pra ligar o mural.':'O mural abre em breve.'):'O mural é só pra quem assina o English on Mission.';
       lista.innerHTML='<div class="mu-vz">'+E(msg)+'</div>';return;
     }
-    var rows=r.data||[],raiz=rows.filter(function(x){return !x.parent_id;}),filhos={};
+    var rows=r.data||[],raiz=rows.filter(function(x){return !x.parent_id;}).slice(0,20),filhos={};   // mostra as 20 publicações mais recentes
     rows.filter(function(x){return x.parent_id;}).sort(function(a,b){return new Date(a.created_at)-new Date(b.created_at);}).forEach(function(c){(filhos[c.parent_id]=filhos[c.parent_id]||[]).push(c);});
     try{var ids=[];rows.forEach(function(x){if(x.user_id&&ids.indexOf(x.user_id)<0)ids.push(x.user_id);});
       if(ids.length){var pr=await sb().from('mi_perfis').select('user_id,foto,status,plano').in('user_id',ids);(pr.data||[]).forEach(function(x){perfis[x.user_id]=x;});}
