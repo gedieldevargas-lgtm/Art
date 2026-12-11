@@ -1190,9 +1190,16 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
           <div class="p-pr">${partePreco(promo ? p.promo : p.preco)}</div>${p.nota ? `<div class="p-nota">${esc(p.nota)}</div>` : ''}${p.pagamento ? `<div class="p-pag">${esc(p.pagamento)}</div>` : ''}</div></article>`;
     }).join('');
     tickPlanos();
-    // Gênio: uma linha abaixo da tabela (botão só se tiver link). Instituição: uma linha no rodapé, com o WhatsApp
+    // Gênio: uma linha abaixo da tabela (link se tiver; senão, WhatsApp, igual aos 3 cartões de cima). Instituição: uma linha no rodapé, com o WhatsApp
     const lg = $('#planosGenio');
-    if (lg) { lg.hidden = !genio; if (genio) { const u = https(genio.link); lg.innerHTML = `<span>👑 Quer tudo liberado? <b>Conheça o ${esc(genio.nome)}</b>${genio.preco ? ' · ' + esc(genio.preco) : ''}</span>${u ? `<a class="pilula" href="${esc(u)}" target="_blank" rel="noopener" data-checkout="genio">${esc(genio.botao || 'Quero o Gênio')}</a>` : '<span class="falta">[PREENCHER: link do Gênio]</span>'}`; } }
+    if (lg) {
+      lg.hidden = !genio;
+      if (genio) {
+        const u = https(genio.link), usaLink = genio.acao !== 'whatsapp' && u;
+        const href = usaLink ? u : whats('Oi Gediel! Quero saber do plano ' + genio.nome + '.');
+        lg.innerHTML = `<span>👑 Quer tudo liberado? <b>Conheça o ${esc(genio.nome)}</b>${genio.preco ? ' · ' + esc(genio.preco) : ''}</span><a class="pilula" href="${esc(href)}" target="_blank" rel="noopener" data-checkout="genio">${esc(genio.botao || 'Quero o Gênio')}</a>`;
+      }
+    }
     const li = $('#rodInst');
     if (li) { li.hidden = !inst; if (inst) li.innerHTML = `🏫 ${esc(inst.sub || 'Igrejas, escolas, empresas e grupos')}: <b>plano ${esc(inst.nome)}</b>, ${esc(inst.nota || 'sob medida')}. <a href="${esc(whats('Oi Gediel! Quero saber do plano ' + inst.nome + '.'))}" target="_blank" rel="noopener">${esc(inst.botao || 'Combinar pelo WhatsApp')}</a>`; }
     // no celular os cartões rolam de lado: já abre com o destaque no meio

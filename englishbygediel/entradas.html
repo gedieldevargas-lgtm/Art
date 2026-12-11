@@ -464,7 +464,7 @@ footer{padding:40px 0 40px;border-top:1px solid var(--linha);text-align:center}
       <a class="btn${dest ? ' azul' : ' ghost'}" href="${esc(href)}">${esc(dest ? 'Quero entrar no Programa' : p.botao)}</a></div>`;
   }).join('');
   const genio = planos.find(p => p.nome === 'Gênio'), inst = planos.find(p => p.nome === 'Instituição');
-  $('#linhaGenio').innerHTML = genio ? `<span>👑 Quer tudo liberado? <b style="color:#fff">Conheça o Gênio</b> · ${esc(genio.preco)}</span>${genio.link ? `<a class="btn ghost" style="min-height:42px" href="${esc(genio.link)}">Quero o Gênio</a>` : '<span style="color:#ffd36b">[PREENCHER: link do Gênio]</span>'}` : '';
+  $('#linhaGenio').innerHTML = genio ? `<span>👑 Quer tudo liberado? <b style="color:#fff">Conheça o Gênio</b> · ${esc(genio.preco)}</span><a class="btn ghost" style="min-height:42px" href="${esc(genio.acao !== 'whatsapp' && genio.link ? genio.link : `https://wa.me/${CFG.whatsapp || '5555999895429'}?text=${encodeURIComponent('Oi Gediel! Quero saber do plano Gênio.')}`)}">Quero o Gênio</a>` : '';
   $('#linhaInst').innerHTML = inst ? `<span>🏫 Igrejas, escolas, empresas e grupos: <b style="color:#fff">plano Instituição</b>, sob medida.</span><a class="btn ghost" style="min-height:42px" href="https://wa.me/${esc(CFG.whatsapp || '5555999895429')}?text=${encodeURIComponent('Oi Gediel! Quero saber do plano Instituição.')}">Falar no WhatsApp</a>` : '';
 
   const FIM = new Date('2026-11-30T23:59:59-03:00').getTime();
