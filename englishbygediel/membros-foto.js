@@ -190,6 +190,7 @@
       if (aberto && obrig) fechar();
       return;
     }
+    if (window.EBG_DV && EBG_DV.livre && EBG_DV.livre(U)) return;   // veio pelo link do devocional e ainda não tem plano: não trava a entrada pedindo foto (dá pra pôr depois, em Configurações)
     var pulou = false; try { pulou = sessionStorage.getItem('mi_foto_pulou') === '1'; } catch (e) {}
     if (pulou) return;                                     // pulou nesta visita: volta a pedir na próxima
     if (!aberto || !obrig) abrir(true);

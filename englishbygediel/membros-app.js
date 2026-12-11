@@ -833,6 +833,7 @@
         var bt=trancada?'<button class="live-btn live-btn-lock" onclick="go2(\'planos\')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Dentro dos planos · ver planos</button>'
           :(sala&&(now||sala.on||(nx-Date.now()<5*60000&&nx>Date.now())))?'<button class="live-btn live-btn-on" onclick="EBG_MENTORIA.entrarLive(\''+lv.id+'\')">'+(sala.on?'🟢 ':'')+'Entrar na sala</button>'
           :(sala&&!now)?'<button class="live-btn live-btn-off" disabled>A sala abre 5 min antes</button>'
+          :(lv.id==='devocional'&&window.EBG_DV)?EBG_DV.botao(lv,nx,now)
           :own?'<button class="live-btn live-btn-off" disabled>'+(now?'Sala sendo preparada…':'A sala abre 5 min antes')+'</button>'
           :now?'<a href="'+lv.link+'" target="_blank" rel="noopener" class="live-btn live-btn-on">'+(lv.type==='youtube'?'▶ Assistir no YouTube':'Entrar no Meet')+'</a>'
           :'<button class="live-btn live-btn-off" disabled>O link abre na hora</button>';
@@ -840,6 +841,7 @@
           +(now?'<span class="live-status-live"><span class="live-dot"></span> AO VIVO AGORA</span>':'<span class="live-status-next">'+dayLabel(nx)+' às '+hh+'</span><div class="lv-cd" data-at="'+nx.getTime()+'"></div>')
           +'</div></div><div class="live-actions">'+bt+'<a href="'+agendaLink(lv,nx)+'" target="_blank" rel="noopener" class="live-btn live-btn-cal">📅 Pôr na agenda</a></div></div>';
       }).join('');
+      if(window.EBG_DV)EBG_DV.pintar(c);
       tickCd();
     };
   })();
@@ -1198,7 +1200,9 @@
       if(!ST.onb)setTimeout(function(){conhecer(seguir);},60);else seguir();
     };
     // tutorial do plano da pessoa (primeiro acesso ou "o que mudou" depois de um upgrade); quem já tem universo cai nele na hora e vê o tutorial por cima
-    if(window.EBG_TUT){if(m0){rodar();EBG_TUT.iniciar(user,function(){});}else EBG_TUT.iniciar(user,rodar);}else rodar();
+    var normal=function(){if(window.EBG_TUT){if(m0){rodar();EBG_TUT.iniciar(user,function(){});}else EBG_TUT.iniciar(user,rodar);}else rodar();};
+    // veio pelo link do grupo do devocional e ainda não tem plano: jornada curta até o botão da live (membros-devocional.js)
+    if(window.EBG_DV&&EBG_DV.eh(user))EBG_DV.iniciar(user,normal);else normal();
   }
   var setUIOrig=window.setUserUI,pend=null;
   window.setUserUI=function(user){setUIOrig(user);pend=user;};
@@ -1210,7 +1214,7 @@
     if(pend)entrar(pend);
     var t0=Date.now();
     (function esp(){
-      var tut=document.getElementById('mi-tut'),on=(ent&&ent.classList.contains('on'))||(tut&&getComputedStyle(tut).display!=='none');
+      var tut=document.getElementById('mi-tut'),dv=document.getElementById('mi-dv'),on=(ent&&ent.classList.contains('on'))||(tut&&getComputedStyle(tut).display!=='none')||(dv&&dv.classList.contains('on'));
       if(on&&!esp.v){esp.v=Date.now();}
       if((esp.v&&Date.now()-esp.v>140)||Date.now()-t0>750){hl=false;window._miBoot=0;hideOrig();if(ls)setTimeout(function(){ls.classList.remove('boot');},350);return;}
       setTimeout(esp,50);
