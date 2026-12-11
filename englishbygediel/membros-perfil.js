@@ -57,7 +57,7 @@
       '#pane-perfil .pf-po .th{width:64px;height:64px;border-radius:10px;overflow:hidden;flex:none;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:22px}#pane-perfil .pf-po .th img{width:100%;height:100%;object-fit:cover}' +
       '#pane-perfil .pf-po .tx{min-width:0;flex:1}#pane-perfil .pf-po .tx>div:first-child{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}#pane-perfil .pf-po .mt{font-size:11.5px;color:var(--fg3);margin-top:3px;font-weight:700}' +
       '#pane-perfil .pf-po img{max-width:100%;border-radius:10px;margin-top:8px;display:block}' +
-      '#pane-perfil .pf-cq{display:flex;gap:6px;flex-wrap:wrap}#pane-perfil .pf-c{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:rgba(245,179,1,.14);border:1px solid #f5b301;font-size:12px;font-weight:700}#pane-perfil .pf-c i{font-style:normal;font-size:15px}' +
+      '#pane-perfil .pf-cq{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:10px 8px;justify-items:center}#pane-perfil .pf-c{appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;width:100%;max-width:64px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;transition:transform .15s}#pane-perfil .pf-c:hover{transform:scale(1.1)}#pane-perfil .pf-c img{width:100%;height:100%;object-fit:contain}#pane-perfil .pf-c.off img{filter:grayscale(1);opacity:.4}@media(max-width:600px){#pane-perfil .pf-cq{grid-template-columns:repeat(5,1fr)}}#cq-lb{position:fixed;inset:0;z-index:9500;background:rgba(5,6,10,.88);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px)}#cq-lb .bx{width:min(340px,100%);background:var(--surface);color:var(--fg);border-radius:20px;padding:22px 20px 20px;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}#cq-lb .bk{position:absolute;left:10px;top:10px;appearance:none;border:0;background:none;color:var(--fg2,var(--fg));font-size:22px;line-height:1;cursor:pointer;padding:6px 10px}#cq-lb img{width:120px;height:120px;object-fit:contain}#cq-lb img.off{filter:grayscale(1);opacity:.45}#cq-lb h4{margin:0;font-size:18px}#cq-lb p{margin:0;font-size:14px;color:var(--fg2,var(--fg))}#cq-lb .st{font-size:12.5px;font-weight:700;color:var(--fg3,var(--fg))}#cq-lb .fl{font-size:13px;font-weight:700;color:#d98a00}' +
       '#pane-perfil .pf-ed{font-size:12.5px;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;padding:0;margin-top:6px}';
     document.head.appendChild(s);
   }
@@ -117,9 +117,28 @@
     el.innerHTML = '<div class="pf"><div class="pf-top">' + big + '<div style="min-width:0"><div class="pf-nm">' + esc(nome()) + '</div><div class="pf-tags">' + (tags || '<span class="pf-tag">Faça o diagnóstico</span>') + '</div>' +
       (desde && !prof() ? '<div style="font-size:12.5px;color:var(--fg3);margin-top:6px">🎓 Aluno há ' + tempo(desde) + '</div>' : '') + '<button type="button" class="pf-ed" data-pf="foto">📷 Trocar foto</button></div></div>' +
       '<div class="pf-st"><div><b>' + ((e.seq && e.seq.n) || 0) + '</b><span>Dias seguidos</span></div><div><b>' + (e.aulas || 0) + '</b><span>Aulas vistas</span></div><div><b>' + (posts ? posts.length : '–') + '</b><span>Posts</span></div></div>' +
-      (conq.length && window.EBG_CONQ ? '<div><h3>Conquistas</h3><div class="pf-cq">' + conq.map(function (c) { var b = EBG_CONQ.POR[c.badge]; return b ? '<span class="pf-c" title="' + esc(b.nome) + '"><i>' + b.ic + '</i>' + esc(b.nome) + '</span>' : ''; }).join('') + '</div></div>' : '') + '<div><h3>Meus posts</h3>' + (po || '<div style="color:var(--fg3);font-size:13px">' + (posts ? 'Você ainda não postou. Conte uma vitória na Comunidade! 💬' : 'Carregando…') + '</div>') + '</div></div>';
+      (window.EBG_CONQ ? (function () { var got = {}; conq.forEach(function (c) { got[c.badge] = c.concedido_em || 1; }); var all = EBG_CONQ.CAT, n = all.filter(function (b) { return got[b.id]; }).length;
+        return '<div><h3>Achievements ' + n + '/' + all.length + '</h3><div class="pf-cq">' + all.map(function (b) { return '<button type="button" class="pf-c' + (got[b.id] ? '' : ' off') + '" data-cq="' + b.id + '" aria-label="' + esc(b.nome) + '"><img src="img/selos/' + b.id + '.webp?v=1" alt="" loading="lazy"></button>'; }).join('') + '</div></div>'; })() : '') + '<div><h3>Meus posts</h3>' + (po || '<div style="color:var(--fg3);font-size:13px">' + (posts ? 'Você ainda não postou. Conte uma vitória na Comunidade! 💬' : 'Carregando…') + '</div>') + '</div></div>';
   }
   function ytId(u) { var m = String(u || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u || '') ? u : ''); }
+  function falta(id) {
+    var e = (window.MI_APP && MI_APP.eu && MI_APP.eu()) || {}, m, n;
+    if ((m = id.match(/^fogo(\d+)$/))) { n = +m[1] - ((e.seq && e.seq.n) || 0); return n > 0 ? 'Faltam ' + n + ' dias seguidos.' : ''; }
+    if (id === 'aulas50') { n = 50 - (e.aulas || 0); return n > 0 ? 'Faltam ' + n + ' aulas.' : ''; }
+    if ((m = id.match(/^casa(\d+)$/)) && desde) { var d = new Date(desde); if (!isNaN(d)) { n = Math.ceil(+m[1] - (Date.now() - d) / 2629800000); return n > 0 ? 'Faltam ' + n + (n === 1 ? ' mês.' : ' meses.') : ''; } }
+    return '';
+  }
+  function fechaCq() { var l = $('cq-lb'); if (l) l.remove(); }
+  function abrirCq(id) {
+    var b = window.EBG_CONQ && EBG_CONQ.POR[id]; if (!b) return; fechaCq();
+    var g = (conq || []).filter(function (c) { return c.badge === id; })[0], ok = !!g;
+    var dt = ok && g.concedido_em ? new Date(g.concedido_em + (String(g.concedido_em).length <= 10 ? 'T12:00:00' : '')).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    var l = document.createElement('div'); l.id = 'cq-lb';
+    l.innerHTML = '<div class="bx"><button type="button" class="bk" aria-label="Back">←</button><img class="' + (ok ? '' : 'off') + '" src="img/selos/' + id + '.webp?v=1" alt=""><h4>' + esc(b.nome) + '</h4><p>' + esc(b.desc || '') + '</p>' +
+      (ok ? '<div class="st">✓ ' + (dt || 'Conquistado') + '</div>' : '<div class="fl">' + esc(falta(id) || 'Ainda não conquistado.') + '</div>') + '</div>';
+    l.addEventListener('click', function (e) { if (e.target === l || e.target.closest('.bk')) fechaCq(); });
+    document.body.appendChild(l);
+  }
   function fechaLb() { var l = $('pf-lb'); if (l) l.remove(); }
   function abrirPost(id) {
     var x = (posts || []).filter(function (p) { return String(p.id) === String(id); })[0]; if (!x) return; fechaLb();
@@ -133,8 +152,9 @@
     l.addEventListener('click', function (e) { if (e.target === l || e.target.closest('.x')) fechaLb(); });
     document.body.appendChild(l);
   }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaLb(); if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('pf-po')) { e.preventDefault(); abrirPost(e.target.dataset.pid); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fechaLb(); fechaCq(); } if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('pf-po')) { e.preventDefault(); abrirPost(e.target.dataset.pid); } });
   document.addEventListener('click', function (ev) {
+    var cqb = ev.target.closest('#pane-perfil .pf-c'); if (cqb) { abrirCq(cqb.dataset.cq); return; }
     var po = ev.target.closest('#pane-perfil .pf-po'); if (po) { abrirPost(po.dataset.pid); return; }
     if (ev.target.closest('#mi-meuperfil') || ev.target.closest('[data-meu-perfil]') || ev.target.closest('#sidebar-ava')) { ev.preventDefault(); ev.stopPropagation(); abrir(); return; }
     var t = ev.target.closest('#pane-perfil [data-pf="foto"]'); if (t && window.EBG_FOTO && EBG_FOTO.abrir) EBG_FOTO.abrir();
