@@ -100,6 +100,7 @@ a.btn{display:block;text-align:center;text-decoration:none;margin-top:18px;heigh
   async function entrando(existia,email,senha){
     box.innerHTML='<div class="ok"><div class="big">🎉</div><h2>'+(existia?'Que bom ver você de novo!':'Pronto, seu acesso está criado!')+'</h2><p>Estamos te levando pra dentro da plataforma…</p><div class="spin"></div></div>';
     var ok=false;
+    try{localStorage.setItem('mi_adm_ok','0');localStorage.removeItem('mi_modo_adm');sessionStorage.removeItem('mm_ok');}catch(e){}
     try{var res=await SB.auth.signInWithPassword({email:email,password:senha});ok=!res.error;}catch(e){}
     if(ok){setTimeout(function(){location.href='membros.html';},900);return;}
     box.innerHTML='<div class="ok"><div class="big">'+(existia?'🔑':'✅')+'</div><h2>'+(existia?'Esse e-mail já tem conta':'Seu acesso está criado!')+'</h2><p>'+(existia?'Entre com a senha que você já usa.':'Toque no botão e entre com o seu e-mail e a senha que você acabou de criar.')+'</p><a class="btn" href="membros.html">Entrar na plataforma</a></div>';
