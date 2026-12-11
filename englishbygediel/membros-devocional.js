@@ -183,7 +183,11 @@
   function terminar(escolha, pulou) {
     clearInterval(coachT); ov.classList.remove('on'); ov.innerHTML = ''; co.classList.remove('on'); lista = [];
     if (!forca) gravar(pulou ? 'pulou' : escolha);
-    if (escolha === 'planos') { ir('planos'); return; }
+    if (escolha === 'planos') {
+      var topo = function () { try { ir('planos'); window.scrollTo(0, 0); var m = document.querySelector('.main'); if (m) m.scrollTop = 0; var pn = document.getElementById('pane-planos'); if (pn) { pn.scrollTop = 0; if (pn.scrollIntoView) pn.scrollIntoView({ block: 'start' }); } document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {} };
+      topo(); [150, 500, 1100].forEach(function (ms) { setTimeout(function () { if (window.currentPage === 'planos') topo(); }, ms); });
+      return;
+    }
     ir('lives');
     if (window.toast) setTimeout(function () { toast('✅ Pronto! Te esperamos no sábado às 9h 🙏', '#10b981'); }, 400);
   }
