@@ -49,6 +49,11 @@
   +'.eom-lr.glow .ic,.eom-tv.glow img{box-shadow:0 0 0 2px rgba(243,226,168,.55),0 0 34px 6px rgba(243,226,168,.45);animation:eomBrilho 4s ease-in-out infinite}@keyframes eomBrilho{50%{box-shadow:0 0 0 2px rgba(243,226,168,.8),0 0 50px 12px rgba(243,226,168,.6)}}'
   +'#pane-eom .th-hero{position:relative;overflow:visible!important;min-height:118px!important}.eom-tv{position:absolute;right:112px;top:-14px;width:120px;height:120px;z-index:3;border:0;background:none;padding:0;cursor:pointer;transition:transform .15s}.eom-tv:hover{transform:scale(1.06)}.eom-tv img{width:120px;height:120px;object-fit:contain;border-radius:30px;display:block}'
   +'@media(max-width:620px){.eom-tv{width:84px;height:84px;right:84px}.eom-tv img{width:84px;height:84px}#pane-eom .eom-lr.first{grid-template-columns:72px minmax(0,1fr)}#pane-eom .eom-lr.first .ic{width:72px;height:72px}#pane-eom .eom-lr.first .ic img{width:60px!important;height:60px!important}#pane-eom .eom-lr.first .eom-bt{grid-column:1/-1;justify-content:center}}';
+  css.textContent+='#pane-eom .th-hero{display:block!important;min-height:0!important;padding:14px 150px 14px 16px!important}#pane-eom .th-hero .th-marca{font-size:128px!important;top:50%!important;transform:translateY(-50%) rotate(0)!important;right:14px!important}'
+  +'.eom-hl .eom-lv{background:none;border:0;padding:0;margin:0}.eom-hl .eom-lv>h3{display:none}.eom-hl .eom-cv{display:none}'
+  +'#pane-eom .eom-hl .eom-lr.first{grid-template-columns:128px minmax(0,1fr);gap:4px 18px;background:none;margin:0;padding:0;align-items:center}#pane-eom .eom-hl .eom-lr.first .ic{width:128px;height:128px;grid-row:1/3;background:none;border-radius:30px}#pane-eom .eom-hl .eom-lr.first .ic img{width:128px!important;height:128px!important;object-fit:contain;border-radius:30px}'
+  +'#pane-eom .eom-hl .eom-lr.first .eom-bt{grid-column:2;justify-self:start}#pane-eom .eom-hl .eom-lr:not(.first){margin-top:6px}'
+  +'@media(max-width:620px){#pane-eom .th-hero{padding:12px 96px 12px 12px!important}#pane-eom .th-hero .th-marca{font-size:84px!important;right:8px!important}#pane-eom .eom-hl .eom-lr.first{grid-template-columns:84px minmax(0,1fr)}#pane-eom .eom-hl .eom-lr.first .ic,#pane-eom .eom-hl .eom-lr.first .ic img{width:84px!important;height:84px!important}}';
   css.textContent+='#pane-eom .eom-side{position:static}#pane-eom .eom-side .uni-grid.uni-std{grid-template-columns:1fr!important}#pane-eom .eom-grid{grid-template-columns:minmax(0,1fr) 320px}@media(max-width:980px){#pane-eom .eom-grid{grid-template-columns:1fr}}'
   +'#eom-mural{background:linear-gradient(180deg,#17402f,#0f2c21);border:1px solid rgba(212,178,92,.5);border-radius:22px;padding:18px;box-shadow:0 0 0 1px rgba(212,178,92,.1),0 22px 48px -20px rgba(0,0,0,.75)}#eom-mural .mu-h{font-size:34px!important;line-height:1.1}'
   +'.eom-fis-bt{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;border:1px dashed rgba(212,178,92,.5);background:rgba(212,178,92,.08);color:#f3e2a8;font:inherit;font-size:14px;border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left}.eom-fis-bt b{flex:1}.eom-fis-bt:hover{background:rgba(212,178,92,.16);box-shadow:0 8px 20px rgba(0,0,0,.35)}'
@@ -127,10 +132,9 @@
     var grid=document.createElement('div');grid.className='eom-grid';
     var main=document.createElement('div');main.className='eom-main';var side=document.createElement('div');side.className='eom-side';
     var resto=[].filter.call(p.children,function(c){return c!==hero&&c.id!=='eom-mural';});
-    main.innerHTML=lives();resto.forEach(function(c){side.appendChild(c);});
+    if(hero){var hl=document.createElement('div');hl.className='eom-hl';hl.innerHTML=lives();hero.appendChild(hl);}else main.innerHTML=lives();resto.forEach(function(c){side.appendChild(c);});
     grid.appendChild(main);grid.appendChild(side);
     if(hero){hero.insertAdjacentElement('afterend',q);q.insertAdjacentElement('afterend',grid);}else{p.insertBefore(q,p.firstChild);p.appendChild(grid);}
-    if(hero&&!hero.querySelector('.eom-tv')){var tv=document.createElement('button');tv.type='button';tv.className='eom-tv';tv.setAttribute('aria-label','Lives');tv.innerHTML='<img src="img/icons/lives.webp?v=2" alt="" draggable="false">';tv.onclick=function(){if(window.go2)go2('lives');};hero.appendChild(tv);}
     if(window.EBG_MURAL)window.EBG_MURAL.montar(main);
     pregacao(p,side);capaVideo(p);carregarPrev();ocultarSpotify(p);fisicos(p);
     if(window.tickCd)window.tickCd();
