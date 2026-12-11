@@ -54,6 +54,7 @@
     '#mi-dvp .vt{height:56px;border:0;border-radius:16px;background:#fbf5e4;color:#14261c;font-size:19px;font-weight:800;padding:0 20px;flex:none}' +
     '#mi-dvp .vd{width:100%;max-width:980px;margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}#mi-dvp iframe{width:100%;height:100%;border:0;display:block}' +
     '#mi-dvp .ft{max-width:980px;margin:14px auto 0;text-align:center;color:#fbf5e4;font-size:17px;line-height:1.5}#mi-dvp .ft a{color:#f3e2a8;font-weight:800}' +
+    '.dv-bw{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.dv-aqui{border:0;background:none;color:var(--fg2);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:2px 4px}.dv-dica{font-size:12.5px;font-weight:700;color:#0f8a5f}' +
     /* aviso na página Lives */
     '#dv-help{margin:0 0 14px;background:linear-gradient(135deg,#1b4d3e,#0e271d);border:1px solid rgba(243,226,168,.35);border-radius:18px;padding:16px;color:#fbf5e4;display:flex;gap:14px;align-items:center;flex-wrap:wrap}#dv-help b{font-size:17px;display:block;color:#f3e2a8}#dv-help span{font-size:14.5px;line-height:1.4;opacity:.92}#dv-help .tx{flex:1;min-width:200px}#dv-help button{height:50px;border:0;border-radius:14px;background:linear-gradient(135deg,#f3e2a8,#d4b25c);color:#14261c;font:inherit;font-size:16px;font-weight:800;padding:0 18px;cursor:pointer}' +
     '#dv-adm{margin:0 0 14px;background:var(--surface);border:1px dashed var(--border);border-radius:16px;padding:14px}#dv-adm b{font-size:14px}#dv-adm small{display:block;color:var(--fg3);margin:2px 0 8px;font-size:12px}#dv-adm .r{display:flex;gap:8px;flex-wrap:wrap}#dv-adm input{flex:1;min-width:200px;background:var(--surface2);border:1px solid var(--border);color:var(--fg);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px}#dv-adm button{border:0;border-radius:10px;background:var(--accent);color:#fff;font:inherit;font-weight:800;padding:10px 16px;cursor:pointer}';
@@ -78,6 +79,7 @@
       { ic: '🙏', t: 'Bem-vindo(a)' + (nome ? ', ' + E(nome) : '') + '!', x: 'Seu acesso grátis está pronto.<br><br>Em <b>poucos passos</b> eu mostro onde fica o botão pra entrar na live do <b>Devocional</b>.', b: 'Vamos lá' },
       { img: 'lives.webp', t: 'Procure este ícone', x: 'No <b>menu de baixo</b> da tela, procure o ícone da <b>TV</b>, chamado <b>Lives</b>.<br><br>É ali que fica a live de todo <b>sábado (Saturday)</b>, às <b>9h</b>.', b: 'Me mostre onde', acao: 'coach' },
       { ic: '📅', t: 'Não esqueça de sábado', x: 'Ponha na agenda do celular pra receber o aviso.<br><br>Pra voltar, é só abrir o site e entrar com este e-mail e a senha que você criou:<div class="dv-em">' + E(mail) + '</div>', b: 'Entendi', agenda: true },
+      { ic: '📲', t: 'Deixe como app no celular', x: 'Ponha um <b>ícone na tela do celular</b>, como um aplicativo. Fica a um toque, sem digitar o endereço.', b: 'Me ensine como', acao: 'instalar', alt: ['Agora não', 'prox'] },
       { ic: '🧭', t: 'Quer conhecer o resto?', x: 'A plataforma tem mais coisas. Vou mostrar <b>em 30 segundos</b> o que já é seu e o que existe nos planos.', b: 'Mostrar rapidinho', alt: ['Já entendi, quero ir pra live', 'fim'] },
       { ic: '🎁', t: 'O que já é seu, de graça', x: L([['✝️', '<b>Devocional</b> ao vivo, todo sábado'], ['🎬', '<b>Culture English</b> ao vivo (começa em janeiro)'], ['🎮', '<b>Jogos</b> pra praticar inglês'], ['📚', '<b>Materiais gratuitos</b>'], ['🧭', '<b>Bússola:</b> descubra seu nível de inglês']]), b: 'Próximo' },
       { ic: '🔒', t: 'O que existe nos planos', x: 'Aparece com cadeado no menu. Você só olha, sem compromisso:' + L([['🎓', '<b>Aulas</b> e checklist de estudo diário'], ['💬', '<b>Lives de conversação</b> (A1/A2 e B1/B2)'], ['🙏', '<b>Mural</b>, devocionais gravados e pregações'], ['📘', '<b>E-books</b> e mini cursos']], true), b: 'Próximo' },
@@ -102,6 +104,7 @@
     if (a === 'prox') mostrar(Math.min(passo + 1, lista.length - 1));
     else if (a === 'volta') mostrar(Math.max(passo - 1, 0));
     else if (a === 'coach') coach();
+    else if (a === 'instalar') { if (window.EBG_INSTALAR) EBG_INSTALAR.abrir(function (r) { if (r === 'ok') mostrar(Math.min(passo + 1, lista.length - 1)); }); else mostrar(Math.min(passo + 1, lista.length - 1)); }
     else if (a === 'fim') terminar('gratis', true);
     else if (a === 'gratis') terminar('gratis');
     else if (a === 'planos') terminar('planos');
@@ -129,7 +132,7 @@
   function coachMostrar(card) {
     var nx = proxima(), hora = nx ? hh(new Date(nx.getTime() - ANTES)) : '8h40';
     co.innerHTML = '<div class="sp" id="dvc-sp" style="display:none"></div><div class="sh"><div class="in"><h3>É aqui que você entra 👆</h3>' +
-      '<p>No <b>sábado (Saturday)</b>, a partir das <b>' + E(hora) + '</b>, aparece neste card o botão verde <b>“Entrar na live”</b>. É só tocar nele.</p>' +
+      '<p>No <b>sábado (Saturday)</b>, a partir das <b>' + E(hora) + '</b>, aparece neste card o botão verde <b>“Entrar na live”</b>. Ele abre o <b>YouTube</b>: lá você <b>comenta no chat</b>, curte e se inscreve.</p>' +
       '<div class="dv-a"><button class="dv-p" data-c="ok">Entendi</button><button class="dv-k" data-c="volta">← Voltar</button></div></div></div>';
     co.classList.add('on');
     function pos() {
@@ -174,9 +177,10 @@
 
   /* ───────── botão do card Devocional + player dentro da plataforma ───────── */
   function botao(lv, nx, agora) {
-    var pronto = agora || (nx - Date.now() <= ANTES && nx > Date.now() - 1);
-    if (pronto) return '<button type="button" class="live-btn live-btn-on" onclick="EBG_DV.assistir()">▶ Entrar na live</button>';
-    return '<button type="button" class="live-btn live-btn-off" disabled>O botão abre às ' + hh(new Date(nx.getTime() - ANTES)) + '</button>';
+    var pronto = agora || (nx - Date.now() <= ANTES && nx > Date.now() - 1), u = link();
+    if (!pronto) return '<button type="button" class="live-btn live-btn-off" disabled>O botão abre às ' + hh(new Date(nx.getTime() - ANTES)) + '</button>';
+    return '<span class="dv-bw">' + (u ? '<a class="live-btn live-btn-on" href="' + E(u) + '" target="_blank" rel="noopener">▶ Entrar na live</a>' : '<button type="button" class="live-btn live-btn-off" disabled>O link ainda não foi liberado</button>') +
+      (u && yid(u) ? '<button type="button" class="dv-aqui" onclick="EBG_DV.assistir()">Assistir aqui dentro</button>' : '') + '<span class="dv-dica">💬 Comente no chat durante a live!</span></span>';
   }
   function assistir() {
     var u = link(), id = yid(u);
@@ -196,13 +200,14 @@
     var sig = [livre() ? 1 : 0, (AS().admin || window._isAdmin) ? 1 : 0, link()].join('|'), old = $('dv-box');
     if (old && old.dataset.sig === sig) return; if (old) old.remove();
     var h = '';
-    if (livre()) h += '<div id="dv-help"><div class="tx"><b>Primeira vez aqui?</b><span>Veja como entrar na live do Devocional, passo a passo.</span></div><button type="button" data-dv-ajuda="1">Ver como entrar</button></div>';
+    if (livre()) h += '<div id="dv-help"><div class="tx"><b>Primeira vez aqui?</b><span>Veja como entrar na live do Devocional, passo a passo.</span></div><button type="button" data-dv-ajuda="1">Ver como entrar</button>' + (window.EBG_INSTALAR && !EBG_INSTALAR.jaApp() ? '<button type="button" data-dv-inst="1" style="background:#fbf5e4">📲 Pôr o app no celular</button>' : '') + '</div>';
     if (AS().admin || window._isAdmin) h += '<div id="dv-adm"><b>🔗 Link da live do Devocional (só você vê)</b><small>Cole o link da transmissão da semana. Os alunos entram por ele, dentro da plataforma.</small><div class="r"><input id="dv-adm-in" type="url" placeholder="https://youtube.com/live/..." value="' + E(link()) + '"><button type="button" data-dv-salvar="1">Salvar</button></div></div>';
     if (!h) return;
     var d = document.createElement('div'); d.id = 'dv-box'; d.dataset.sig = sig; d.innerHTML = h; host.insertBefore(d, c);
   }
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-dv-ajuda]')) { lista = []; mostrar(0); return; }
+    if (e.target.closest('[data-dv-inst]')) { if (window.EBG_INSTALAR) EBG_INSTALAR.abrir(); return; }
     if (e.target.closest('[data-dv-salvar]')) salvarLink();
   });
   async function salvarLink() {

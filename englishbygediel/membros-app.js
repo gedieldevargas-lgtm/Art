@@ -967,7 +967,7 @@
     if(mobile&&!standalone&&!LS.get('mi_install_x',false)){
       h+='<div class="hm-install"><span style="font-size:24px">📲</span><div><b>Instale o app no celular</b><br>'
         +(deferredInstall?'Um toque e ele fica na sua tela inicial.':ios?'No Safari: toque em <b>Compartilhar</b> → <b>Adicionar à Tela de Início</b>.':'No menu do navegador (⋮): <b>Adicionar à tela inicial</b>.')+'</div>'
-        +(deferredInstall?'<button data-hm="instalar">Instalar</button>':'<button data-hm="instalar-x" style="background:var(--surface2);color:var(--fg2)">Ok</button>')+'</div>';
+        +(deferredInstall?'<button data-hm="instalar">Instalar</button>':(window.EBG_INSTALAR?'<button data-hm="instalar-guia">Como fazer</button>':'')+'<button data-hm="instalar-x" style="background:var(--surface2);color:var(--fg2)">Ok</button>')+'</div>';
     }
     h+='<div class="hm-row">'
       +'<button class="hm-big hm-check" data-hm="check" aria-label="Checklist de hoje"><div class="ic">'+IC('check')+'</div><div class="lb">Checklist de hoje</div><div class="pg">'+(faltaDiagnostico()?'🔒 Faça os 2 testes pra liberar':pc.feitos+'/'+pc.tot)+'</div><div class="bar"><i style="width:'+pc.pct+'%"></i></div></button>'
@@ -1082,6 +1082,7 @@
     else if(a==='indicar')go('indicar');
     else if(a==='copiar'){try{await navigator.clipboard.writeText(linkIndicacao());toast('🔗 Link copiado!','#10b981');}catch(err){prompt('Copie o link:',linkIndicacao());}}
     else if(a==='instalar'){if(deferredInstall){deferredInstall.prompt();deferredInstall=null;}renderHome();}
+    else if(a==='instalar-guia'){if(window.EBG_INSTALAR)EBG_INSTALAR.abrir();}
     else if(a==='instalar-x'){LS.set('mi_install_x',true);renderHome();}
   });
 
