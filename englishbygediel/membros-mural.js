@@ -5,8 +5,8 @@
   var css=document.createElement('style');
   css.textContent=''
   +'.mu{display:flex;flex-direction:column;min-width:0}.mu-h{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:700;color:#f3e2a8;margin:0 0 2px}.mu-s{font-size:12px;color:rgba(245,239,224,.68);margin:0 0 10px;line-height:1.4}'
-  +'.mu-box{background:linear-gradient(180deg,#143a2b,#0f2c21);border:1px solid rgba(212,178,92,.25);border-radius:16px;padding:10px;margin-bottom:10px}'
-  +'.mu-box textarea{width:100%;min-height:58px;resize:vertical;background:rgba(0,0,0,.22);border:1px solid rgba(212,178,92,.25);border-radius:10px;color:#fbf5e4;font:inherit;font-size:13.5px;padding:8px 10px;box-sizing:border-box}'
+  +'.mu-box{background:none;border:0;border-radius:0;padding:0;margin-bottom:6px}.mu-in{display:flex;align-items:flex-end;gap:6px}.mu-in textarea{flex:1;min-width:0}.mu-in .mu-btn{padding:8px 14px!important;font-size:13px!important;flex:none}.mu-box .mu-tipos{margin-bottom:6px}.mu-box .mu-tipos button{font-size:11px;padding:4px 9px}.mu-in .mu-ft{width:34px;height:34px}.mu-in .mu-ft svg{width:16px;height:16px}'
+  +'.mu-box textarea{min-height:36px;resize:vertical;background:rgba(0,0,0,.22);border:1px solid rgba(212,178,92,.25);border-radius:10px;color:#fbf5e4;font:inherit;font-size:13.5px;padding:8px 10px;box-sizing:border-box}'
   +'.mu-box textarea::placeholder{color:rgba(245,239,224,.5)}.mu-tipos{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}'
   +'.mu-tipos button{border:1px solid rgba(212,178,92,.3);background:none;color:#f3e2a8;font:inherit;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:99px;cursor:pointer}.mu-tipos button.on{background:#d4b25c;color:#14261c;border-color:#d4b25c}'
   +'.mu-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.mu-row small{font-size:11px;color:rgba(245,239,224,.55);line-height:1.3}'
@@ -122,8 +122,7 @@
     try{me=(await sb().auth.getUser()).data.user;}catch(e){me=null;}
     el.innerHTML='<div class="mu-h">Mural da turma</div><div class="mu-s">Testemunhos, pedidos de oração e recados. Com carinho e respeito: palavrão e ofensa não passam.</div>'
       +'<div class="mu-box"><div class="mu-tipos">'+TIPOS.map(function(t,i){return '<button data-mu="tipo" data-t="'+t[0]+'" class="'+(i===0?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div>'
-      +'<textarea maxlength="1500" placeholder="Escreva pra turma…"></textarea><div class="mu-prev" hidden></div>'
-      +'<div class="mu-row"><button class="mu-ft" data-mu="foto" aria-label="Adicionar foto">'+ICO_I+'</button><input type="file" accept="image/*" hidden><button class="mu-btn" data-mu="pub">Publicar</button></div></div>'
+      +'<div class="mu-in"><textarea rows="1" maxlength="1500" placeholder="Escreva pra turma…"></textarea><button class="mu-ft" data-mu="foto" aria-label="Adicionar foto">'+ICO_I+'</button><input type="file" accept="image/*" hidden><button class="mu-btn" data-mu="pub">Publicar</button></div><div class="mu-prev" hidden></div></div>'
       +'<div class="mu-tipos" style="margin-bottom:8px"><button data-mu="filtro" data-t="" class="on">Tudo</button>'+TIPOS.map(function(t){return '<button data-mu="filtro" data-t="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div>'
       +'<div class="mu-lista"><div class="mu-vz">Carregando…</div></div>';
     var fi=el.querySelector('input[type=file]'),pv=el.querySelector('.mu-prev');

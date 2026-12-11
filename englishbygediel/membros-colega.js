@@ -70,7 +70,8 @@
 
   async function lista() {
     var o = caixa('<h3 style="margin:0 0 10px">👥 Colegas</h3><input class="cl-bs" placeholder="🔍" id="cl-q"><div id="cl-l" style="opacity:.7;padding:10px">Carregando…</div>');
-    var r = await sb().from('mi_perfis').select('user_id,nome,foto,status,plano').limit(500);
+    var r = await sb().rpc('colegas_lista');
+    if (r.error || !r.data) r = await sb().from('mi_perfis').select('user_id,nome,foto,status,plano').limit(500);
     var rows = (r.data || []).filter(function (x) { return x.nome; }).sort(function (a, b) { return a.nome.localeCompare(b.nome); });
     var pinta = function (t) {
       var f = rows.filter(function (x) { return !t || x.nome.toLowerCase().indexOf(t) >= 0; });
