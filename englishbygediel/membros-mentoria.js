@@ -90,6 +90,7 @@
         if (ri.data) { _todas.push(ri.data); M.lives.push(ri.data); a.data = _todas; }
       }
     }
+    M.pres_hist = {}; if (admin()) { var ph = await sb().from('mi_presencas').select('sala,nome,entrou,saiu').order('entrou', { ascending: false }).limit(400); ((ph && ph.data) || []).forEach(function (x) { (M.pres_hist[x.sala] = M.pres_hist[x.sala] || []).push(x); }); }
     M.ok = true; M.alunos = a.data || []; M.encOk = !e.error; M.enc = e.data || [];
     if (admin()) { var nt = await sb().from('mi_mentoria_notas').select('*'); var mp = {}; ((nt && nt.data) || []).forEach(function (n) { mp[n.mentoria_id] = n; }); M.alunos.forEach(function (x) { var n = mp[x.id] || {}; x.nivel = n.nivel || null; x.objetivo = n.objetivo || null; x.notas = n.notas || null; }); }
     if (admin()) { try { var pp = await sb().from('mi_perfis').select('user_id,foto,status,plano'); (pp.data || []).forEach(function (x) { PERF[x.user_id] = x; }); } catch (e) {} }
@@ -191,10 +192,19 @@
         '<label class="full">Anotações da mentoria<textarea data-k="notas" rows="4" placeholder="o que já foi visto, combinados, próximos passos…" style="border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px">' + v('notas') + '</textarea></label>' +
         '<div class="full meta">' + ((a.emails || []).map(esc).join(', ') || 'sem e-mail cadastrado') + (a.dias && a.dias.length ? ' · fixo ' + esc(diasTxt(a)) + ' ' + esc(a.hora || '') : '') + '</div>' +
         '<div class="full"><button type="button" class="mt-btn s" data-mt="salvar">Salvar</button></div>' +
+        '<div class="full meta" style="border-top:1px solid var(--border);padding-top:10px"><b style="font-size:13px;color:var(--fg)">Presença nas aulas</b><br>' + presTxt(a) + '</div>' +
         '<div class="full" style="border-top:1px solid var(--border);padding-top:10px"><b style="font-size:13px">Encontros</b>' +
         (enc.map(function (e) { return '<div class="mt-enc" data-e="' + e.id + '"><span>' + esc(dt(e.inicio)) + (e.tipo ? ' · ' + esc(e.tipo) : '') + '</span><span><select data-ens>' + Object.keys(ST).map(function (k) { return '<option value="' + k + '"' + (e.status === k ? ' selected' : '') + '>' + ST[k][0] + '</option>'; }).join('') + '</select> <button type="button" class="mt-btn s g" data-mt="apagar-enc">🗑</button></span></div>'; }).join('') || '<div class="meta">Nenhum encontro.</div>') +        '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input type="datetime-local" id="mt-novo-dt"><button type="button" class="mt-btn s" data-mt="add-enc">+ Encontro</button></div></div></div>';
     }
     return h + '</div>';
+  }
+  function presTxt(a) {
+    var l = ((M.pres_hist || {})[a.sala] || []).slice(0, 8);
+    if (!l.length) return 'Ainda sem registros. Eles aparecem quando você dá a aula entrando pela área de membros (logado como admin).';
+    return l.map(function (x) {
+      var m = Math.max(1, Math.round((new Date(x.saiu) - new Date(x.entrou)) / 60000)), d = new Date(x.entrou);
+      return esc(String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')) + ' · ' + esc(x.nome) + ' · ' + m + ' min';
+    }).join('<br>');
   }
   var TIPOG = { particular: 'Individual', casal: 'Casal', turma: 'Turma' };
   function pedidos() {
