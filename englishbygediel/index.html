@@ -582,6 +582,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
 <script src="config.js"></script>
 <script src="content.js"></script>
 <script src="maratonas.js"></script>
+<script src="hub-capas-locais.js"></script>
 <script src="hub-dados.js"></script>
 <script src="jogos-hub.js"></script>
 <script>if (/[?&]editar\b/.test(location.search)) document.write('<script src="editor.js" defer><\/script>');</script>
@@ -592,6 +593,14 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   if (Array.isArray(window.EBG_JOGOS) && Array.isArray(H.cards) && !H.cards.some(c => /^jg-/.test(c.id || ''))) H.cards = H.cards.concat(window.EBG_JOGOS);
   // capas novas dos jogos: se o Hub salvo ainda aponta pro desenho antigo (.svg), troca pela imagem nova
   if (Array.isArray(H.cards)) H.cards.forEach(c => { if (c && /^img\/jogos\/[a-z]+\.svg$/.test(c.img || '')) c.img = c.img.replace(/\.svg$/, '.webp'); });
+  // capas do Hub: usa a cópia que fica no próprio site (Netlify) em vez de baixar do Supabase a cada visita.
+  // Fora do modo editor, pra o painel continuar salvando os endereços originais.
+  if (!/[?&](editar|rascunho)\b/.test(location.search)) {
+    const LOC = window.HUB_CAPAS_LOCAIS || {}, PRE = (CFG.supabaseUrl || '').replace(/\/$/, '') + '/storage/v1/object/public/capas/';
+    const trocar = o => { if (!o || typeof o !== 'object') return; Object.keys(o).forEach(k => {
+      const v = o[k]; if (typeof v === 'string') { if (v.startsWith(PRE) && LOC[v.slice(PRE.length)]) o[k] = LOC[v.slice(PRE.length)]; } else trocar(v); }); };
+    if (Object.keys(LOC).length) trocar(H);
+  }
   window.HUB_ATUAL = H; // o modo editor (?editar) edita este objeto
 
   /* DADOS: tudo vai pro Supabase (tabelas hub_visitas, hub_eventos, leads_programa; supabase/dados.sql).
