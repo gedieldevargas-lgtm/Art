@@ -4,7 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plataforma Inteligente</title>
 <script>try{if(localStorage.getItem('mi_adm_ok')==='1'&&!/[?&](modo|porta)=/.test(location.search)&&!sessionStorage.getItem('mm_ok')){document.documentElement.classList.add('mm-pre');setTimeout(function(){document.documentElement.classList.remove('mm-pre')},4000)}}catch(e){}</script>
-<style>html.mm-pre body>*:not(#mm-porta){visibility:hidden}</style>
+<style>html.mm-pre body>*:not(#mm-porta){visibility:hidden}.task-spk{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:6px;vertical-align:middle;border:0;border-radius:50%;background:rgba(79,110,247,.14);color:#4f6ef7;cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s}.task-spk:hover{transform:scale(1.1);box-shadow:0 4px 10px rgba(79,110,247,.3)}.task-spk.on{background:#4f6ef7;color:#fff}
+</style>
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <meta name="theme-color" content="#000818">
 <link rel="apple-touch-icon" href="img/app-180.png?v=2">
@@ -1122,8 +1123,8 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 <script>
 // ═══════════════════════════ LIVES ═══════════════════════════
 var LIVES=[
-  {id:'a1a2',title:'Interação A1/A2',sub:'Nível iniciante · toda quinta-feira · 1h',icon:'💬',iconClass:'meet',day:4,startH:18,startM:30,endH:19,endM:30,link:'https://meet.google.com/ocs-zqws-kbt',type:'meet',startDate:new Date(2026,10,5)},
-  {id:'b1b2',title:'Conversação B1/B2',sub:'Nível intermediário · toda quinta-feira · 1h',icon:'🗣️',iconClass:'meet',day:4,startH:19,startM:30,endH:20,endM:30,link:'https://meet.google.com/zvj-jpgs-mpu',type:'meet',startDate:new Date(2026,10,5)},
+  {id:'a1a2',title:'Interação A1/A2',sub:'Nível iniciante · toda quinta-feira · 1h',icon:'💬',iconClass:'meet',day:4,startH:18,startM:30,endH:19,endM:30,link:'',type:'meet',startDate:new Date(2026,10,5)},
+  {id:'b1b2',title:'Conversação B1/B2',sub:'Nível intermediário · toda quinta-feira · 1h',icon:'🗣️',iconClass:'meet',day:4,startH:19,startM:30,endH:20,endM:30,link:'',type:'meet',startDate:new Date(2026,10,5)},
   {id:'series',title:'Inglês com Séries e Filmes',sub:'Toda terça-feira a partir de 17/11 · 1h',icon:'🎬',iconClass:'meet',day:2,startH:19,startM:0,endH:20,endM:0,link:'https://meet.google.com/zpq-npqi-swq',type:'meet',startDate:new Date(2026,10,17)},
   {id:'devocional',title:'Devocional em Inglês',sub:'Todo sábado · grátis · transmissão YouTube',icon:'✝️',iconClass:'yt',day:6,startH:9,startM:0,endH:10,endM:0,link:'https://youtube.com/live/QmDQciTioJI?feature=share',type:'youtube',startDate:new Date(2026,10,8)}
 ];
@@ -1539,6 +1540,21 @@ function chkMarTask(el,key,i){
   el.textContent=el.classList.contains('chk')?'✓':'';
 }
 function chkTask(el){el.classList.toggle('chk');el.textContent=el.classList.contains('chk')?'✓':'';}
+var _taSp='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function taskFalar(btn,txt){try{if(window.miFalar)miFalar(txt);else{var u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}
+  if(btn){btn.classList.add('on');setTimeout(function(){btn.classList.remove('on');},1400);}}
+function taskAudio(st){
+  var tx=String(st).replace(/<[^>]*>/g,'').trim(),out=[];
+  var pt=/[áàâãéêíóôõúçÁÉÍÓÚÇ]|\b(você|voc|para|pra|que|com|uma|um|os|as|do|da|de|em|no|na|toque|abra|escolha|fale|leia|abrir|copiar|cole|marque|tarefa|aula|cada|vezes|agora|jogar|ouvir|seu|sua|meu|minha|mais|hoje)\b/i;
+  var m=tx.match(/^(.+?) = (.+)$/);
+  if(m&&!pt.test(m[1]))out.push(m[1]);
+  else{
+    var q,re=/"([^"]{2,})"/g;
+    while((q=re.exec(tx))){var f=q[1].replace(/[…]+$/,'').trim();if(f&&!pt.test(f))out.push(f);}
+    if(!out.length){var p=tx.match(/^(Leia|Copie|Pergunte|Diga|Fale|Repita|Escreva a frase)\s*:\s*(.+)$/i);if(p&&!pt.test(p[2]))out.push(p[2]);}
+  }
+  return out.map(function(e){return ' <button type="button" class="task-spk" aria-label="Ouvir" title="Ouvir" data-t="'+e.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" onclick="taskFalar(this,this.getAttribute(\'data-t\'))">'+_taSp+'</button>';}).join('');
+}
 var _curTask=null;
 function openTask(key,i){
   var t=(CTX_TASKS[key]||[])[i];if(!t)return;var inf=t.info||(t.ref?(TASK_INFO[t.ref[0]]||[])[t.ref[1]]:(TASK_INFO[key]||[])[i]);
@@ -1546,8 +1562,10 @@ function openTask(key,i){
   document.getElementById('task-modal-title').textContent=t.icon+' '+t.title;
   var h='<div style="font-size:12px;color:var(--fg2);line-height:1.7;background:rgba(79,110,247,.06);border:1px solid rgba(79,110,247,.15);border-radius:12px;padding:10px 12px">💡 '+(inf?inf.why:t.sub)+'</div>';
   if(inf){
+    var _ia=(inf.links||[]).some(function(l){return l.u==='#prompts';})||/chatgpt|claude|\bIA\b|prompt/i.test(inf.steps.join(' '));
+    if(_ia)h+='<div style="margin-top:10px;font-size:12.5px;line-height:1.6;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);border-radius:12px;padding:10px 12px">🎙️ <b>Essa prática é por VOZ.</b> Use o modo de voz da IA e responda falando. Ela fala a pergunta em inglês, traduz pro português pra você conferir e ajuda a montar a resposta. Seu nível já vai no prompt.</div>';
     h+='<div class="adm-section">Como fazer</div><ol style="font-size:12.5px;line-height:1.9;padding-left:20px;margin:0">';
-    inf.steps.forEach(function(st){h+='<li>'+st+'</li>';});h+='</ol>';
+    inf.steps.forEach(function(st){h+='<li>'+st+taskAudio(st)+'</li>';});h+='</ol>';
     if(inf.links&&inf.links.length){
       h+='<div class="adm-section">Conteúdo pra usar agora</div><div>';
       inf.links.forEach(function(l){
@@ -2081,7 +2099,12 @@ async function loadStudentModules(force){
     var r=await _sb.from('mi_modules').select('*').order('ord').order('created_at');
     if(r.error)throw r.error;
     var mods=r.data||[];
-    if(!mods.length){var tc=null;try{tc=localStorage.getItem('mi_mods_cache');}catch(e4){}if(tc)throw new Error('lista de módulos veio vazia');renderStaticModules();return;}
+    if(!mods.length){   // vazio pra quem está logado = sessão velha/sem permissão: renova o login e tenta de novo (nunca mostra a lista trancada de mentira)
+      try{await _sb.auth.refreshSession();}catch(e6){}
+      var r2=await _sb.from('mi_modules').select('*').order('ord').order('created_at');
+      if(r2.error)throw r2.error;mods=r2.data||[];
+      if(!mods.length){var ud=null;try{ud=(await _sb.auth.getUser()).data.user;}catch(e7){}throw new Error('0 módulos · '+(ud?ud.email:'sem login'));}
+    }
     var l=await _sb.from('mi_lessons').select('id,module_id,published,youtube_url,release_at').order('ord');
     if(l.error)throw l.error;
     var byMod={};(l.data||[]).forEach(function(x){byMod[x.module_id]=byMod[x.module_id]||{t:0,p:0};byMod[x.module_id].t++;if(isOpen(x))byMod[x.module_id].p++;});
@@ -2167,7 +2190,7 @@ async function renderLesson(){
   var id=ytId(l.youtube_url);
   var livroId=livroDaAula(l);
   if(isOpen(l)){
-    var player=id?'<div class="player-wrap"><iframe id="les-yt" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><div id="lv-box" aria-hidden="true"></div></div>'
+    var player=id?'<div class="player-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" id="les-yt" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><div id="lv-box" aria-hidden="true"></div></div>'
       :'<div class="player-wrap" style="display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(80% 80% at 70% 20%,#3b2a8f,#0d0b16);padding:20px"><div><div style="font-size:46px">🎧</div><div style="font-weight:800;font-size:18px">Aula de listening</div><div style="opacity:.8;font-size:13px;margin-top:4px">O áudio e os exercícios estão no livro da aula'+(livroId?' ao lado':'')+'.</div></div></div>';
     html+=livroId?'<div class="aula-grid"><div class="aula-video">'+player+'</div><aside class="aula-livro" id="aula-livro"></aside></div>':player;
   }else{
@@ -2796,20 +2819,20 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 
 </script>
 <script src="membros-acesso.js?v=202612091540"></script>
-<script src="membros-porta.js?v=9"></script>
-<script src="membros-mentoria.js?v=91b"></script>
+<script src="membros-porta.js?v=10"></script>
+<script src="membros-mentoria.js?v=97"></script>
 <script src="membros-notif.js?v=3"></script>
 <script src="membros-plano.js?v=6"></script>
 <script src="membros-foto.js?v=4"></script>
 <script src="membros-gif.js?v=2"></script>
 <script src="membros-capas.js?v=1"></script>
 <script src="membros-busca.js?v=1"></script>
-<script src="membros-renovacao.js?v=3"></script>
+<script src="membros-renovacao.js?v=4"></script>
 <script src="membros-planilha.js?v=1"></script>
 <script src="membros-conquistas.js?v=2"></script>
-<script src="membros-alunos.js?v=2"></script>
-<script src="membros-feed.js?v=10"></script>
-<script src="membros-gamificacao.js?v=2"></script>
+<script src="membros-alunos.js?v=3"></script>
+<script src="membros-feed.js?v=11"></script>
+<script src="membros-gamificacao.js?v=3"></script>
 <script src="membros-perfil.js?v=13"></script>
 <script src="membros-idioma-dic1.js?v=1"></script>
 <script src="membros-idioma-dic2.js?v=1"></script>
@@ -2819,7 +2842,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-idioma-dic6.js?v=1"></script>
 <script src="membros-idioma-dic7.js?v=2"></script>
 <script src="membros-idioma-dic8.js?v=1"></script>
-<script src="membros-idioma-dic9.js?v=3"></script>
+<script src="membros-idioma-dic9.js?v=5"></script>
 <script src="membros-idioma.js?v=8"></script>
 <script src="membros-modos.js?v=15"></script>
 <script src="membros-tema.js?v=2"></script>
@@ -2827,35 +2850,40 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-dash.js?v=2"></script>
 <script src="membros-mat-aulas.js?v=1"></script>
 <script src="membros-busca.js?v=1"></script>
-<script src="membros-renovacao.js?v=3"></script>
 <script src="membros-planilha.js?v=1"></script>
 <script src="membros-mentorias.js?v=4"></script>
-<script src="membros-tarefas.js?v=202611182"></script>
+<script src="membros-heic.js?v=1"></script>
+<script src="membros-tarefas.js?v=202612101"></script>
 <script src="prompts-dados.js?v=1"></script>
 <script src="membros-ebooks.js?v=2"></script>
-<script src="membros-prompts.js?v=2"></script>
+<script src="membros-prompts.js?v=3"></script>
 <script src="filmes-dados.js?v=1"></script>
 <script src="filmes-cristaos.js?v=1"></script>
 <script src="membros-filmes.js?v=9"></script>
 <script src="prisma-perfis.js?v=1"></script>
 <script src="membros-prisma.js?v=1"></script>
 <script src="membros-mural.js?v=7"></script>
-<script src="membros-eom.js?v=12"></script>
-<script src="membros-biblia.js?v=4"></script>
+<script src="membros-eom.js?v=13"></script>
+<script src="membros-biblia.js?v=5"></script>
 <script src="membros-colega.js?v=1"></script>
+<script src="membros-offline.js?v=1"></script>
+<script src="membros-aula-extra.js?v=1"></script>
+<script src="membros-topo.js?v=1"></script>
+<script src="membros-meta.js?v=1"></script>
+<script src="membros-diag.js?v=1"></script>
 <script src="membros-modo.js?v=2"></script>
 <script src="membros-tutorial.js?v=4"></script>
 <script src="membros-links.js?v=1"></script>
 <script src="voz.js?v=2"></script>
 <script src="vocab/motor.js?v=1"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
-<script src="membros-app.js?v=202612091800"></script>
+<script src="membros-app.js?v=202612101920"></script>
 <script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>
 <script src="config.js"></script>
 <script src="maratonas.js?v=202611181850"></script>
-<script src="membros-maratonas.js?v=202612091800"></script>
-<script src="membros-mentorias-admin.js?v=5b"></script>
+<script src="membros-maratonas.js?v=202612091830"></script>
+<script src="membros-mentorias-admin.js?v=8"></script>
 </body>
 </html>

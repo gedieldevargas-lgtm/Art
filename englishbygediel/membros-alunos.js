@@ -83,6 +83,7 @@
     return '<div class="al-d"><div class="al-h">' + ava(u) + '<div style="min-width:0;flex:1"><b style="font-size:16px">' + esc(nomeDe(u)) + '</b><div style="font-size:12px;color:var(--fg3)">' + esc(u.email) + (p.plano ? ' · ' + esc(p.plano) : '') + '</div></div><button type="button" class="admin-btn admin-btn-ghost admin-btn-sm" data-al="">✕ Fechar</button></div>' +
       '<div class="al-st"><div><b>' + tempo(desdeDe(u)) + '</b><span>De casa</span></div><div><b>' + ((m.dias || []).length) + '</b><span>Dias ativos</span></div><div><b>' + streakDe(m.dias) + '</b><span>Ofensiva</span></div><div><b>' + ((m.vistas || []).length) + '</b><span>Aulas vistas</span></div><div><b>' + esc(m.nivel || '—') + '</b><span>Nível</span></div><div><b>' + Object.keys(mine).length + '</b><span>Conquistas</span></div></div>' +
       '<div style="font-size:12px;color:var(--fg3);margin-bottom:8px">Cadastro: ' + new Date(u.created_at).toLocaleDateString('pt-BR') + ' · Último acesso: ' + (u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleDateString('pt-BR') : '—') + '</div>' +
+      '<h5>Acesso</h5><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">' + (u.email_confirmed_at ? '<span style="color:var(--green);font-weight:700;font-size:13px">✅ E-mail confirmado</span>' : '<span style="color:var(--red);font-weight:800;font-size:13px">⚠️ E-mail NÃO confirmado (por isso não vê as aulas)</span><button type="button" class="admin-btn admin-btn-primary admin-btn-sm" data-al-conf="' + u.id + '">✅ Confirmar agora</button>') + '</div>' +
       '<h5>Contato</h5><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="tel" class="admin-inp" id="al-zap" placeholder="WhatsApp com DDD" value="' + esc((p.whatsapp || '')) + '" style="max-width:190px"><button type="button" class="admin-btn admin-btn-ghost admin-btn-sm" data-al-zapsave="' + u.id + '">Salvar número</button>' + (zapLink(u) ? '<a class="admin-btn admin-btn-primary admin-btn-sm" style="text-decoration:none" target="_blank" rel="noopener" href="' + zapLink(u) + '">📲 Mandar mensagem' + (semEntrar(u) >= 7 && semEntrar(u) < 3000 ? ' (' + semEntrar(u) + ' dias sem entrar)' : '') + '</a>' : '<span style="font-size:12px;color:var(--fg3)">Salve o número pra liberar o botão</span>') + '</div>' +
       '<h5>Aluno desde (data real de entrada)</h5><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="date" class="admin-inp" id="al-desde" value="' + desde + '" style="max-width:180px"><button type="button" class="admin-btn admin-btn-primary admin-btn-sm" data-al-save="' + u.id + '">Salvar data</button>' + (desde ? '<button type="button" class="admin-btn admin-btn-ghost admin-btn-sm" data-al-clear="' + u.id + '">Voltar ao automático</button>' : '') + '</div>' +
       '<h5>Conquistas e selos (toque pra conceder ou tirar)</h5>' + (sug.length ? '<button type="button" class="admin-btn admin-btn-primary admin-btn-sm" data-al-sug="' + u.id + '" style="margin-bottom:8px">✨ Conceder ' + sug.length + ' selo(s) de tempo de casa</button>' : '') +
@@ -98,6 +99,14 @@
     var r = await sb().from('mi_perfis').upsert({ user_id: uid, aluno_desde: v || null }, { onConflict: 'user_id' });
     if (r.error) { D.erro = /aluno_desde/.test(r.error.message) ? 'Rode o SQL aluno-desde (RODAR-1) no Supabase.' : r.error.message; } else { (D.perfis[uid] = D.perfis[uid] || { user_id: uid }).aluno_desde = v || null; D.erro = ''; if (window.toast) toast('Data salva ✅', '#10b981'); }
     desenhar();
+  }
+  async function confirmar(uid) {
+    try {
+      var r = await admFetch('/auth/v1/admin/users/' + uid, { method: 'PUT', body: JSON.stringify({ email_confirm: true }) });
+      if (!r.ok) throw new Error('erro ' + r.status);
+      var u = D.users.filter(function (x) { return x.id === uid; })[0]; if (u) u.email_confirmed_at = new Date().toISOString();
+      if (window.toast) toast('✅ E-mail confirmado. Peça pra entrar de novo.', '#22c55e'); desenhar();
+    } catch (e) { if (window.toast) toast('Não consegui confirmar: ' + (e.message || e), '#ef4444'); }
   }
   async function salvarZap(uid, v) {
     var n = String(v || '').replace(/\D/g, '');
@@ -115,6 +124,7 @@
     p.addEventListener('click', function (e) {
       if (e.target.id === 'al-rec') return carregar();
       var ff = e.target.closest('[data-al-f]'); if (ff) { D.filtro = ff.dataset.alF; D.sel = null; return desenhar(); }
+      var cf = e.target.closest('[data-al-conf]'); if (cf) return confirmar(cf.dataset.alConf);
       var zs = e.target.closest('[data-al-zapsave]'); if (zs) return salvarZap(zs.dataset.alZapsave, $('al-zap').value);
       var s = e.target.closest('[data-al-save]'); if (s) return salvarDesde(s.dataset.alSave, $('al-desde').value);
       var cl = e.target.closest('[data-al-clear]'); if (cl) return salvarDesde(cl.dataset.alClear, null);

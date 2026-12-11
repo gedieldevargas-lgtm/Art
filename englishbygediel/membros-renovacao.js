@@ -66,6 +66,7 @@
   async function carregar() {
     try { var r = await _sb.from('mi_ultimo_acesso').select('user_id,email,nome,ultimo').order('ultimo'); ok = !r.error; ult = r.data || []; } catch (e) { ok = false; ult = []; }
   }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-sum-tpl]'); if (!b) return; try { localStorage.setItem('mm_sum_tpl', b.dataset.sumTpl); } catch (x) {} var a = document.getElementById('mm-sumidos'); if (a) a.dataset.h = ''; });
   var css = document.createElement('style'); css.textContent = '#mm-sumidos .li a{margin-left:auto;font-size:12px;font-weight:800;text-decoration:none;background:var(--accent);color:#fff;border-radius:8px;padding:5px 10px}'; document.head.appendChild(css);
   async function bloco() {
     var pa = $('mm-painel'); if (!pa || !window._sb) return;
@@ -74,8 +75,13 @@
     var lim = Date.now() - DIAS * 864e5, l = ult.filter(function (x) { return new Date(x.ultimo).getTime() < lim; }).slice(0, 12);
     if (!l.length) { if (antigo) antigo.remove(); return; }
     if (!window._wppSum) { window._wppSum = {}; try { var pr = await _sb.from('mi_perfis').select('user_id,whatsapp').in('user_id', l.map(function (x) { return x.user_id; })); (pr.data || []).forEach(function (x) { window._wppSum[x.user_id] = x.whatsapp; }); } catch (e) {} }
-    var h = '<h3>😴 Alunos sumidos (+' + DIAS + ' dias)</h3>' + l.map(function (x) {
-      var d = Math.floor((Date.now() - new Date(x.ultimo).getTime()) / 864e5), msg = 'Oi ' + String(x.nome || '').split(' ')[0] + '! Sumiu por aqui 😊 Tá tudo bem? Bora voltar pro inglês hoje com 5 minutinhos?';
+    var TPL = [
+      ['Leve', function (n, d) { return 'Oi ' + n + '! Sumiu por aqui 😊 Tá tudo bem? Bora voltar pro inglês hoje com 5 minutinhos?'; }],
+      ['Motivador', function (n, d) { return 'Oi ' + n + '! Faz ' + d + ' dias que você não aparece na plataforma. Seu progresso tá guardado e dá pra retomar de onde parou. Que tal só uma aula hoje?'; }],
+      ['Pergunta', function (n, d) { return 'Oi ' + n + ', tudo bem? Notei que você ficou um tempo sem entrar. Teve alguma dificuldade ou algo que eu possa ajustar pra ficar mais fácil pra você?'; }]
+    ], ti = +(localStorage.getItem('mm_sum_tpl') || 0); if (!TPL[ti]) ti = 0;
+    var h = '<h3>😴 Alunos sumidos (+' + DIAS + ' dias)</h3><div style="margin:0 0 8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><small>Mensagem:</small>' + TPL.map(function (t, i) { return '<button type="button" class="mm-b' + (i === ti ? ' p' : '') + '" data-sum-tpl="' + i + '" style="padding:4px 10px;font-size:12px">' + t[0] + '</button>'; }).join('') + '</div>' + l.map(function (x) {
+      var d = Math.floor((Date.now() - new Date(x.ultimo).getTime()) / 864e5), msg = TPL[ti][1](String(x.nome || '').split(' ')[0], d);
       return '<div class="li"><span class="tx"><b>' + esc(x.nome || x.email) + '</b><small>' + esc(x.email || '') + '</small></span><span class="chip mu">' + d + ' dias</span><a target="_blank" rel="noopener" href="https://wa.me/' + String(window._wppSum[x.user_id] || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(msg) + '">💬 Chamar</a></div>';
     }).join('');
     if (!antigo) { antigo = document.createElement('div'); antigo.id = 'mm-sumidos'; antigo.className = 'cx'; pa.appendChild(antigo); }

@@ -4,7 +4,8 @@
   var D = window.EBG_PROMPTS || { cats: [], lista: [] };
   var ST = { cat: 'rapido', aberto: null, nivel: null, pers: true };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var CSS = '.pp{max-width:1000px}.pp-h{font-size:22px;font-weight:800;letter-spacing:-.3px}.pp-s{font-size:13.5px;color:var(--fg2);margin:4px 0 16px;line-height:1.5}'
+  var CSS = '.pp-voz{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin:0 0 14px;color:var(--fg)}'
+    + '.pp{max-width:1000px}.pp-h{font-size:22px;font-weight:800;letter-spacing:-.3px}.pp-s{font-size:13.5px;color:var(--fg2);margin:4px 0 16px;line-height:1.5}'
     + '.pp-como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:6px 0 14px;counter-reset:pp}'
     + '.pp-pas{--c:#4f6ef7;position:relative;border-radius:22px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:6px;color:var(--fg);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--surface)),color-mix(in srgb,var(--c) 7%,var(--surface)));border:2px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 10px 26px -14px var(--c)}'
     + '.pp-pas.p2{--c:#10b981}.pp-pas.p3{--c:#f59e0b}'
@@ -23,8 +24,30 @@
     + '.pp-b button.go{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;border-color:transparent}'
     + '.pp-txt{white-space:pre-wrap;font-size:13px;line-height:1.55;background:var(--bg2,rgba(127,127,127,.08));border-radius:14px;padding:14px;color:var(--fg);max-height:260px;overflow:auto}'
     + '.pp-res{font-size:13px;color:var(--fg2)}.pp-res b{color:var(--fg)}';
+  var LV = {
+    A1: 'A1 (iniciante): entendo só palavras e frases muito simples. Use perguntas curtíssimas, vocabulário básico e fale bem devagar.',
+    A2: 'A2 (básico): me viro em situações simples do dia a dia. Use perguntas curtas, palavras comuns e fale devagar.',
+    B1: 'B1 (intermediário): converso sobre assuntos conhecidos, mas travo com frequência. Use frases de tamanho médio e fale em velocidade normal-lenta.',
+    B2: 'B2 (intermediário avançado): converso com certa fluência. Use perguntas mais elaboradas e fale em velocidade natural.',
+    C1: 'C1 (avançado): converso com fluência. Use perguntas abertas e desafiadoras, em velocidade natural.',
+    C2: 'C2 (proficiente): fluente. Desafie-me com nuances, expressões idiomáticas e velocidade nativa.'
+  };
+  function nivelTxt() {
+    var m = String(ST.nivel || '').match(/\b([ABC][12])\b/i);
+    if (m) return 'Meu nível de inglês: ' + LV[m[1].toUpperCase()];
+    return 'Ainda não sei meu nível exato. Comece perguntando, em português, como eu me sinto falando inglês (do zero, básico, intermediário ou avançado) e ajuste a dificuldade a partir da minha resposta.';
+  }
   function prompt(p) {
-    var pre = ST.pers && ST.nivel ? 'Meu nível de inglês é ' + ST.nivel + '. Ajuste a dificuldade a esse nível e, se eu travar, explique em português.\n\n' : '';
+    var voz = p.cat !== 'escrita';
+    var pre = 'RESUMO DO ALUNO\n' + nivelTxt() + '\n\n';
+    if (voz) pre += 'COMO VAMOS PRATICAR (por voz, não por texto)\n'
+      + '1. Eu vou FALAR as respostas, usando o modo de voz. Não me peça pra escrever textos.\n'
+      + '2. Você FALA cada pergunta em inglês, devagar e com clareza.\n'
+      + '3. Logo depois, diga em português o que a pergunta significa, em uma frase curta, pra eu confirmar que entendi.\n'
+      + '4. Me ajude a responder: dê uma dica de como começar a frase em inglês (ex.: "comece com I usually..."), sem entregar a resposta pronta.\n'
+      + '5. Espere minha resposta falada. Depois corrija em UMA frase, repita a versão certa devagar e siga pra próxima pergunta.\n'
+      + '6. Se eu disser "não entendi", repita mais devagar e explique em português.\n\n'
+      + 'A ATIVIDADE\n';
     return pre + p.prompt;
   }
   function copiar(txt) {
@@ -47,9 +70,9 @@
       + '<div class="pp-como">'
       + '<div class="pp-pas p1"><div class="pp-top"><div class="pp-n">1</div><div class="pp-e">⏱️</div></div><b>Escolha pelo tempo</b><span class="tx">Veja as abas logo abaixo e pegue um prompt do seu tamanho.</span><small>Só tem 5 minutos? Use a aba "5 min".</small></div>'
       + '<div class="pp-pas p2"><div class="pp-top"><div class="pp-n">2</div><div class="pp-e">📋</div></div><b>Copie o prompt</b><span class="tx">Toque em <u>Copiar</u> no card que você escolheu.</span><small>O texto vai direto pro seu celular ou computador.</small></div>'
-      + '<div class="pp-pas p3"><div class="pp-top"><div class="pp-n">3</div><div class="pp-e">💬</div></div><b>Cole e responda</b><span class="tx">Abra a IA, cole e responda às perguntas dela, em inglês.</span><small>Vale falar, no modo de voz.</small>'
+      + '<div class="pp-pas p3"><div class="pp-top"><div class="pp-n">3</div><div class="pp-e">💬</div></div><b>Cole e responda</b><span class="tx">Abra a IA no <b>modo de voz</b>, cole e responda FALANDO.</span><small>Ela fala em inglês e traduz pra você.</small>'
       + '<div class="pp-ias"><a href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir o ChatGPT ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener">Abrir o Claude ↗</a></div></div></div>'
-      + (ST.nivel ? '<label class="pp-pers"><input type="checkbox" data-pp="pers"' + (ST.pers ? ' checked' : '') + '> Avisar meu nível (' + esc(ST.nivel) + ') no prompt, pra ele ajustar a dificuldade</label>' : '')
+      + '<div class="pp-voz">🎙️ <b>Aqui você pratica FALANDO.</b> Abra o modo de voz da IA: ela fala a pergunta em inglês, traduz pro português e te ajuda a responder. Seu nível já vai no prompt.</div>'
       + '<div class="mi-dock" id="pp-abas">' + D.cats.map(function (c) { return '<button data-cat="' + c.id + '"' + (c.id === ST.cat ? ' class="on"' : '') + '>' + esc(c.short) + '</button>'; }).join('') + '</div>'
       + '<div class="pp-grid">' + lista.map(card).join('') + '</div></div>';
   }

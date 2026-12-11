@@ -4,7 +4,7 @@
    Dá pra voltar: botão "← Início" no topo da área de membros reabre a porta; no app da Bíblia, o voltar do navegador cai aqui.
    Admin testa com ?modo=eom (ou ?porta=1). O link do app pode ser trocado em cfg.linkBiblia (tabela acesso). */
 (function () {
-  var BIBLIA = 'https://claude.ai/artifact/GfuWjsev8fY2PWcj8MXMAk';
+  var BIBLIA = 'https://biblia-bilingue-eom.netlify.app/';
   var KEY = 'mi_porta_ok';
   var ss = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} return null; };
   var S = function () { return (window.EBG_ACESSO || {}).estado || {}; };

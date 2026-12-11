@@ -657,7 +657,9 @@
     ST.nivel=m.nivel||l.nivel||lvLocal||null;
     ST.prisma=m.prisma||l.prisma||null;
     ST.prismaRes=m.prismaRes||l.prismaRes||null;
+    ST.meta=((m.meta&&l.meta)?((m.meta.ts||0)>=(l.meta.ts||0)?m.meta:l.meta):(m.meta||l.meta))||null;
     ST.onb=m.onb||l.onb||null;
+    ST.checks=(m.checks&&m.checks.d===dia())?m.checks:((l.checks&&l.checks.d===dia())?l.checks:null);
     ST.idioma=!!(m.idioma||l.idioma);
     ST.plano=(m.plano&&l.plano)?((m.plano.upd||0)>=(l.plano.upd||0)?m.plano:l.plano):(m.plano||l.plano||null);
   }
@@ -675,7 +677,8 @@
     clearTimeout(salvarT);
     salvarT=setTimeout(function(){
       if(!U)return;
-      window._sb.auth.updateUser({data:{mi:{dias:ST.dias.slice(-150),vistas:ST.vistas.slice(-400),ultima:ST.ultima,bv:ST.bv,tour:ST.tour,nivel:ST.nivel,prisma:ST.prisma,prismaRes:ST.prismaRes,onb:ST.onb,idioma:ST.idioma,plano:ST.plano||null,prog:podarProg()}}}).catch(function(){});
+      window._sb.auth.updateUser({data:{mi:{dias:ST.dias.slice(-150),vistas:ST.vistas.slice(-400),ultima:ST.ultima,bv:ST.bv,tour:ST.tour,nivel:ST.nivel,prisma:ST.prisma,prismaRes:ST.prismaRes,onb:ST.onb,idioma:ST.idioma,plano:ST.plano||null,prog:podarProg(),checks:ST.checks||null,meta:ST.meta||null}}}).catch(function(){});
+      gravarServidor();
     },1500);
   }
   function marcarDia(){
@@ -698,11 +701,65 @@
     Object.keys(ch).forEach(function(k){if(k==='_idioma')return;var tot=(window.CTX_TASKS&&CTX_TASKS[k]||[]).length;if(!tot)return;var f=(ch[k]||[]).filter(Boolean).length;best=Math.max(best,f/tot);});
     ST.prog=ST.prog||{};var h=dia();if((ST.prog[h]||0)!==best){ST.prog[h]=Math.round(best*100)/100;salvar();}
   }
-  function salvarChecks(){LS.set(chkKey(),window._ctxChecked||{});try{registrarProg();}catch(e){}}
-  function restaurarChecks(){var c=LS.get(chkKey(),{});Object.keys(c).forEach(function(k){window._ctxChecked[k]=c[k];});}
+  function salvarChecks(){LS.set(chkKey(),window._ctxChecked||{});try{ST.checks={d:dia(),v:JSON.parse(JSON.stringify(window._ctxChecked||{}))};salvar();}catch(e){}try{registrarProg();}catch(e){}}
+  function restaurarChecks(){var c=LS.get(chkKey(),{}),sv=(ST.checks&&ST.checks.d===dia())?ST.checks.v:{};
+    Object.keys(sv||{}).forEach(function(k){var a=sv[k]||[],b=c[k]||[];if(a.filter(Boolean).length>b.filter(Boolean).length)c[k]=a;});   // vale o que tiver mais tarefas marcadas
+    Object.keys(c).forEach(function(k){window._ctxChecked[k]=c[k];});}
+
+  /* ───── SINCRONIA NO SERVIDOR: tabela mi_estado é a fonte da verdade. Só grava depois de LER; só soma, nunca subtrai. ───── */
+  var SYNC={ok:false,falhas:0,t:null};
+  function snap(){return {dias:ST.dias,vistas:ST.vistas,prog:ST.prog||{},ultima:ST.ultima,bv:ST.bv,tour:ST.tour,nivel:ST.nivel,prisma:ST.prisma,prismaRes:ST.prismaRes,onb:ST.onb,idioma:ST.idioma,plano:ST.plano||null,checks:ST.checks||null,meta:ST.meta||null};}
+  function mesclarServidor(sv){
+    if(!sv)return false;var antes=JSON.stringify(snap());
+    var uni=function(a,b){var o={};(a||[]).concat(b||[]).forEach(function(x){o[x]=1;});return Object.keys(o).sort();};
+    ST.dias=uni(ST.dias,sv.dias);ST.vistas=uni(ST.vistas,sv.vistas);ST.tour=uni(ST.tour,sv.tour);
+    var pg=Object.assign({},sv.prog||{});Object.keys(ST.prog||{}).forEach(function(k){pg[k]=Math.max(pg[k]||0,ST.prog[k]||0);});ST.prog=pg;
+    var a=ST.ultima,b=sv.ultima;ST.ultima=(a&&b)?((a.ts||0)>=(b.ts||0)?a:b):(a||b||null);
+    ST.bv=!!(ST.bv||sv.bv);ST.nivel=ST.nivel||sv.nivel||null;ST.prisma=ST.prisma||sv.prisma||null;ST.prismaRes=ST.prismaRes||sv.prismaRes||null;ST.onb=ST.onb||sv.onb||null;ST.idioma=!!(ST.idioma||sv.idioma);
+    ST.plano=(ST.plano&&sv.plano)?((ST.plano.upd||0)>=(sv.plano.upd||0)?ST.plano:sv.plano):(ST.plano||sv.plano||null);
+    ST.meta=(ST.meta&&sv.meta)?((ST.meta.ts||0)>=(sv.meta.ts||0)?ST.meta:sv.meta):(ST.meta||sv.meta||null);
+    if(sv.checks&&sv.checks.d===dia()){var cur=(ST.checks&&ST.checks.d===dia())?ST.checks:{d:dia(),v:{}};Object.keys(sv.checks.v||{}).forEach(function(k){var x=sv.checks.v[k]||[],y=cur.v[k]||[];if(x.filter(Boolean).length>y.filter(Boolean).length)cur.v[k]=x;});ST.checks=cur;}
+    return JSON.stringify(snap())!==antes;
+  }
+  async function sincronizar(){
+    if(!U||!window._sb)return;
+    try{
+      var r=await window._sb.from('mi_estado').select('dados').eq('user_id',U.id).maybeSingle();
+      if(r.error)throw r.error;
+      var mudou=mesclarServidor(r.data&&r.data.dados);
+      SYNC.ok=true;SYNC.falhas=0;aviso(false);
+      LS.set(chave(),ST);pubJogos();
+      if(mudou){try{restaurarChecks();}catch(e){}pintarRail();if(window.currentPage==='home')renderHome();}
+      gravarServidor(true);
+    }catch(e){
+      SYNC.falhas++;if(SYNC.falhas>=2)aviso(true);
+      clearTimeout(SYNC.t);SYNC.t=setTimeout(sincronizar,Math.min(60000,8000*SYNC.falhas));
+    }
+  }
+  var gravT=null;
+  function gravarServidor(agora){
+    if(!SYNC.ok||!U||!window._sb)return;
+    clearTimeout(gravT);
+    var fazer=function(){
+      try{
+        var d=snap(),hoje=dia();
+        window._sb.from('mi_estado').upsert({user_id:U.id,dados:d,atualizado:new Date().toISOString()}).then(function(r){if(r&&r.error)console.warn('estado',r.error.message);},function(){});
+        if(LS.get('mi_hist_'+U.id,'')!==hoje){LS.set('mi_hist_'+U.id,hoje);window._sb.from('mi_estado_hist').upsert({user_id:U.id,dia:hoje,dados:d}).then(function(){},function(){});}   // cópia diária de segurança
+      }catch(e){}
+    };
+    if(agora)fazer();else gravT=setTimeout(fazer,1200);
+  }
+  function aviso(on){
+    var b=document.getElementById('sync-aviso');
+    if(on&&!b){b=document.createElement('div');b.id='sync-aviso';b.setAttribute('data-notr','1');b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9700;background:#92400e;color:#fff;border-radius:14px;padding:9px 14px;font-size:12.5px;font-weight:700;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35)';b.textContent='⚠️ Não consegui sincronizar seu progresso. Seus dados estão salvos aqui e vou tentar de novo.';document.body.appendChild(b);}
+    else if(!on&&b)b.remove();
+  }
+  document.addEventListener('visibilitychange',function(){if(document.hidden){if(SYNC.ok)gravarServidor(true);}else if(U&&!SYNC.ok)sincronizar();});
+  window.addEventListener('pagehide',function(){if(SYNC.ok)gravarServidor(true);});
+  window.addEventListener('online',function(){if(U&&!SYNC.ok)sincronizar();});
 
   /* limpeza: apaga caches antigos do navegador e sobras diárias do localStorage (checklists e trocas de dias passados) */
-  try{if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(e){}
+  try{if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){if(!/^ebg-offline/.test(k))caches.delete(k);});});}catch(e){}
   try{var hoje=dia();Object.keys(localStorage).forEach(function(k){var m=k.match(/^mi_(checks|troca)_(\d{4}-\d{2}-\d{2})$/);if(m&&m[2]!==hoje)localStorage.removeItem(k);});}catch(e){}
   function ctxAtual(){var c=LS.get('mi_ctx',{});return c.d===dia()?c.k:null;}
   function progCtx(k){
@@ -762,7 +819,7 @@
       var f=function(d){return d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';},en=new Date(nx);en.setHours(lv.endH,lv.endM,0,0);
       var rr=lv.nth?'RRULE:FREQ=MONTHLY;BYDAY='+lv.nth+DSN[lv.day]:'RRULE:FREQ=WEEKLY;BYDAY='+DSN[lv.day];
       return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(lv.title+' · Gediel')+'&dates='+f(nx)+'/'+f(en)+'&recur='+encodeURIComponent(rr)
-        +'&details='+encodeURIComponent(lv.type==='grupo'?'O link é revelado no grupo do WhatsApp do English on Mission.':'Link: '+lv.link);
+        +'&details='+encodeURIComponent(lv.type==='grupo'?'O link é revelado no grupo do WhatsApp do English on Mission.':(['a1a2','b1b2'].indexOf(lv.id)>=0?'Entre pela plataforma, no menu Lives, 5 min antes.':'Link: '+lv.link));
     }
     function livreLive(lv){var S=AS();if(lv.free||!S.ok||souAdmin()||S.programa||S.tudo)return true;var ex=(S.cfg&&S.cfg.livesPlanos)||[];return ex.some(function(t){return temProduto(t);});}
     window.EBG_LIVRE=livreLive;
@@ -772,8 +829,11 @@
       var c=document.getElementById('live-cards-container');if(!c)return;
       c.innerHTML=(window.LIVES||[]).map(function(lv){return {lv:lv,nx:nextOccurrence(lv)};}).sort(function(a,b){return a.nx-b.nx;}).map(function(o){
         var lv=o.lv,nx=o.nx,now=isLiveNow(lv),hh=String(lv.startH).padStart(2,'0')+'h'+String(lv.startM).padStart(2,'0');
-        var trancada=!livreLive(lv);
+        var own=['a1a2','b1b2'].indexOf(lv.id)>=0,trancada=!livreLive(lv),sala=(window.EBG_MENTORIA&&EBG_MENTORIA.liveSala)?EBG_MENTORIA.liveSala(lv.id):null;
         var bt=trancada?'<button class="live-btn live-btn-lock" onclick="go2(\'planos\')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Dentro dos planos · ver planos</button>'
+          :(sala&&(now||sala.on||(nx-Date.now()<5*60000&&nx>Date.now())))?'<button class="live-btn live-btn-on" onclick="EBG_MENTORIA.entrarLive(\''+lv.id+'\')">'+(sala.on?'🟢 ':'')+'Entrar na sala</button>'
+          :(sala&&!now)?'<button class="live-btn live-btn-off" disabled>A sala abre 5 min antes</button>'
+          :own?'<button class="live-btn live-btn-off" disabled>'+(now?'Sala sendo preparada…':'A sala abre 5 min antes')+'</button>'
           :now?'<a href="'+lv.link+'" target="_blank" rel="noopener" class="live-btn live-btn-on">'+(lv.type==='youtube'?'▶ Assistir no YouTube':'Entrar no Meet')+'</a>'
           :'<button class="live-btn live-btn-off" disabled>O link abre na hora</button>';
         return '<div class="live-card'+(now?' is-live':'')+'" data-lid="'+E(lv.id)+'"><div class="live-top"><div class="live-icon '+lv.iconClass+'">'+lv.icon+'</div><div class="live-info"><div class="live-title">'+lv.title+'</div><div class="live-sub">'+lv.sub+'</div>'
@@ -1075,7 +1135,7 @@
     abrirEntrada('<span class="mi-logo mi-lg-ent"></span><div class="mi-ent-kicker">'+(rever?'Como usar o app':'Primeiro acesso')+'</div>'
       +'<div class="mi-ent-q">'+(rever?'Seu inglês, todo dia, em 4 passos':'Bem-vindo(a)'+(nomeCurto()?', '+E(nomeCurto()):'')+'! 🎉')+'</div>'
       +'<div class="mi-ent-s">Assista esse vídeo rapidinho: ele mostra tudo o que tem aqui dentro e como usar o app no seu dia.</div>'
-      +'<div class="mi-video">'+(id?'<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':'<div class="ph"><div style="font-size:40px">🎬</div>O vídeo de boas-vindas do Gediel entra aqui<div style="font-size:12px;font-weight:600;opacity:.85">Enquanto isso, o resumo está logo abaixo 👇</div></div>')+'</div>'
+      +'<div class="mi-video">'+(id?'<iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':'<div class="ph"><div style="font-size:40px">🎬</div>O vídeo de boas-vindas do Gediel entra aqui<div style="font-size:12px;font-weight:600;opacity:.85">Enquanto isso, o resumo está logo abaixo 👇</div></div>')+'</div>'
       +'<div class="mi-steps">'
       +'<div><b>📍</b><span><strong>Ao abrir o app</strong>, diga onde você está. Eu monto o checklist pro seu momento.</span></div>'
       +'<div><b>✅</b><span><strong>Checklist de hoje</strong>: o botão verde na tela inicial. Cada tarefa tem o passo a passo, o conteúdo e uma provinha.</span></div>'
@@ -1129,7 +1189,7 @@
   var entrou=false;
   function entrar(user){
     if(entrou||!user)return;entrou=true;contaAcesso();
-    carregarEstado(user);pubJogos();try{if(window.EBG_VOCAB)EBG_VOCAB.pronto=EBG_VOCAB.iniciar();}catch(e){}restaurarChecks();pintarPerfil();iniciarEdicao();
+    carregarEstado(user);pubJogos();try{if(window.EBG_VOCAB)EBG_VOCAB.pronto=EBG_VOCAB.iniciar();}catch(e){}restaurarChecks();pintarPerfil();iniciarEdicao();sincronizar();
     pintarRail();renderHome();
     var m0=window.EBG_MODO&&EBG_MODO.rapido(user);
     var seguir=function(){if(!ST.bv)mostrarBoasVindas(false);else perguntarContexto();};
@@ -3491,7 +3551,7 @@
     try{if(localStorage.getItem('mi_rail_off')==='1')document.body.classList.add('rail-off');}catch(e){}pr();
     b.addEventListener('click',function(){document.body.classList.toggle('rail-off');try{localStorage.setItem('mi_rail_off',document.body.classList.contains('rail-off')?'1':'0');}catch(e){}pr();});})();
   setTimeout(montarAbasLives,0);
-  window.MI_APP={pub:function(){return {dias:(ST.dias||[]).slice(-60),prog:ST.prog||{},vistas:(ST.vistas||[]).length,nivel:ST.nivel,seq:sequencia().n};},eu:function(){return {nivel:ST.nivel,prisma:ST.prisma,dias:(ST.dias||[]).length,seq:sequencia(),aulas:(ST.vistas||[]).length,intel:ST.prisma&&INTEL[ST.prisma]?INTEL[ST.prisma]:null};},sequencia:sequencia,conhecer:conhecer,tour:tour,aulaAberta:aulaAberta,marcarDia:marcarDia,abrirAula:abrirAula,renderHome:renderHome,
+  window.MI_APP={meta:function(){return ST.meta||null;},setMeta:function(n){ST.meta={n:n,ts:Date.now()};salvar();},pub:function(){return {dias:(ST.dias||[]).slice(-60),prog:ST.prog||{},vistas:(ST.vistas||[]).length,nivel:ST.nivel,seq:sequencia().n};},eu:function(){return {nivel:ST.nivel,prisma:ST.prisma,dias:(ST.dias||[]).length,seq:sequencia(),aulas:(ST.vistas||[]).length,intel:ST.prisma&&INTEL[ST.prisma]?INTEL[ST.prisma]:null};},sequencia:sequencia,conhecer:conhecer,tour:tour,aulaAberta:aulaAberta,marcarDia:marcarDia,abrirAula:abrirAula,renderHome:renderHome,
     compartilharQuiz:compartilharConquista,compartilharDia:function(){compartilharConquista(null);},festa:festa,
     vista:function(id){return (ST.vistas||[]).indexOf(id)>=0;},
     alternarVista:function(id){var i=ST.vistas.indexOf(id);if(i>=0)ST.vistas.splice(i,1);else{ST.vistas.push(id);marcarDia();}salvar();return i<0;},

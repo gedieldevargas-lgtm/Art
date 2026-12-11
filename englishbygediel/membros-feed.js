@@ -99,7 +99,7 @@
     var minha = U && p.user_id === U.id, pode = minha || ehAdmin(), midia = '';
     if (p.midia_tipo === 'imagem') midia = '<img class="fd-zoom" data-full="' + esc(p.midia_url) + '" src="' + esc(p.midia_url) + '" alt="Foto do post" loading="lazy" style="cursor:zoom-in">';
     else if (p.midia_tipo === 'video') midia = '<video src="' + esc(p.midia_url) + '" controls preload="metadata" playsinline></video>';
-    else if (p.midia_tipo === 'youtube') midia = '<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(p.midia_url) + '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen title="Vídeo"></iframe></div>';
+    else if (p.midia_tipo === 'youtube') midia = '<div class="yt"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/' + esc(p.midia_url) + '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen title="Vídeo"></iframe></div>';
     var n = curt[p.id] || 0, eu = !!meus[p.id], TG = { streak: '🔥 Ofensiva', feedback: '⭐ Avaliação', comentario: '💬 Comentário', voto: '🙋 Esperando', compra: '🛒 Novo material', prova: '📸 Prova do dia', conquista: '🏆 Conquista' }, tag = TG[p.tipo || ''];
     return '<div class="fd-box hv fd-post' + (tag ? ' auto' : '') + '"' + (p.pts ? ' data-pts="+' + p.pts + ' pts"' : '') + ' data-p="' + p.id + '">' + ava(p.user_id, p.nome) + '<div class="col">' +
       (tag ? '<div class="fd-tag">' + tag + '</div>' : '') + '<div class="fd-top"><b>' + esc(p.nome || (perfis[p.user_id] || {}).nome || 'Aluno') + '</b><small>' + quando(p.criado) + '</small></div>' +
@@ -123,7 +123,7 @@
     if (anexo) prev = '<div class="fd-prev">' + (anexo.tipo === 'imagem' ? '<img src="' + anexo.url + '" alt="Prévia">' : '<video src="' + anexo.url + '" controls preload="metadata" playsinline></video>') + '<button type="button" class="x" data-fd="tirar" aria-label="Tirar anexo">✕</button></div>';
     el.innerHTML = '<div class="fd"><div><h2>💬 Comunidade</h2><div class="sub">Compartilhe uma vitória, uma dúvida, uma foto ou um vídeo curto com a turma.</div></div>' +
       '<div class="fd-box fd-comp">' + (U ? ava(U.id, nome) : '') + '<div class="col">' +
-      '<textarea id="fd-tx" rows="1" maxlength="600" placeholder="O que há de novo?" aria-label="Escrever post"></textarea>' + prev +
+      '<textarea id="fd-tx" rows="1" maxlength="600" placeholder="O que há de novo? Dá pra colar um print aqui (Ctrl/Cmd+V)" aria-label="Escrever post"></textarea>' + prev +
       '<input type="file" id="fd-foto" accept="image/*" style="display:none"><input type="file" id="fd-video" accept="video/*" style="display:none">' +
       '<div class="fd-bar"><button type="button" class="fd-i" data-fd="foto" aria-label="Foto"' + (enviando ? ' disabled' : '') + '>' + SV.foto + '</button><button type="button" class="fd-i" data-fd="gif" aria-label="GIF"' + (enviando ? ' disabled' : '') + '>' + SV.gif + '</button><button type="button" class="fd-i" data-fd="video" aria-label="Vídeo"' + (enviando ? ' disabled' : '') + '>' + SV.video + '</button>' +
       '<span class="n" id="fd-n"></span><button type="button" class="fd-b p sm" data-fd="postar"' + (enviando ? ' disabled' : '') + '>' + (enviando ? 'Enviando…' : 'Publicar') + '</button></div>' +
@@ -144,9 +144,9 @@
       fr.onload = function () {
         var i = new Image(); i.onerror = no;
         i.onload = function () {
-          var k = Math.min(1, 1280 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas');
+          var k = Math.min(1, 1800 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas');
           c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
-          c.toBlob(function (b) { b ? ok(b) : no(new Error('blob')); }, 'image/jpeg', 0.8);
+          c.toBlob(function (b) { b ? ok(b) : no(new Error('blob')); }, 'image/jpeg', 0.86);
         }; i.src = fr.result;
       }; fr.readAsDataURL(file);
     });
@@ -276,4 +276,17 @@
   }
   setInterval(function () { if (!S().pronto) return; if (montar()) envolver(); }, 600);
   window.EBG_FEED = { recarregar: function () { if ($('pane-feed') && $('pane-feed').classList.contains('active')) carregar(false); } };
+
+  /* colar print (Ctrl/Cmd+V) ou arrastar imagem pra dentro da caixa de post */
+  function imgDe(dt) { var l = (dt && dt.files) ? [].slice.call(dt.files) : []; return l.filter(function (f) { return /^image\//.test(f.type) || /\.hei[cf]$/i.test(f.name || ''); })[0]; }
+  document.addEventListener('paste', function (e) {
+    var t = e.target; if (!t || t.id !== 'fd-tx') return;
+    var f = imgDe(e.clipboardData); if (!f) return;
+    e.preventDefault(); pegarAnexo('imagem', f);
+  });
+  document.addEventListener('dragover', function (e) { if (e.target.closest && e.target.closest('.fd-comp')) e.preventDefault(); });
+  document.addEventListener('drop', function (e) {
+    if (!e.target.closest || !e.target.closest('.fd-comp')) return;
+    var f = imgDe(e.dataTransfer); if (!f) return; e.preventDefault(); pegarAnexo('imagem', f);
+  });
 })();
