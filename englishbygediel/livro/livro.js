@@ -464,6 +464,8 @@
   function acaoCards(box, a, acao) {
     if (acao === 'virar') { box.querySelector('.lv-fc').classList.toggle('virado'); return; }
     var E = estadoCards(a), F = E.F, atual = F.ordem[F.i];
+    // o que o aluno marca aqui também vale nos jogos (vocab/motor.js): palavra que ele já sabe aparece menos por lá
+    if ((acao === 'sei' || acao === 'nao') && window.EBG_VOCAB && E.C[atual]) { try { window.EBG_VOCAB.marcar(E.C[atual].en.split(' / ')[0], acao); } catch (e) {} }
     if (acao === 'sei') { F.sei.push(atual); F.i++; }
     else if (acao === 'nao') { F.nao.push(atual); F.i++; }
     else if (acao === 'zerar') F = null;
