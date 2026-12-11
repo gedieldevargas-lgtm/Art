@@ -3,7 +3,8 @@
 [build]
   base = "englishbygediel"
   publish = "."
-  command = ""
+  # copia as capas do Hub do Supabase pra dentro do site (economiza a cota de tráfego do Supabase)
+  command = "node scripts/capas-hub.mjs"
 
 # cadastra sozinho os devocionais da playlist do YouTube na área de membros
 [functions."devocionais-sync"]
