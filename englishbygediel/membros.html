@@ -4,10 +4,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plataforma Inteligente</title>
 <script>try{if(localStorage.getItem('mi_adm_ok')==='1'&&!/[?&](modo|porta)=/.test(location.search)&&!sessionStorage.getItem('mm_ok')){document.documentElement.classList.add('mm-pre');setTimeout(function(){document.documentElement.classList.remove('mm-pre')},4000)}}catch(e){}</script>
-<style>html.mm-pre body>*:not(#mm-porta){visibility:hidden}</style>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#4f6ef7">
-<link rel="apple-touch-icon" href="img/app-180.png">
+<style>html.mm-pre body>*:not(#mm-porta){visibility:hidden}.task-spk{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:6px;vertical-align:middle;border:0;border-radius:50%;background:rgba(79,110,247,.14);color:#4f6ef7;cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s}.task-spk:hover{transform:scale(1.1);box-shadow:0 4px 10px rgba(79,110,247,.3)}.task-spk.on{background:#4f6ef7;color:#fff}
+</style>
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<meta name="theme-color" content="#000818">
+<link rel="apple-touch-icon" href="img/app-180.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -376,6 +377,11 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 .lesson-item .lt{font-size:13px;font-weight:700}
 .lesson-item .ls{font-size:11px;color:var(--fg3);margin-top:2px;display:flex;gap:10px;flex-wrap:wrap}
 .lesson-item.locked{opacity:.75}
+#lv-box{position:absolute;right:10px;bottom:56px;width:min(300px,64%);display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:3}
+.lv-c{display:flex;gap:8px;align-items:flex-start;background:rgba(15,16,24,.46);backdrop-filter:blur(4px);color:#fff;border-radius:14px;padding:7px 10px;font-size:12.5px;line-height:1.35;animation:lvin .35s ease-out both;transition:opacity .9s,transform .9s}
+.lv-c.out{opacity:0;transform:translateY(-8px)}
+.lv-c b{display:block;font-size:11px;opacity:.8}.lv-c span{word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes lvin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .player-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--shadow)}
 .player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .waiting-box{width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 18% 22%, #d2e6ff 0%, #6fa5ff 22%, #3060d0 46%, #0c1a60 70%, #040b28 100%)}
@@ -411,7 +417,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 .quiz-opt .letter{width:22px;height:22px;border-radius:7px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
 .quiz-result{background:linear-gradient(135deg,#4f6ef7,#8b5cf6);color:#fff;border-radius:14px;padding:16px;text-align:center;font-weight:800;font-size:15px;margin-top:12px}
 .comment{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
-.comment .cava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#4f6ef7,#8b5cf6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.comment .mf{margin-right:4px}.comment .cava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#4f6ef7,#8b5cf6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
 .comment .cname{font-size:12px;font-weight:700}
 .comment .cdate{font-size:10px;color:var(--fg3);margin-left:6px}
 .comment .cbody{font-size:12px;line-height:1.6;margin-top:3px;white-space:pre-wrap}
@@ -496,6 +502,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 @media(max-width:680px){.sidebar{width:54px;min-width:54px}.logo-text,.logo-sub,.nav-pill span:not(.nav-icon),.nav-badge,.sidebar-level,.user-name,.user-sub,.nav-section{display:none}.nav-pill{justify-content:center;padding:10px 0;margin:1px 8px}.sidebar-footer{padding:8px}.user-chip{justify-content:center}.module-grid,.mat-grid{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}.game-apple-grid{grid-template-columns:repeat(4,1fr)}.game-app-sq{width:54px;height:54px;font-size:26px}}
 
 /* ── LOGIN SCREEN ─────────────────────── */
+#login-screen.boot>*{display:none!important}#login-screen.boot::after{content:'';width:42px;height:42px;border-radius:50%;border:3px solid rgba(127,140,200,.22);border-top-color:#4f6ef7;animation:bootspin .8s linear infinite}@keyframes bootspin{to{transform:rotate(360deg)}}
 #login-screen{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .3s}
 #login-screen.hiding{opacity:0;pointer-events:none}
 .login-box{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:40px 36px;max-width:390px;width:100%;box-shadow:var(--shadow-md);animation:fadeUp .4s cubic-bezier(.22,1,.36,1)}
@@ -518,7 +525,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 </style>
 
 <!-- LOGIN SCREEN -->
-<div id="login-screen">
+<div id="login-screen" class="boot">
   <div class="login-box">
     <div class="login-logo">🎓</div>
     <div class="login-brand">Método Inteligente</div>
@@ -555,7 +562,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
     <div class="nav-section">Perfil</div>
     <div class="nav-pill" onclick="goTo('bussola',this)"><span class="nav-icon">🧭</span><span>Bússola CEFR</span></div>
     <div class="nav-pill" onclick="goTo('prisma',this)"><span class="nav-icon">🔷</span><span>Prisma de Talentos</span></div>
-    <div class="nav-pill" onclick="openSettings()"><span class="nav-icon">⚙️</span><span>Configurações</span></div>
+    <div class="nav-pill" id="nav-suporte" onclick="aiToggle();var fb=document.getElementById('ai-fab');if(fb){fb.classList.remove('oculto');}try{localStorage.removeItem('ai_fab_x');}catch(e){};var s=document.querySelector('.sidebar');if(s)s.classList.remove('mi-open');var sh=document.getElementById('mi-shade');if(sh)sh.classList.remove('on')"><span class="nav-icon" data-ic3d="1">💬</span><span>Suporte</span></div>
     <div class="nav-pill" id="admin-nav" style="display:none" onclick="goTo('admin',this)"><span class="nav-icon">🛡️</span><span>Painel Admin</span></div>
   </div>
   <div class="sidebar-level">
@@ -563,7 +570,8 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
     <div class="level-row"><span class="level-tag">?</span><span class="level-lbl">Faça seu diagnóstico</span></div>
   </div>
   <div class="sidebar-footer">
-    <div class="user-chip" onclick="openSettings()">
+    <div class="nav-pill" id="nav-config" onclick="openSettings()" style="margin:0"><span class="nav-icon">⚙️</span><span>Configurações</span></div>
+    <div class="user-chip" style="display:none" onclick="openSettings()">
       <div class="user-ava" id="sidebar-ava">A</div>
       <div style="flex:1;min-width:0"><div class="user-name" id="sidebar-name"></div><div class="user-sub">Membro ativo</div></div>
       <span style="font-size:13px;color:var(--fg3)">⚙️</span>
@@ -627,7 +635,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
       <div class="pane" id="pane-jogos">
         <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px">
           <div><div style="font-size:21px;font-weight:800;margin-bottom:4px">Jogos</div>
-          <div style="font-size:13px;color:var(--fg2)">30 jogos e 6 simulações de entrevista, no seu nível. Tudo liberado pra você.</div></div>
+          <div style="font-size:13px;color:var(--fg2)">31 jogos e 6 simulações, com mais de 5.000 palavras no seu nível e das aulas que você já assistiu.</div></div>
           <a href="jogos.html" target="_blank" rel="noopener" class="gf-btn" style="text-decoration:none">⤢ Abrir em tela cheia</a>
         </div>
         <div class="games-frame-wrap"><iframe id="games-frame" title="Jogos de Inglês" data-src="jogos.html" allow="microphone; autoplay; fullscreen; screen-wake-lock" loading="lazy"></iframe></div>
@@ -934,7 +942,6 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 
 <!-- ADMIN RESET PASSWORD MODAL -->
 <!-- TUTOR IA -->
-<button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
 <div class="ai-panel" id="ai-panel">
   <div class="ai-head"><div style="font-size:22px">🙋</div><div style="flex:1"><div class="t">Fale com o professor</div><div class="s">Sua dúvida vai direto pro painel do Gediel</div></div><button class="modal-close" style="color:#fff" onclick="aiToggle()">✕</button></div>
   <div class="ai-msgs" id="ai-msgs"></div>
@@ -1055,8 +1062,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
       <div class="adm-section">Descrição da aula</div>
       <textarea class="admin-inp" id="adm-les-desc" rows="4" placeholder="O que o aluno vai aprender, o que praticar depois, links úteis..."></textarea>
       <div style="font-size:11px;color:var(--fg3);margin:-4px 0 10px">📘 Para colocar o livro interativo ao lado do vídeo, coloque "Unit 1", "Unit 2"… no título da aula: o livro e o PDF aparecem sozinhos. (Ou escreva numa linha da descrição: <b>livro: unit-01</b>.)</div>
-      <div class="adm-section">Quiz · 5 perguntas · marque a alternativa correta</div>
-      <div id="adm-quiz-builder"></div>
+      <div id="adm-quiz-builder" style="display:none"></div>
       <div class="adm-section">💬 Comentários desta aula</div>
       <div id="adm-les-comments" style="max-height:260px;overflow-y:auto"><div class="admin-loading">—</div></div>
       <div class="comment-box" style="margin-top:8px"><textarea class="admin-inp" id="adm-les-com-txt" rows="2" placeholder="Comentar nesta aula como professor..."></textarea><button class="admin-btn admin-btn-primary admin-btn-sm" onclick="admLesComment()">Publicar</button></div>
@@ -1112,12 +1118,13 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
   </div>
 </div>
 
+<script src="membros-datas.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
 <script>
 // ═══════════════════════════ LIVES ═══════════════════════════
 var LIVES=[
-  {id:'a1a2',title:'Interação A1/A2',sub:'Nível iniciante · toda quinta-feira · 1h',icon:'💬',iconClass:'meet',day:4,startH:18,startM:30,endH:19,endM:30,link:'https://meet.google.com/ocs-zqws-kbt',type:'meet',startDate:new Date(2026,10,5)},
-  {id:'b1b2',title:'Conversação B1/B2',sub:'Nível intermediário · toda quinta-feira · 1h',icon:'🗣️',iconClass:'meet',day:4,startH:19,startM:30,endH:20,endM:30,link:'https://meet.google.com/zvj-jpgs-mpu',type:'meet',startDate:new Date(2026,10,5)},
+  {id:'a1a2',title:'Interação A1/A2',sub:'Nível iniciante · toda quinta-feira · 1h',icon:'💬',iconClass:'meet',day:4,startH:18,startM:30,endH:19,endM:30,link:'',type:'meet',startDate:new Date(2026,10,5)},
+  {id:'b1b2',title:'Conversação B1/B2',sub:'Nível intermediário · toda quinta-feira · 1h',icon:'🗣️',iconClass:'meet',day:4,startH:19,startM:30,endH:20,endM:30,link:'',type:'meet',startDate:new Date(2026,10,5)},
   {id:'series',title:'Inglês com Séries e Filmes',sub:'Toda terça-feira a partir de 17/11 · 1h',icon:'🎬',iconClass:'meet',day:2,startH:19,startM:0,endH:20,endM:0,link:'https://meet.google.com/zpq-npqi-swq',type:'meet',startDate:new Date(2026,10,17)},
   {id:'devocional',title:'Devocional em Inglês',sub:'Todo sábado · grátis · transmissão YouTube',icon:'✝️',iconClass:'yt',day:6,startH:9,startM:0,endH:10,endM:0,link:'https://youtube.com/live/QmDQciTioJI?feature=share',type:'youtube',startDate:new Date(2026,10,8)}
 ];
@@ -1150,7 +1157,7 @@ function calLink(live,nextDate){
   if(rrule)p.push('recur='+encodeURIComponent(rrule));
   return 'https://calendar.google.com/calendar/render?'+p.join('&');
 }
-function dayLabel(d){var days=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],m=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];return days[d.getDay()]+', '+d.getDate()+' de '+m[d.getMonth()];}
+function dayLabel(d){var L=window.EBG_L;return L.D3[d.getDay()]+', '+(L.en?L.M3[d.getMonth()]+' '+d.getDate():d.getDate()+' de '+L.M3[d.getMonth()]);}
 function renderLives(){
   var c=document.getElementById('live-cards-container');c.innerHTML='';
   LIVES.forEach(function(live){
@@ -1171,7 +1178,6 @@ renderLives();setInterval(function(){renderLives();},30000);
 // ═══════════════════════════ MÓDULOS ═══════════════════════════
 var MODULES=['Orientação','Diagnóstico & Personalização','Sons & Pronúncia','Vocabulário Essencial','Gramática A1','Gramática A2–B1','Conversação A1–A2','Conversação B1','Listening & Compreensão','Phrasal Verbs','Idioms & Expressões','Inglês pela Música','Inglês por Séries','Business English','Escrita em Inglês'];
 var MODSUB=['3 aulas','3 aulas','8 aulas · A1–B1','8 aulas · A1–A2','8 aulas · A1','8 aulas · A2–B1','5 aulas','4 aulas · B1','5 aulas · A2–B1','6 aulas · B1','5 aulas · B1–B2','4 aulas · Todos','4 aulas · A2–B2','5 aulas · B1–B2','3 aulas · A2–B2'];
-renderStaticModules();
 
 // ═══════════════════════════ JOGOS — APPLE ICONS ═══════════════════════════
 var GAMES=[
@@ -1534,6 +1540,21 @@ function chkMarTask(el,key,i){
   el.textContent=el.classList.contains('chk')?'✓':'';
 }
 function chkTask(el){el.classList.toggle('chk');el.textContent=el.classList.contains('chk')?'✓':'';}
+var _taSp='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function taskFalar(btn,txt){try{if(window.miFalar)miFalar(txt);else{var u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}
+  if(btn){btn.classList.add('on');setTimeout(function(){btn.classList.remove('on');},1400);}}
+function taskAudio(st){
+  var tx=String(st).replace(/<[^>]*>/g,'').trim(),out=[];
+  var pt=/[áàâãéêíóôõúçÁÉÍÓÚÇ]|\b(você|voc|para|pra|que|com|uma|um|os|as|do|da|de|em|no|na|toque|abra|escolha|fale|leia|abrir|copiar|cole|marque|tarefa|aula|cada|vezes|agora|jogar|ouvir|seu|sua|meu|minha|mais|hoje)\b/i;
+  var m=tx.match(/^(.+?) = (.+)$/);
+  if(m&&!pt.test(m[1]))out.push(m[1]);
+  else{
+    var q,re=/"([^"]{2,})"/g;
+    while((q=re.exec(tx))){var f=q[1].replace(/[…]+$/,'').trim();if(f&&!pt.test(f))out.push(f);}
+    if(!out.length){var p=tx.match(/^(Leia|Copie|Pergunte|Diga|Fale|Repita|Escreva a frase)\s*:\s*(.+)$/i);if(p&&!pt.test(p[2]))out.push(p[2]);}
+  }
+  return out.map(function(e){return ' <button type="button" class="task-spk" aria-label="Ouvir" title="Ouvir" data-t="'+e.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" onclick="taskFalar(this,this.getAttribute(\'data-t\'))">'+_taSp+'</button>';}).join('');
+}
 var _curTask=null;
 function openTask(key,i){
   var t=(CTX_TASKS[key]||[])[i];if(!t)return;var inf=t.info||(t.ref?(TASK_INFO[t.ref[0]]||[])[t.ref[1]]:(TASK_INFO[key]||[])[i]);
@@ -1541,8 +1562,10 @@ function openTask(key,i){
   document.getElementById('task-modal-title').textContent=t.icon+' '+t.title;
   var h='<div style="font-size:12px;color:var(--fg2);line-height:1.7;background:rgba(79,110,247,.06);border:1px solid rgba(79,110,247,.15);border-radius:12px;padding:10px 12px">💡 '+(inf?inf.why:t.sub)+'</div>';
   if(inf){
+    var _ia=(inf.links||[]).some(function(l){return l.u==='#prompts';})||/chatgpt|claude|\bIA\b|prompt/i.test(inf.steps.join(' '));
+    if(_ia)h+='<div style="margin-top:10px;font-size:12.5px;line-height:1.6;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);border-radius:12px;padding:10px 12px">🎙️ <b>Essa prática é por VOZ.</b> Use o modo de voz da IA e responda falando. Ela fala a pergunta em inglês, traduz pro português pra você conferir e ajuda a montar a resposta. Seu nível já vai no prompt.</div>';
     h+='<div class="adm-section">Como fazer</div><ol style="font-size:12.5px;line-height:1.9;padding-left:20px;margin:0">';
-    inf.steps.forEach(function(st){h+='<li>'+st+'</li>';});h+='</ol>';
+    inf.steps.forEach(function(st){h+='<li>'+st+taskAudio(st)+'</li>';});h+='</ol>';
     if(inf.links&&inf.links.length){
       h+='<div class="adm-section">Conteúdo pra usar agora</div><div>';
       inf.links.forEach(function(l){
@@ -1637,7 +1660,7 @@ var _sb=supabase.createClient(
 function showLogin(){
   var f=document.getElementById('ai-fab');if(f)f.classList.remove('show');
   var s=document.getElementById('login-screen');
-  s.style.display='flex';s.classList.remove('hiding');
+  s.style.display='flex';s.classList.remove('hiding');s.classList.remove('boot');
   document.getElementById('login-email').value='';
   document.getElementById('login-pass').value='';
   document.getElementById('login-err').classList.remove('show');
@@ -1694,12 +1717,14 @@ _sb.auth.onAuthStateChange(function(event,session){
 });
 
 // Init: verificar sessão salva no browser
+setTimeout(function(){var l=document.getElementById('login-screen');if(l&&l.classList.contains('boot')&&getComputedStyle(l).display!=='none'&&!window._miBoot)l.classList.remove('boot');},6000);
 (async function(){
   var res=await _sb.auth.getSession();
   if(res.data&&res.data.session){
     setUserUI(res.data.session.user);
     hideLogin();
   }
+  else{var ls0=document.getElementById('login-screen');if(ls0)ls0.classList.remove('boot');}
   // sem sessão → login-screen já está visível por padrão
 })();
 
@@ -1750,7 +1775,7 @@ async function loadUsers(){
       var meta=u.user_metadata||{};
       var name=meta.full_name||meta.name||u.email.split('@')[0];
       var confirmed=u.email_confirmed_at?true:false;
-      var dateStr=u.created_at?new Date(u.created_at).toLocaleDateString('pt-BR'):'—';
+      var dateStr=u.created_at?new Date(u.created_at).toLocaleDateString('en-US'):'—';
       html+='<tr>'
         +'<td><div class="admin-user-name">'+esc(name)+'</div><div class="admin-user-email">'+esc(u.email)+'</div></td>'
         +'<td>'+((porEmail[(u.email||'').toLowerCase()]||[]).map(function(c){return '<span class="adm-acc">'+esc(c.produto||'produto')+'<button title="Tirar esse acesso" onclick="admTirarAcesso(\''+esc(c.pedido)+'\')">✕</button></span>';}).join('')||'<span style="font-size:11px;color:var(--fg3)">Nenhum</span>')+'</td>'
@@ -1913,7 +1938,7 @@ async function loadMetrics(){
       var meta=u.user_metadata||{};
       var name=meta.full_name||meta.name||u.email.split('@')[0];
       var d=new Date(u.created_at);
-      var dStr=d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+      var dStr=d.toLocaleDateString('en-US')+' '+d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
       html+='<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)">'
         +'<div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#4f6ef7,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0">'+esc(name[0].toUpperCase())+'</div>'
         +'<div style="flex:1"><div style="font-size:12px;font-weight:700">'+esc(name)+'</div><div style="font-size:10px;color:var(--fg3)">'+esc(u.email)+'</div></div>'
@@ -2013,9 +2038,9 @@ function capaAuto(titulo,idx){
 function relDate(l){return l.release_at?new Date(l.release_at):null;}
 function relFuture(l){var d=relDate(l);return d&&d>new Date();}
 function isOpen(l){return !!((l.published||(l.release_at&&!relFuture(l)))&&ytId(l.youtube_url)&&!relFuture(l));}  // aula com data de liberação já vencida abre sozinha, mesmo sem o "publicada" marcado
-function fmtRel(l){var d=relDate(l);if(!d)return '';return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.','');}
+function fmtRel(l){var d=relDate(l);if(!d)return '';return d.toLocaleDateString('en-US',{day:'2-digit',month:'short'}).replace('.','');}
 function daysUntil(l){var d=relDate(l);if(!d)return 0;return Math.ceil((d-new Date())/86400000);}
-function fmtDate(d){var x=new Date(d);return x.toLocaleDateString('pt-BR')+' '+x.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
+function fmtDate(d){var x=new Date(d);return x.toLocaleDateString('en-US')+' '+x.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});}
 function nl2br(s){return esc(s||'').replace(/\n/g,'<br>');}
 function countBy(rows,key){var o={};(rows||[]).forEach(function(r){var k=r[key];o[k]=(o[k]||0)+1;});return o;}
 
@@ -2064,13 +2089,22 @@ async function loadStudentModules(force){
   if(_stMods&&!force&&Date.now()-_stT<20000)return;
   if(_stBusy)return _stBusy;
   var g=document.getElementById('modules-grid');
-  if(g&&!g.children.length)g.innerHTML=_modSkel();
+  if(g&&!g.children.length){   // 1ª pintura: última lista boa (capas novas na hora); sem cache, só o esqueleto. Nunca a lista estática trancada.
+    var c0=null;try{c0=JSON.parse(localStorage.getItem('mi_mods_cache')||'null');}catch(e5){}
+    if(c0&&c0.mods&&c0.mods.length){var h0=_modHtml(c0.mods,c0.byMod||{}).html;g.innerHTML=h0;g.dataset.sig=h0;_stMods=_stMods||c0.mods;}
+    else g.innerHTML=_modSkel();
+  }
   _stBusy=(async function(){
   try{
     var r=await _sb.from('mi_modules').select('*').order('ord').order('created_at');
     if(r.error)throw r.error;
     var mods=r.data||[];
-    if(!mods.length){var tc=null;try{tc=localStorage.getItem('mi_mods_cache');}catch(e4){}if(tc)throw new Error('lista de módulos veio vazia');renderStaticModules();return;}
+    if(!mods.length){   // vazio pra quem está logado = sessão velha/sem permissão: renova o login e tenta de novo (nunca mostra a lista trancada de mentira)
+      try{await _sb.auth.refreshSession();}catch(e6){}
+      var r2=await _sb.from('mi_modules').select('*').order('ord').order('created_at');
+      if(r2.error)throw r2.error;mods=r2.data||[];
+      if(!mods.length){var ud=null;try{ud=(await _sb.auth.getUser()).data.user;}catch(e7){}throw new Error('0 módulos · '+(ud?ud.email:'sem login'));}
+    }
     var l=await _sb.from('mi_lessons').select('id,module_id,published,youtube_url,release_at').order('ord');
     if(l.error)throw l.error;
     var byMod={};(l.data||[]).forEach(function(x){byMod[x.module_id]=byMod[x.module_id]||{t:0,p:0};byMod[x.module_id].t++;if(isOpen(x))byMod[x.module_id].p++;});
@@ -2122,7 +2156,6 @@ async function openModule(modId){
       +(op&&!vistaDe(l.id)?'<span style="color:var(--green);font-weight:700">▶ Disponível</span>':relFuture(l)?'<span style="color:var(--accent);font-weight:700">📅 Libera '+fmtRel(l)+'</span>':'<span style="color:var(--gold);font-weight:700">⏳ Em breve</span>')
       +(!op&&votes[l.id]?'<span>🙋 '+votes[l.id]+' esperando</span>':'')
       +(reacts[l.id]?'<span>'+reacts[l.id]+' reaç'+(reacts[l.id]>1?'ões':'ão')+'</span>':'')
-      +(q?'<span>🧩 Quiz '+q.score+'/'+q.total+'</span>':(l.quiz&&l.quiz.length?'<span>🧩 Quiz</span>':''))
       +'</div></div><div style="color:var(--fg3)">›</div></div>';
   });
   v.innerHTML=head+html+'</div>';
@@ -2157,16 +2190,17 @@ async function renderLesson(){
   var id=ytId(l.youtube_url);
   var livroId=livroDaAula(l);
   if(isOpen(l)){
-    var player=id?'<div class="player-wrap"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+    var player=id?'<div class="player-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" id="les-yt" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><div id="lv-box" aria-hidden="true"></div></div>'
       :'<div class="player-wrap" style="display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(80% 80% at 70% 20%,#3b2a8f,#0d0b16);padding:20px"><div><div style="font-size:46px">🎧</div><div style="font-weight:800;font-size:18px">Aula de listening</div><div style="opacity:.8;font-size:13px;margin-top:4px">O áudio e os exercícios estão no livro da aula'+(livroId?' ao lado':'')+'.</div></div></div>';
     html+=livroId?'<div class="aula-grid"><div class="aula-video">'+player+'</div><aside class="aula-livro" id="aula-livro"></aside></div>':player;
   }else{
     var cov=lessonCover(l);
     var fut=relFuture(l),dn=daysUntil(l);
-    html+='<div class="waiting-box"'+(cov?'':' style="background:url(img/capas/base-'+CAPA_CORES[Math.max(0,idx-1)%CAPA_CORES.length]+'.webp) center/cover"')+'>'+(cov?'<img src="'+esc(cov)+'" alt="">':'')+'<div class="waiting-inner"><div class="big">'+(fut?'📅':'⏳')+'</div><div class="t">'+(fut?'Essa aula libera em '+relDate(l).toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+(dn===1?' — amanhã!':dn>1?' — faltam '+dn+' dias':''):'Essa aula ainda está sendo gravada')+'</div>'
+    html+='<div class="waiting-box"'+(cov?'':' style="background:url(img/capas/base-'+CAPA_CORES[Math.max(0,idx-1)%CAPA_CORES.length]+'.webp) center/cover"')+'>'+(cov?'<img src="'+esc(cov)+'" alt="">':'')+'<div class="waiting-inner"><div class="big">'+(fut?'📅':'⏳')+'</div><div class="t">'+(fut?'Essa aula libera em '+relDate(l).toLocaleDateString('en-US',{day:'numeric',month:'long'})+(dn===1?' — amanhã!':dn>1?' — faltam '+dn+' dias':''):'Essa aula ainda está sendo gravada')+'</div>'
       +'<div class="s">'+(votes.length?'<strong>'+votes.length+'</strong> '+(votes.length===1?'pessoa está esperando':'pessoas estão esperando')+' por ela':'Seja o primeiro a pedir essa aula')+'</div>'
       +'<button class="vote-btn '+(myVote?'on':'')+'" onclick="toggleVote()">'+(myVote?'✅ Você está esperando':'🙋 Estou esperando por essa aula')+'</button></div></div>';
   }
+  html+='<div class="lesson-desc" style="margin-top:14px">'+(descSemLivro(l.description)?esc(descSemLivro(l.description)):'<span style="color:var(--fg3)">Sem descrição ainda.</span>')+'</div>'+botoesDaAula(l.description);
   if(isOpen(l))html+='<div style="margin-top:12px"><button type="button" id="btn-vista" class="vote-btn'+(vistaDe(l.id)?' on':'')+'" onclick="altVista()">'+(vistaDe(l.id)?'✓ Aula assistida':'Marcar como assistida')+'</button></div>';
   html+=lessonNav();
   // professor vê o livro mesmo antes da aula liberar
@@ -2175,16 +2209,9 @@ async function renderLesson(){
   html+='<div class="react-row">';
   REACT_EMOJIS.forEach(function(e){html+='<button class="react-btn '+(myReact===e?'on':'')+'" onclick="toggleReact(\''+e+'\')">'+e+(rc[e]?'<span class="cnt">'+rc[e]+'</span>':'')+'</button>';});
   html+='<span style="font-size:11px;color:var(--fg3);align-self:center;margin-left:4px">'+(reacts.length?reacts.length+' aluno'+(reacts.length>1?'s avaliaram':' avaliou'):'Como foi essa aula pra você?')+'</span></div>';
-  // abas
-  var hasQuiz=l.quiz&&l.quiz.length>0;
-  html+='<div class="lesson-tabs">'
-    +'<button class="lesson-tab '+(_stLesTab==='desc'?'active':'')+'" data-t="desc" onclick="lesTab(\'desc\')">📝 Descrição</button>'
-    +(hasQuiz?'<button class="lesson-tab '+(_stLesTab==='quiz'?'active':'')+'" data-t="quiz" onclick="lesTab(\'quiz\')">🧩 Quiz</button>':'')
-    +'<button class="lesson-tab '+(_stLesTab==='coment'?'active':'')+'" data-t="coment" onclick="lesTab(\'coment\')">💬 Comentários</button></div>';
-  html+='<div class="lesson-panel '+(_stLesTab==='desc'?'active':'')+'" id="les-p-desc"><div class="lesson-desc">'+(descSemLivro(l.description)?esc(descSemLivro(l.description)):'<span style="color:var(--fg3)">Sem descrição ainda.</span>')+'</div>'+botoesDaAula(l.description)+'</div>';
-  html+='<div class="lesson-panel '+(_stLesTab==='quiz'?'active':'')+'" id="les-p-quiz">'+(hasQuiz?renderQuiz(l):'')+'</div>';
-  html+='<div class="lesson-panel '+(_stLesTab==='coment'?'active':'')+'" id="les-p-coment"><div id="les-comments"><div class="admin-loading">Carregando comentários...</div></div>'
-    +'<div class="comment-box"><textarea class="admin-inp" id="les-comment-txt" placeholder="Deixa sua dúvida ou comentário sobre a aula..."></textarea><button class="admin-btn admin-btn-primary" onclick="postComment()">Comentar</button></div></div>';
+  // descrição (logo abaixo do vídeo) e comentários no final
+  html+='<div class="sec-hd" style="margin:22px 0 8px;font-weight:800">💬 Comentários</div><div id="les-comments"><div class="admin-loading">Carregando comentários...</div></div>'
+    +'<div class="comment-box"><textarea class="admin-inp" id="les-comment-txt" placeholder="Deixa sua dúvida ou comentário sobre a aula..."></textarea><button class="admin-btn admin-btn-primary" onclick="postComment()">Comentar</button></div>';
   v.innerHTML=html;
   if(livroId&&(isOpen(l)||window._isAdmin))abrirLivroAula(livroId);
   loadComments();
@@ -2203,18 +2230,18 @@ function botoesDaAula(d){var out='',m,re=BTN_RE();while((m=re.exec(d||''))){var 
 function lesIr(pg){var el=[].filter.call(document.querySelectorAll('.nav-pill'),function(n){return (n.getAttribute('onclick')||'').indexOf("'"+pg+"'")>=0;})[0];goTo(pg,el||null);}
 function abrirLivroAula(id){
   var el=document.getElementById('aula-livro');if(!el)return;
-  if(!document.getElementById('livro-css')){var c=document.createElement('link');c.id='livro-css';c.rel='stylesheet';c.href='livro/livro.css?v=3';document.head.appendChild(c);}
+  if(!document.getElementById('livro-css')){var c=document.createElement('link');c.id='livro-css';c.rel='stylesheet';c.href='livro/livro.css?v=4';document.head.appendChild(c);}
   var semLivro=function(){var g=el.closest('.aula-grid');if(g){var vd=g.querySelector('.aula-video');g.parentNode.replaceChild(vd.firstChild,g);}};
   if(window.Livro)return window.Livro.abrir(el,id,semLivro);
-  var s=document.createElement('script');s.src='livro/livro.js?v=3';s.onload=function(){window.Livro.abrir(document.getElementById('aula-livro'),id,semLivro);};document.head.appendChild(s);
+  var s=document.createElement('script');s.src='livro/livro.js?v=5';s.onload=function(){window.Livro.abrir(document.getElementById('aula-livro'),id,semLivro);};document.head.appendChild(s);
 }
 function lessonNav(){
   var ls=_stLessons[_stCurMod.id]||[],i=ls.indexOf(_stCurLes);
   var pv=i>0?ls[i-1]:null,nx=i>=0&&i<ls.length-1?ls[i+1]:null;
   var h='<div class="les-nav">';
   h+=pv?'<button class="les-nav-b" onclick="openLesson(\''+pv.id+'\')">‹ Anterior</button>':'<span></span>';
-  h+=nx?'<button class="les-nav-b next" onclick="openLesson(\''+nx.id+'\')"><span>Próxima aula'+(isOpen(nx)?'':' 🔒')+'</span> ›<small>'+esc(nx.title)+'</small></button>'
-       :'<button class="les-nav-b next" onclick="openModule(\''+_stCurMod.id+'\')"><span>Fim do módulo</span> ✓<small>Voltar para as aulas</small></button>';
+  h+=nx?'<button class="les-nav-b next" onclick="openLesson(\''+nx.id+'\')"><span>Próxima aula'+(isOpen(nx)?'':' 🔒')+'</span> ›</button>'
+       :'<button class="les-nav-b next" onclick="openModule(\''+_stCurMod.id+'\')"><span>Fim do módulo</span> ✓</button>';
   return h+'</div>';
 }
 function ls_index(l){var ls=_stLessons[_stCurMod.id]||[];return ls.indexOf(l)+1;}
@@ -2227,7 +2254,7 @@ async function toggleVote(){
   var l=_stCurLes;var u=(await _sb.auth.getUser()).data.user;if(!u)return;
   var ex=await _sb.from('mi_lesson_votes').select('lesson_id').eq('lesson_id',l.id).eq('user_id',u.id);
   if(ex.data&&ex.data.length){await _sb.from('mi_lesson_votes').delete().eq('lesson_id',l.id).eq('user_id',u.id);toast('Voto removido','#6b7280');}
-  else{var r=await _sb.from('mi_lesson_votes').insert({lesson_id:l.id,user_id:u.id});if(r.error){toast('Erro: '+r.error.message,'#ef4444');return;}toast('🙋 Anotado! Vou priorizar essa aula','#10b981');}
+  else{var r=await _sb.from('mi_lesson_votes').insert({lesson_id:l.id,user_id:u.id});if(r.error){toast('Erro: '+r.error.message,'#ef4444');return;}toast('🙋 Anotado! Vou priorizar essa aula','#10b981');try{if(window.EBG_GAME)EBG_GAME.aposVoto(l);}catch(e){}}
   renderLesson();
 }
 async function toggleReact(emoji){
@@ -2273,15 +2300,41 @@ async function quizSubmit(){
   if(u){await _sb.from('mi_quiz_results').upsert({lesson_id:l.id,user_id:u.id,score:score,total:total,created_at:new Date().toISOString()});}
 }
 
+/* comentários flutuando sobre o vídeo (estilo live) quando o aluno dá play */
+var _lvT=null,_lvI=0;
+function lvStop(){clearInterval(_lvT);_lvT=null;}
+function lvShow(){var box=document.getElementById('lv-box'),rows=window._lvRows||[];if(!box||!rows.length){lvStop();return;}
+  var c=rows[_lvI%rows.length];_lvI++;
+  var d=document.createElement('div');d.className='lv-c';d.innerHTML='<div><b>'+esc(c.user_name||'')+(c.is_admin?' 👨‍🏫':'')+'</b><span>'+esc(c.body||'')+'</span></div>';
+  box.appendChild(d);while(box.children.length>3)box.removeChild(box.firstChild);
+  setTimeout(function(){d.classList.add('out');setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},950);},6500);}
+function lvStart(){if(_lvT)return;_lvI=0;lvShow();_lvT=setInterval(lvShow,3200);}
+window.addEventListener('message',function(e){
+  var f=document.getElementById('les-yt');if(!f||e.source!==f.contentWindow)return;
+  var d=e.data;if(typeof d==='string'){try{d=JSON.parse(d);}catch(_){return;}}if(!d)return;
+  var st=d.event==='onStateChange'?d.info:(d.event==='infoDelivery'&&d.info&&d.info.playerState!=null?d.info.playerState:null);
+  if(st===1)lvStart();else if(st===2||st===0)lvStop();
+});
+document.addEventListener('load',function(e){var f=e.target;if(f&&f.id==='les-yt'){lvStop();try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*');}catch(_){}}},true);
 async function loadComments(){
   var el=document.getElementById('les-comments');if(!el)return;
   var r=await _sb.from('mi_lesson_comments').select('*').eq('lesson_id',_stCurLes.id).order('created_at',{ascending:false});
   var u=(await _sb.auth.getUser()).data.user;var uid=u?u.id:null;
-  var rows=r.data||[];
+  var rows=r.data||[];window._lvRows=rows;
+  var perf={};
+  try{var ids=[];rows.forEach(function(c){if(c.user_id&&ids.indexOf(c.user_id)<0)ids.push(c.user_id);});
+    if(ids.length){var pr=await _sb.from('mi_perfis').select('user_id,foto,status,plano').in('user_id',ids);(pr.data||[]).forEach(function(x){perf[x.user_id]=x;});}}catch(e){}
+  function avatarC(c){var pf=perf[c.user_id]||{},f=pf.foto&&pf.status!=='reprovada'?pf.foto:'';
+    var core='<div class="cava" data-uid="'+esc(c.user_id||'')+'"'+(f?' style="background:url('+esc(f)+') center/cover;font-size:0"':'')+'>'+(c.is_admin?(f?'':'👨‍🏫'):(f?'':esc((c.user_name||'?')[0].toUpperCase())))+'</div>';
+    var pl=c.is_admin?'professor':pf.plano;return window.EBG_MOLDURA&&pl?EBG_MOLDURA.cerca(core,pl):core;}
+  var curtidoPorProf={};
+  try{var ap=await _sb.from('mi_lesson_comments').select('user_id').eq('is_admin',true).limit(20);var admIds={};(ap.data||[]).forEach(function(x){admIds[x.user_id]=1;});
+    var lk=await _sb.from('mi_comment_likes').select('comment_id,user_id').in('comment_id',rows.map(function(c){return c.id;}));
+    (lk.data||[]).forEach(function(x){if(admIds[x.user_id])curtidoPorProf[x.comment_id]=1;});}catch(e){}
   if(!rows.length){el.innerHTML='<div class="admin-loading">Nenhum comentário ainda. Seja o primeiro!</div>';return;}
   var html='';
   rows.forEach(function(c){
-    html+='<div class="comment'+(c.is_admin?' prof':'')+'"><div class="cava">'+(c.is_admin?'👨‍🏫':esc((c.user_name||'?')[0].toUpperCase()))+'</div><div style="flex:1;min-width:0"><span class="cname">'+esc(c.user_name)+'</span>'+(c.is_admin?'<span class="prof-badge">PROFESSOR</span>':'')+'<span class="cdate">'+fmtDate(c.created_at)+'</span><div class="cbody">'+esc(c.body)+'</div></div>'
+    html+='<div class="comment'+(c.is_admin?' prof':'')+'">'+avatarC(c)+'<div style="flex:1;min-width:0"><span class="cname">'+esc(c.user_name)+'</span>'+(c.is_admin?'<span class="prof-badge">PROFESSOR</span>':'')+'<span class="cdate">'+fmtDate(c.created_at)+'</span><div class="cbody">'+esc(c.body)+'</div>'+(curtidoPorProf[c.id]?'<div style="font-size:11.5px;font-weight:800;color:#e0245e;margin-top:4px">❤️ Professor curtiu</div>':'')+'</div>'
       +((c.user_id===uid||window._isAdmin)?'<button class="cdel" onclick="delComment('+c.id+')">apagar</button>':'')+'</div>';
   });
   el.innerHTML=html;
@@ -2361,7 +2414,7 @@ function renderAdminModules(){
         +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:3px">'
         +'<span class="adm-pill '+(isOpen(l)?'adm-pill-on':'adm-pill-off')+'">'+(isOpen(l)?'NO AR':relFuture(l)?'LIBERA '+fmtRel(l).toUpperCase():'EM BREVE')+'</span>'
         +(ytId(l.youtube_url)?'':'<span class="adm-stat" style="color:var(--red)">sem vídeo</span>')
-        +(l.release_at?'<span class="adm-stat">📅 '+new Date(l.release_at).toLocaleDateString('pt-BR')+'</span>':'<span class="adm-stat" style="color:var(--gold)">sem data</span>')
+        +(l.release_at?'<span class="adm-stat">📅 '+new Date(l.release_at).toLocaleDateString('en-US')+'</span>':'<span class="adm-stat" style="color:var(--gold)">sem data</span>')
         +'<span class="adm-stat">🙋 '+(st.votes[l.id]||0)+' esperando</span>'
         +'<span class="adm-stat">'+(rtot?rtxt.trim():'sem reações')+'</span>'
         +'<span class="adm-stat">💬 '+(st.comments[l.id]||0)+'</span>'
@@ -2443,7 +2496,7 @@ async function scheduleAll(){
   st.innerHTML='⏳ Agendando '+upd.length+' aulas...';
   for(var j=0;j<upd.length;j++){var r=await _sb.from('mi_lessons').update({release_at:upd[j].release_at}).eq('id',upd[j].id);if(r.error){st.innerHTML='<span style="color:var(--red)">Erro: '+esc(r.error.message)+'</span>';return;}n++;}
   var last=new Date(upd[upd.length-1].release_at);
-  st.innerHTML='<span style="color:var(--green)">✅ '+n+' aulas agendadas · última libera em '+last.toLocaleDateString('pt-BR')+'</span>';
+  st.innerHTML='<span style="color:var(--green)">✅ '+n+' aulas agendadas · última libera em '+last.toLocaleDateString('en-US')+'</span>';
   toast('📅 Cronograma aplicado!','#10b981');_stMods=null;_stLessons={};loadAdminModules(true);
 }
 
@@ -2765,37 +2818,72 @@ document.getElementById('adm-mod-modal').addEventListener('click',function(e){if
 document.getElementById('adm-les-modal').addEventListener('click',function(e){if(e.target===this)closeLesModal();});
 
 </script>
-<script src="membros-acesso.js?v=202611212330"></script>
-<script src="membros-porta.js?v=8"></script>
-<script src="membros-mentoria.js?v=8"></script>
-<script src="membros-notif.js?v=2"></script>
-<script src="membros-plano.js?v=2"></script>
+<script src="membros-acesso.js?v=202612091540"></script>
+<script src="membros-porta.js?v=10"></script>
+<script src="membros-mentoria.js?v=97"></script>
+<script src="membros-notif.js?v=3"></script>
+<script src="membros-plano.js?v=6"></script>
 <script src="membros-foto.js?v=4"></script>
-<script src="membros-feed.js?v=2"></script>
-<script src="membros-modos.js?v=6"></script>
-<script src="membros-mentorias.js?v=2"></script>
-<script src="membros-tarefas.js?v=202611182"></script>
+<script src="membros-gif.js?v=2"></script>
+<script src="membros-capas.js?v=1"></script>
+<script src="membros-busca.js?v=1"></script>
+<script src="membros-renovacao.js?v=4"></script>
+<script src="membros-planilha.js?v=1"></script>
+<script src="membros-conquistas.js?v=2"></script>
+<script src="membros-alunos.js?v=3"></script>
+<script src="membros-feed.js?v=11"></script>
+<script src="membros-gamificacao.js?v=3"></script>
+<script src="membros-perfil.js?v=13"></script>
+<script src="membros-idioma-dic1.js?v=1"></script>
+<script src="membros-idioma-dic2.js?v=1"></script>
+<script src="membros-idioma-dic3.js?v=1"></script>
+<script src="membros-idioma-dic4.js?v=1"></script>
+<script src="membros-idioma-dic5.js?v=1"></script>
+<script src="membros-idioma-dic6.js?v=1"></script>
+<script src="membros-idioma-dic7.js?v=2"></script>
+<script src="membros-idioma-dic8.js?v=1"></script>
+<script src="membros-idioma-dic9.js?v=5"></script>
+<script src="membros-idioma.js?v=8"></script>
+<script src="membros-modos.js?v=15"></script>
+<script src="membros-tema.js?v=2"></script>
+<script src="membros-prof-com.js?v=1"></script>
+<script src="membros-dash.js?v=2"></script>
+<script src="membros-mat-aulas.js?v=1"></script>
+<script src="membros-busca.js?v=1"></script>
+<script src="membros-planilha.js?v=1"></script>
+<script src="membros-mentorias.js?v=4"></script>
+<script src="membros-heic.js?v=1"></script>
+<script src="membros-tarefas.js?v=202612101"></script>
 <script src="prompts-dados.js?v=1"></script>
 <script src="membros-ebooks.js?v=2"></script>
-<script src="membros-prompts.js?v=2"></script>
+<script src="membros-prompts.js?v=3"></script>
 <script src="filmes-dados.js?v=1"></script>
 <script src="filmes-cristaos.js?v=1"></script>
 <script src="membros-filmes.js?v=9"></script>
 <script src="prisma-perfis.js?v=1"></script>
 <script src="membros-prisma.js?v=1"></script>
-<script src="membros-mural.js?v=4"></script>
-<script src="membros-eom.js?v=9"></script>
+<script src="membros-mural.js?v=7"></script>
+<script src="membros-eom.js?v=13"></script>
+<script src="membros-biblia.js?v=5"></script>
+<script src="membros-colega.js?v=1"></script>
+<script src="membros-offline.js?v=1"></script>
+<script src="membros-aula-extra.js?v=1"></script>
+<script src="membros-topo.js?v=1"></script>
+<script src="membros-meta.js?v=1"></script>
+<script src="membros-diag.js?v=1"></script>
 <script src="membros-modo.js?v=2"></script>
 <script src="membros-tutorial.js?v=4"></script>
 <script src="membros-links.js?v=1"></script>
 <script src="voz.js?v=2"></script>
-<script src="membros-app.js?v=202612082010"></script>
-<script src="membros-editar.js?v=2"></script>
+<script src="vocab/motor.js?v=1"></script>
+<button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
+<script src="membros-app.js?v=202612101920"></script>
+<script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>
 <script src="config.js"></script>
 <script src="maratonas.js?v=202611181850"></script>
-<script src="membros-maratonas.js?v=202611261130"></script>
-<script src="membros-mentorias-admin.js?v=1"></script>
+<script src="membros-maratonas.js?v=202612091830"></script>
+<script src="membros-mentorias-admin.js?v=8"></script>
 </body>
 </html>

@@ -49,7 +49,7 @@
     + '.mt-box{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px}.mt-box h3{font-size:16px;font-weight:800;margin-bottom:4px}.mt-box .s{font-size:12.5px;color:var(--fg2);margin-bottom:12px}'
     + '.mt-box.trava{border-color:var(--gold);background:linear-gradient(135deg,rgba(245,158,11,.08),transparent)}'
     + '.mt-ad{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface2);margin-bottom:6px;font-size:13.5px}.mt-ad .ck{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--border);flex:none}.mt-ad.ok .ck{background:var(--green);color:#fff}.mt-ad.ok .t{color:var(--fg2);text-decoration:line-through}.mt-ad button{margin-left:auto;border:0;border-radius:99px;padding:6px 12px;font-size:11.5px;font-weight:800;background:var(--accent);color:#fff;cursor:pointer}'
-    + '.mt-rk{display:grid;gap:6px}.mt-rk .l{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--surface2);font-size:13.5px}.mt-rk .l.eu{outline:2px solid var(--accent)}.mt-rk .pos{font-weight:800;text-align:center}.mt-rk .pts{font-weight:800;font-variant-numeric:tabular-nums}'
+    + '.mt-rk{display:grid;gap:6px}.mt-rk .l{display:grid;grid-template-columns:34px 38px 1fr auto;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--surface2);font-size:13.5px}.mt-rk .l.eu{outline:2px solid var(--accent)}.mt-rk .pos{font-weight:800;text-align:center}.mt-rk .pts{font-weight:800;font-variant-numeric:tabular-nums}'
     + '.mt-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}.mt-tabs button{border:1px solid var(--border);background:var(--surface2);color:var(--fg);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}.mt-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}'
     + '.mt-pt{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;font-size:13px;padding:7px 0;border-top:1px solid var(--border)}.mt-pt b{font-variant-numeric:tabular-nums}.mt-pt small{display:block;color:var(--fg3);font-size:11px}'
     + '.mt-premio{display:grid;gap:8px;margin-top:12px}.mt-premio div{padding:12px;border-radius:14px;font-size:13px;font-weight:600;background:linear-gradient(135deg,rgba(214,150,90,.16),rgba(139,92,246,.1))}'
@@ -89,7 +89,7 @@
     if (!perfil || !base) return false;
     var sec = document.createElement('div'); sec.className = 'nav-section'; sec.textContent = 'Maratonas';
     var p1 = document.createElement('div'); p1.className = 'nav-pill'; p1.id = 'mt10-nav'; p1.style.display = 'none';
-    p1.setAttribute('onclick', "goTo('mt10',this)"); p1.innerHTML = '<span class="nav-icon"><img class="ic3d" src="img/icons/bandeira.svg" alt="" draggable="false"></span><span>Maratona</span><span class="nav-badge">Turma</span>';
+    p1.setAttribute('onclick', "goTo('mt10',this)"); p1.innerHTML = '<span class="nav-icon"><img class="ic3d" src="img/icons/maratona.webp?v=2" alt="" draggable="false"></span><span>Maratona</span><span class="nav-badge">Turma</span>';
     var p2 = document.createElement('div'); p2.className = 'nav-pill'; p2.setAttribute('onclick', "goTo('maratonas',this)"); p2.style.display = 'none';
     p2.innerHTML = '<span class="nav-icon"><img class="ic3d" src="img/icons/calendario.svg" alt="" draggable="false"></span><span>Maratonas</span>';
     perfil.insertAdjacentElement('beforebegin', sec); sec.insertAdjacentElement('afterend', p1); p1.insertAdjacentElement('afterend', p2);
@@ -292,7 +292,9 @@
     RK.ciclo = n; RK.dados = null; RK.erro = ''; desenhar();
     var r = await sb.rpc('maratona_ranking', { p_ciclo: n, p_de: c.de, p_ate: c.ate });
     if (r.error) RK.erro = SEM_TABELA(r.error) || /function/i.test(r.error.message) ? 'O ranking liga assim que o Gediel rodar o SQL novo no Supabase.' : r.error.message;
-    RK.dados = (r.data || []).filter(function (x) { return !ADM_OCULTO.test(x.email || ''); }); desenhar();
+    RK.dados = (r.data || []).filter(function (x) { return !ADM_OCULTO.test(x.email || ''); });
+    try { var pp = await sb.from('mi_perfis').select('nome,foto,status,plano'); RK.perf = {}; (pp.data || []).forEach(function (x) { if (x.nome) RK.perf[x.nome.trim().toLowerCase()] = x; }); } catch (e) {}
+    desenhar();
   }
   function htmlRanking() {
     var h = '<div class="mt-tabs">' + CIC.filter(function (c) { return hojeS >= c.de; }).map(function (c) { return '<button data-mt-rk="' + c.n + '"' + (RK.ciclo === c.n ? ' class="on"' : '') + '>Ciclo ' + c.n + '</button>'; }).join('') + '</div>';
@@ -300,7 +302,7 @@
     if (!RK.dados) return h + '<div class="s">Carregando o ranking…</div>';
     if (!RK.dados.length) return h + '<div class="s">Ninguém pontuou ainda neste ciclo. Seja o primeiro!</div>';
     var meuI = -1; RK.dados.forEach(function (x, i) { if (x.email === EU.email) meuI = i; });
-    var md = ['🥇', '🥈', '🥉'], linha = function (x, i) { return '<div class="l' + (i === meuI ? ' eu' : '') + '"><span class="pos">' + (md[i] || (i + 1) + 'º') + '</span><span>' + esc(x.nome) + (i === meuI ? ' <b>(você)</b>' : '') + '</span><span class="pts">' + x.pontos + ' pts</span></div>'; };
+    var md = ['🥇', '🥈', '🥉'], linha = function (x, i) { var pf = (RK.perf || {})[String(x.nome || '').trim().toLowerCase()], ft = pf && pf.foto && pf.status !== 'reprovada' && pf.status !== 'rejeitada' ? pf.foto : '', core = '<span style="display:inline-flex;width:28px;height:28px;border-radius:50%;background:#d4b25c center/cover' + (ft ? ';background-image:url(' + esc(ft) + ')' : '') + ';align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#14281f;flex:none">' + (ft ? '' : esc((x.nome || '?')[0].toUpperCase())) + '</span>', av = window.EBG_MOLDURA && pf && pf.plano ? EBG_MOLDURA.cerca(core, pf.plano) : core; return '<div class="l' + (i === meuI ? ' eu' : '') + '"><span class="pos">' + (md[i] || (i + 1) + 'º') + '</span>' + av + '<span data-colega-nome="' + esc(x.nome) + '" style="cursor:pointer">' + esc(x.nome) + (i === meuI ? ' <b>(você)</b>' : '') + '</span><span class="pts">' + x.pontos + ' pts</span></div>'; };
     h += '<div class="mt-rk">' + RK.dados.slice(0, 15).map(linha).join('') + '</div>';
     if (meuI >= 15) h += '<div class="mt-rk" style="margin-top:8px">' + linha(RK.dados[meuI], meuI) + '</div>';
     if (meuI >= 0) {
@@ -639,6 +641,8 @@
   });
   /* resumo pro painel lateral do app: posição no ciclo atual (null se a pessoa não está na maratona) */
   window.EBG_MARATONA = {
+    dentro: function () { return !!EU.dentro; },
+    evento: function (tipo, ref) { if (!EU.dentro) return Promise.resolve(false); return sb.from('maratona_eventos').upsert({ email: EU.email, tipo: tipo, ref: String(ref || '') }, { onConflict: 'email,tipo,ref,dia', ignoreDuplicates: true }).then(function (r) { return !r.error; }, function () { return false; }); },
     async resumo() {
       try {
         if (!EU.dentro) return null;

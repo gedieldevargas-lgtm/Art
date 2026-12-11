@@ -7,6 +7,7 @@ O livro interativo aparece ao lado do vídeo no PC e embaixo do vídeo no celula
 - `aulas/unit-XX.js`: o conteúdo de uma aula (revisão, exercícios, missão e e-book).
 - `ebook.html?u=unit-XX`: monta o e-book em A4. Também dá para imprimir ou salvar em PDF pelo navegador.
 - `pdf/unit-XX-....pdf`: o PDF pronto que o aluno baixa.
+- `aulas/_lista.json`: lista dos ids com livro (usada em Materiais › Material das aulas). Ao criar uma aula nova, acrescente o id aqui.
 - `index.html?u=unit-XX`: prévia sem login.
 
 ## Como ligar o livro a uma aula (automático)

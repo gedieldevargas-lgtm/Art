@@ -9,7 +9,7 @@
   var sb = function () { return window._sb; };
   var S = function () { return (window.EBG_ACESSO || {}).estado || {}; };
   var $ = function (id) { return document.getElementById(id); };
-  var M = { ok: false, erro: '', alunos: [], enc: [], pres: {}, email: '', edit: null, encOk: false };
+  var M = { lives: [], ok: false, erro: '', alunos: [], enc: [], pres: {}, email: '', edit: null, encOk: false };
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var norm = function (x) { return String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
   var tx = function (m, c) { if (window.toast) toast(m, c); };
@@ -19,17 +19,20 @@
     var s = S(), lista = (s.cfg && s.cfg.mentoria) || ['Plano Gênio'];
     return (s.compras || []).some(function (c) { return lista.some(function (t) { return norm(c.produto).indexOf(norm(t)) >= 0; }); });
   }
-  function tem() { return admin() || (M.ok && M.alunos.length > 0) || (S().ok && genio()); }
+  function tem() { return admin() || (M.ok && M.alunos.length > 0); }
   function meu() { return M.alunos[0] || null; }
   function encDe(a) { return M.enc.filter(function (e) { return e.mentoria_id === a.id; }); }
   function feitos(a) { return encDe(a).filter(function (e) { return e.status === 'feito'; }).length; }
-  function dt(iso) { var d = new Date(iso); var s = d.toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, ''); return s.charAt(0).toUpperCase() + s.slice(1) + ' · ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
-  var D3 = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], ORD = [1, 2, 3, 4, 5, 6, 0];
+  function dt(iso) { var d = new Date(iso); var s = d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, ''); return s.charAt(0).toUpperCase() + s.slice(1) + ' · ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); }
+  var D3 = (window.EBG_L ? window.EBG_L.D3 : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']), ORD = [1, 2, 3, 4, 5, 6, 0];
   function fixos(a, n) {            // próximas ocorrências dos dias/hora fixos da mentoria
     var out = [], d = a.dias || []; if (!d.length || !a.hora) return out;
     var hp = String(a.hora).split(':'), h = +hp[0], mi = +hp[1], hoje = new Date();
-    for (var i = 0; i < 28 && out.length < n; i++) {
+    var ini = a.inicio ? new Date(String(a.inicio).slice(0, 7) + '-01T00:00:00') : null, fim = a.fim ? (function (x) { var y = new Date(String(x).slice(0, 7) + '-01T00:00:00'); y.setMonth(y.getMonth() + 1); return y; })(a.fim) : null;
+    var z = ini && ini > hoje ? Math.ceil((ini - new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 864e5) : 0;
+    for (var i = z; i < z + 28 && out.length < n; i++) {
       var t = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + i, h, mi);
+      if (fim && t >= fim) break;
       if (d.indexOf(t.getDay()) >= 0 && t.getTime() > Date.now() - 90 * 60000) out.push(t);
     }
     return out;
@@ -38,6 +41,7 @@
   var ST = { pedido: ['🕓 Pedido enviado', '#d99a2b'], confirmado: ['✅ Confirmado', '#1b8f6b'], feito: ['✔ Feito', '#6b7a99'], cancelado: ['✕ Cancelado', '#c0504d'] };
 
   var css = document.createElement('style');
+  var CSS_FIX = '.mt-btn:not(.g),.mt-btn:not(.g):hover{color:#fff!important}';
   css.textContent =
     '#pane-mentoria .mt-wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px}' +
     '#pane-mentoria .mt-h1{font-size:26px;font-weight:800;letter-spacing:-.4px}#pane-mentoria .mt-sub{font-size:13.5px;color:var(--fg2);margin-top:-8px}' +
@@ -64,7 +68,7 @@
     '#mt-ov .bar b{flex:1;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mt-ov .bar button,#mt-ov .bar a{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;background:#fff;color:#0b5d46;text-decoration:none}' +
     '#mt-ov iframe{flex:1;border:0;width:100%;background:#000}' +
     '@media(max-width:560px){.mt-sala{flex-wrap:wrap;padding:16px}.mt-sala .ic{width:50px;height:50px}.mt-sala .t{font-size:19px}.mt-sala .go{width:100%;text-align:center}.mt-ed{grid-template-columns:1fr}}';
-  document.head.appendChild(css);
+  css.textContent += CSS_FIX; document.head.appendChild(css);
 
   var CAM = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="14" width="39" height="36" rx="9" fill="#fff"/><path d="M48 27l11-8c1.4-1 3 0 3 1.6v22.8c0 1.6-1.6 2.6-3 1.6l-11-8z" fill="#fff"/><circle cx="24.5" cy="32" r="7" fill="#1b8f6b"/></svg>';
 
@@ -75,18 +79,31 @@
     var a = await q.order('nome');
     if (a.error) { M.ok = false; M.erro = a.error.message; return; }
     var e = await sb().from('mi_mentoria_encontros').select('*').order('inicio');
+    var _todas = a.data || [], _eu = M.email; M.lives = _todas.filter(function (x) { return x.live_id; });
+    if (!admin()) _todas = _todas.filter(function (x) { return (x.emails || []).map(function (y) { return String(y).toLowerCase(); }).indexOf(_eu) >= 0; });
+    a.data = _todas;
+    if (admin() && window.LIVES) {
+      var _fx = (window.LIVES || []).filter(function (lv) { return (lv.id === 'a1a2' || lv.id === 'b1b2') && !_todas.some(function (x) { return x.live_id === lv.id; }); });
+      for (var _j = 0; _j < _fx.length; _j++) {
+        var lv0 = _fx[_j], pd = function (n) { return String(n).padStart(2, '0'); };
+        var ri = await sb().from('mi_mentorias').insert({ nome: lv0.title, tipo: 'turma', emails: [], dias: [lv0.day], hora: pd(lv0.startH) + ':' + pd(lv0.startM), sala: 'live-' + lv0.id, live_id: lv0.id, ativo: true }).select().single();
+        if (ri.data) { _todas.push(ri.data); M.lives.push(ri.data); a.data = _todas; }
+      }
+    }
     M.pres_hist = {}; if (admin()) { var ph = await sb().from('mi_presencas').select('sala,nome,entrou,saiu').order('entrou', { ascending: false }).limit(400); ((ph && ph.data) || []).forEach(function (x) { (M.pres_hist[x.sala] = M.pres_hist[x.sala] || []).push(x); }); }
     M.ok = true; M.alunos = a.data || []; M.encOk = !e.error; M.enc = e.data || [];
     if (admin()) { var nt = await sb().from('mi_mentoria_notas').select('*'); var mp = {}; ((nt && nt.data) || []).forEach(function (n) { mp[n.mentoria_id] = n; }); M.alunos.forEach(function (x) { var n = mp[x.id] || {}; x.nivel = n.nivel || null; x.objetivo = n.objetivo || null; x.notas = n.notas || null; }); }
+    if (admin()) { try { var pp = await sb().from('mi_perfis').select('user_id,foto,status,plano'); (pp.data || []).forEach(function (x) { PERF[x.user_id] = x; }); } catch (e) {} }
+    if (admin()) { var _sem = M.alunos.concat(M.lives).filter(function (x) { return !x.k && x.ativo !== false && x.sala; }); for (var _i = 0; _i < _sem.length; _i++) await garantirK(_sem[_i]); }
     await pingar();
   }
   async function pingar() {
-    var ids = M.alunos.filter(function (a) { return a.ativo !== false; }).map(function (a) { return a.sala; }).filter(Boolean);
+    var ids = M.alunos.concat(M.lives).filter(function (a) { return a.ativo !== false; }).map(function (a) { return a.sala; }).filter(Boolean).filter(function (v, i, r) { return r.indexOf(v) === i; });
     if (!ids.length) return;
     var antes = Object.assign({}, M.pres);
     try { var r = await fetch('/.netlify/functions/sala-ping?salas=' + encodeURIComponent(ids.join(',')), { cache: 'no-store' }); M.pres = r.ok ? await r.json() : {}; } catch (e) { M.pres = {}; }
     if (!admin()) { M.alunos.forEach(function (a) { if (a.sala && !antes[a.sala] && M.pres[a.sala]) tx('🟢 Gediel entrou na sala de mentoria', '#10b981'); }); }
-    desenhar();
+    desenhar(); try { if (window.renderLives) renderLives(); } catch (e) {}
   }
   var on = function (a) { return !!(a && a.sala && M.pres[a.sala] > 0); };
 
@@ -123,6 +140,7 @@
     h += '<button type="button" class="mt-sala" data-mt="entrar" data-id="' + a.id + '"' + (pronto ? '' : ' disabled') + '><span class="ic">' + CAM + '</span><span class="tt"><span class="t">' + (varias ? esc(a.nome) : 'Sala do Gediel') + '</span><span class="s">' +
       (pronto ? '<span class="mt-dot' + (on(a) ? ' on' : '') + '"></span>' + (on(a) ? 'Gediel está na sala agora' : 'Sala aberta sempre que você quiser · Gediel offline') : 'Sua sala está sendo preparada.') + '</span></span>' +
       (pronto ? '<span class="go">' + (on(a) ? 'Entrar agora' : 'Entrar na sala') + '</span>' : '') + '</button>';
+    if (a.resumo) h += '<div class="mt-box"><h3>📝 Resumo da última aula' + (a.resumo_em ? ' <small style="font-weight:500;color:var(--fg2)">· ' + esc(dt(a.resumo_em)) + '</small>' : '') + '</h3><div style="white-space:pre-wrap;font-size:14px;line-height:1.6">' + esc(a.resumo) + '</div></div>';
     var enc = encDe(a).filter(function (e) { return e.status !== 'cancelado'; }), tot = a.encontros_total, f = feitos(a);
     h += '<div class="mt-box"><h3>Seus encontros' + (tot ? ' · ' + f + ' de ' + tot : '') + '</h3>';
     if (tot) { var bolas = ''; for (var i = 0; i < tot; i++) bolas += '<i class="' + (i < f ? 'f' : (i < enc.length ? 'p' : '')) + '"></i>'; h += '<div class="mt-prog" title="' + f + ' feitos de ' + tot + '">' + bolas + '</div><div class="mt-sub" style="margin:-4px 0 8px">' + (tot - f > 0 ? 'Faltam ' + (tot - f) + ' encontro' + (tot - f > 1 ? 's' : '') + '.' : 'Todos os encontros foram feitos 🎉') + '</div>'; }
@@ -144,9 +162,16 @@
     for (k in us) { var u = us[k]; if (u && u.email && (a.emails || []).indexOf(u.email.toLowerCase()) >= 0 && u.user_metadata && u.user_metadata.avatar_url) return u.user_metadata.avatar_url; }
     return '';
   }
+  var PERF = {};
+  function perfilDe(a) {
+    var us = window._admUsers || {}, k;
+    for (k in us) { var u = us[k]; if (u && u.email && (a.emails || []).indexOf(u.email.toLowerCase()) >= 0 && PERF[u.id]) return PERF[u.id]; }
+    return null;
+  }
   function avatar(a) {
-    var f = fotoDe(a);
-    return '<span class="mt-av"' + (f ? ' style="background-image:url(' + esc(f) + ')"' : '') + '>' + (f ? '' : esc((a.nome || '?').trim().slice(0, 2).toUpperCase())) + '</span>';
+    var pf = perfilDe(a), f = fotoDe(a) || (pf && pf.foto && pf.status !== 'reprovada' && pf.status !== 'rejeitada' ? pf.foto : '');
+    var core = '<span class="mt-av"' + (f ? ' style="background-image:url(' + esc(f) + ')"' : '') + '>' + (f ? '' : esc((a.nome || '?').trim().slice(0, 2).toUpperCase())) + '</span>';
+    return window.EBG_MOLDURA && pf && pf.plano ? EBG_MOLDURA.cerca(core, pf.plano) : core;
   }
   function cartao(a) {
     var enc = encDe(a), ped = enc.filter(function (e) { return e.status === 'pedido'; }).length, aberto = M.edit === a.id;
@@ -157,12 +182,13 @@
       '<div class="meta">' + (ped ? '<b style="color:#d99a2b">🕓 ' + ped + ' pedido' + (ped > 1 ? 's' : '') + ' esperando você</b> · ' : '') + (prox ? 'Próximo: ' + esc(dt(prox.inicio)) : (fx ? 'Próximo fixo: ' + esc(dt(fx.toISOString())) : 'Sem encontro marcado')) + '</div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="mt-btn s" data-mt="prof">▶ Entrar na sala com ' + esc((a.nome || '').split(' ')[0]) + '</button>' +
       '<button type="button" class="mt-btn s g" data-mt="copiar">🔗 Link</button><button type="button" class="mt-btn s g" data-mt="editar">' + (aberto ? 'Fechar' : 'Detalhes') + '</button>' +
-      '<button type="button" class="mt-btn s g" data-mt="edit-m">✎ Editar</button><button type="button" class="mt-btn s g" data-mt="status">' + (a.ativo === false ? '▶ Reativar' : '⏸ Pausar') + '</button></div>' +
+      '<button type="button" class="mt-btn s g" data-mt="edit-m">✎ Editar</button><button type="button" class="mt-btn s g" data-mt="status">' + (a.ativo === false ? '▶ Reativar' : '⏸ Pausar') + '</button><button type="button" class="mt-btn s g" data-mt="apagar" style="color:#d64545">' + (M.apagar === a.id ? 'Toque de novo pra apagar' : '🗑 Apagar') + '</button></div>' +
       ((a.emails || []).length ? '' : '<div class="meta" style="color:#d99a2b">⚠ Sem e-mail de aluno: ele ainda não vê a sala no app. Toque em ✎ Editar.</div>');
     if (aberto) {
       var v = function (x) { return esc(a[x] == null ? '' : a[x]); };
       h += '<div class="mt-ed"><label>Nível<input data-k="nivel" value="' + v('nivel') + '" placeholder="ex.: B1"></label><label>Encontros combinados<input data-k="encontros_total" type="number" min="0" value="' + v('encontros_total') + '"></label>' +
         '<label class="full">Objetivo<input data-k="objetivo" value="' + v('objetivo') + '" placeholder="ex.: entrevista de emprego em inglês"></label>' +
+        '<label class="full">📝 Resumo da última aula (o aluno vê)<textarea data-k="resumo" rows="4" placeholder="o que vocês viram, frases novas, tarefa pra casa…" style="border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px">' + esc(a.resumo || '') + '</textarea></label>' +
         '<label class="full">Anotações da mentoria<textarea data-k="notas" rows="4" placeholder="o que já foi visto, combinados, próximos passos…" style="border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px">' + v('notas') + '</textarea></label>' +
         '<div class="full meta">' + ((a.emails || []).map(esc).join(', ') || 'sem e-mail cadastrado') + (a.dias && a.dias.length ? ' · fixo ' + esc(diasTxt(a)) + ' ' + esc(a.hora || '') : '') + '</div>' +
         '<div class="full"><button type="button" class="mt-btn s" data-mt="salvar">Salvar</button></div>' +
@@ -191,11 +217,16 @@
     }).join('') + '</div>';
   }
   function htmlAdmin() {
-    var ativos = M.alunos.filter(function (a) { return a.ativo !== false; }), inativos = M.alunos.filter(function (a) { return a.ativo === false; });
+    var fixas = M.alunos.filter(function (a) { return a.live_id; }), base = M.alunos.filter(function (a) { return !a.live_id; });
+    var ativos = base.filter(function (a) { return a.ativo !== false; }), inativos = base.filter(function (a) { return a.ativo === false; });
     var online = ativos.filter(on).length;
     var h = '<div class="mt-wrap"><div class="mt-h1">Central das Mentorias</div><div class="mt-sub"><b>' + ativos.length + '</b> ativos · ' + inativos.length + ' inativos · <span style="color:#1b8f6b;font-weight:700">🟢 ' + online + ' com gente na sala agora</span></div>' + pedidos() +
       '<button type="button" class="mt-sala" data-mt="minha"><span class="ic">' + CAM + '</span><span class="tt"><span class="t">Minha sala</span><span class="s">Abre a sala da Central aqui dentro, já logado (sem senha)</span></span><span class="go">Abrir</span></button>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="mt-btn s" data-mt="novo">＋ Novo mentorando</button><button type="button" class="mt-btn s g" data-mt="importar">⬇ Importar da Central</button></div>';
+    if (fixas.length) h += '<div class="mt-grp">📺 Lives fixas · alunos do Plano Inteligente em diante entram pelo menu Lives, 5 min antes</div>' + fixas.map(function (a) {
+      return '<div class="mt-al" data-id="' + a.id + '"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><b>' + esc(a.nome) + '</b><div class="meta">' + esc(diasTxt(a)) + ' às ' + esc(a.hora || '') + '</div></div><span class="meta">' + (on(a) ? '<b style="color:#1b8f6b">🟢 na sala agora</b>' : '<span class="mt-dot" style="display:inline-block"></span> sala vazia') + '</span></div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="mt-btn s" data-mt="prof">▶ Entrar na sala</button></div></div>';
+    }).join('');
     Object.keys(TIPOG).forEach(function (g) {
       var l = ativos.filter(function (a) { return a.tipo === g; });
       if (l.length) h += '<div class="mt-grp">' + ({ particular: 'Individual', casal: 'Casais', turma: 'Turma' })[g] + '</div>' + l.map(cartao).join('');
@@ -217,7 +248,9 @@
     var box = document.querySelector('.mt-al[data-id="' + id + '"] .mt-ed'); if (!box) return;
     var g = function (k) { var x = box.querySelector('[data-k="' + k + '"]'); return x ? x.value.trim() : ''; };
     var d = { encontros_total: g('encontros_total') === '' ? null : parseInt(g('encontros_total'), 10), nivel: g('nivel') || null, objetivo: g('objetivo') || null, notas: g('notas') || null };
-    var r = await sb().from('mi_mentorias').update({ encontros_total: d.encontros_total }).eq('id', id);
+    var rs0 = g('resumo'), al0 = M.alunos.filter(function (x) { return x.id === id; })[0] || {}, upd = { encontros_total: d.encontros_total };
+    if (rs0 !== (al0.resumo || '')) { upd.resumo = rs0 || null; upd.resumo_em = rs0 ? new Date().toISOString() : null; d.resumo = upd.resumo; d.resumo_em = upd.resumo_em; }
+    var r = await sb().from('mi_mentorias').update(upd).eq('id', id);
     var r2 = await sb().from('mi_mentoria_notas').upsert({ mentoria_id: id, nivel: d.nivel, objetivo: d.objetivo, notas: d.notas });
     if (r.error || r2.error) return tx('Não salvou 😕 (rodou o SQL dos encontros?)', '#ef4444');
     M.alunos = M.alunos.map(function (a) { return a.id === id ? Object.assign(a, d) : a; }); tx('✅ Salvo', '#10b981'); desenhar(true);
@@ -246,6 +279,13 @@
       var F = window.EBG_MENTORIAS_FORM;
       if (!F) return tx('O formulário ainda não carregou. Recarregue a página (Cmd+Shift+R).', '#ef4444');
       if (a === 'novo') F.novo(); else if (a === 'importar') F.importar(); else F.editar(al.id);
+    }
+    if (a === 'apagar' && al) {
+      if (M.apagar !== al.id) { M.apagar = al.id; desenhar(true); setTimeout(function () { if (M.apagar === al.id) { M.apagar = null; desenhar(true); } }, 5000); return; }
+      M.apagar = null;
+      var rd = await sb().from('mi_mentorias').delete().eq('id', al.id);
+      if (rd.error) return tx('Não apagou 😕 ' + rd.error.message, '#ef4444');
+      M.alunos = M.alunos.filter(function (x) { return x.id !== al.id; }); tx('🗑 ' + al.nome + ' apagado', '#10b981'); desenhar(true); return;
     }
     if (a === 'status' && al) {
       var nv = al.ativo === false;
@@ -313,13 +353,15 @@
     if (!ini) { ini = true; carregar().then(desenhar); }
     montar();
   }, 600);
-  setInterval(function () { if (ini && !document.hidden && (tem())) pingar(); }, 25000);
+  setInterval(function () { if (ini && !document.hidden && (tem() || M.lives.length)) pingar(); }, 25000);
   document.addEventListener('visibilitychange', function () { if (ini && !document.hidden) pingar(); });
   window.EBG_MENTORIA = {
     registrar: registrar, recarregar: function () { return carregar().then(desenhar); },
     // usado pelo Modo professor (membros-modos.js)
     dados: function () { return { alunos: M.alunos, enc: M.enc, pres: M.pres, ok: M.ok }; },
     minhaSala: function () { abrirSala(SALA + '?prof', 'Minha sala'); },
+    liveSala: function (id) { var r = M.lives.filter(function (x) { return x.live_id === id && x.ativo !== false && x.k; })[0]; return r ? { on: on(r) } : null; },
+    entrarLive: function (id) { var r = M.lives.filter(function (x) { return x.live_id === id; })[0]; if (!r || !r.k) return tx('A sala ainda está sendo preparada.', '#ef4444'); abrirSala(linkDe(r), r.nome); },
     decidir: decidir, avatar: avatar, dt: dt, fixos: fixos, encDe: encDe, feitos: feitos, on: on
   };
 })();

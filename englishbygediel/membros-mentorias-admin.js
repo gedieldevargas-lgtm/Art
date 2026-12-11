@@ -9,7 +9,7 @@
   const SITE = 'https://gedielcentral.netlify.app';
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const D3 = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], ORD = [1, 2, 3, 4, 5, 6, 0];
+  const D3 = (window.EBG_L ? window.EBG_L.D3 : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']), ORD = [1, 2, 3, 4, 5, 6, 0];
   const TIPOS = { particular: 'Particular', casal: 'Casal', turma: 'Turma' };
   const slug = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
   const emailsDe = txt => [...new Set(String(txt || '').toLowerCase().split(/[\s,;]+/).filter(e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)))];
@@ -30,36 +30,56 @@
   .mn-quando{font-size:.88rem}.mn-al{font-size:.78rem;color:var(--fg2);overflow-wrap:anywhere}
   .mn-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
   .mn-vazio{padding:28px;text-align:center;color:var(--fg2);border:1px dashed var(--border);border-radius:14px}
-  dialog#mnDlg{border:1px solid var(--border);border-radius:14px;background:var(--surface);color:inherit;padding:0;width:min(560px,94vw);max-height:92vh}
+  dialog#mnDlg{border:1px solid var(--border);border-radius:16px;background:var(--surface);color:inherit;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;overflow:hidden;position:fixed;inset:0;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  dialog#mnDlg[open]{display:flex;flex-direction:column}
   dialog#mnDlg::backdrop{background:rgba(0,0,0,.55)}
-  #mnDlg form{display:grid;gap:12px;padding:20px;max-height:92vh;overflow:auto}
-  #mnDlg h3{margin:0;font-size:1.15rem;font-weight:800}
+  #mnDlg form{display:flex;flex-direction:column;min-height:0;max-height:inherit;margin:0;width:100%;box-sizing:border-box}
+  #mnDlg .mn-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border);flex:none}
+  #mnDlg .mn-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:inherit;font-size:16px;cursor:pointer;flex:none}
+  #mnDlg .mn-corpo{display:grid;gap:12px;padding:16px 18px;overflow-y:auto;overflow-x:hidden;min-height:0;flex:1}
+  #mnDlg .mn-corpo>*,#mnDlg label{min-width:0}
+  #mnDlg h3{margin:0;font-size:1.1rem;font-weight:800}
   #mnDlg label{display:grid;gap:5px;font-size:.82rem;color:var(--fg2)}
-  #mnDlg input[type=text],#mnDlg input[type=time],#mnDlg select,#mnDlg textarea{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:9px 10px;color:inherit;font:inherit;font-size:.9rem}
-  #mnDlg textarea{min-height:84px;resize:vertical}
+  #mnDlg input[type=text],#mnDlg input[type=time],#mnDlg select,#mnDlg textarea{width:100%;box-sizing:border-box;min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:9px 10px;color:inherit;font:inherit;font-size:.9rem}
+  #mnDlg textarea{min-height:70px;resize:vertical}
   #mnDlg input[type=checkbox]{width:16px;height:16px;min-width:0;padding:0;margin:0;flex:none}
+  #mnDlg details{border:1px solid var(--border);border-radius:10px;padding:8px 12px}#mnDlg summary{cursor:pointer;font-size:.85rem;font-weight:700;color:var(--fg2)}#mnDlg details[open] summary{margin-bottom:10px}#mnDlg details>*:not(summary){margin-top:10px}
+  #mnDlg .mn-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:440px){#mnDlg .mn-row2{grid-template-columns:1fr}}
+  .mn-al-i{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}.mn-al-i:hover{border-color:var(--accent)}.mn-al-i .mn-av{width:36px;height:36px;font-size:.8rem}.mn-al-i small{display:block;color:var(--fg3);font-size:.72rem;overflow-wrap:anywhere}.mn-al-i.on{border-color:#34d399;background:rgba(52,211,153,.12)}
   .mn-dias{display:flex;gap:6px;flex-wrap:wrap}
   #mnDlg .mn-dias label{display:flex;flex-direction:row;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:6px 12px;cursor:pointer;color:inherit}
   #mnDlg label.mn-check{display:flex;flex-direction:row;align-items:center;gap:8px;color:inherit;font-size:.88rem}
   .mn-foto{display:flex;gap:12px;align-items:center}
-  .mn-rodape{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:4px}`;
+  .mn-rodape{display:flex;gap:8px;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--border);background:var(--surface);flex:none}.mn-rodape .admin-btn{flex:1}`;
   document.head.appendChild(css);
 
   const dlg = document.createElement('dialog');
   dlg.id = 'mnDlg';
   dlg.innerHTML = `<form method="dialog" id="mnForm">
-    <h3 id="mnTit">Nova mentoria</h3>
-    <label>Nome da mentoria<input type="text" id="mnNome" maxlength="120" placeholder="ex.: Camila, Evelyn & Rhian ou Turma Gabriel"></label>
+    <div class="mn-cab"><h3 id="mnTit">Nova mentoria</h3><button type="button" class="mn-x" id="mnX" aria-label="Fechar">✕</button></div>
+    <div class="mn-corpo">
+    <label>Nome da mentoria<input type="text" id="mnNome" maxlength="120" placeholder="ex.: Camila ou Turma Gabriel"></label>
     <label>Tipo<select id="mnTipo"><option value="particular">Particular (1 aluno)</option><option value="casal">Casal</option><option value="turma">Turma</option></select></label>
     <div><div style="font-size:.82rem;color:var(--fg2);margin-bottom:6px">Dias fixos da semana</div><div class="mn-dias" id="mnDias"></div></div>
     <label>Horário fixo<input type="time" id="mnHora"></label>
-    <label>E-mails dos alunos (um por linha). Só eles veem esta sala no app.<textarea id="mnEmails" placeholder="aluno@email.com"></textarea></label>
-    <label>Escolher aluno da plataforma (nome + foto)<select id="mnAluno"><option value="">— carregando alunos… —</option></select></label>
-    <label>Adicionar quem já comprou<select id="mnCompra"><option value="">— escolher e-mail —</option></select></label>
-    <div class="mn-foto"><span class="mn-av" id="mnPrev"></span><label style="flex:1">Foto<input type="file" id="mnFoto" accept="image/*"></label></div>
-    <label>Nome da sala no endereço (não mude depois de mandar o link)<input type="text" id="mnSala" maxlength="40"></label>
+    <div class="mn-row2"><label>WhatsApp<input type="text" id="mnWpp" inputmode="tel" placeholder="(19) 99999-9999"></label><label>Nível<select id="mnNivel"><option value="">—</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label></div>
+    <label>Objetivo<input type="text" id="mnObj" maxlength="200" placeholder="ex.: entrevista de emprego, viagem, conversação"></label>
+    <label>Sala de uma live do menu Lives? (o professor entra pela Mentoria, o aluno pela Live)<select id="mnLive"><option value="">Não, é só mentoria</option><option value="a1a2">Interação A1/A2 · quinta 18h30</option><option value="b1b2">Conversação B1/B2 · quinta 19h30</option></select></label>
+    <label>Acesso à plataforma<select id="mnAcesso"><option value="">Não mexer</option><option value="Plano Inteligente">Liberar o Programa (Plano Inteligente)</option><option value="Plano Gênio">Liberar tudo (Plano Gênio)</option></select></label>
+    <div class="mn-row2"><label>Início (mês/ano)<input type="month" id="mnIni"></label><label>Fim (mês/ano)<input type="month" id="mnFim"></label></div>
+    <div><button type="button" class="admin-btn admin-btn-ghost" id="mnVerLista" style="width:100%">👥 Escolher na lista de alunos do Programa</button>
+      <button type="button" class="admin-btn admin-btn-ghost" id="mnTodosPlano" style="width:100%;margin-top:6px">✅ Pôr todos do Plano Inteligente em diante</button>
+      <div id="mnLista2" hidden style="margin-top:8px"><input type="text" id="mnBusca" placeholder="Buscar por nome ou e-mail…" style="margin-bottom:8px"><div id="mnAlunosBox" style="max-height:230px;overflow:auto;display:grid;gap:6px"></div></div></div>
+    <select id="mnAluno" hidden></select>
+    <label>E-mails dos alunos (um por linha) — só eles veem a sala<textarea id="mnEmails" placeholder="aluno@email.com"></textarea></label>
+    <details><summary>Mais opções (foto, endereço, quem já comprou)</summary>
+      <label>Adicionar quem já comprou<select id="mnCompra"><option value="">— escolher e-mail —</option></select></label>
+      <div class="mn-foto"><span class="mn-av" id="mnPrev"></span><label style="flex:1">Foto<input type="file" id="mnFoto" accept="image/*"></label></div>
+      <label>Nome da sala no endereço (não mude depois de mandar o link)<input type="text" id="mnSala" maxlength="40"></label>
+    </details>
     <label class="mn-check"><input type="checkbox" id="mnAtivo" checked> Mentoria ativa (aparece para os alunos)</label>
     <p class="erro" id="mnErro"></p>
+    </div>
     <div class="mn-rodape"><button class="admin-btn admin-btn-ghost" type="button" id="mnCancela">Cancelar</button><button class="admin-btn admin-btn-primary" type="submit" id="mnSalva">Salvar</button></div>
   </form>`;
   document.body.appendChild(dlg);
@@ -72,7 +92,9 @@
     $('#mnLista').innerHTML = '<p class="sub">Carregando…</p>'; aviso('');
     const r = await sbf().from('mi_mentorias').select('*').order('nome');
     if (r.error) { $('#mnLista').innerHTML = ''; aviso('Não consegui ler as mentorias: ' + r.error.message + ' (rodou o supabase/mentorias-salas.sql?)'); return; }
-    linhas = r.data || []; carregado = true; desenhar();
+    linhas = r.data || [];
+    try { const nt = await sbf().from('mi_mentoria_notas').select('mentoria_id,nivel,objetivo'); const mp = {}; (nt.data || []).forEach(n => { mp[n.mentoria_id] = n; }); linhas.forEach(x => { const n = mp[x.id] || {}; x.nivel = n.nivel || ''; x.objetivo = n.objetivo || ''; }); } catch (e) {}
+    carregado = true; desenhar();
     const c = await sbf().from('compras').select('email,produto').order('created_at', { ascending: false }).limit(3000);
     compras = c.error ? [] : (c.data || []);
   }
@@ -87,7 +109,7 @@
       const al = (m.emails || []).length ? m.emails.join(', ') : 'nenhum aluno ainda';
       return `<div class="mn-card${m.ativo ? '' : ' off'}">${av}<div class="mn-main">
         <div class="mn-top"><b>${esc(m.nome)}</b><span class="mn-tag">${TIPOS[m.tipo] || m.tipo}</span>${(m.dias || []).includes(hoje) ? '<span class="mn-hoje">hoje</span>' : ''}${m.ativo ? '' : '<span class="mn-tag">pausada</span>'}</div>
-        <div class="mn-quando">${esc(dias || 'sem dias definidos')}${m.hora ? ' · ' + esc(m.hora) : ''}</div>
+        <div class="mn-quando">${esc(dias || 'sem dias definidos')}${m.hora ? ' · ' + esc(m.hora) : ''}</div>${(m.inicio || m.fim) ? `<div class="mn-al">📅 ${mesAno(m.inicio) || '?'} → ${mesAno(m.fim) || 'sem fim'}</div>` : ''}
         <div class="mn-al">${esc(al)}</div>
         <div class="mn-btns"><button class="admin-btn admin-btn-ghost admin-btn-sm" type="button" data-mn="entrar" data-id="${m.id}">▶ Entrar</button><button class="admin-btn admin-btn-ghost admin-btn-sm" type="button" data-mn="link" data-id="${m.id}">🔗 Link do aluno</button><button class="admin-btn admin-btn-ghost admin-btn-sm" type="button" data-mn="editar" data-id="${m.id}">Editar</button><button class="admin-btn admin-btn-ghost admin-btn-sm" type="button" data-mn="status" data-id="${m.id}">${m.ativo ? '⏸ Pausar' : '▶ Reativar'}</button><button class="admin-btn admin-btn-ghost admin-btn-sm" type="button" data-mn="apagar" data-id="${m.id}">Remover</button></div>
       </div></div>`;
@@ -98,8 +120,8 @@
     ed = m || null; foto = (m && m.foto) || '';
     $('#mnTit').textContent = m ? 'Editar mentoria' : 'Nova mentoria';
     $('#mnNome').value = m ? m.nome : ''; $('#mnTipo').value = m ? m.tipo : 'particular';
-    $('#mnHora').value = (m && m.hora) || ''; $('#mnEmails').value = m ? (m.emails || []).join('\n') : '';
-    $('#mnSala').value = m ? m.sala : ''; $('#mnAtivo').checked = m ? !!m.ativo : true;
+    $('#mnHora').value = (m && m.hora) || ''; $('#mnIni').value = (m && m.inicio) ? String(m.inicio).slice(0,7) : ''; $('#mnFim').value = (m && m.fim) ? String(m.fim).slice(0,7) : ''; $('#mnLista2').hidden = true; $('#mnWpp').value = (m && m.whatsapp) || ''; $('#mnAcesso').value = ''; $('#mnNivel').value = (m && m.nivel) || ''; $('#mnObj').value = (m && m.objetivo) || ''; $('#mnEmails').value = m ? (m.emails || []).join('\n') : '';
+    $('#mnLive').value = (m && m.live_id) || ''; $('#mnSala').value = m ? m.sala : ''; $('#mnAtivo').checked = m ? !!m.ativo : true;
     $$dias().forEach(i => { i.checked = !!(m && (m.dias || []).includes(+i.value)); });
     $('#mnPrev').style.backgroundImage = foto ? `url(${foto})` : ''; $('#mnPrev').textContent = foto ? '' : '📷';
     $('#mnErro').textContent = ''; $('#mnFoto').value = '';
@@ -150,6 +172,22 @@
   }
   function msg(t) { aviso(t); if (window.toast) toast(t, '#10b981'); else alert(t); }
 
+  const mesAno = d => { if (!d) return ''; const [a, mm] = String(d).slice(0, 7).split('-'); return (['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+mm - 1] || mm) + '/' + a; };
+  function desenhaAlunos() {
+    const q = ($('#mnBusca').value || '').toLowerCase(), em = emailsDe($('#mnEmails').value);
+    $('#mnAlunosBox').innerHTML = (alunos || []).filter(u => (nomeDe(u) + ' ' + u.email).toLowerCase().includes(q)).slice(0, 200).map(u => {
+      const f = fotoDe(u), on = em.includes(String(u.email).toLowerCase());
+      return `<button type="button" class="mn-al-i${on ? ' on' : ''}" data-id="${esc(u.id)}"><span class="mn-av" style="${f ? `background-image:url(${esc(f)})` : ''}">${f ? '' : esc((nomeDe(u)[0] || '?').toUpperCase())}</span><span><b>${esc(nomeDe(u))}</b>${on ? ' ✓' : ''}<small>${esc(u.email)}</small></span></button>`;
+    }).join('') || '<p class="sub">Ninguém encontrado.</p>';
+  }
+  $('#mnVerLista').addEventListener('click', async () => { const b = $('#mnLista2'); b.hidden = !b.hidden; if (!b.hidden) { $('#mnAlunosBox').innerHTML = '<p class="sub">Carregando…</p>'; await alunosCarregar(); desenhaAlunos(); } });
+  $('#mnBusca').addEventListener('input', desenhaAlunos);
+  $('#mnTodosPlano').addEventListener('click', () => {
+    const ok = /inteligente|g[eê]nio|institui/i, set = new Set(emailsDe($('#mnEmails').value));
+    compras.forEach(c => { const e = String(c.email || '').toLowerCase(); if (e && ok.test(c.produto || '')) set.add(e); });
+    $('#mnEmails').value = [...set].join('\n'); aviso(set.size + ' alunos na lista. Toque em Salvar.'); if (window.toast) toast('✅ ' + set.size + ' alunos na lista. Salve pra valer.', '#10b981');
+  });
+  $('#mnAlunosBox').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; const sel = $('#mnAluno'); sel.innerHTML = `<option value="${esc(b.dataset.id)}"></option>`; sel.value = b.dataset.id; sel.dispatchEvent(new Event('change')); desenhaAlunos(); });
   const $$dias = () => [...document.querySelectorAll('#mnDias input')];
 
   $('#mnCompra').addEventListener('change', e => {
@@ -159,7 +197,7 @@
   });
   $('#mnNome').addEventListener('input', () => { if (!ed && !$('#mnSala').dataset.manual) $('#mnSala').value = slug($('#mnNome').value); });
   $('#mnSala').addEventListener('input', e => { e.target.dataset.manual = '1'; });
-  $('#mnCancela').addEventListener('click', () => dlg.close());
+  $('#mnCancela').addEventListener('click', () => dlg.close()); $('#mnX').addEventListener('click', () => dlg.close());
   $('#mnFoto').addEventListener('change', e => {
     const f = e.target.files[0]; if (!f) return;
     const rd = new FileReader();
@@ -175,12 +213,18 @@
     ev.preventDefault();
     const nome = $('#mnNome').value.trim(), sala = slug($('#mnSala').value || nome);
     if (!nome) { $('#mnErro').textContent = 'Escreva o nome da mentoria.'; return; }
-    const linha = { nome, tipo: $('#mnTipo').value, emails: emailsDe($('#mnEmails').value), dias: $$dias().filter(i => i.checked).map(i => +i.value), hora: $('#mnHora').value || null, foto: foto || null, sala, ativo: $('#mnAtivo').checked };
+    const linha = { nome, tipo: $('#mnTipo').value, emails: emailsDe($('#mnEmails').value), dias: $$dias().filter(i => i.checked).map(i => +i.value), hora: $('#mnHora').value || null, whatsapp: $('#mnWpp').value.replace(/[^\d+]/g, '') || null, inicio: $('#mnIni').value ? $('#mnIni').value + '-01' : null, fim: $('#mnFim').value ? $('#mnFim').value + '-01' : null, foto: foto || null, sala, ativo: $('#mnAtivo').checked, live_id: $('#mnLive').value || null };
     if (ed && ed.sala !== sala) linha.k = null;      // endereço novo = link novo
     $('#mnSalva').disabled = true;
-    const r = ed ? await sbf().from('mi_mentorias').update(linha).eq('id', ed.id) : await sbf().from('mi_mentorias').insert(linha);
+    const r = ed ? await sbf().from('mi_mentorias').update(linha).eq('id', ed.id) : await sbf().from('mi_mentorias').insert(linha).select('id').single();
+    if (!r.error) {
+      const id = ed ? ed.id : (r.data && r.data.id), nv = $('#mnNivel').value || null, ob = $('#mnObj').value.trim() || null;
+      if (id && (ed || nv || ob)) { try { await sbf().from('mi_mentoria_notas').upsert({ mentoria_id: id, nivel: nv, objetivo: ob }); } catch (e) {} }
+      const ac = $('#mnAcesso').value;
+      if (ac && linha.emails.length) { try { await sbf().from('compras').insert(linha.emails.map(em => ({ pedido: 'manual-' + Date.now() + '-' + em.slice(0, 6), email: em, produto: ac }))); } catch (e) {} }
+    }
     $('#mnSalva').disabled = false;
-    if (r.error) { $('#mnErro').textContent = /duplicate|unique/i.test(r.error.message) ? 'Já existe uma sala com esse nome no endereço. Mude o nome da sala.' : 'Não salvou: ' + r.error.message; return; }
+    if (r.error) { $('#mnErro').textContent = /inicio|fim|whatsapp/.test(r.error.message) ? 'Falta rodar o SQL RODAR-7-MENTORIA-PRAZO.sql no Supabase.' : /duplicate|unique/i.test(r.error.message) ? 'Já existe uma sala com esse nome no endereço. Mude o nome da sala.' : 'Não salvou: ' + r.error.message; return; }
     dlg.close(); carregar(); central();
   });
 

@@ -4,7 +4,7 @@
    Dá pra voltar: botão "← Início" no topo da área de membros reabre a porta; no app da Bíblia, o voltar do navegador cai aqui.
    Admin testa com ?modo=eom (ou ?porta=1). O link do app pode ser trocado em cfg.linkBiblia (tabela acesso). */
 (function () {
-  var BIBLIA = 'https://claude.ai/artifact/GfuWjsev8fY2PWcj8MXMAk';
+  var BIBLIA = 'https://biblia-bilingue-eom.netlify.app/';
   var KEY = 'mi_porta_ok';
   var ss = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} return null; };
   var S = function () { return (window.EBG_ACESSO || {}).estado || {}; };
@@ -85,29 +85,12 @@
     if (!s.ok || s.admin || window._isAdmin) return true;   // só assinante do EOM (e admin) abre a Bíblia
     return (s.compras || []).some(function (c) { return /english on mission|mission|eom/i.test(c.produto || ''); });
   }
-  function botaoMenu() {
-    var pane = document.getElementById('pane-eom');
-    if (!pane) return;
-    var b = document.getElementById('mi-bib');
-    if (!b) {
-    var b = document.createElement('button');
-    b.id = 'mi-bib'; b.type = 'button'; b.className = 'mi-bib';
-    b.innerHTML = '<span class="bi">' + BOOK + '</span><span class="bt">Linear Bible</span><span class="bl"></span>';
-    b.onclick = function () {
-      var s = S();
-      if (temBiblia()) { ss(KEY, null); location.href = (s.cfg || {}).linkBiblia || BIBLIA; }
-      else window.open((s.cfg || {}).checkoutEom || CHECK_EOM, '_blank', 'noopener');
-    };
-    }
-    var hero = pane.querySelector('.th-hero');
-    if (hero) { if (hero.nextElementSibling !== b) hero.insertAdjacentElement('afterend', b); }
-    else if (pane.firstElementChild !== b) pane.insertBefore(b, pane.firstChild);
+  function abrirBiblia() {
+    var s = S();
+    if (temBiblia()) { ss(KEY, null); location.href = (s.cfg || {}).linkBiblia || BIBLIA; }
+    else window.open((s.cfg || {}).checkoutEom || CHECK_EOM, '_blank', 'noopener');
   }
-  setInterval(function () {
-    botaoMenu();
-    var b = document.getElementById('mi-bib'); if (!b) return;
-    var l = b.querySelector('.bl'); if (l) l.textContent = temBiblia() ? '' : '🔒';
-  }, 600);
+  setInterval(function () { var o = document.getElementById('mi-bib'); if (o) o.remove(); }, 600);   // botão "Linear Bible" do topo removido
 
-  window.EBG_PORTA = { abrir: abrir, fechar: fechar };
+  window.EBG_PORTA = { abrir: abrir, fechar: fechar, biblia: abrirBiblia };
 })();

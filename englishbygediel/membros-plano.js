@@ -10,9 +10,9 @@
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
   var deIso = function (s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
-  var DSEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], ORDEM = [1, 2, 3, 4, 5, 6, 0];
+  var DSEM = (window.EBG_L ? window.EBG_L.D3 : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']), ORDEM = [1, 2, 3, 4, 5, 6, 0];
   var fmt = function (d) { return pad(d.getDate()) + '/' + pad(d.getMonth() + 1); };
-  var fmtL = function (d) { return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }); };
+  var fmtL = function (d) { return d.toLocaleDateString('en-US', { day: 'numeric', month: 'long' }); };
 
   /* ───────── os 20 resultados ─────────
      h = horas totais sugeridas · e = 4 etapas [título, o que fazer, área da plataforma, trecho do nome do módulo]
@@ -91,7 +91,9 @@
     '.pl-bar{height:12px;border-radius:99px;background:var(--surface2);overflow:hidden}.pl-bar i{display:block;height:100%;background:var(--green,#1b8f6b);border-radius:99px}' +
     '.pl-hoje{border:2px solid var(--accent)}.pl-hoje .t{font-size:18px;font-weight:800;margin:2px 0 4px}.pl-hoje .f{color:var(--fg2);font-size:14px;line-height:1.5}' +
     '.pl-sem{display:flex;flex-direction:column;gap:8px}.pl-sem .wl{font-size:12px;font-weight:800;color:var(--fg2);text-transform:uppercase;letter-spacing:.5px}' +
-    '.pl-dias{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}' +
+    '.pl-dias{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,60px));gap:5px;flex:1;min-width:0}.pl-sem{flex-direction:row!important;align-items:center;gap:10px!important}.pl-sem .wl{flex:none;width:58px;font-size:10.5px!important;line-height:1.2}' +
+    '.pl-d{gap:0!important;padding:4px 2px!important;border-radius:9px!important}.pl-d small{font-size:9.5px!important}.pl-d b{font-size:11.5px!important}.pl-d .k{font-size:11px!important;height:14px!important;line-height:14px}.pl-d .k img{width:12px!important;height:12px!important}.pl-d .int{top:1px!important;right:2px!important;font-size:8px!important}' +
+    '@media(min-width:900px){#pane-plano .pl{max-width:1240px}.pl-dias{grid-template-columns:repeat(5,minmax(0,1fr))!important;max-width:760px}.pl-sem .wl{width:84px!important;font-size:12px!important}.pl-d{padding:9px 6px!important;border-radius:12px!important}.pl-d small{font-size:12px!important}.pl-d b{font-size:15px!important}.pl-d .k{font-size:16px!important;height:20px!important;line-height:20px}.pl-d .k img{width:16px!important;height:16px!important}.pl-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}' +
     '.pl-d{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--border);background:var(--surface);color:var(--fg);border-radius:14px;padding:10px 6px;font:inherit;position:relative}' +
     '.pl-d small{font-size:11px;color:var(--fg2)}.pl-d b{font-size:15px}.pl-d .k{font-size:18px;height:22px}.pl-d.ok{background:rgba(27,143,107,.16);border-color:rgba(27,143,107,.5)}.pl-d.atr{border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.07)}.pl-d.hj{border:2px solid var(--accent)}.pl-d.fut{opacity:.6}.pl-d .int{position:absolute;top:4px;right:6px;font-size:12px}' +
     '.pl-et{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--border)}.pl-et:first-of-type{border-top:0}.pl-et .nn{flex:none;width:28px;height:28px;border-radius:99px;background:var(--surface2);display:grid;place-items:center;font-weight:800;font-size:13px}.pl-et.on .nn{background:var(--accent);color:#fff}.pl-et .tx{flex:1;min-width:0}.pl-et small{display:block;color:var(--fg2);font-size:12.5px;line-height:1.4}' +
@@ -163,7 +165,7 @@
     }
     if (st.atras >= 1) h += '<div class="pl-box"><b>Você tem ' + st.atras + (st.atras === 1 ? ' sessão atrasada.' : ' sessões atrasadas.') + '</b><div class="sub">Sem culpa. Recalcule o plano a partir de hoje e siga de onde parou.</div><div style="margin-top:10px"><button type="button" class="pl-b" data-pl="recalcular">Recalcular a partir de hoje</button></div></div>';
     var sem = {}, ordem = []; st.l.forEach(function (s) { if (!sem[s.sem]) { sem[s.sem] = []; ordem.push(s.sem); } sem[s.sem].push(s); });
-    h += '<div class="pl-box"><h3>Seu cronograma</h3><div style="display:flex;flex-direction:column;gap:14px">' + ordem.map(function (k, i) { return '<div class="pl-sem"><div class="wl">Semana ' + (i + 1) + '</div><div class="pl-dias">' + sem[k].map(function (s) { return chipDia(s, hj); }).join('') + '</div></div>'; }).join('') + '</div><div class="sub" style="margin-top:10px">🔥 = intensivo da semana · 🏁 = sessão final · os dias são marcados sozinhos quando você cumpre a tarefa do plano no checklist</div></div>';
+    h += '<div class="pl-box"><h3>Seu cronograma</h3><div style="display:flex;flex-direction:column;gap:6px">' + ordem.map(function (k, i) { return '<div class="pl-sem"><div class="wl">Semana ' + (i + 1) + '</div><div class="pl-dias">' + sem[k].map(function (s) { return chipDia(s, hj); }).join('') + '</div></div>'; }).join('') + '</div><div class="sub" style="margin-top:10px">🔥 = intensivo da semana · 🏁 = sessão final · os dias são marcados sozinhos quando você cumpre a tarefa do plano no checklist</div></div>';
     var faseAtual = prox ? prox.fase : 3;
     h += '<div class="pl-box"><h3>As 4 etapas do seu plano</h3>' + g.e.map(function (e, i) { return '<div class="pl-et' + (i === faseAtual ? ' on' : '') + '"><span class="nn">' + (i + 1) + '</span><span class="tx"><b>' + esc(e[0]) + '</b><small>' + esc(e[1]) + '</small></span>' + abrirBt(e) + '</div>'; }).join('') + '</div>';
     h += '<div class="pl-row"><button type="button" class="pl-b s" data-pl="ajustar">Mudar resultado ou ritmo</button></div></div>';

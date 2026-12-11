@@ -288,7 +288,10 @@
     var M = window.LIVRO_IMAGENS || {}, k = chaveG(en);
     var src = M[k] || M[chaveG(String(en).split(' / ')[0])], generico = false;
     if (!src) { var MM = window.LIVRO_IMAGENS_MODULO || {}; src = MM[imgDe.modulo] || MM._; generico = true; }
-    return src ? '<img class="' + (cls || 'lv-img') + (generico ? ' gen' : '') + '" src="' + BASE + src + '" alt="" loading="lazy">' : '';
+    if (!src) return '';
+    var mo = /img\/om\/([0-9A-Fa-f-]+)\.svg$/.exec(src);   // o nome do arquivo é o código do emoji: mostra o emoji da Apple (texto nativo) em vez da figura OpenMoji
+    if (mo) { try { var ch = mo[1].split('-').map(function (h) { return String.fromCodePoint(parseInt(h, 16)); }).join(''); return '<span class="ap ' + (cls || 'lv-img') + (generico ? ' gen' : '') + '" aria-hidden="true">' + ch + '</span>'; } catch (e) {} }
+    return '<img class="' + (cls || 'lv-img') + (generico ? ' gen' : '') + '" src="' + BASE + src + '" alt="" loading="lazy">';
   }
   // deixa a aula enxuta: jogo, cenas, 1 quiz e "monte a frase" (sem ditado, sem tradução escrita, sem redação longa)
   function enxugar(a) {
@@ -346,7 +349,6 @@
       h += '<div class="lv-dica lv-missao">🎯 <b>Missão:</b> ' + esc((a.missao.tarefa || '').replace(/^Pratique:\s*/, '')) +
         (a.missao.falar ? '<br>🗣️ Fale 2 vezes: <b>' + esc(a.missao.falar) + '</b> ' + btnSom(a.missao.falar) : '') + '</div>';
     }
-    h += '<div class="lv-credito">Ilustrações: <a href="https://openmoji.org" target="_blank" rel="noopener">OpenMoji</a> (CC BY-SA 4.0)</div>';
     h += '</div>';
     el.innerHTML = h;
     var bc = el.querySelector('[data-cards]'); if (bc) desenharCards(bc, a);
@@ -462,6 +464,8 @@
   function acaoCards(box, a, acao) {
     if (acao === 'virar') { box.querySelector('.lv-fc').classList.toggle('virado'); return; }
     var E = estadoCards(a), F = E.F, atual = F.ordem[F.i];
+    // o que o aluno marca aqui também vale nos jogos (vocab/motor.js): palavra que ele já sabe aparece menos por lá
+    if ((acao === 'sei' || acao === 'nao') && window.EBG_VOCAB && E.C[atual]) { try { window.EBG_VOCAB.marcar(E.C[atual].en.split(' / ')[0], acao); } catch (e) {} }
     if (acao === 'sei') { F.sei.push(atual); F.i++; }
     else if (acao === 'nao') { F.nao.push(atual); F.i++; }
     else if (acao === 'zerar') F = null;
@@ -587,10 +591,10 @@
   }
 
   function carregar(id, cb) {
-    if (!window.LIVRO_DICAS && !carregar._d) { carregar._d = 1; var dd = document.createElement('script'); dd.src = BASE + 'dicas.js?v=1'; dd.onload = dd.onerror = function () { carregar(id, cb); }; document.head.appendChild(dd); return; }
+    if (!window.LIVRO_DICAS && !carregar._d) { carregar._d = 1; var dd = document.createElement('script'); dd.src = BASE + 'dicas.js?v=2'; dd.onload = dd.onerror = function () { carregar(id, cb); }; document.head.appendChild(dd); return; }
     if (!window.LIVRO_IMAGENS && !carregar._i) { carregar._i = 1; var ii = document.createElement('script'); ii.src = BASE + 'imagens.js?v=1'; ii.onload = ii.onerror = function () { carregar(id, cb); }; document.head.appendChild(ii); return; }
     if (!window.LIVRO_GLOSSARIO && !carregar._g) { carregar._g = 1; var gg = document.createElement('script'); gg.src = BASE + 'glossario.js?v=1'; gg.onload = gg.onerror = function () { carregar(id, cb); }; document.head.appendChild(gg); return; }
-    if (!window.LIVRO_MIDIA && !carregar._m) { carregar._m = 1; var m = document.createElement('script'); m.src = BASE + 'midia.js?v=1'; m.onload = m.onerror = function () { carregar(id, cb); }; document.head.appendChild(m); return; }
+    if (!window.LIVRO_MIDIA && !carregar._m) { carregar._m = 1; var m = document.createElement('script'); m.src = BASE + 'midia.js?v=3'; m.onload = m.onerror = function () { carregar(id, cb); }; document.head.appendChild(m); return; }
     if (AULAS[id]) return cb(AULAS[id]);
     var s = document.createElement('script');
     s.src = BASE + 'aulas/' + encodeURIComponent(id) + '.js';

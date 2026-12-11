@@ -79,7 +79,7 @@
   }
   document.addEventListener('click',function(e){
     var d=e.target.closest('.dev[data-vid]');if(!d)return;
-    ov.innerHTML='<div class="pw" style="max-width:780px;padding:14px"><div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000"><iframe style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(d.dataset.vid)+'?autoplay=1&rel=0"></iframe></div>'
+    ov.innerHTML='<div class="pw" style="max-width:780px;padding:14px"><div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000"><iframe referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(d.dataset.vid)+'?autoplay=1&rel=0"></iframe></div>'
       +'<h3 style="font-size:15px;margin:12px 0 0">'+esc(d.querySelector('b').textContent)+'</h3><button class="nao" data-fechar>Fechar</button></div>';
     ov.classList.add('open');
   });
@@ -166,7 +166,7 @@
   function avisarVencido(){
     if(!S.expiradas||!S.expiradas.length)return;
     try{if(sessionStorage.getItem('ebg_venc'))return;sessionStorage.setItem('ebg_venc','1');}catch(e){}
-    var x=S.expiradas[0],d=x.fim.toLocaleDateString('pt-BR');
+    var x=S.expiradas[0],d=x.fim.toLocaleDateString('en-US');
     ov.innerHTML='<div class="pw"><div style="font-size:40px">⏳</div><h3>Seu acesso ao '+esc(x.produto)+' terminou</h3>'
       +'<p>O prazo acabou em '+esc(d)+'. Seus materiais e e-books continuam com você. Pra voltar às aulas e lives do programa, é só renovar.</p>'
       +'<a class="ir" target="_blank" rel="noopener" href="'+esc(S.cfg.checkout||'https://pay.kiwify.com.br/CohRPDI')+'">Renovar meu acesso</a><button class="nao" data-fechar>Agora não</button></div>';
@@ -196,6 +196,12 @@
     S.programa=(S.cfg.programa||[]).concat(['Plano Inteligente']).some(tem);   // turma da maratona entra com produto "Plano Inteligente"
     S.tudo=((S.cfg.planos&&S.cfg.planos.tudo)||['Plano Gênio','Plano Instituição']).some(tem);   // Gênio / Instituição: libera tudo
     if(S.tudo)S.programa=true;
+    // quem o Gediel escolheu pra Maratona entra no Programa mesmo sem a compra "Plano Inteligente" no cadastro (dentro do prazo da maratona)
+    if(!S.programa){try{
+      var mm=await sb.from('maratona_membros').select('email,created_at').ilike('email',(u.email||'').toLowerCase()).maybeSingle();
+      if(mm.data){var fimM=new Date(mm.data.created_at||Date.now());fimM.setMonth(fimM.getMonth()+(Object.assign({maratonaMeses:10},S.cfg.validade||{}).maratonaMeses||10));
+        if(Date.now()<=fimM.getTime()){S.programa=true;S.viaMaratona=true;}}
+    }catch(e){}}
     S.pronto=true;pintar();avisarVencido();irDireto();
   }
   function pintar(){
@@ -277,5 +283,5 @@
   }
 
   sb.auth.onAuthStateChange(function(ev,s){if(s&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION'))setTimeout(carregar,0);if(ev==='SIGNED_OUT'){S.ok=false;S.admin=false;}});
-  window.EBG_ACESSO={estado:S,recarregar:carregar};
+  window.EBG_ACESSO={estado:S,planos:function(){if(!S.pronto)return null;var l=[];if(S.tudo)l.push('genio');if(S.viaMaratona)l.push('maratona');if(S.programa)l.push('inteligente');if(temEom())l.push('eom');return l.length?l:['gratis'];},recarregar:carregar,plano:function(){if(!S.pronto)return null;if(S.admin||S.tudo)return 'genio';if(S.viaMaratona)return 'maratona';if(S.programa)return 'inteligente';if(temEom())return 'eom';return 'gratis';}};
 })();

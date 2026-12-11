@@ -163,3 +163,7 @@
 .lv-escuta audio{width:100%;margin:4px 0}
 .lv-escuta .lv-b4{display:inline-block;font-size:12.5px;font-weight:700;color:var(--lv-ac);text-decoration:none;margin-top:4px}
 .lv-yt{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;margin-bottom:6px}.lv-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* emojis da Apple (texto nativo) no lugar das figuras OpenMoji */
+.ap{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-style:normal;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.lv-img.ap{font-size:30px}.lv-img-p.ap{font-size:20px}.lv-fc-img.ap{font-size:44px;filter:none;background:none;padding:0}

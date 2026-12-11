@@ -30,7 +30,7 @@ window.LIVRO_DICAS = {
 "e-mails-profissionais-que-funcionam": "\"Dear Sir/Madam\" (muito formal/frio) vs \"Hi [name]\" (casual) — saber onde usar",
 "entrevista-de-emprego-em-ingles": "STAR method para competency questions: Situation, Task, Action, Result",
 "usando-ia-pra-revisar-sem-depender-dela": "IA pode corrigir gramática mas não sabe seu estilo e intenção — revisão crítica sempre necessária",
-"os-sons-do-ingles-que-nao-existem-em-portugues": "/θ/ e /ð/ causam mais confusão — enfatizar diferença entre \"think\" e \"sink\"",
+"os-sons-do-ingles-que-nao-existem-em-portugues": "o \"th\" de think e this não existe no português. Coloque a pontinha da língua entre os dentes e sopre. Não é \"s\": think (pensar) é diferente de sink (afundar)",
 "present-simple-rotinas-e-verdades": "3ª pessoa: he goes / she watches / it has — irregular mais usados",
 "comparativos-e-superlativos": "1-2 sílabas: -er/-est. 3+ sílabas: more/most. Exceção: fun → funner ou more fun (ambas aceitas)"
 };

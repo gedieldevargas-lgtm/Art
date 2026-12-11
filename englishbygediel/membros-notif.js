@@ -53,7 +53,7 @@
     } catch (e) {}
     try {
       var M = window.EBG_MENTORIA && EBG_MENTORIA.dados(), adm = window._isAdmin;
-      if (M && !adm) (M.enc || []).filter(function (x) { return x.status === 'confirmado' && new Date(x.inicio) > new Date(); }).slice(0, 3).forEach(function (x) { out.push({ ts: new Date(x.created_at || x.inicio).getTime(), e: '🎓', t: 'Mentoria confirmada', s: new Date(x.inicio).toLocaleString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }), a: 'mentoria' }); });
+      if (M && !adm) (M.enc || []).filter(function (x) { return x.status === 'confirmado' && new Date(x.inicio) > new Date(); }).slice(0, 3).forEach(function (x) { out.push({ ts: new Date(x.created_at || x.inicio).getTime(), e: '🎓', t: 'Mentoria confirmada', s: new Date(x.inicio).toLocaleString('en-US', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }), a: 'mentoria' }); });
     } catch (e) {}
     out.sort(function (a, b) { return b.ts - a.ts; }); itens = out;
     marcar();

@@ -240,7 +240,7 @@
     { id: 'chatgpt5', adv: true, kind: 'ia', mn: 5, need: { s: 2 }, not: ['No Trabalho'], at: ['Em Casa', 'No sofá', 'Focado pra estudar', 'Só 5 minutos', 'Intervalo do almoço', 'Na fila', 'No Transporte', 'Viajando'],
       b: function (c) { return { icon: '🤖', title: 'Pergunte pro ChatGPT e responda às perguntas dele (5 min)', sub: 'Prompt pronto: 5 perguntas sobre o seu dia',
         info: { why: 'O ChatGPT vira seu parceiro de conversa. Ele pergunta, você responde em inglês e ele corrige em uma linha. É prática de verdade, no seu ritmo.',
-          steps: ['Toque em "Abrir os prompts" e escolha "5 perguntas sobre o seu dia"', 'Toque em Copiar e cole no ChatGPT (ou no Claude)', 'Responda às 5 perguntas, uma por vez. Vale usar o modo de voz', 'Terminou? Pode marcar a tarefa'],
+          steps: ['Toque em "Abrir os prompts" e escolha "5 perguntas sobre o seu dia"', 'Toque em Copiar e cole no ChatGPT (ou no Claude)', 'Ative o MODO DE VOZ (ícone de áudio) e responda FALANDO, não digitando. A IA fala a pergunta em inglês e traduz pro português', 'Terminou? Pode marcar a tarefa'],
           links: [{ t: '🤖 Abrir os prompts', u: '#prompts' }] } }; } },
     { id: 'perguntaFam', kind: 'social', mn: 1, need: { v: 1 }, only: ['Com a família', 'Em Casa', 'No sofá'],
       b: function (c) { return { icon: '🗣️', title: 'Perguntar em inglês pra alguém de casa: "How was your day?"', sub: 'Como foi o seu dia?',
