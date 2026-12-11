@@ -87,7 +87,7 @@
   // ───── navegação: abas do Programa trancadas
   var goToOrig=window.goTo;
   window.goTo=function(page,el){
-    if(PANES_PROGRAMA.indexOf(page)>=0&&!livre()){irCheckout(S.cfg.checkout,(window.TITLES&&TITLES[page])||'Essa área');return;}
+    if(PANES_PROGRAMA.indexOf(page)>=0&&!livre()){if(window.EBG_DV&&EBG_DV.livre&&EBG_DV.livre()){toast('🔒 Isso faz parte dos planos. Veja as opções aqui 👇');return goToOrig('planos',document.querySelector('.nav-pill[onclick*="planos"]')||el);}irCheckout(S.cfg.checkout,(window.TITLES&&TITLES[page])||'Essa área');return;}
     if(page==='filmes'&&!livre()&&!(S.cfg.eom||[]).some(tem)&&(!window.EBG_MODO||EBG_MODO.modo()==='full')){return goToOrig('planos',document.querySelector('.nav-pill[onclick*="planos"]')||el);}
     if(page==='devocionais'&&!temEom()){irCheckout(S.cfg.checkoutEom||'https://pay.kiwify.com.br/oIjfTK8','Os Devocionais');return;}
     var r=goToOrig(page,el);if(page==='devocionais')desenharDev();return r;
