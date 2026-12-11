@@ -1254,9 +1254,14 @@
       return (S.compras||[]).some(function(c){return (c.produto||'').toLowerCase().indexOf(t)>=0;})||String(S.meta||'').toLowerCase().indexOf(t)>=0;});
   }
   function souAdmin(){var S=(window.EBG_ACESSO||{}).estado||{};return !!(window._isAdmin||S.admin);}
-  function cardSoon(c){return c.em_breve||((c.acao==='link'||c.acao==='curso')&&!c.valor);}
+  function dvg(){return !!(window.EBG_DV&&EBG_DV.livre&&EBG_DV.livre());}
+  function ehMiniBiblico(c){return /mini curso b[ií]blico/i.test(c.titulo||'');}
+  function ehBiblicalEn(c){return /biblical english|ingl[eê]s b[ií]blico/i.test(c.titulo||'');}
+  function cardSoon(c){return (dvg()&&ehMiniBiblico(c))||c.em_breve||((c.acao==='link'||c.acao==='curso')&&!c.valor);}
   function cardLock(c){if(c.acao!=='curso'||!c.valor)return false;var m=(MODS_ALL||[]).filter(function(x){return x.id===c.valor;})[0];return !!(m&&!souAdmin()&&!temProduto(m.produto));}
   function acaoTxt(c){
+    if(dvg()&&ehMiniBiblico(c))return 'Em breve';
+    if(dvg()&&ehBiblicalEn(c)&&cardLock(c))return 'Só para assinantes ›';
     if(cardSoon(c))return 'Me avise quando sair ›';
     if(c.acao==='curso')return cardLock(c)?'Quero esse mini curso ›':'Abrir mini curso ›';
     if(c.acao==='area')return 'Abrir ›';
@@ -1270,6 +1275,7 @@
     if(c.acao==='whatsapp'||/chat\.whatsapp|wa\.me/i.test(v))return 'wa-real';return '';
   }
   function cardHtml(c,i){
+    if(dvg()&&/meus materiais/i.test(c.titulo||''))return '';
     var buy=/^R\$/.test(c.tag||''),free=/gr[aá]tis/i.test(c.tag||''),sl=seloRede(c);
     return '<div class="uni-card'+(cardSoon(c)?' soon':'')+(buy?' buy':'')+(free?' free':'')+(cardLock(c)?' lock':'')+(c.ativo===false?' mi-off':'')+'" data-unicard="'+c.id+'">'+edCtl('card',c.id)
       +'<div class="th">'+(c.capa_url?'<img loading="lazy" alt="" src="'+E(c.capa_url)+'">':(window.capaAuto?capaAuto(c.titulo,i):E(c.emoji||'✨')))+(c.tag?'<span class="tg'+(free?' free':'')+'">'+(free?'✓ ':'')+E(c.tag)+'</span>':'')+(sl?'<span class="selo"><img alt="" src="img/icons/'+sl+'.svg"></span>':'')+'</div>'
@@ -1334,12 +1340,13 @@
   function ofertaMini(m,c){
     var ov=$('pw-ov');if(!ov){if(m.checkout)window.open(m.checkout,'_blank','noopener');return;}
     ov.innerHTML='<div class="pw"><div style="font-size:40px">'+E(c.emoji||'🎬')+'</div><h3>'+E(c.titulo)+'</h3><p>'+E(c.descricao||'')+'</p>'
-      +(m.checkout?'<a class="ir" target="_blank" rel="noopener" href="'+E(m.checkout)+'">Quero esse mini curso</a>':'<a class="ir" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Oi Gediel! Quero ser avisado quando o mini curso '+c.titulo+' abrir.')+'">Me avise quando abrir</a>')
+      +(m.checkout?'<a class="ir" target="_blank" rel="noopener" href="'+E(m.checkout)+'">'+(dvg()&&ehBiblicalEn(c)?'Quero assinar':'Quero esse mini curso')+'</a>':'<a class="ir" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Oi Gediel! Quero ser avisado quando o mini curso '+c.titulo+' abrir.')+'">Me avise quando abrir</a>')
       +'<p style="font-size:11.5px;margin:12px 0 0">Já comprou? Ele libera sozinho com o mesmo e-mail da compra. Se não aparecer, me chama no 🙋.</p><button class="nao" data-fechar>Agora não</button></div>';
     ov.classList.add('open');
   }
   async function abrirCard(id,uni){
     var c=(CARDS||[]).filter(function(x){return x.id===id;})[0];if(!c)return;
+    if(dvg()&&ehMiniBiblico(c)){toast('Em breve 🙏');return;}
     if(cardSoon(c)){wa('Oi Gediel! Quero ser avisado quando sair: '+c.titulo+'.');return;}
     if(c.acao==='whatsapp'){wa(c.valor||('Oi Gediel! Vim pelo app: '+c.titulo));return;}
     if(c.acao==='area'){window._voltaPend={uni:uni,nome:UNIV[uni].title,pill:pill(uni)};go(c.valor);return;}
@@ -2302,7 +2309,7 @@
   });
 
   /* ───────────────────────── PORTÃO: checklist e aulas só depois do diagnóstico ───────────────────────── */
-  function faltaDiagnostico(){return !souAdmin()&&ehPrograma()&&!(ST.nivel||ST.prisma);}
+  function faltaDiagnostico(){return !souAdmin()&&!dvg()&&ehPrograma()&&!(ST.nivel||ST.prisma);}
   function portao(oque){
     var ov=$('pw-ov');if(!ov)return;
     var feitoN=!!ST.nivel,feitoP=!!ST.prisma;

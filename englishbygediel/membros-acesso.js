@@ -10,6 +10,7 @@
   var tem=function(trecho){
     var ts=String(trecho||'').toLowerCase().split(',').map(function(x){return x.trim();}).filter(Boolean);
     return ts.some(function(t){return S.compras.some(function(c){return (c.produto||'').toLowerCase().indexOf(t)>=0;})||S.meta.toLowerCase().indexOf(t)>=0;});};
+  var dvg=function(){return !!(window.EBG_DV&&EBG_DV.livre&&EBG_DV.livre());};   // grátis que veio pelo link do devocional
   var livre=function(){return !S.ok||S.programa||S.admin;};           // vê tudo
   var JOGOS_CHECKLIST=['Flashcards','Quiz Phrasal','Monta Frase','Complete','O que é isso?','Ouça e Toque'];   // os jogos que o checklist pede: sempre liberados pra todo aluno
   var jogoLivre=function(n){return livre()||JOGOS_CHECKLIST.indexOf(n)>=0||(S.cfg.jogosGratis||[]).indexOf(n)>=0;};
@@ -65,6 +66,12 @@
   async function desenharDev(){
     var p=document.getElementById('pane-devocionais');if(!p)return;
     var cab='<div style="font-size:21px;font-weight:800;margin-bottom:4px">English On Mission</div><div style="font-size:13px;color:var(--fg2);margin-bottom:18px">Aulas e devocionais ao vivo, toda semana</div>';
+    if(!temEom()&&dvg()){
+      p.innerHTML=cab+'<div style="color:var(--fg2);font-size:13px">Carregando…</div>';
+      var rl=await sb.rpc('devocionais_livre');var ll=rl.data||[];
+      p.innerHTML=cab+(ll.length?'<div class="dev-grid">'+ll.map(function(v){var ab=!!v.video_id;return '<div class="dev'+(ab?'':' dv-lk')+'"'+(ab?' data-vid="'+esc(v.video_id)+'"':'')+'><div style="position:relative">'+(ab?'<img loading="lazy" alt="" src="'+esc(v.capa||'https://i.ytimg.com/vi/'+v.video_id+'/hqdefault.jpg')+'">':'<div style="aspect-ratio:16/9;background:linear-gradient(135deg,#15281f,#2f6b4f)"></div><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px">🔒</span>')+'</div><b>'+esc(v.titulo)+'</b></div>';}).join('')+'</div><p style="font-size:13px;color:var(--fg2);margin-top:14px">🔒 Os devocionais anteriores são para quem assina. O mais recente é liberado pra você.</p>':'<div style="color:var(--fg2);font-size:13px">Os vídeos aparecem aqui sozinhos, logo depois de cada live.</div>');
+      return;
+    }
     if(!temEom()){
       p.innerHTML=cab+'<div class="eom-of"><div style="font-size:34px">🙏</div><h3>English on Mission Universo</h3><div style="opacity:.9;font-size:14px">Assinatura de '+esc(S.cfg.precoEom||'R$ 25/mês')+' com tudo incluído:</div>'
         +'<ul><li>✅ Devocionais ao vivo, toda semana</li><li>✅ Aulas de Inglês com a Bíblia</li><li>✅ E-book de devocionais</li><li>✅ Bíblia linear: 1, 2 e 3 João</li><li>✅ Conteúdos novos que vierem</li></ul>'
@@ -87,15 +94,15 @@
   // ───── navegação: abas do Programa trancadas
   var goToOrig=window.goTo;
   window.goTo=function(page,el){
-    if(PANES_PROGRAMA.indexOf(page)>=0&&!livre()){if(window.EBG_DV&&EBG_DV.livre&&EBG_DV.livre()){toast('🔒 Isso faz parte dos planos. Veja as opções aqui 👇');return goToOrig('planos',document.querySelector('.nav-pill[onclick*="planos"]')||el);}irCheckout(S.cfg.checkout,(window.TITLES&&TITLES[page])||'Essa área');return;}
+    if(PANES_PROGRAMA.indexOf(page)>=0&&!livre()&&!(page==='modulos'&&dvg())){if(window.EBG_DV&&EBG_DV.livre&&EBG_DV.livre()){toast('🔒 Isso faz parte dos planos. Veja as opções aqui 👇');return goToOrig('planos',document.querySelector('.nav-pill[onclick*="planos"]')||el);}irCheckout(S.cfg.checkout,(window.TITLES&&TITLES[page])||'Essa área');return;}
     if(page==='filmes'&&!livre()&&!(S.cfg.eom||[]).some(tem)&&(!window.EBG_MODO||EBG_MODO.modo()==='full')){return goToOrig('planos',document.querySelector('.nav-pill[onclick*="planos"]')||el);}
-    if(page==='devocionais'&&!temEom()){irCheckout(S.cfg.checkoutEom||'https://pay.kiwify.com.br/oIjfTK8','Os Devocionais');return;}
+    if(page==='devocionais'&&!temEom()&&!dvg()){irCheckout(S.cfg.checkoutEom||'https://pay.kiwify.com.br/oIjfTK8','Os Devocionais');return;}
     var r=goToOrig(page,el);if(page==='devocionais')desenharDev();return r;
   };
   function marcarNav(){
     document.querySelectorAll('.nav-pill').forEach(function(n){
       var m=(n.getAttribute('onclick')||'').match(/goTo\('(\w+)'/);
-      n.classList.toggle('trancado',!!(m&&((PANES_PROGRAMA.indexOf(m[1])>=0&&!livre())||(m[1]==='devocionais'&&!temEom()))));
+      n.classList.toggle('trancado',!!(m&&((PANES_PROGRAMA.indexOf(m[1])>=0&&!livre()&&!(m[1]==='modulos'&&dvg()))||(m[1]==='devocionais'&&!temEom()&&!dvg()))));
     });
   }
 
@@ -212,7 +219,7 @@
       b=document.createElement('button');b.id='btn-gerenciar';b.className='set-btn set-btn-primary';b.textContent='🛠 Gerenciar acessos e materiais';b.onclick=abrirGer;
       s.insertBefore(b,s.firstChild);
     }
-    if(!livre()&&PANES_PROGRAMA.indexOf(window.currentPage)>=0)goToOrig('home',document.querySelector('.nav-pill'));
+    if(!livre()&&PANES_PROGRAMA.indexOf(window.currentPage)>=0&&!(window.currentPage==='modulos'&&dvg()))goToOrig('home',document.querySelector('.nav-pill'));
   }
 
   // ───── painel do admin
