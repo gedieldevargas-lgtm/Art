@@ -38,13 +38,11 @@
   };
   var PASSOS = {
     ios: [
-      ['safari', 'az', 'Abra este site no <b>Safari</b>, o ícone da <b>bússola azul</b>.'],
       ['share', 'az', 'Toque no botão <b>Compartilhar</b>: o quadrado com uma <b>seta pra cima</b>. Fica <b>embaixo</b>, no meio da tela.'],
       ['mais', 'az', 'Role a lista pra cima e toque em <b>“Adicionar à Tela de Início”</b>.'],
       ['ok', 'az', 'Toque em <b>“Adicionar”</b>, lá em cima à direita. Pronto! O ícone aparece na sua tela.']
     ],
     and: [
-      ['chrome', '', 'Abra este site no <b>Chrome</b>, o ícone redondo vermelho, amarelo, verde e azul.'],
       ['pontos', '', 'Toque nos <b>3 pontinhos</b> no canto de <b>cima, à direita</b>.'],
       ['baixar', '', 'Toque em <b>“Instalar app”</b> ou <b>“Adicionar à tela inicial”</b>.'],
       ['ok', '', 'Toque em <b>“Instalar”</b>. Pronto! O ícone aparece na sua tela, como qualquer app.']

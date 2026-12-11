@@ -77,7 +77,7 @@
     var nome = primeiroNome(), mail = U && U.email || '';
     return [
       { ic: '🙏', t: 'Bem-vindo(a)' + (nome ? ', ' + E(nome) : '') + '!', x: 'Seu acesso grátis está pronto.<br><br>Em <b>poucos passos</b> eu mostro onde fica o botão pra entrar na live do <b>Devocional</b>.', b: 'Vamos lá' },
-      { img: 'lives.webp', t: 'Procure este ícone', x: 'No <b>menu de baixo</b> da tela, procure o ícone da <b>TV</b>, chamado <b>Lives</b>.<br><br>É ali que fica a live de todo <b>sábado (Saturday)</b>, às <b>9h</b>.', b: 'Me mostre onde', acao: 'icone' },
+      { img: 'lives.webp', t: 'Procure este ícone', x: 'No <b>menu de baixo</b> da tela, procure o ícone da <b>TV</b>, chamado <b>Lives</b>.<br><br>É ali que fica a live de todo <b>sábado</b>, às <b>9h</b>.', b: 'Me mostre onde', acao: 'icone' },
       { ic: '📲', t: 'Deixe como app no celular', x: 'Ponha um <b>ícone na tela do celular</b>, como um aplicativo. Fica a um toque, sem digitar o endereço.<br><br>Pra entrar de novo, use este e-mail e a senha que você criou:<div class="dv-em">' + E(mail) + '</div>', b: 'Me ensine como', acao: 'instalar', alt: ['Agora não', 'prox'] },
       { ic: '🧭', t: 'Quer conhecer o resto?', x: 'A plataforma tem mais coisas. Vou mostrar <b>em 30 segundos</b> o que já é seu e o que existe nos planos.', b: 'Mostrar rapidinho', alt: ['Já entendi, quero ir pra live', 'fim'] },
       { ic: '🎁', t: 'O que já é seu, de graça', x: L([['✝️', '<b>Devocional</b> ao vivo, todo sábado'], ['🎬', '<b>Culture English</b> ao vivo (começa em janeiro)'], ['🎮', '<b>Jogos</b> pra praticar inglês'], ['📚', '<b>Materiais gratuitos</b>'], ['🧭', '<b>Bússola:</b> descubra seu nível de inglês']]), b: 'Próximo' },
@@ -157,7 +157,7 @@
   function coachMostrar(card) {
     var nx = proxima(), hora = nx ? hh(new Date(nx.getTime() - ANTES)) : '8h40';
     co.innerHTML = '<div class="sp" id="dvc-sp" style="display:none"></div><div class="sh"><div class="in"><h3>É aqui que você entra 👆</h3>' +
-      '<p>No <b>sábado (Saturday)</b>, a partir das <b>' + E(hora) + '</b>, aparece neste card o botão verde <b>“Entrar na live”</b>. Ele abre o <b>YouTube</b>: lá você <b>comenta no chat</b>, curte e se inscreve.</p>' +
+      '<p>No <b>sábado</b>, a partir das <b>' + E(hora) + '</b>, aparece neste card o botão verde <b>“Entrar na live”</b>. Ele abre o <b>YouTube</b>: lá você <b>comenta no chat</b>, curte e se inscreve.</p>' +
       '<div class="dv-a"><button class="dv-p" data-c="ok">Entendi</button><button class="dv-k" data-c="volta">← Voltar</button></div></div></div>';
     co.classList.add('on');
     function pos() {
