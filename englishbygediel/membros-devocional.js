@@ -18,7 +18,28 @@
   function livre(user) { var u = user || U; return !!u && eh(u) && !pago(); }
   function dvLive() { return (window.LIVES || []).filter(function (x) { return x.id === 'devocional'; })[0] || null; }
   function proxima() { var lv = dvLive(); return lv && window.nextOccurrence ? nextOccurrence(lv) : null; }
-  function link() { var c = (AS().cfg || {}).linkDevocional, lv = dvLive(); return String(c || '').trim() || (lv && lv.link) || ''; }
+  /* link da live: só vale o que o admin colou PRA ESTA semana (salvo até 3 dias antes do início). Nunca cai no link fixo antigo. */
+  function inicioSemana() { var lv = dvLive(), nx = proxima(); if (!lv || !nx) return null; return new Date(nx.getTime() - 3 * 864e5); }
+  function link() {
+    var cfg = AS().cfg || {}, c = String(cfg.linkDevocional || '').trim(); if (!c) return '';
+    var em = cfg.linkDevocionalEm ? new Date(cfg.linkDevocionalEm) : null, ini = inicioSemana();
+    if (ini && (!em || isNaN(em) || em < ini)) return '';   // link de uma semana passada: espera o novo
+    return c;
+  }
+  /* busca o link de novo no banco (quem já estava com o app aberto pega o link que o admin acabou de colar) */
+  var ultBusca = 0;
+  async function atualizarLink(forcar) {
+    if (!window._sb || (!forcar && Date.now() - ultBusca < 20000)) return; ultBusca = Date.now();
+    try {
+      var r = await window._sb.from('acesso').select('dados').eq('id', 'cfg').maybeSingle(); if (r.error || !r.data) return;
+      var d = r.data.dados || {}, S = AS(); if (!S.cfg) return;
+      var antes = link(); S.cfg.linkDevocional = d.linkDevocional || ''; S.cfg.linkDevocionalEm = d.linkDevocionalEm || '';
+      if (link() !== antes) { if (window.renderLives) renderLives(); if (window.EBG_EOM) EBG_EOM.refresh(); }
+    } catch (e) {}
+  }
+  function pertoDaLive() { var lv = dvLive(), nx = proxima(); if (!lv || !nx) return false; var en = new Date(nx); en.setHours(lv.endH, lv.endM, 0, 0); return Date.now() >= nx.getTime() - 60 * 60000 && Date.now() <= en.getTime(); }
+  setInterval(function () { if (pertoDaLive() && !document.hidden) atualizarLink(); }, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && pertoDaLive()) atualizarLink(true); });
   function yid(u) { var m = String(u || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : ''; }
   function hh(d) { return String(d.getHours()).padStart(2, '0') + 'h' + (d.getMinutes() ? String(d.getMinutes()).padStart(2, '0') : ''); }
   function primeiroNome() { var m = (U && U.user_metadata) || {}, n = String(m.full_name || m.name || '').trim().split(/\s+/)[0] || ''; return n ? n.charAt(0).toUpperCase() + n.slice(1) : ''; }
@@ -226,12 +247,12 @@
 
   /* ───────── página Lives: ajuda pro iniciante + campo do link (admin) ───────── */
   function pintar(c) {
-    var host = c && c.parentNode; if (!host) return;
+    var host = c && c.parentNode; if (!host) return; if (pertoDaLive()) atualizarLink();
     var sig = [livre() ? 1 : 0, (AS().admin || window._isAdmin) ? 1 : 0, link()].join('|'), old = $('dv-box');
     if (old && old.dataset.sig === sig) return; if (old) old.remove();
     var h = '';
     if (livre()) h += '<div id="dv-help"><div class="tx"><b>Primeira vez aqui?</b><span>Veja como entrar na live do Devocional, passo a passo.</span></div><button type="button" data-dv-ajuda="1">Ver como entrar</button>' + (window.EBG_INSTALAR && !EBG_INSTALAR.jaApp() ? '<button type="button" data-dv-inst="1" style="background:#fbf5e4">📲 Pôr o app no celular</button>' : '') + '</div>';
-    if (AS().admin || window._isAdmin) h += '<div id="dv-adm"><b>🔗 Link da live do Devocional (só você vê)</b><small>Cole o link da transmissão da semana. Os alunos entram por ele, dentro da plataforma.</small><div class="r"><input id="dv-adm-in" type="url" placeholder="https://youtube.com/live/..." value="' + E(link()) + '"><button type="button" data-dv-salvar="1">Salvar</button></div></div>';
+    if (AS().admin || window._isAdmin) h += '<div id="dv-adm"><b>🔗 Link da live do Devocional (só você vê)</b><small>Cole o link da transmissão desta semana. Quem já está com o app aberto recebe o link novo sozinho, em até 30 segundos.</small><div class="r"><input id="dv-adm-in" type="url" placeholder="https://youtube.com/live/..." value="' + E(link()) + '"><button type="button" data-dv-salvar="1">Salvar</button></div></div>';
     if (!h) return;
     var d = document.createElement('div'); d.id = 'dv-box'; d.dataset.sig = sig; d.innerHTML = h; host.insertBefore(d, c);
   }
@@ -245,12 +266,12 @@
     if (v && !/youtube\.com|youtu\.be/i.test(v)) { if (window.toast) toast('Cole um link do YouTube', '#ef4444'); return; }
     try {
       var cur = await window._sb.from('acesso').select('dados').eq('id', 'cfg').maybeSingle();
-      var dados = Object.assign({}, (cur.data && cur.data.dados) || {}, { linkDevocional: v });
+      var em = v ? new Date().toISOString() : '', dados = Object.assign({}, (cur.data && cur.data.dados) || {}, { linkDevocional: v, linkDevocionalEm: em });
       var r = await window._sb.from('acesso').upsert({ id: 'cfg', dados: dados });
       if (r.error) { if (window.toast) toast('Não salvou: ' + r.error.message, '#ef4444'); return; }
-      var S = AS(); if (S.cfg) S.cfg.linkDevocional = v;
+      var S = AS(); if (S.cfg) { S.cfg.linkDevocional = v; S.cfg.linkDevocionalEm = em; }
       if (window.toast) toast('✅ Link da live salvo', '#10b981');
-      if (window.renderLives) renderLives();
+      if (window.renderLives) renderLives(); if (window.EBG_EOM) EBG_EOM.refresh();
     } catch (x) { if (window.toast) toast('Não salvou. Tente de novo.', '#ef4444'); }
   }
 
@@ -264,7 +285,7 @@
     else if (!livre() && b.dataset.dv && guarda) { b.dataset.bn = 'modulos'; delete b.dataset.dv; b.setAttribute('aria-label', 'Módulos'); b.setAttribute('title', 'Módulos'); b.innerHTML = guarda; }
   }, 800);
 
-  window.EBG_DV = { eh: eh, iniciar: iniciar, abrir: abrir, assistir: assistir, botao: botao, pintar: pintar, livre: livre, forcar: entrarForcado, link: link };
+  window.EBG_DV = { eh: eh, iniciar: iniciar, abrir: abrir, assistir: assistir, botao: botao, pintar: pintar, livre: livre, forcar: entrarForcado, link: link, atualizar: atualizarLink };
   /* admin testa o tutorial com ?devocional=1 */
   if (forca) setTimeout(function () { var t = 0; (function w() { if (window.profile && window.profile.email) { U = { email: window.profile.email, user_metadata: { full_name: window.profile.name }, id: 'teste' }; lista = []; mostrar(0); } else if (t++ < 40) setTimeout(w, 300); })(); }, 800);
 })();
