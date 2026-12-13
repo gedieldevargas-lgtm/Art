@@ -159,21 +159,34 @@
     var prog=(S.cfg.programa||[]).concat(['Plano Inteligente','Plano Gênio']).map(function(x){return String(x).toLowerCase();});
     var mara=(V.maratonaTrechos||[]).map(function(x){return String(x).toLowerCase();});
     var casa=function(c,l){var n=(c.produto||'').toLowerCase();return l.some(function(t){return t&&n.indexOf(t)>=0;});};
+    // Plano Mission pago à vista: 6 meses ou 12 meses a partir da compra; depois a pessoa volta pro Grátis
+    var mis=(V.missionPlanos||[{trecho:'Plano Mission 6 meses',meses:6},{trecho:'Plano Mission Anual',meses:12}])
+      .map(function(x){return {t:String(x.trecho||'').toLowerCase(),m:+x.meses||0};}).filter(function(x){return x.t&&x.m;});
+    var mesesMission=function(c){var n=(c.produto||'').toLowerCase();for(var i=0;i<mis.length;i++)if(n.indexOf(mis[i].t)>=0)return mis[i].m;return 0;};
     var agora=Date.now();S.expiradas=[];
     S.compras=S.compras.filter(function(c){
       if(String(c.pedido||'').indexOf('manual-')===0)return true;            // liberação na mão não vence sozinha
-      var m=casa(c,mara)?V.maratonaMeses:casa(c,prog)?V.programaMeses:0;
+      var mm=mesesMission(c);
+      var m=mm?mm:casa(c,mara)?V.maratonaMeses:casa(c,prog)?V.programaMeses:0;
       if(!m||!c.created_at)return true;
       var fim=new Date(c.created_at);fim.setMonth(fim.getMonth()+m);
       if(agora<=fim.getTime())return true;
-      S.expiradas.push({produto:c.produto,fim:fim});return false;
+      S.expiradas.push({produto:c.produto,fim:fim,mission:!!mm});return false;
     });
     if(S.expiradas.length&&!S.compras.some(function(c){return casa(c,prog)||casa(c,mara);}))S.meta='';  // o texto antigo do cadastro não pode reabrir o que venceu
+    if(mis.some(function(x){return (S.meta||'').toLowerCase().indexOf(x.t)>=0;}))S.meta='';      // Mission à vista só vale pela compra (que tem data), nunca pelo texto do cadastro
   }
   function avisarVencido(){
     if(!S.expiradas||!S.expiradas.length)return;
     try{if(sessionStorage.getItem('ebg_venc'))return;sessionStorage.setItem('ebg_venc','1');}catch(e){}
     var x=S.expiradas[0],d=x.fim.toLocaleDateString('en-US');
+    if(x.mission&&!temEom()){
+      ov.innerHTML='<div class="pw"><div style="font-size:40px">⏳</div><h3>Seu '+esc(x.produto)+' terminou</h3>'
+        +'<p>O prazo acabou em '+esc(d)+'. Você continua na área de membros no plano Grátis, com a live do devocional de sábado. Pra voltar aos devocionais gravados, à Bíblia bilíngue e ao mural, é só renovar.</p>'
+        +'<a class="ir" target="_blank" rel="noopener" href="'+esc(S.cfg.renovarMission||'https://captadoreom.netlify.app/')+'">Renovar o Mission</a><button class="nao" data-fechar>Agora não</button></div>';
+      ov.classList.add('open');return;
+    }
+    if(x.mission)return;                                       // ainda tem Mission por outra compra: nada a avisar
     ov.innerHTML='<div class="pw"><div style="font-size:40px">⏳</div><h3>Seu acesso ao '+esc(x.produto)+' terminou</h3>'
       +'<p>O prazo acabou em '+esc(d)+'. Seus materiais e e-books continuam com você. Pra voltar às aulas e lives do programa, é só renovar.</p>'
       +'<a class="ir" target="_blank" rel="noopener" href="'+esc(S.cfg.checkout||'https://pay.kiwify.com.br/CohRPDI')+'">Renovar meu acesso</a><button class="nao" data-fechar>Agora não</button></div>';
