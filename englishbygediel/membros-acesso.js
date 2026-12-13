@@ -198,6 +198,9 @@
     S.admin=r[3].data===true;
     S.todasCompras=r[1].data||[];
     S.compras=S.todasCompras.filter(function(c){return (c.email||'').toLowerCase()===(u.email||'').toLowerCase();});
+    // cancelou/reembolsou: o Make apaga a compra, mas o produto continua escrito no cadastro. Se o pedido do cadastro não existe mais, o cadastro não libera nada (a pessoa cai no Grátis).
+    var mPed=u.user_metadata&&u.user_metadata.pedido;
+    if(mPed&&!S.compras.some(function(c){return String(c.pedido)===String(mPed);}))S.meta='';
     aplicarValidade();
     S.mats=r[2].data||[];
     S.programa=(S.cfg.programa||[]).concat(['Plano Inteligente']).some(tem);   // turma da maratona entra com produto "Plano Inteligente"
