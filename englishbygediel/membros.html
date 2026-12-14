@@ -1705,11 +1705,13 @@ async function doLogin(){
   var liberar=function(msg){btn.disabled=false;btn.textContent='Entrar';if(msg){err.textContent=msg;err.classList.add('show');}};
   // trava de segurança: nunca fica em "Entrando..." pra sempre
   var acabou=false;
-  var trava=setTimeout(function(){if(acabou)return;acabou=true;if(temSessao()){location.reload();return;}liberar('A conexão demorou demais. Confira a internet e toque em Entrar de novo.');},15000);
+  var trava=setTimeout(function(){if(acabou)return;acabou=true;clearInterval(olho);if(temSessao()){location.reload();return;}liberar('A conexão demorou demais. Confira a internet e toque em Entrar de novo.');},12000);
+  // se o login já foi salvo no aparelho e a tela não andou em 3 s, recarrega sozinho (o aluno não precisa recarregar)
+  var viuSessao=0,olho=setInterval(function(){if(acabou){clearInterval(olho);return;}if(temSessao()){viuSessao=viuSessao||Date.now();if(Date.now()-viuSessao>=3000){acabou=true;clearInterval(olho);clearTimeout(trava);location.reload();}}},500);
   var res;
   try{res=await _sb.auth.signInWithPassword({email:email,password:pass});}
   catch(e){res={error:e,quebrou:true};}
-  if(acabou)return;acabou=true;clearTimeout(trava);
+  if(acabou)return;acabou=true;clearTimeout(trava);clearInterval(olho);
   if(res.error){
     // o login pode ter dado certo e só o aviso depois falhou: com sessão guardada, recarrega e entra
     if(res.quebrou&&temSessao()){location.reload();return;}
