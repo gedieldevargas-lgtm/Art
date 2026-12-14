@@ -1119,6 +1119,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 </div>
 
 <script src="membros-datas.js?v=2"></script>
+<script src="sb-fallback.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
 <script>
 // ═══════════════════════════ LIVES ═══════════════════════════
@@ -1655,7 +1656,8 @@ document.getElementById('pane-home').style.opacity='1';
 // ═══════════════════════════ SUPABASE AUTH ═══════════════════════════
 var _sb=supabase.createClient(
   'https://jzdxcefnlwjgimymgsux.supabase.co',
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp6ZHhjZWZubHdqZ2lteW1nc3V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMTgzNjMsImV4cCI6MjEwOTc5NDM2M30.Ehq4MCc_0LhgF757ngpimBGzyh0O2o9xSb4Qkr4zybI'
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp6ZHhjZWZubHdqZ2lteW1nc3V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMTgzNjMsImV4cCI6MjEwOTc5NDM2M30.Ehq4MCc_0LhgF757ngpimBGzyh0O2o9xSb4Qkr4zybI',
+  {global:{fetch:window.EBG_SB_FETCH}}
 );
 
 function showLogin(){

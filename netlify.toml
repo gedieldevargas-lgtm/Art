@@ -15,3 +15,15 @@
   for = "/membros.html"
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"
+
+# plano B de conexão: se o aparelho não consegue falar direto com o Supabase, passa por aqui
+[[redirects]]
+  from = "/sb/*"
+  to = "https://jzdxcefnlwjgimymgsux.supabase.co/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/sb/*"
+  [headers.values]
+    Cache-Control = "no-store"

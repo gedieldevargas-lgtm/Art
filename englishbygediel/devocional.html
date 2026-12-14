@@ -53,13 +53,14 @@ a.btn{display:block;text-align:center;text-decoration:none;margin-top:18px;heigh
 </div>
 <main class="card" id="box"></main>
 
+<script src="sb-fallback.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
   var $=function(s){return document.querySelector(s);};
   var box=$('#box');
   var SB=null;
-  try{SB=supabase.createClient('https://jzdxcefnlwjgimymgsux.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp6ZHhjZWZubHdqZ2lteW1nc3V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMTgzNjMsImV4cCI6MjEwOTc5NDM2M30.Ehq4MCc_0LhgF757ngpimBGzyh0O2o9xSb4Qkr4zybI');}catch(e){}
+  try{SB=supabase.createClient('https://jzdxcefnlwjgimymgsux.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp6ZHhjZWZubHdqZ2lteW1nc3V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMTgzNjMsImV4cCI6MjEwOTc5NDM2M30.Ehq4MCc_0LhgF757ngpimBGzyh0O2o9xSb4Qkr4zybI',{global:{fetch:window.EBG_SB_FETCH}});}catch(e){}
   var api=function(b){return fetch('/.netlify/functions/universo-cadastro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();}).catch(function(){return {erro:'Sem conexão com a internet. Confira e tente de novo.'};});};
   /* erros de digitação comuns no e-mail */
   var DOM={'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gmail.con':'gmail.com','gmail.co':'gmail.com','gmail.com.br':'gmail.com','gnail.com':'gmail.com','hotmail.con':'hotmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','outlook.con':'outlook.com','yahoo.con':'yahoo.com','yaho.com':'yahoo.com','icloud.con':'icloud.com'};
