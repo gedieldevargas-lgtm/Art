@@ -5,7 +5,8 @@
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var sem = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
   var sb = function () { return window._sb; };
-  var D = { users: [], perfis: {}, conq: {}, sel: null, q: '', erro: '', filtro: 'todos' };
+  var D = { users: [], perfis: {}, conq: {}, sel: null, q: '', erro: '', filtro: 'todos', or: { o: 'todas', pg: 'todos' } };
+  var OR = function () { return window.EBG_ORIGEM; };
 
   function css() {
     if ($('al-css')) return; var s = document.createElement('style'); s.id = 'al-css';
@@ -13,7 +14,7 @@
       '#adm-alunos .al-r{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface);color:var(--fg);border-radius:12px;padding:8px 10px;margin-bottom:6px;cursor:pointer;font:inherit}#adm-alunos .al-r:hover{border-color:var(--accent)}' +
       '#adm-alunos .al-a{width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}#adm-alunos .al-a img{width:100%;height:100%;object-fit:cover}' +
       '#adm-alunos .al-n{min-width:0;flex:1}#adm-alunos .al-n b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#adm-alunos .al-n small{color:var(--fg3);font-size:11.5px}' +
-      '#adm-alunos .al-m{font-size:11.5px;color:var(--fg2);text-align:right;flex:none;line-height:1.4}' +
+      '#adm-alunos .al-o{display:block;margin-top:4px}#adm-alunos .al-m{font-size:11.5px;color:var(--fg2);text-align:right;flex:none;line-height:1.4}' +
       '#adm-alunos .al-d{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:14px;margin-bottom:12px}' +
       '#adm-alunos .al-h{display:flex;gap:12px;align-items:center;margin-bottom:12px}#adm-alunos .al-h .al-a{width:56px;height:56px;font-size:22px}' +
       '#adm-alunos .al-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin-bottom:12px}#adm-alunos .al-st div{background:var(--surface2);border-radius:10px;padding:8px;text-align:center}#adm-alunos .al-st b{display:block;font-size:17px}#adm-alunos .al-st span{font-size:11px;color:var(--fg3)}' +
@@ -92,13 +93,17 @@
     var em = String(u.email || '').toLowerCase();
     var r = await sb().from('compras').select('pedido,produto,email,created_at').ilike('email', em);
     var rows = (r.data || []).filter(function (c) { return String(c.email || '').toLowerCase() === em; });
+    P[u.id] = dadosDe(u, rows); P[u.id].erro = r.error ? r.error.message : '';
+  }
+  function dadosDe(u, rows) {
     var md = u.user_metadata || {}, mp = md.produto || '';
     if (md.pedido && !rows.some(function (c) { return String(c.pedido) === String(md.pedido); })) mp = '';   // cancelou: o cadastro não libera mais
-    P[u.id] = { rows: rows, meta: mp, erro: r.error ? r.error.message : '' };
+    return { rows: rows, meta: mp, erro: '' };
   }
   // como está o acesso agora: { eom:{pago,liberado}, inteligente:{…}, genio:{…} }
-  function planoEstado(uid) {
-    var d = P[uid] || { rows: [], meta: '' }, V = cfgA().validade || {}, meses = V.programaMeses || 6, st = {};
+  function planoEstado(uid) { return estadoDe(P[uid]); }
+  function estadoDe(d) {
+    d = d || { rows: [], meta: '' }; var V = cfgA().validade || {}, meses = V.programaMeses || 6, st = {};
     ['eom', 'inteligente', 'genio'].forEach(function (k) {
       var pago = d.rows.some(function (c) {
         if (manual(c) || !casa(c.produto, k)) return false;
@@ -109,6 +114,15 @@
     });
     return st;
   }
+  // plano do aluno pros blocos da lista: o mais alto que ele tem (pago ou liberado)
+  function resumo(st) {
+    var tem = function (k) { return st[k].pago || st[k].liberado; };
+    return { k: tem('genio') ? 'genio' : tem('inteligente') ? 'inteligente' : tem('eom') ? 'eom' : 'gratis',
+      pago: ['eom', 'inteligente', 'genio'].some(function (k) { return st[k].pago; }),
+      lib: ['eom', 'inteligente', 'genio'].some(function (k) { return st[k].liberado; }) };
+  }
+  window.EBG_ALUNOS = { plano: function (u, rows) { return resumo(estadoDe(dadosDe(u, rows || []))); } };
+  function itemDe(u) { var d = P[u.id] || dadosDe(u, []); return { u: u, o: OR() ? OR().de(u, d.rows) : { k: 'desconhecida', nome: '', cor: '' }, p: resumo(estadoDe(d)) }; }
   function planoHtml(u) {
     var d = P[u.id];
     if (!d) { if (!P['_' + u.id]) { P['_' + u.id] = 1; planoCarregar(u).then(desenhar, function () { delete P['_' + u.id]; }); } return '<div class="al-pl" style="display:block;color:var(--fg3);font-size:12px">Carregando…</div>'; }
@@ -159,6 +173,9 @@
       var us = [];
       for (var pg = 1; pg <= 6; pg++) { var r = await admFetch('/auth/v1/admin/users?page=' + pg + '&per_page=100'); var j = await r.json(); var l = j.users || []; us = us.concat(l); if (l.length < 100) break; }
       D.users = us.sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); });
+      var cp = await sb().from('compras').select('pedido,produto,email,created_at'), porEmail = {};
+      (cp.data || []).forEach(function (c) { var k = String(c.email || '').toLowerCase(); (porEmail[k] = porEmail[k] || []).push(c); });
+      if (!cp.error) us.forEach(function (u) { P[u.id] = dadosDe(u, porEmail[String(u.email || '').toLowerCase()] || []); });
       var pr = await sb().from('mi_perfis').select('*'); D.perfis = {}; (pr.data || []).forEach(function (p) { D.perfis[p.user_id] = p; });
       var cq = await sb().from('mi_conquistas').select('*'); D.conq = {}; D.erro = cq.error ? 'Rode o SQL RODAR-4-CONQUISTAS no Supabase para ativar as conquistas.' : ''; (cq.data || []).forEach(function (c) { (D.conq[c.user_id] = D.conq[c.user_id] || {})[c.badge] = c; });
     } catch (e) { D.erro = 'Não consegui carregar os alunos: ' + (e.message || e); }
@@ -167,16 +184,18 @@
   function desenhar() {
     var el = $('adm-alunos-c'); if (!el) return; var q = sem(D.q);
     var cont = { todos: D.users.length, ativo: 0, parado: 0, inativo: 0 }; D.users.forEach(function (u) { cont[estado(u)]++; });
-    var us = D.users.filter(function (u) { return (D.filtro === 'todos' || estado(u) === D.filtro) && (!q || sem(nomeDe(u) + ' ' + u.email).indexOf(q) >= 0); });
-    if (D.filtro !== 'todos') us.sort(function (a, b) { return semEntrar(b) - semEntrar(a); });
+    var todos = D.users.map(itemDe);
+    var its = todos.filter(function (it) { var u = it.u; return (D.filtro === 'todos' || estado(u) === D.filtro) && (!q || sem(nomeDe(u) + ' ' + u.email).indexOf(q) >= 0) && (!OR() || OR().passa(it, D.or)); });
+    if (D.filtro !== 'todos') its.sort(function (a, b) { return semEntrar(b.u) - semEntrar(a.u); });
+    var linha = function (it) {
+      var u = it.u, m = (u.user_metadata || {}).mi || {}, nc = Object.keys(D.conq[u.id] || {}).length;
+      return '<button type="button" class="al-r" data-al="' + u.id + '">' + ava(u) + '<span class="al-n"><b>' + esc(nomeDe(u)) + '</b><small>' + esc(u.email) + '</small>' + (OR() ? '<span class="al-o">' + OR().chip(it.o) + '</span>' : '') + '</span><span class="al-m">🎓 ' + tempo(desdeDe(u)) + (m.nivel ? ' · ' + esc(m.nivel) : '') + '<br>' + (nc ? '🏅 ' + nc : '') + (u.last_sign_in_at ? ' · visto ' + tempo(u.last_sign_in_at) : '') + '</span></button>';
+    };
     var fl = '<div class="al-fl">' + [['todos', 'Todos'], ['ativo', '🟢 Ativos (7d)'], ['parado', '🟠 Parados (7–30d)'], ['inativo', '🔴 Inativos (30d+)']].map(function (f) { return '<button type="button" class="' + (D.filtro === f[0] ? 'on' : '') + '" data-al-f="' + f[0] + '">' + f[1] + ' · ' + cont[f[0]] + '</button>'; }).join('') + '</div>';
     var det = D.sel ? detalhe(D.users.filter(function (u) { return u.id === D.sel; })[0]) : '';
-    el.innerHTML = fl + (D.erro ? '<div class="admin-loading" style="color:#ef4444">' + esc(D.erro) + '</div>' : '') + det +
-      '<div style="font-size:12px;color:var(--fg3);margin-bottom:6px">' + us.length + ' aluno(s) · ordenados do mais antigo</div>' +
-      us.map(function (u) {
-        var m = (u.user_metadata || {}).mi || {}, nc = Object.keys(D.conq[u.id] || {}).length;
-        return '<button type="button" class="al-r" data-al="' + u.id + '">' + ava(u) + '<span class="al-n"><b>' + esc(nomeDe(u)) + '</b><small>' + esc(u.email) + '</small></span><span class="al-m">🎓 ' + tempo(desdeDe(u)) + (m.nivel ? ' · ' + esc(m.nivel) : '') + '<br>' + (nc ? '🏅 ' + nc : '') + (u.last_sign_in_at ? ' · visto ' + tempo(u.last_sign_in_at) : '') + '</span></button>';
-      }).join('');
+    el.innerHTML = fl + (OR() ? OR().barras(todos, D.or, 'al') : '') + (D.erro ? '<div class="admin-loading" style="color:#ef4444">' + esc(D.erro) + '</div>' : '') + det +
+      (!its.length ? '<div class="admin-loading">Nenhum aluno com esse filtro.</div>' :
+        OR() ? OR().grupos(its).map(function (g) { return OR().cab(g) + g.items.map(linha).join(''); }).join('') : its.map(linha).join(''));
     var inp = $('al-q'); if (inp && document.activeElement !== inp) inp.value = D.q;
   }
   function detalhe(u) {
@@ -188,6 +207,7 @@
       '<div style="font-size:12px;color:var(--fg3);margin-bottom:8px">Cadastro: ' + new Date(u.created_at).toLocaleDateString('pt-BR') + ' · Último acesso: ' + (u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleDateString('pt-BR') : '—') + '</div>' +
       '<h5>Acesso</h5><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">' + (u.email_confirmed_at ? '<span style="color:var(--green);font-weight:700;font-size:13px">✅ E-mail confirmado</span>' : '<span style="color:var(--red);font-weight:800;font-size:13px">⚠️ E-mail NÃO confirmado (por isso não vê as aulas)</span><button type="button" class="admin-btn admin-btn-primary admin-btn-sm" data-al-conf="' + u.id + '">✅ Confirmar agora</button>') + '</div>' +
       '<h5>Plano</h5>' + planoHtml(u) +
+      (OR() ? '<h5>Origem</h5>' + OR().seletor(u, (P[u.id] || {}).rows || [], 'al') : '') +
       '<h5>Contato</h5><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="tel" class="admin-inp" id="al-zap" placeholder="WhatsApp com DDD" value="' + esc((p.whatsapp || '')) + '" style="max-width:190px"><button type="button" class="admin-btn admin-btn-ghost admin-btn-sm" data-al-zapsave="' + u.id + '">Salvar número</button>' + (zapLink(u) ? '<a class="admin-btn admin-btn-primary admin-btn-sm" style="text-decoration:none" target="_blank" rel="noopener" href="' + zapLink(u) + '">📲 Mandar mensagem' + (semEntrar(u) >= 7 && semEntrar(u) < 3000 ? ' (' + semEntrar(u) + ' dias sem entrar)' : '') + '</a>' : '<span style="font-size:12px;color:var(--fg3)">Salve o número pra liberar o botão</span>') + '</div>' +
       '<h5>Aluno desde (data real de entrada)</h5><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="date" class="admin-inp" id="al-desde" value="' + desde + '" style="max-width:180px"><button type="button" class="admin-btn admin-btn-primary admin-btn-sm" data-al-save="' + u.id + '">Salvar data</button>' + (desde ? '<button type="button" class="admin-btn admin-btn-ghost admin-btn-sm" data-al-clear="' + u.id + '">Voltar ao automático</button>' : '') + '</div>' +
       '<h5>Conquistas e selos (toque pra conceder ou tirar)</h5>' + (sug.length ? '<button type="button" class="admin-btn admin-btn-primary admin-btn-sm" data-al-sug="' + u.id + '" style="margin-bottom:8px">✨ Conceder ' + sug.length + ' selo(s) de tempo de casa</button>' : '') +
@@ -218,6 +238,17 @@
     if (r.error) D.erro = /whatsapp/.test(r.error.message) ? 'Rode o SQL RODAR-5-WHATSAPP no Supabase.' : r.error.message; else { (D.perfis[uid] = D.perfis[uid] || { user_id: uid }).whatsapp = n || null; D.erro = ''; if (window.toast) toast('Número salvo ✅', '#10b981'); }
     desenhar();
   }
+  async function mudarOrigem(v) {
+    var p = String(v).split('|'); if (p[0] !== 'al') return;
+    var u = D.users.filter(function (x) { return x.id === p[1]; })[0]; if (!u) return;
+    try {
+      var nu = await OR().salvar(u.id, p[2] || null);
+      u.user_metadata = (nu && nu.user_metadata) || Object.assign({}, u.user_metadata, { origem_manual: p[2] || undefined });
+      if (!p[2]) delete u.user_metadata.origem_manual;
+      if (window.toast) toast(p[2] ? 'Origem salva' : 'Origem no automático', '#10b981');
+    } catch (e) { if (window.toast) toast('Não salvou: ' + (e.message || e), '#ef4444'); }
+    desenhar();
+  }
   function montar() {
     var tabs = document.querySelector('.admin-tabs'); if (!tabs || $('adm-alunos')) return; css();
     var t = document.createElement('button'); t.className = 'admin-tab'; t.textContent = '🎓 Alunos'; t.setAttribute('onclick', "adminTab('alunos',this)"); t.addEventListener('click', carregar); tabs.appendChild(t);
@@ -227,6 +258,8 @@
     p.addEventListener('input', function (e) { if (e.target.id === 'al-q') { D.q = e.target.value; desenhar(); } });
     p.addEventListener('click', function (e) {
       if (e.target.id === 'al-rec') return carregar();
+      var oc = OR() && OR().clique(e, 'al'); if (oc) { D.or[oc.tipo] = oc.v; return desenhar(); }
+      var os = e.target.closest('[data-or-set]'); if (os) return mudarOrigem(os.getAttribute('data-or-set'));
       var ff = e.target.closest('[data-al-f]'); if (ff) { D.filtro = ff.dataset.alF; D.sel = null; return desenhar(); }
       var cf = e.target.closest('[data-al-conf]'); if (cf) return confirmar(cf.dataset.alConf);
       var zs = e.target.closest('[data-al-zapsave]'); if (zs) return salvarZap(zs.dataset.alZapsave, $('al-zap').value);

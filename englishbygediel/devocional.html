@@ -54,6 +54,7 @@ a.btn{display:block;text-align:center;text-decoration:none;margin-top:18px;heigh
 <main class="card" id="box"></main>
 
 <script src="sb-fallback.js?v=1"></script>
+<script src="origem-via.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
@@ -94,7 +95,7 @@ a.btn{display:block;text-align:center;text-decoration:none;margin-top:18px;heigh
       $('#nao').onclick=function(){sug.style.display='none';usou=true;criar();};return;}
     if(senha.length<6){er.textContent='A senha precisa ter pelo menos 6 letras ou números.';$('#s').focus();return;}
     b.disabled=true;b.textContent='Criando…';
-    var r=await api({u:'devocional',nome:nome,email:email,senha:senha,site:$('#site').value});
+    var r=await api({u:'devocional',nome:nome,email:email,senha:senha,site:$('#site').value,via:window.EBG_VIA?EBG_VIA():null});
     if(!r.ok){er.textContent=r.erro||'Não deu certo. Tente de novo.';b.disabled=false;b.textContent='Criar meu acesso grátis';return;}
     entrando(r.existia,email,senha);
   }

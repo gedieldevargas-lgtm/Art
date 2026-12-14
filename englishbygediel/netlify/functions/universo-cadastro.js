@@ -20,7 +20,12 @@ exports.handler = async (event) => {
   if (nome.length < 2) return resp(400, { erro: 'Escreva o seu nome.' });
   if (senha.length < 6) return resp(400, { erro: 'A senha precisa ter pelo menos 6 caracteres.' });
   const whatsapp = corta(p.whatsapp, 40);
-  const meta = { full_name: nome, name: nome, origem: u, ...(whatsapp ? { whatsapp } : {}) };
+  // por onde chegou (link da bio ?de=, utm de anúncio, site de onde veio): o painel mostra a origem do aluno
+  const via = {};
+  if (p.via && typeof p.via === 'object') for (const k of ['de', 'src', 'med', 'camp', 'ref', 'pg']) { const v = corta(p.via[k], 40).toLowerCase().replace(/[^a-z0-9._ -]/g, ''); if (v) via[k] = v; }
+  if (p.via && p.via.gc) via.gc = 1;
+  if (p.via && p.via.fb) via.fb = 1;
+  const meta = { full_name: nome, name: nome, origem: u, ...(whatsapp ? { whatsapp } : {}), ...(Object.keys(via).length ? { via } : {}) };
   const c = await fetch(`${URL_MEMBROS}/auth/v1/admin/users`, { method: 'POST', headers: sk, body: JSON.stringify({ email, password: senha, email_confirm: true, user_metadata: meta }) });
   if (c.ok) return resp(200, { ok: true, u });
   const txt = await c.text();

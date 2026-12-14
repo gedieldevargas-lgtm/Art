@@ -7,6 +7,8 @@
     var g=[
      {t:'📝 Cadastro direto (a pessoa cria o próprio login)',d:'Cada link já leva ao tutorial certo no 1º acesso.',l:[
        ['Grátis · plataforma completa (só o que é livre)',b+'cadastro.html?u=gratis'],
+       ['Grátis · pra bio do Instagram',b+'cadastro.html?u=gratis&de=instagram'],
+       ['Grátis · pra anúncio (tráfego pago)',b+'cadastro.html?u=gratis&utm_source=meta&utm_medium=pago'],
        ['English on Mission (entra só no menu EOM)',b+'cadastro.html?u=eom'],
        ['Culture English (entra só no Culture)',b+'cadastro.html?u=culture']]},
      {t:'🔑 Entrar (quem já tem login)',d:'Depois da compra na Kiwify, mande/cadastre este link: o tutorial muda sozinho conforme o que a pessoa comprou.',l:[['Login da plataforma',b+'membros.html']]},

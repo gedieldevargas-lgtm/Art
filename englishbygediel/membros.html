@@ -310,6 +310,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 .admin-table{width:100%;border-collapse:collapse}
 .admin-table th{font-size:10px;font-weight:800;color:var(--fg3);letter-spacing:.6px;text-transform:uppercase;padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
 .admin-table td{padding:10px 12px;font-size:12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.admin-table tr.adm-gr td{padding:16px 4px 6px;border-bottom:none}.admin-table tr.adm-gr .or-gh{margin:0}
 .admin-table tr:last-child td{border-bottom:none}
 .admin-table tr:hover td{background:var(--surface2)}
 .admin-user-name{font-weight:700;color:var(--fg)}
@@ -1792,36 +1793,50 @@ async function loadUsers(){
   var el=document.getElementById('adm-users-table');
   el.innerHTML='<div class="admin-loading">Carregando alunos...</div>';
   try{
-    var res=await admFetch('/auth/v1/admin/users?page=1&per_page=100',{
-    });
-    var data=await res.json();
-    var users=(data.users||[]).sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at);});
+    var users=[];
+    for(var pg=1;pg<=6;pg++){var res=await admFetch('/auth/v1/admin/users?page='+pg+'&per_page=100');var data=await res.json();var l=data.users||[];users=users.concat(l);if(l.length<100)break;}
+    users.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at);});
     var cr=await _sb.from('compras').select('pedido,email,produto,created_at');var porEmail={};
     (cr.data||[]).forEach(function(c){var k=(c.email||'').toLowerCase();(porEmail[k]=porEmail[k]||[]).push(c);});
     var mr=await _sb.from('mi_mentorias').select('emails');window._admMentorandos={};((mr&&mr.data)||[]).forEach(function(m){(m.emails||[]).forEach(function(e){window._admMentorandos[e]=1;});});
     window._admUsers={};users.forEach(function(u){window._admUsers[u.id]=u;});
     window._admCompras=porEmail;
     if(!users.length){el.innerHTML='<div class="admin-loading">Nenhum aluno cadastrado ainda.</div>';return;}
-    var html='<div style="overflow-x:auto"><table class="admin-table"><thead><tr>'
-      +'<th>Aluno</th><th>Acessos</th><th>Status</th><th>Cadastro</th><th>Ações</th>'
+    window._admUsersLista=users;admRenderUsers();
+  }catch(e){el.innerHTML='<div class="admin-loading" style="color:var(--red)">Erro ao carregar: '+e.message+'</div>';}
+}
+// lista em blocos por plano (Inteligente, Gênio, Mission, Grátis), com a origem e os filtros (origem, pago x grátis)
+window._admOrF=window._admOrF||{o:'todas',pg:'todos'};
+function admRenderUsers(){
+  var el=document.getElementById('adm-users-table'),users=window._admUsersLista||[],porEmail=window._admCompras||{},OR=window.EBG_ORIGEM,AL=window.EBG_ALUNOS;
+  var items=users.map(function(u){var rows=porEmail[(u.email||'').toLowerCase()]||[];return {u:u,o:OR?OR.de(u,rows):null,p:AL?AL.plano(u,rows):{k:'gratis',pago:false,lib:false}};});
+  var vis=OR?items.filter(function(it){return OR.passa(it,window._admOrF);}):items;
+  var grupos=OR?OR.grupos(vis):[{items:vis}];
+  var html=(OR?OR.barras(items,window._admOrF,'us'):'')+'<div style="overflow-x:auto"><table class="admin-table"><thead><tr>'
+      +'<th>Aluno</th><th>Origem</th><th>Acessos</th><th>Status</th><th>Cadastro</th><th>Ações</th>'
       +'</tr></thead><tbody>';
-    users.forEach(function(u){
+  if(!vis.length)html+='<tr><td colspan="6" class="admin-loading">Nenhum aluno com esse filtro.</td></tr>';
+  grupos.forEach(function(g){
+    if(g.k)html+='<tr class="adm-gr"><td colspan="6">'+OR.cab(g)+'</td></tr>';
+    g.items.forEach(function(it){var u=it.u;
       var meta=u.user_metadata||{};
       var name=meta.full_name||meta.name||u.email.split('@')[0];
       var confirmed=u.email_confirmed_at?true:false;
       var dateStr=u.created_at?new Date(u.created_at).toLocaleDateString('en-US'):'—';
       html+='<tr>'
         +'<td><div class="admin-user-name">'+esc(name)+'</div><div class="admin-user-email">'+esc(u.email)+'</div></td>'
+        +'<td>'+(it.o?OR.chip(it.o):'')+(it.o&&it.o.det?'<div style="font-size:10.5px;color:var(--fg3);margin-top:3px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(it.o.det)+'</div>':'')+'</td>'
         +'<td>'+((porEmail[(u.email||'').toLowerCase()]||[]).map(function(c){return '<span class="adm-acc">'+esc(c.produto||'produto')+'<button title="Tirar esse acesso" onclick="admTirarAcesso(\''+esc(c.pedido)+'\')">✕</button></span>';}).join('')||'<span style="font-size:11px;color:var(--fg3)">Nenhum</span>')+'</td>'
         +'<td><span class="admin-status '+(confirmed?'admin-status-ok':'admin-status-pend')+'">'+(confirmed?'Confirmado':'Pendente')+'</span></td>'
         +'<td style="font-size:11px;color:var(--fg2)">'+dateStr+'</td>'
         +'<td style="white-space:nowrap"><button class="admin-btn admin-btn-ghost admin-btn-sm" onclick="admPerfil(\''+u.id+'\')">📋 Perfil'+((meta.mi&&meta.mi.onb&&!meta.mi.onb.pulou)?' ✓':'')+'</button> <button class="admin-btn admin-btn-ghost admin-btn-sm" onclick="admMentorar(\''+u.id+'\')">'+(window._admMentorandos[(u.email||'').toLowerCase()]?'🎓 Mentorando ✓':'🎓 Tornar mentorando')+'</button> <button class="admin-btn admin-btn-ghost admin-btn-sm" onclick="admReenviar(\''+u.id+'\')">📧 Enviar acesso</button> <button class="admin-btn admin-btn-ghost admin-btn-sm" onclick="openResetModal(\''+u.id+'\',\''+esc(u.email)+'\')">🔑 Senha</button> <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="admApagarAluno(\''+u.id+'\')">🗑️ Apagar</button></td>'
         +'</tr>';
     });
-    html+='</tbody></table></div>';
-    el.innerHTML=html;
-  }catch(e){el.innerHTML='<div class="admin-loading" style="color:var(--red)">Erro ao carregar: '+e.message+'</div>';}
+  });
+  html+='</tbody></table></div>';
+  el.innerHTML=html;
 }
+document.addEventListener('click',function(e){var c=window.EBG_ORIGEM&&EBG_ORIGEM.clique(e,'us');if(c){window._admOrF[c.tipo]=c.v;admRenderUsers();}});
 
 // ─── Aluno vira mentorando: já aparece na aba Mentoria (com a foto dele) ───
 async function admMentorar(id){
@@ -2866,7 +2881,8 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-renovacao.js?v=4"></script>
 <script src="membros-planilha.js?v=1"></script>
 <script src="membros-conquistas.js?v=4"></script>
-<script src="membros-alunos.js?v=4"></script>
+<script src="membros-origem.js?v=1"></script>
+<script src="membros-alunos.js?v=5"></script>
 <script src="membros-feed.js?v=11"></script>
 <script src="membros-gamificacao.js?v=3"></script>
 <script src="membros-perfil.js?v=14"></script>
@@ -2912,7 +2928,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-instalar.js?v=2"></script>
 <script src="membros-devocional.js?v=13"></script>
 <script src="membros-gratis.js?v=1"></script>
-<script src="membros-links.js?v=1"></script>
+<script src="membros-links.js?v=2"></script>
 <script src="voz.js?v=2"></script>
 <script src="vocab/motor.js?v=1"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>

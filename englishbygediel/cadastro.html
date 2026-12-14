@@ -34,6 +34,7 @@ a.go{display:block;text-decoration:none;text-align:center;margin-top:20px;backgr
 <body>
 <div class="bg"><i></i><i></i></div>
 <main class="card" id="box"><p class="s">Conferindo o seu convite…</p></main>
+<script src="origem-via.js?v=1"></script>
 <script>
 (function(){
   var $=function(s){return document.querySelector(s);};
@@ -52,7 +53,7 @@ a.go{display:block;text-decoration:none;text-align:center;margin-top:20px;backgr
     +'<div class="erro" id="er"></div><button id="b">Criar meu acesso</button>';
   $('#b').onclick=async function(){
     var b=this,er=$('#er');er.textContent='';b.disabled=true;b.textContent='Criando…';
-    var r=await api({u:u,nome:$('#n').value,email:$('#e').value,senha:$('#s').value,whatsapp:$('#w').value,site:$('#site').value});
+    var r=await api({u:u,nome:$('#n').value,email:$('#e').value,senha:$('#s').value,whatsapp:$('#w').value,site:$('#site').value,via:window.EBG_VIA?EBG_VIA():null});
     if(!r.ok){er.textContent=r.erro||'Não deu certo. Tente de novo.';b.disabled=false;b.textContent='Criar meu acesso';return;}
     box.innerHTML='<div class="ok"><div class="big">🎉</div><h1>Tudo <em>pronto</em>!</h1><p class="s">'+(r.existia?'Esse e-mail já tinha conta: entre com a sua senha de sempre.':'Seu acesso está criado. Entre com o e-mail e a senha que você acabou de criar.')+'</p><a class="go" href="membros.html">Entrar na plataforma</a></div>';
   };
