@@ -1725,6 +1725,7 @@ async function doLogin(){
   try{
     setUserUI(res.data.user);
     hideLogin();
+    btn.disabled=false;btn.textContent='Entrar';
     toast('✅ Bem-vindo/a!','#10b981');
   }catch(e2){location.reload();}
 }
@@ -2915,7 +2916,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="voz.js?v=2"></script>
 <script src="vocab/motor.js?v=1"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
-<script src="membros-app.js?v=202612141100"></script>
+<script src="membros-app.js?v=202612141200"></script>
 <script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>

@@ -1211,7 +1211,7 @@
   var hl=false;
   window.hideLogin=function(){
     if(hl)return;hl=true;window._miBoot=1;
-    var ls=document.getElementById('login-screen');if(ls)ls.classList.add('boot');   // some o formulário: fica só o "carregando" até a tela certa estar pronta
+    var ls=document.getElementById('login-screen');if(ls){ls.dataset.re='';ls.classList.add('boot');}   // login novo: zera a marca de "login reaberto" (sem isso, quem saiu e entrou de novo ficava parado em Entrando...)   // some o formulário: fica só o "carregando" até a tela certa estar pronta
     if(pend){try{entrar(pend);}catch(e){try{console.error('entrar',e);}catch(e1){}}}   // um erro aqui não pode deixar a pessoa presa no login
     var t0=Date.now();
     (function esp(){
