@@ -72,9 +72,9 @@
     if (caixa) { cx = caixa.x + caixa.w / 2; cy = caixa.y + caixa.h / 2; lado = Math.min(Math.max(caixa.w, caixa.h) * 2.3, Math.min(W, H)); }
     else { cx = W / 2; cy = H / 2; lado = Math.min(W, H); }
     var sx = Math.max(0, Math.min(W - lado, cx - lado / 2)), sy = Math.max(0, Math.min(H - lado, cy - lado / 2));
-    var c = document.createElement('canvas'); c.width = c.height = 320;
-    c.getContext('2d').drawImage(img, sx, sy, lado, lado, 0, 0, 320, 320);
-    return c.toDataURL('image/jpeg', 0.82);
+    var c = document.createElement('canvas'); c.width = c.height = 200;
+    c.getContext('2d').drawImage(img, sx, sy, lado, lado, 0, 0, 200, 200);
+    return c.toDataURL('image/jpeg', 0.6);
   }
   function lerImagem(src) {
     return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { no(new Error('img')); }; i.src = src; });
