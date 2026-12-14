@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste de conexão</title>
+<style>
+body{margin:0;background:#0b1220;color:#e8eefc;font:16px/1.45 -apple-system,system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-left))}
+h1{font-size:26px;margin:0 0 4px}p{color:#9fb0d0;margin:0 0 18px}
+.l{display:flex;gap:10px;align-items:flex-start;background:#121b30;border-radius:14px;padding:12px 14px;margin:8px 0}
+.i{font-size:20px;line-height:1.2;flex:none}.t{font-weight:600}.d{color:#9fb0d0;font-size:13px;word-break:break-word}
+#v{margin-top:16px;padding:16px;border-radius:14px;background:#17284a;font-weight:600;font-size:17px}
+button{margin-top:14px;width:100%;padding:14px;border:0;border-radius:12px;background:#4f6ef7;color:#fff;font-size:17px;font-weight:700}
+</style></head><body>
+<h1>Teste de conexão</h1><p>Espere uns 20 segundos e mande um print dessa tela.</p>
+<div id="o"></div><div id="v">Testando…</div>
+<button onclick="location.reload()">Testar de novo</button>
+<script>
+var U='https://jzdxcefnlwjgimymgsux.supabase.co',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp6ZHhjZWZubHdqZ2lteW1nc3V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMTgzNjMsImV4cCI6MjEwOTc5NDM2M30.Ehq4MCc_0LhgF757ngpimBGzyh0O2o9xSb4Qkr4zybI';
+var o=document.getElementById('o'),res={};
+function add(id,ok,t,d){res[id]=ok;var e=document.createElement('div');e.className='l';e.innerHTML='<div class="i">'+(ok===null?'➖':ok?'✅':'❌')+'</div><div><div class="t"></div><div class="d"></div></div>';e.querySelector('.t').textContent=t;e.querySelector('.d').textContent=d||'';o.appendChild(e);}
+async function chk(id,nome,url,opt){var t0=Date.now(),c=new AbortController(),tm=setTimeout(function(){c.abort()},12000);
+  try{var r=await fetch(url,Object.assign({signal:c.signal,headers:{apikey:K}},opt||{}));clearTimeout(tm);var ms=Date.now()-t0;add(id,r.status<500,nome,'respondeu em '+ms+' ms (código '+r.status+')');}
+  catch(e){clearTimeout(tm);add(id,false,nome,(c.signal.aborted?'demorou mais de 12 s':'falhou: '+(e.message||e))+' ('+(Date.now()-t0)+' ms)');}}
+(async function(){
+  add('ls',(function(){try{localStorage.setItem('t','1');localStorage.removeItem('t');return true}catch(e){return false}})(),'Memória do navegador (guarda o login)','');
+  add('lock',!!(navigator.locks),'Bloqueio de login do Safari',navigator.locks?'ok':'indisponível');
+  await chk('ia','Servidor de login — direto','https://jzdxcefnlwjgimymgsux.supabase.co/auth/v1/settings');
+  await chk('da','Servidor de aulas — direto',U+'/rest/v1/acesso?select=id&limit=1');
+  await chk('ip','Servidor de login — pelo nosso site',location.origin+'/sb/auth/v1/settings');
+  await chk('dp','Servidor de aulas — pelo nosso site',location.origin+'/sb/rest/v1/acesso?select=id&limit=1');
+  await chk('site','Nosso site',location.origin+'/membros.html',{headers:{}});
+  var v=document.getElementById('v'),d=res.ia&&res.da,p=res.ip&&res.dp;
+  v.textContent=d?'✅ Sua internet fala com o servidor normalmente. O problema não é a conexão: mande esse print pro Gediel.':p?'⚠️ O caminho direto está bloqueado na sua internet, mas o caminho pelo nosso site funciona. Tente entrar de novo na área de membros.':'❌ Nenhum caminho funcionou. Troque de rede (Wi-Fi ↔ 4G/5G) e teste de novo.';
+})();
+</script></body></html>

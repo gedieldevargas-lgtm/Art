@@ -2,12 +2,12 @@
    Páginas, scripts, imagens, jogos e e-books que a pessoa já abriu ficam guardados no aparelho.
    Com internet: sempre pega a versão nova. Sem internet: usa o que está guardado.
    Nunca guarda login, banco de dados nem funções (Supabase/Netlify functions). */
-var V = 'ebg-offline-v1';
+var V = 'ebg-offline-v1';   // /sb/ (plano B do Supabase) nunca é guardado
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== V && /^ebg-offline/.test(k); }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
 });
-function guardavel(u) { return u.origin === location.origin && u.pathname.indexOf('/.netlify/') !== 0 && !/\.(mp4|mov|webm)$/i.test(u.pathname); }
+function guardavel(u) { return u.origin === location.origin && u.pathname.indexOf('/.netlify/') !== 0 && u.pathname.indexOf('/sb/') !== 0 && !/\.(mp4|mov|webm)$/i.test(u.pathname); }
 self.addEventListener('fetch', function (e) {
   var r = e.request;
   if (r.method !== 'GET' || r.headers.has('range')) return;
