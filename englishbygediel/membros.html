@@ -1637,7 +1637,8 @@ function logout(){var box=document.getElementById('logout-confirm');box.style.di
 async function confirmLogout(){
   document.getElementById('logout-confirm').style.display='none';
   closeSettings();
-  await _sb.auth.signOut();
+  try{await _sb.auth.signOut({scope:'local'});}catch(e){}
+  purgarSessao();
   toast('Até logo! 👋','#ef4444');
   setTimeout(function(){showLogin();},800);
 }
@@ -1660,7 +1661,7 @@ var _sb=supabase.createClient(
 function showLogin(){
   var f=document.getElementById('ai-fab');if(f)f.classList.remove('show');
   var s=document.getElementById('login-screen');
-  s.style.display='flex';s.classList.remove('hiding');s.classList.remove('boot');
+  s.dataset.re='1';s.style.display='flex';s.classList.remove('hiding');s.classList.remove('boot');
   document.getElementById('login-email').value='';
   document.getElementById('login-pass').value='';
   document.getElementById('login-err').classList.remove('show');
@@ -1669,8 +1670,8 @@ function showLogin(){
 }
 function hideLogin(){
   var s=document.getElementById('login-screen');
-  s.classList.add('hiding');
-  setTimeout(function(){s.style.display='none';s.classList.remove('hiding');},300);
+  s.dataset.re='';s.classList.add('hiding');
+  setTimeout(function(){if(s.dataset.re==='1')return;s.style.display='none';s.classList.remove('hiding');},300);
   var f=document.getElementById('ai-fab');if(f)f.classList.add('show');
 }
 
@@ -1716,6 +1717,12 @@ _sb.auth.onAuthStateChange(function(event,session){
   if(event==='SIGNED_OUT'||(!session&&event!=='INITIAL_SESSION')){showLogin();}
 });
 
+// limpa a sessão guardada no aparelho (token velho/quebrado que deixa a pessoa "logada" mas sem ler nada)
+function purgarSessao(){
+  try{Object.keys(localStorage).forEach(function(k){if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k);});}catch(e){}
+  try{Object.keys(sessionStorage).forEach(function(k){if(/^sb-.*-auth-token/.test(k))sessionStorage.removeItem(k);});}catch(e){}
+}
+window.purgarSessao=purgarSessao;
 // Init: verificar sessão salva no browser
 setTimeout(function(){var l=document.getElementById('login-screen');if(l&&l.classList.contains('boot')&&getComputedStyle(l).display!=='none'&&!window._miBoot)l.classList.remove('boot');},6000);
 (async function(){
@@ -1723,6 +1730,15 @@ setTimeout(function(){var l=document.getElementById('login-screen');if(l&&l.clas
   if(res.data&&res.data.session){
     setUserUI(res.data.session.user);
     hideLogin();
+    // confere se o servidor ainda aceita essa sessão; se não aceita (token quebrado), volta pro login em vez de ficar "logada" sem aulas
+    try{
+      var chk=await _sb.auth.getUser();
+      var er=chk&&chk.error;
+      if(er&&!/fetch|network|load failed|timeout/i.test(String(er.message||''))&&(er.status===401||er.status===403||er.status===404||/session|jwt|token|user/i.test(String(er.message||'')))){
+        try{await _sb.auth.signOut({scope:'local'});}catch(e9){}
+        purgarSessao();showLogin();toast('Entre de novo pra liberar suas aulas 🙂','#6366f1');
+      }
+    }catch(e8){}
   }
   else{var ls0=document.getElementById('login-screen');if(ls0)ls0.classList.remove('boot');}
   // sem sessão → login-screen já está visível por padrão
@@ -2103,7 +2119,9 @@ async function loadStudentModules(force){
       try{await _sb.auth.refreshSession();}catch(e6){}
       var r2=await _sb.from('mi_modules').select('*').order('ord').order('created_at');
       if(r2.error)throw r2.error;mods=r2.data||[];
-      if(!mods.length){var ud=null;try{ud=(await _sb.auth.getUser()).data.user;}catch(e7){}throw new Error('0 módulos · '+(ud?ud.email:'sem login'));}
+      if(!mods.length){var ud=null;try{ud=(await _sb.auth.getUser()).data.user;}catch(e7){}
+        if(!ud){try{await _sb.auth.signOut({scope:'local'});}catch(e10){}purgarSessao();showLogin();toast('Sua sessão venceu. Entre de novo 🙂','#6366f1');return;}
+        throw new Error('0 módulos · '+ud.email);}
     }
     var l=await _sb.from('mi_lessons').select('id,module_id,published,youtube_url,release_at').order('ord');
     if(l.error)throw l.error;
@@ -2880,7 +2898,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="voz.js?v=2"></script>
 <script src="vocab/motor.js?v=1"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
-<script src="membros-app.js?v=202612112110"></script>
+<script src="membros-app.js?v=202612140930"></script>
 <script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>

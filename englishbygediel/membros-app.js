@@ -1215,6 +1215,7 @@
     if(pend)entrar(pend);
     var t0=Date.now();
     (function esp(){
+      if(ls&&ls.dataset.re==='1'){hl=false;window._miBoot=0;ls.classList.remove('boot');return;}   // o login foi reaberto (sessão vencida): não esconde de novo
       var tut=document.getElementById('mi-tut'),dv=document.getElementById('mi-dv'),on=(ent&&ent.classList.contains('on'))||(tut&&getComputedStyle(tut).display!=='none')||(dv&&dv.classList.contains('on'));
       if(on&&!esp.v){esp.v=Date.now();}
       if((esp.v&&Date.now()-esp.v>140)||Date.now()-t0>750){hl=false;window._miBoot=0;hideOrig();if(ls)setTimeout(function(){ls.classList.remove('boot');},350);return;}
