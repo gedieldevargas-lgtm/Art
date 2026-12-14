@@ -1212,7 +1212,7 @@
   window.hideLogin=function(){
     if(hl)return;hl=true;window._miBoot=1;
     var ls=document.getElementById('login-screen');if(ls)ls.classList.add('boot');   // some o formulário: fica só o "carregando" até a tela certa estar pronta
-    if(pend)entrar(pend);
+    if(pend){try{entrar(pend);}catch(e){try{console.error('entrar',e);}catch(e1){}}}   // um erro aqui não pode deixar a pessoa presa no login
     var t0=Date.now();
     (function esp(){
       if(ls&&ls.dataset.re==='1'){hl=false;window._miBoot=0;ls.classList.remove('boot');return;}   // o login foi reaberto (sessão vencida): não esconde de novo

@@ -1700,18 +1700,31 @@ async function doLogin(){
   if(!email||!pass){err.textContent='Preencha e-mail e senha.';err.classList.add('show');return;}
   err.classList.remove('show');
   btn.disabled=true;btn.textContent='Entrando...';
-  var res=await _sb.auth.signInWithPassword({email:email,password:pass});
+  // tem sessão guardada no aparelho? (lido direto, sem passar pelo Supabase, que pode estar travado)
+  var temSessao=function(){try{return Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token/.test(k)&&localStorage.getItem(k);});}catch(e){return false;}};
+  var liberar=function(msg){btn.disabled=false;btn.textContent='Entrar';if(msg){err.textContent=msg;err.classList.add('show');}};
+  // trava de segurança: nunca fica em "Entrando..." pra sempre
+  var acabou=false;
+  var trava=setTimeout(function(){if(acabou)return;acabou=true;if(temSessao()){location.reload();return;}liberar('A conexão demorou demais. Confira a internet e toque em Entrar de novo.');},15000);
+  var res;
+  try{res=await _sb.auth.signInWithPassword({email:email,password:pass});}
+  catch(e){res={error:e,quebrou:true};}
+  if(acabou)return;acabou=true;clearTimeout(trava);
   if(res.error){
-    var msg=res.error.message;
-    if(msg.includes('Invalid login')||msg.includes('invalid'))msg='E-mail ou senha incorretos.';
+    // o login pode ter dado certo e só o aviso depois falhou: com sessão guardada, recarrega e entra
+    if(res.quebrou&&temSessao()){location.reload();return;}
+    var msg=String((res.error&&res.error.message)||res.error||'');
+    if(/invalid/i.test(msg))msg='E-mail ou senha incorretos.';
     else if(msg.includes('Email not confirmed'))msg='Confirme seu e-mail antes de entrar.';
-    err.textContent=msg;err.classList.add('show');
-    btn.disabled=false;btn.textContent='Entrar';
+    else if(/fetch|network|load failed|abort|timeout/i.test(msg))msg='Não consegui falar com o servidor. Confira a internet e toque em Entrar de novo.';
+    liberar(msg);
     return;
   }
-  setUserUI(res.data.user);
-  hideLogin();
-  toast('✅ Bem-vindo/a!','#10b981');
+  try{
+    setUserUI(res.data.user);
+    hideLogin();
+    toast('✅ Bem-vindo/a!','#10b981');
+  }catch(e2){location.reload();}
 }
 
 // Listener de mudança de sessão (ex: expirou)
@@ -2900,7 +2913,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="voz.js?v=2"></script>
 <script src="vocab/motor.js?v=1"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
-<script src="membros-app.js?v=202612140930"></script>
+<script src="membros-app.js?v=202612141100"></script>
 <script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>
