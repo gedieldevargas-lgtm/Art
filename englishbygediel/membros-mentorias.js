@@ -28,11 +28,15 @@
   function proxima(m) {
     var d = m.dias || []; if (!d.length || !m.hora) return null;
     var hp = String(m.hora).split(':'), h = +hp[0], mi = +hp[1], agora = new Date();
+    // turma que ainda não começou (coluna "inicio" no banco): a próxima aula é a partir da data de início
+    var ini = m.inicio ? new Date(String(m.inicio).slice(0, 10) + 'T00:00:00') : null;
+    var base = ini && ini.getTime() > agora.getTime() ? ini : agora;
     for (var i = 0; i < 8; i++) {
-      var t = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + i, h, mi);
+      var t = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i, h, mi);
       if (d.indexOf(t.getDay()) >= 0 && t.getTime() > agora.getTime() - 90 * 60000) {
-        var quando = i === 0 ? 'Hoje' : i === 1 ? 'Amanhã' : D3[t.getDay()];
-        return { txt: quando + ' às ' + m.hora, hoje: i === 0 };
+        var dd = Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - new Date(agora.getFullYear(), agora.getMonth(), agora.getDate())) / 864e5);
+        var quando = dd === 0 ? 'Hoje' : dd === 1 ? 'Amanhã' : dd < 7 ? D3[t.getDay()] : D3[t.getDay()] + ' ' + t.getDate() + '/' + (t.getMonth() + 1);
+        return { txt: quando + ' às ' + m.hora, hoje: dd === 0 };
       }
     }
     return null;
@@ -55,13 +59,15 @@
     M.ok = true; M.rows = r.data || []; desenhar();
   }
   function desenhar() {
-    var home = document.getElementById('pane-home'), c = document.getElementById('mi-mentorias');
-    if (!home || !M.rows.length || (S().admin || window._isAdmin)) { if (c) c.remove(); return; }   // admin gerencia pelo painel
+    // fora do Início (pedido do Gediel, 14/12): as turmas ao vivo ficam na página Lives; a mentoria particular/casal já tem a página Mentoria
+    var pane = document.getElementById('pane-lives'), c = document.getElementById('mi-mentorias');
+    var rows = M.rows.filter(function (m) { return m.tipo === 'turma'; });
+    if (!pane || !rows.length || (S().admin || window._isAdmin)) { if (c) c.remove(); return; }   // admin gerencia pelo painel
     if (!c) { c = document.createElement('div'); c.id = 'mi-mentorias'; }
-    var ref = document.getElementById('mi-ment') || home.querySelector('.hm-row');
+    var ref = pane.querySelector('.lv-abas');
     if (ref) { if (ref.nextElementSibling !== c) ref.insertAdjacentElement('afterend', c); }
-    else if (c.parentNode !== home) home.appendChild(c);
-    var html = M.rows.map(card).join('');
+    else if (pane.firstElementChild !== c) pane.insertAdjacentElement('afterbegin', c);
+    var html = rows.map(card).join('');
     if (c.dataset.h !== html) { c.dataset.h = html; c.innerHTML = html; }
   }
 
