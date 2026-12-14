@@ -21,7 +21,15 @@
       '#adm-alunos .al-c{display:flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface2);color:var(--fg3);border-radius:10px;padding:7px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;text-align:left;opacity:.75}' +
       '#adm-alunos .al-c.on{opacity:1;color:var(--fg);border-color:#f5b301;background:rgba(245,179,1,.14)}#adm-alunos .al-c i{font-style:normal;font-size:18px}' +
       '#adm-alunos .al-fl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#adm-alunos .al-fl button{border:1px solid var(--border);background:var(--surface2);color:var(--fg2);border-radius:99px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}#adm-alunos .al-fl button.on{background:var(--accent);color:#fff;border-color:var(--accent)}' +
-      '#adm-alunos h5{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);margin:12px 0 6px}';
+      '#adm-alunos h5{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);margin:12px 0 6px}' +
+      '#adm-alunos .al-pl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:420px;margin-bottom:6px}' +
+      '#adm-alunos .al-pt{display:flex;flex-direction:column;align-items:center;gap:4px;border:none;background:none;padding:0;color:var(--fg2);font:inherit;cursor:pointer;min-width:0}' +
+      '#adm-alunos .al-pt img{width:100%;max-width:72px;aspect-ratio:1;border-radius:18px;display:block;filter:grayscale(.85);opacity:.45;transition:transform .15s,box-shadow .15s}' +
+      '#adm-alunos .al-pt:hover img{transform:scale(1.06);box-shadow:0 8px 20px rgba(0,0,0,.25)}' +
+      '#adm-alunos .al-pt.on img{filter:none;opacity:1;box-shadow:0 6px 16px rgba(0,0,0,.22)}' +
+      '#adm-alunos .al-pt b{font-size:12px;line-height:1.1;text-align:center}#adm-alunos .al-pt.on b{color:var(--fg)}' +
+      '#adm-alunos .al-pt small{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;min-height:12px;color:var(--green,#22c55e)}#adm-alunos .al-pt small.pg{color:#d4a017}' +
+      '#adm-alunos .al-pt[disabled]{cursor:wait}';
     document.head.appendChild(s);
   }
   function tempo(d) {
@@ -50,8 +58,103 @@
   function ava(u) { var f = fotoDe(u); return '<span class="al-a">' + (f ? '<img src="' + esc(f) + '" alt="">' : esc(nomeDe(u).charAt(0).toUpperCase())) + '</span>'; }
   function streakDe(dias) { var set = {}; (dias || []).forEach(function (d) { set[d] = 1; }); var d = new Date(), n = 0, f = function (x) { return x.toISOString().slice(0, 10); }; if (!set[f(d)]) d.setDate(d.getDate() - 1); while (set[f(d)]) { n++; d.setDate(d.getDate() - 1); } return n; }
 
+  /* ───── Plano do aluno: o Gediel libera Grátis / Mission / Inteligente / Gênio na mão.
+     Usa a mesma regra da área de membros (membros-acesso.js): uma linha em "compras" com pedido "manual-…"
+     (não vence sozinha). Compra paga (Kiwify) não é mexida aqui. */
+  var P = {};      // user_id -> { rows, meta, erro }
+  var PL = [
+    { k: 'gratis', nome: 'Grátis', ic: 'indicar.webp?v=2' },
+    { k: 'eom', nome: 'Mission', ic: 'eom.webp?v=2' },
+    { k: 'inteligente', nome: 'Inteligente', ic: 'prisma.webp?v=2' },
+    { k: 'genio', nome: 'Gênio', ic: 'planos.svg' }
+  ];
+  var nomePl = function (k) { return PL.filter(function (x) { return x.k === k; })[0].nome; };
+  var manual = function (c) { return /^manual-/i.test(String(c.pedido || '')); };
+  function cfgA() { var s = window.EBG_ACESSO && EBG_ACESSO.estado; return (s && s.cfg) || {}; }
+  function trechos(k) {
+    var c = cfgA();
+    if (k === 'genio') return (c.planos && c.planos.tudo) || ['Plano Gênio', 'Plano Instituição'];
+    if (k === 'inteligente') return (c.programa || []).concat(['Plano Inteligente']);
+    if (k === 'eom') return (c.eom && c.eom.length) ? c.eom : ['English on Mission'];
+    return [];
+  }
+  function casa(prod, k) {
+    var p = String(prod || '').toLowerCase();
+    if (k === 'inteligente' && casa(prod, 'genio')) return false;
+    return trechos(k).some(function (t) { t = String(t || '').trim().toLowerCase(); return t && p.indexOf(t) >= 0; });
+  }
+  // "Plano Inteligente" + o trecho do Programa da config, se ele não estiver contido (o banco checa a config)
+  function prodInteligente() {
+    var pr = (cfgA().programa || []).map(function (t) { return String(t || '').trim(); }).filter(Boolean);
+    return !pr.length || pr.some(function (t) { return 'plano inteligente'.indexOf(t.toLowerCase()) >= 0; }) ? 'Plano Inteligente' : 'Plano Inteligente · ' + pr[0];
+  }
+  async function planoCarregar(u) {
+    var em = String(u.email || '').toLowerCase();
+    var r = await sb().from('compras').select('pedido,produto,email,created_at').ilike('email', em);
+    var rows = (r.data || []).filter(function (c) { return String(c.email || '').toLowerCase() === em; });
+    var md = u.user_metadata || {}, mp = md.produto || '';
+    if (md.pedido && !rows.some(function (c) { return String(c.pedido) === String(md.pedido); })) mp = '';   // cancelou: o cadastro não libera mais
+    P[u.id] = { rows: rows, meta: mp, erro: r.error ? r.error.message : '' };
+  }
+  // como está o acesso agora: { eom:{pago,liberado}, inteligente:{…}, genio:{…} }
+  function planoEstado(uid) {
+    var d = P[uid] || { rows: [], meta: '' }, V = cfgA().validade || {}, meses = V.programaMeses || 6, st = {};
+    ['eom', 'inteligente', 'genio'].forEach(function (k) {
+      var pago = d.rows.some(function (c) {
+        if (manual(c) || !casa(c.produto, k)) return false;
+        if (k === 'eom' || !c.created_at) return true;
+        var fim = new Date(c.created_at); fim.setMonth(fim.getMonth() + meses); return Date.now() <= fim.getTime();
+      }) || casa(d.meta, k);
+      st[k] = { pago: pago, liberado: d.rows.some(function (c) { return manual(c) && casa(c.produto, k); }) };
+    });
+    return st;
+  }
+  function planoHtml(u) {
+    var d = P[u.id];
+    if (!d) { if (!P['_' + u.id]) { P['_' + u.id] = 1; planoCarregar(u).then(desenhar, function () { delete P['_' + u.id]; }); } return '<div class="al-pl" style="display:block;color:var(--fg3);font-size:12px">Carregando…</div>'; }
+    var st = planoEstado(u.id), algum = ['eom', 'inteligente', 'genio'].some(function (k) { return st[k].pago || st[k].liberado; });
+    return (d.erro ? '<div style="color:#ef4444;font-size:12px;margin-bottom:6px">' + esc(d.erro) + '</div>' : '') +
+      '<div class="al-pl">' + PL.map(function (p) {
+        var s = st[p.k] || {}, gen = st.genio.pago || st.genio.liberado, inc = p.k !== 'genio' && p.k !== 'gratis' && gen && !s.pago && !s.liberado;
+        var on = p.k === 'gratis' ? !algum : (s.pago || s.liberado || inc);
+        var tag = p.k === 'gratis' ? '' : s.pago ? '<small class="pg">pago</small>' : s.liberado ? '<small>liberado</small>' : inc ? '<small style="color:var(--fg3)">no Gênio</small>' : '<small></small>';
+        return '<button type="button" class="al-pt' + (on ? ' on' : '') + '" data-al-pl="' + p.k + '" data-u="' + u.id + '" title="' + esc(p.nome) + '"><img src="img/icons/' + p.ic + '" alt="" draggable="false"><b>' + esc(p.nome) + '</b>' + (tag || '<small></small>') + '</button>';
+      }).join('') + '</div>';
+  }
+  async function mudarPlano(uid, k) {
+    var u = D.users.filter(function (x) { return x.id === uid; })[0], d = P[uid]; if (!u || !d) return;
+    var em = String(u.email || '').toLowerCase(), nm = nomeDe(u).split(' ')[0], st = planoEstado(uid);
+    var man = d.rows.filter(manual), del = [], ins = null, txt = '', ok = '';
+    var dos = function (l) { return man.filter(function (c) { return l.some(function (x) { return casa(c.produto, x); }); }); };
+    if (k === 'gratis') {
+      del = dos(['eom', 'inteligente', 'genio']);
+      var pagos = ['eom', 'inteligente', 'genio'].filter(function (x) { return st[x].pago; }).map(nomePl);
+      if (!del.length) { if (window.toast) toast(pagos.length ? nm + ' tem ' + pagos.join(' + ') + ' pago. Isso não muda por aqui.' : nm + ' já está no Grátis.', '#f59e0b'); return; }
+      txt = 'Tirar o que você liberou e deixar ' + nm + ' no Grátis?' + (pagos.length ? '\n(' + pagos.join(' + ') + ' pago continua.)' : '');
+      ok = nm + ' voltou pro Grátis' + (pagos.length ? ' (o pago continua)' : '');
+    } else if (k === 'eom') {
+      del = dos(['eom']);
+      if (del.length) { txt = 'Tirar o Mission de ' + nm + '?'; ok = 'Mission tirado de ' + nm; }
+      else if (st.eom.pago) { if (window.toast) toast(nm + ' já tem o Mission pago.', '#f59e0b'); return; }
+      else { ins = trechos('eom')[0]; txt = 'Liberar o Mission pra ' + nm + '?'; ok = 'Mission liberado pra ' + nm; }
+    } else {
+      del = dos([k]);
+      if (del.length) { txt = 'Tirar o ' + nomePl(k) + ' de ' + nm + '?'; ok = nomePl(k) + ' tirado de ' + nm; }
+      else if (st[k].pago) { if (window.toast) toast(nm + ' já tem o ' + nomePl(k) + ' pago.', '#f59e0b'); return; }
+      else { del = dos(['inteligente', 'genio']); ins = k === 'genio' ? 'Plano Gênio' : prodInteligente(); var de = del.length ? (k === 'genio' ? 'Inteligente' : 'Gênio') : ''; txt = de ? 'Trocar o ' + de + ' de ' + nm + ' pelo ' + nomePl(k) + '?' : 'Liberar o ' + nomePl(k) + ' pra ' + nm + '?'; ok = nomePl(k) + ' liberado pra ' + nm; }
+    }
+    if (!confirm(txt)) return;
+    var bts = document.querySelectorAll('#adm-alunos .al-pt'); [].forEach.call(bts, function (b) { b.disabled = true; });
+    var erro = '';
+    if (del.length) { var r1 = await sb().from('compras').delete().in('pedido', del.map(function (c) { return c.pedido; })); if (r1.error) erro = r1.error.message; }
+    if (!erro && ins) { var r2 = await sb().from('compras').insert({ pedido: 'manual-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), email: em, produto: ins }); if (r2.error) erro = r2.error.message; }
+    await planoCarregar(u); desenhar();
+    if (window.toast) toast(erro ? 'Não deu certo: ' + erro : '✅ ' + ok + '. Vale quando abrir o app de novo.', erro ? '#ef4444' : '#10b981');
+  }
+
   async function carregar() {
     var el = $('adm-alunos-c'); if (!el) return; el.innerHTML = '<div class="admin-loading">Carregando alunos…</div>';
+    P = {};
     try {
       var us = [];
       for (var pg = 1; pg <= 6; pg++) { var r = await admFetch('/auth/v1/admin/users?page=' + pg + '&per_page=100'); var j = await r.json(); var l = j.users || []; us = us.concat(l); if (l.length < 100) break; }
@@ -84,6 +187,7 @@
       '<div class="al-st"><div><b>' + tempo(desdeDe(u)) + '</b><span>De casa</span></div><div><b>' + ((m.dias || []).length) + '</b><span>Dias ativos</span></div><div><b>' + streakDe(m.dias) + '</b><span>Ofensiva</span></div><div><b>' + ((m.vistas || []).length) + '</b><span>Aulas vistas</span></div><div><b>' + esc(m.nivel || '—') + '</b><span>Nível</span></div><div><b>' + Object.keys(mine).length + '</b><span>Conquistas</span></div></div>' +
       '<div style="font-size:12px;color:var(--fg3);margin-bottom:8px">Cadastro: ' + new Date(u.created_at).toLocaleDateString('pt-BR') + ' · Último acesso: ' + (u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleDateString('pt-BR') : '—') + '</div>' +
       '<h5>Acesso</h5><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">' + (u.email_confirmed_at ? '<span style="color:var(--green);font-weight:700;font-size:13px">✅ E-mail confirmado</span>' : '<span style="color:var(--red);font-weight:800;font-size:13px">⚠️ E-mail NÃO confirmado (por isso não vê as aulas)</span><button type="button" class="admin-btn admin-btn-primary admin-btn-sm" data-al-conf="' + u.id + '">✅ Confirmar agora</button>') + '</div>' +
+      '<h5>Plano</h5>' + planoHtml(u) +
       '<h5>Contato</h5><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="tel" class="admin-inp" id="al-zap" placeholder="WhatsApp com DDD" value="' + esc((p.whatsapp || '')) + '" style="max-width:190px"><button type="button" class="admin-btn admin-btn-ghost admin-btn-sm" data-al-zapsave="' + u.id + '">Salvar número</button>' + (zapLink(u) ? '<a class="admin-btn admin-btn-primary admin-btn-sm" style="text-decoration:none" target="_blank" rel="noopener" href="' + zapLink(u) + '">📲 Mandar mensagem' + (semEntrar(u) >= 7 && semEntrar(u) < 3000 ? ' (' + semEntrar(u) + ' dias sem entrar)' : '') + '</a>' : '<span style="font-size:12px;color:var(--fg3)">Salve o número pra liberar o botão</span>') + '</div>' +
       '<h5>Aluno desde (data real de entrada)</h5><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="date" class="admin-inp" id="al-desde" value="' + desde + '" style="max-width:180px"><button type="button" class="admin-btn admin-btn-primary admin-btn-sm" data-al-save="' + u.id + '">Salvar data</button>' + (desde ? '<button type="button" class="admin-btn admin-btn-ghost admin-btn-sm" data-al-clear="' + u.id + '">Voltar ao automático</button>' : '') + '</div>' +
       '<h5>Conquistas e selos (toque pra conceder ou tirar)</h5>' + (sug.length ? '<button type="button" class="admin-btn admin-btn-primary admin-btn-sm" data-al-sug="' + u.id + '" style="margin-bottom:8px">✨ Conceder ' + sug.length + ' selo(s) de tempo de casa</button>' : '') +
@@ -130,6 +234,7 @@
       var cl = e.target.closest('[data-al-clear]'); if (cl) return salvarDesde(cl.dataset.alClear, null);
       var sg = e.target.closest('[data-al-sug]'); if (sg) { var u = D.users.filter(function (x) { return x.id === sg.dataset.alSug; })[0]; EBG_CONQ.porTempo(desdeDe(u)).reduce(function (pr, b) { return pr.then(function () { return (D.conq[u.id] && D.conq[u.id][b]) ? null : alternar(u.id, b); }); }, Promise.resolve()); return; }
       var b = e.target.closest('[data-al-b]'); if (b) return alternar(b.dataset.u, b.dataset.alB);
+      var pl = e.target.closest('[data-al-pl]'); if (pl) return mudarPlano(pl.dataset.u, pl.dataset.alPl);
       var r = e.target.closest('[data-al]'); if (r) { D.sel = r.dataset.al || null; desenhar(); if (D.sel) $('adm-alunos-c').scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     });
   }
