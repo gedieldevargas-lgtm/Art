@@ -95,7 +95,7 @@
     prof.dataset.tab = t;
     $('mm-painel').style.display = t === 'painel' ? '' : 'none'; $('mm-comentarios').style.display = t === 'comentarios' ? '' : 'none'; $('mm-duvidas').style.display = t === 'duvidas' ? '' : 'none';
     $('mm-vendas').style.display = t === 'vendas' ? '' : 'none'; host.style.display = t === 'mentorias' ? '' : 'none';
-    if (t === 'mentorias' && pn) { host.appendChild(pn); if (window.EBG_MENTORIA) EBG_MENTORIA.recarregar(); }
+    if (t === 'mentorias' && pn) { host.appendChild(pn); if (window.EBG_MENTORIA) EBG_MENTORIA.recarregar(); if (window.EBG_MDASH && window.EBG_MDASH_FONTE) EBG_MDASH.abrir(); }   // painel em tela cheia; ao fechar fica a lista antiga
     else devolverPane();
     if (t === 'comentarios' && window.EBG_PCOM) EBG_PCOM.abrir();
     if (t === 'duvidas' || t === 'vendas') carregarExtra().then(function () { if (prof.dataset.tab === t) pintarProf(true); });
