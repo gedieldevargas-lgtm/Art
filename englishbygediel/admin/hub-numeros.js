@@ -9,6 +9,41 @@
   const quando = d => new Date(d).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   let dias = 7, cache = {};
 
+  if (!document.getElementById('hd-estilo')) {
+    const st = document.createElement('style');
+    st.id = 'hd-estilo';
+    st.textContent = `
+#dadosHub{--hd-ac:#c9a7ff;--hd-ac2:#7cc4ff;--hd-ac3:#ffb48a;--hd-glass:rgba(255,255,255,.045);--hd-glass2:rgba(255,255,255,.09);--hd-bd:rgba(255,255,255,.1);font-family:'Geist',system-ui,sans-serif;display:grid;gap:12px}
+#dadosHub .cartao,#dadosHub .kpi{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--hd-bd);border-radius:18px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+#dadosHub .cartao{padding:18px 20px}
+#dadosHub h3{font:600 .95rem/1.3 'Geist',system-ui,sans-serif;margin:0 0 14px}
+#dadosHub .hd-kpis{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#dadosHub .kpi{padding:14px 16px}
+#dadosHub .kpi span{font-size:.75rem;color:var(--muted)}
+#dadosHub .kpi b{font:600 1.7rem/1.15 'Geist',system-ui,sans-serif;letter-spacing:-.02em;margin:6px 0 0;font-variant-numeric:tabular-nums;display:block}
+#dadosHub .kpi small{display:block;font-size:.72rem;color:var(--muted);margin-top:4px}
+#dadosHub .hd-mini .kpi b{font-size:1.25rem}
+#dadosHub .duas{gap:12px}
+#dadosHub .hd-topo{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media (max-width:800px){#dadosHub .hd-topo{grid-template-columns:1fr}}
+#dadosHub .hd-dias{display:flex;align-items:flex-end;gap:4px;height:150px}
+#dadosHub .hd-dia{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;min-width:0}
+#dadosHub .hd-dia i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--hd-ac2),rgba(124,196,255,.3));min-height:2px}
+#dadosHub .hd-dia b{font-size:.65rem;color:var(--muted);font-weight:500;height:.8rem}
+#dadosHub .hd-dicas{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#dadosHub .hd-dicas li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+#dadosHub .hd-dicas span{width:26px;height:26px;border-radius:8px;background:var(--hd-glass2);display:grid;place-items:center;font-size:.75rem;font-weight:600}
+#dadosHub .hd-dicas p{margin:0;font-size:.85rem;line-height:1.45;color:var(--muted)}
+#dadosHub .hd-dicas p b{color:var(--ink);font-weight:600}
+#dadosHub .barras li{font-size:.82rem}
+#dadosHub .barra{height:6px;background:var(--hd-glass2)}
+#dadosHub .barra i{background:linear-gradient(90deg,var(--hd-ac2),var(--hd-ac))}
+#dadosHub .tabela-wrap{border-color:var(--hd-bd);border-radius:14px}
+#dadosHub .tabela th{background:transparent}
+`;
+    document.head.appendChild(st);
+  }
+
   const desde = () => (dias ? new Date(Date.now() - dias * 864e5).toISOString() : '1970-01-01');
   async function tudo(tabela, colunas) {
     const linhas = [];
@@ -55,13 +90,49 @@
     const rolMedia = rol.length ? Math.round(rol.reduce((a, b) => a + b, 0) / rol.length) : 0;
     const passos = eventos.filter(e => e.tipo === 'chat' && e.item === 'passo');
     const comecaram = new Set(passos.map(e => e.visitante)).size;
-    const kpi = (n, r) => `<div class="kpi"><b>${n}</b><span>${r}</span></div>`;
+    const kpi = (n, r, d) => `<div class="kpi"><span>${r}</span><b>${n}</b>${d ? `<small>${d}</small>` : ''}</div>`;
+    const fmt = n => Number(n).toLocaleString('pt-BR');
+    const pct = (a, b) => (b ? Math.round(a / b * 100) : 0);
+    const tempoTxt = media >= 60 ? Math.floor(media / 60) + 'min ' + (media % 60) + 's' : media + 's';
+
+    // visitas por dia (no período escolhido; em "Tudo", os últimos 60 dias)
+    let diasHTML = '';
+    if (dias !== 1) {
+      const n = Math.min(dias || 60, 60);
+      const chave = d => { const x = new Date(d); return `${x.getFullYear()}-${x.getMonth()}-${x.getDate()}`; };
+      const porDia = new Map();
+      visitas.forEach(v => { const k = chave(v.created_at); porDia.set(k, (porDia.get(k) || 0) + 1); });
+      const lista = [];
+      for (let i = n - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5); lista.push([d, porDia.get(chave(d)) || 0]); }
+      const topo = Math.max(1, ...lista.map(x => x[1]));
+      diasHTML = `<div class="hd-dias">${lista.map(([d, v]) => `<div class="hd-dia" title="${d.toLocaleDateString('pt-BR')} · ${v} visitas"><i style="height:${Math.max(2, v / topo * 100)}%"></i><b>${n <= 31 || d.getDate() % 5 === 0 ? d.getDate() : ''}</b></div>`).join('')}</div>`;
+    }
+
+    // leitura rápida, calculada com os números do período
+    const dicas = [];
+    if (visitas.length) {
+      dicas.push(`<b>${pct(novos, visitas.length)}% chegam pela primeira vez, ficam ${tempoTxt} e rolam ${rolMedia}% da página.</b> ${rolMedia < 30 ? 'O que você quer vender precisa estar no topo.' : 'A página está sendo lida até embaixo.'}`);
+      const topClique = contar(cliques, e => e.rotulo || e.item)[0];
+      if (topClique) dicas.push(`<b>O mais clicado é «${esc(topClique[0])}» (${topClique[1]}).</b> Vale pôr uma oferta logo depois dele.`);
+      const topOrigem = contar(visitas, origemDe)[0];
+      if (topOrigem) dicas.push(`<b>${pct(topOrigem[1], visitas.length)}% vieram de ${esc(topOrigem[0])}.</b> É de lá que vem o público do Hub.`);
+    }
+    if (vendas) {
+      const paradas = vendas.filter(v => /abandon|waiting|pending|refused/.test(v.status || '')).length;
+      if (paradas) dicas.push(`<b>${paradas} compra${paradas > 1 ? 's' : ''} começada${paradas > 1 ? 's' : ''} sem pagamento no período.</b> Dá pra chamar essas pessoas de volta.`);
+    }
 
     box.innerHTML = `
-      <div class="kpis">
-        ${kpi(visitas.length, 'visitas')}${kpi(unicos, 'pessoas diferentes')}${kpi(novos, 'primeira vez')}
-        ${kpi(cliques.length, 'cliques')}${kpi(media >= 60 ? Math.floor(media / 60) + 'min ' + (media % 60) + 's' : media + 's', 'tempo médio na página')}
-        ${kpi(rolMedia + '%', 'quanto rolam, em média')}${kpi(comecaram, 'começaram o chat')}${kpi(programa.length, 'cadastros no Programa')}${kpi(mentoria.length, 'pedidos de Mentoria')}
+      <div class="kpis hd-kpis">
+        ${kpi(fmt(visitas.length), 'Visitas')}${kpi(fmt(unicos), 'Pessoas', 'diferentes')}${kpi(pct(novos, visitas.length) + '%', 'Primeira vez', fmt(novos) + ' novas')}
+        ${kpi(fmt(cliques.length), 'Cliques')}${kpi(tempoTxt, 'Tempo médio', 'por visita')}${kpi(rolMedia + '%', 'Rolagem', 'da página, em média')}
+      </div>
+      <div class="kpis hd-kpis hd-mini">
+        ${kpi(fmt(comecaram), 'Começaram o chat')}${kpi(fmt(programa.length), 'Cadastros no Programa')}${kpi(fmt(mentoria.length), 'Pedidos de Mentoria')}
+      </div>
+      <div class="duas hd-topo">
+        ${diasHTML ? `<div class="cartao"><h3>Visitas por dia</h3>${diasHTML}</div>` : ''}
+        <div class="cartao"><h3>O que isso diz</h3>${dicas.length ? `<ol class="hd-dicas">${dicas.map((t, i) => `<li><span>${i + 1}</span><p>${t}</p></li>`).join('')}</ol>` : '<p class="vazio">Sem visitas no período.</p>'}</div>
       </div>
       ${vendasHTML(vendas, eventos)}
       <div class="duas">
