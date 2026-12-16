@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worship em Inglês · lista de espera</title>
+<meta name="description" content="Lista de espera do Worship em Inglês, de Gediel Vargas.">
+<meta name="claude:search" content="Formulário de lista de espera escuro e minimalista, card de vidro com brilho cobre vindo de baixo, campos de nome, WhatsApp e e-mail, e depois um passo final com o botão do grupo do WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0;margin:0}
+:root{color-scheme:dark;--cu:#d9773f;--cu2:#b5653a;--ink:#f3ede4;--soft:#a69d92;--line:rgba(255,236,220,.10)}
+html,body{background:#07080b}
+body{min-height:100vh;color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;display:grid;place-items:center;padding:40px 16px;
+background:radial-gradient(60% 40% at 50% 0%,rgba(90,58,34,.35),transparent 70%),radial-gradient(70% 60% at 50% 100%,rgba(15,27,45,.7),transparent 70%),#07080b}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,240,225,.07) 1px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(#000,transparent 75%)}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;padding:18px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.shell{position:relative;width:min(100%,520px);border-radius:34px;padding:12px;border:1px solid rgba(217,119,63,.55);
+background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));box-shadow:0 0 0 1px rgba(0,0,0,.6) inset,0 40px 120px rgba(0,0,0,.6),0 0 60px rgba(217,119,63,.08);overflow:hidden}
+.shell:after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;pointer-events:none;background:radial-gradient(70% 90% at 50% 100%,rgba(181,101,58,.55),rgba(90,45,20,.25) 55%,transparent 80%)}
+.inner{position:relative;border-radius:26px;border:1px solid var(--line);padding:12px;background:rgba(8,8,10,.5)}
+.card{position:relative;z-index:1;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,#15120f,#0d0c0b);padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px;border-radius:16px;border:1px solid var(--line);background:#0b0a09;margin-bottom:18px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:12px;background:#1a1714;font-size:15px;font-weight:500;color:var(--ink)}
+.tab svg{width:18px;height:18px;opacity:.75}
+.tab b{font-weight:500;display:flex;align-items:center;gap:6px}
+.tab i{font-style:normal;font-size:11px;font-weight:600;color:var(--cu);background:rgba(217,119,63,.16);border-radius:4px;padding:0 5px;line-height:17px}
+label{display:block;font-size:15px;color:var(--ink);margin:0 0 8px 2px}
+.f{margin-bottom:14px}
+.in{display:flex;align-items:center;gap:8px;height:54px;border-radius:14px;border:1px solid rgba(255,236,220,.16);background:#0c0b0a;padding:0 16px}
+.in:focus-within{border-color:rgba(217,119,63,.8);box-shadow:0 0 0 3px rgba(217,119,63,.15)}
+.in span{color:var(--soft);font-size:15px}
+input{flex:1;height:100%;border:0;outline:0;background:transparent;color:var(--ink);font:400 17px "Inter Tight",sans-serif}
+input::placeholder{color:#6f675e}
+.err{display:none;color:#e9a07a;font-size:13px;margin:6px 0 0 4px}.bad .err{display:block}.bad .in{border-color:#c4643a}
+.btn{width:100%;height:56px;margin-top:6px;border-radius:16px;border:1px solid rgba(255,236,220,.18);cursor:pointer;
+background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));color:var(--ink);font:500 17px "Inter Tight",sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn:hover{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06))}
+.btn:focus-visible,.go:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
+.btn[disabled]{opacity:.6;cursor:default}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:12px}
+.bottom{position:relative;z-index:1;text-align:center;padding:34px 18px 30px}
+.words{position:absolute;inset:0;z-index:0;overflow:hidden;color:rgba(200,110,70,.16);font:500 15px/1.9 ui-monospace,Menlo,monospace;word-spacing:14px;padding:6px;user-select:none;pointer-events:none;text-align:justify}
+.rule{position:relative;height:0;border-top:1px dashed rgba(255,236,220,.35);margin:0 -12px 0}
+.pill{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:6px 16px;border-radius:999px;font:500 17px "Inter Tight",sans-serif;color:var(--ink);
+background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.25);box-shadow:0 0 40px rgba(240,150,90,.55);backdrop-filter:blur(6px)}
+h1{position:relative;font-weight:300;font-size:clamp(38px,9vw,52px);line-height:1.02;letter-spacing:-.02em;margin-top:34px}
+h1 b{font-weight:500}
+.lead{position:relative;color:#cdbfb1;font-size:18px;line-height:1.45;max-width:24em;margin:14px auto 0}
+.done{display:none}
+.ok .form{display:none}.ok .done{display:block}
+.go{display:flex;align-items:center;justify-content:center;gap:12px;height:62px;border-radius:18px;text-decoration:none;color:#fff;font:600 18px "Inter Tight",sans-serif;
+background:linear-gradient(180deg,#e08a52,#b5653a);border:1px solid rgba(255,220,190,.45);box-shadow:0 10px 40px rgba(217,119,63,.35)}
+.go:hover{filter:brightness(1.05)}
+.wa{width:30px;height:30px;flex:none}
+.step{display:flex;gap:12px;align-items:flex-start;color:#d8ccbf;font-size:15px;margin:0 0 16px;text-align:left}
+.step em{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:rgba(217,119,63,.18);color:var(--cu)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style></head><body>
+<div class="top">Gediel Vargas</div>
+<main class="shell" id="app">
+ <div class="inner">
+  <div class="card">
+   <form class="form" id="f" novalidate>
+    <div class="tabs" aria-hidden="true">
+     <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><b>Nome <i>1</i></b></div>
+     <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg><b>WhatsApp <i>2</i></b></div>
+     <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><b>E-mail <i>3</i></b></div>
+    </div>
+    <div class="f" id="fn"><label for="nome">Seu nome</label><div class="in"><input id="nome" autocomplete="name" placeholder="Como você se chama"></div><div class="err">Escreve seu nome.</div></div>
+    <div class="f" id="fz"><label for="zap">WhatsApp</label><div class="in"><span>+55</span><input id="zap" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(DDD) 00000-0000"></div><div class="err">Faltou o DDD ou algum número.</div></div>
+    <div class="f" id="fe"><label for="mail">E-mail</label><div class="in"><input id="mail" type="email" autocomplete="email" placeholder="voce@email.com"></div><div class="err">Confere o e-mail.</div></div>
+    <input id="site" name="site" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" id="go" type="submit">Entrar na lista de espera</button>
+    <p class="note">Seus dados ficam só comigo. Nada de spam.</p>
+   </form>
+   <div class="done" aria-live="polite">
+    <div class="step"><em>✓</em><span>Pronto, você está na lista de espera.</span></div>
+    <div class="step"><em>2</em><span>Agora entre no grupo do WhatsApp. É por lá que chegam todas as informações.</span></div>
+    <a class="go" href="https://chat.whatsapp.com/Hm1RymEMmqZIH6JTnNSGTc" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true" class="wa"><path fill="#25D366" d="M16 2.9A13.1 13.1 0 0 0 4.7 22.6L3 29l6.6-1.7A13.1 13.1 0 1 0 16 2.9z"/><path fill="#fff" d="M23.2 19.1c-.4-.2-2.3-1.1-2.6-1.2-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-2.3-1.1-3.8-2.1-5.3-4.7-.4-.7.4-.6 1.1-2.1.1-.3.1-.5 0-.7l-1.2-2.8c-.3-.7-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.8 4.3 6.8 6 2.5 1.1 3.5 1.2 4.8 1 .8-.1 2.3-.9 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5z"/></svg>Entrar no grupo</a>
+   </div>
+  </div>
+ </div>
+ <div class="bottom">
+  <div class="rule"><span class="pill" id="num">01</span></div>
+  <h1 id="tt"><b>Worship</b> em Inglês</h1>
+  <p class="lead" id="ld">Cante louvor em inglês com a pronúncia certa. Deixe seu contato e saiba primeiro quando abrir.</p>
+ </div>
+</main>
+<script>
+const API="https://gedielcentral.netlify.app/api/gdlv";
+const $=id=>document.getElementById(id);
+$('zap').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=v.length>6?`(${v.slice(0,2)}) ${v.slice(2,v.length>10?7:6)}-${v.slice(v.length>10?7:6)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v});
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const nome=$('nome').value.trim(),zap=$('zap').value.replace(/\D/g,''),mail=$('mail').value.trim();
+ const okN=nome.length>=2,okZ=zap.length>=10,okE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail);
+ $('fn').classList.toggle('bad',!okN);$('fz').classList.toggle('bad',!okZ);$('fe').classList.toggle('bad',!okE);
+ if(!(okN&&okZ&&okE))return;
+ const b=$('go');b.disabled=true;b.textContent='Salvando...';
+ const body={a:'add',lista:'worship',nome,whatsapp:'55'+zap,email:mail,origem:new URLSearchParams(location.search).get('o')||'formulario',site:$('site').value};
+ try{localStorage.setItem('gdlv_worship',JSON.stringify(body))}catch(_){}
+ try{await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(_){}
+ $('app').classList.add('ok');$('num').textContent='02';$('tt').innerHTML='<b>Último</b> passo';
+ $('ld').textContent='Entre no grupo do WhatsApp. É lá que chegam as informações do Worship em Inglês.';
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body></html>
