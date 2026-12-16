@@ -586,6 +586,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
 <script src="hub-capas-locais.js"></script>
 <script src="hub-dados.js"></script>
 <script src="jogos-hub.js"></script>
+<script src="porta-gratis.js?v=1"></script>
 <script>if (/[?&]editar\b/.test(location.search)) document.write('<script src="editor.js" defer><\/script>');</script>
 <script>
 (async () => {
@@ -776,6 +777,27 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
         : { rotulo: c.botao || 'Quero saber mais', acao: 'whatsapp', texto: `Oi Gediel! Quero o ${c.titulo}.` },
       cta2: link2 ? { rotulo: c.botao2 || 'Saber mais', acao: 'link', href: link2 } : c.tipo === 'membros' ? { rotulo: (H.mentoria || {}).botaoAplicar || 'Quero entrar no programa', acao: 'aplicar' } : null };
   });
+  /* CADASTRO GRÁTIS: material gratuito só abre depois que a pessoa cria o acesso grátis na área de membros.
+     Sem conta: cadastro.html (nome, e-mail, WhatsApp e senha) → já entra no que pediu. Com conta: abre direto.
+     Ficam livres: conversa e grupos no WhatsApp, perfis nas redes e formulários (eles mesmos já pegam o contato). */
+  function portaDe(k, href) {
+    const h = String(href || '');
+    if (k === 'eom') return { acao: 'link', href: 'devocional.html' };          // devocional ao vivo: a própria página já pede o cadastro
+    if (k === 'liveterca') return { acao: 'porta', ir: 'lives', u: 'culture' }; // live do Culture English: aberta pra quem tem conta grátis
+    if (!h || /wa\.me|whatsapp\.com|instagram\.com|youtube\.com|youtu\.be|tiktok\.com|forms\.gle|docs\.google\.com\/forms/i.test(h)) return null;
+    if (/^jg-/.test(k) || /jogos\.html/i.test(h)) return { acao: 'porta', ir: 'jogos' };
+    if (/central-prompts/i.test(h)) return { acao: 'porta', ir: 'prompts' };
+    if (/prisma|testedeinteligencia/i.test(h)) return { acao: 'porta', ir: 'prisma' };
+    if (/bussola|nivelamento/i.test(h)) return { acao: 'porta', ir: 'bussola' };
+    return { acao: 'porta', ir: 'materiais', depois: h };                       // material de fora (Drive, página própria): abre logo depois do cadastro
+  }
+  function travarGratis(k, m) {
+    if (!m || !m.gratis) return;
+    ['cta', 'cta2'].forEach(c => { const x = m[c]; if (!x) return;
+      const p = portaDe(k, x.acao === 'link' ? x.href : x.acao === 'whatsapp' ? 'https://wa.me/' : '');
+      if (p) m[c] = Object.assign({ rotulo: x.rotulo }, p); });
+  }
+  Object.keys(itens).forEach(k => travarGratis(k, itens[k]));
   const MT = H.mentoria;
   itens.mentoria = { titulo: MT.titulo, img: MT.img, video: MT.video, sinopse: MT.sinopse, meta: String(MT.meta || '').split(',').map(x => x.trim()).filter(Boolean),
     inclui: String(MT.inclui || '').split('\n').map(x => x.trim()).filter(Boolean),
@@ -935,7 +957,8 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   })();
   const precoCurto = x => /^R\$|^Gr[aá]tis/i.test(x.preco || '') ? x.preco.replace(/,00$/, '') : 'ver';
   const miniLoja = (x, i) => x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="letra grad g${i % 6}"></span>`;
-  if (LJ.ativo !== false && lojaItens.length) {
+  // a lojinha da lateral (passarela que corre sozinha) saiu do Hub: distraía. Os produtos seguem nos cards.
+  if (false && LJ.ativo !== false && lojaItens.length) {
     document.body.classList.add('tem-rail'); $('#rail').hidden = false; txt('#railNome', LJ.rail || 'Achados');
     const noRail = lojaItens.map((x, i) => [x, i]).filter(([x]) => x.grupo !== 'Grátis');
     const um = noRail.map(([x, i]) => `<button class="rail-item" type="button" data-loja="${i}" aria-label="${esc(x.titulo)}">${miniLoja(x, i)}<span class="pr">${esc(precoCurto(x))}</span></button>`).join('');
@@ -994,6 +1017,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
             gratis: p.tipo === 'gratis', pago: p.tipo === 'pago', preco: p.preco || '',
             cta: https(p.link) ? { rotulo: p.botao || (p.tipo === 'pago' ? 'Quero esse' : 'Abrir material'), acao: 'link', href: p.link } : null };
         });
+        Object.keys(novos).forEach(k => travarGratis(k, novos[k]));
         Object.assign(itens, novos, Object.fromEntries(Object.entries(itens).filter(([k]) => !novos[k])));
         // os do painel vêm primeiro na fileira grátis
         const fica = { ...novos }; Object.keys(itens).forEach(k => { if (!fica[k]) fica[k] = itens[k]; });
@@ -1020,6 +1044,8 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
       if (!c) return '';
       if (c.acao === 'aplicar') return `<button class="${cls}" data-ir="#aplicar" data-fechar>${esc(c.rotulo)}</button>`;
       if (c.acao === 'login') return `<button class="${cls}" data-login>${esc(c.rotulo)}</button>`;
+      if (c.acao === 'porta') { const P = window.EBG_PORTA, u = P ? P.link(c.ir, { u: c.u, depois: c.depois }) : 'cadastro.html?u=gratis';
+        return `<a class="${cls}" href="${esc(u)}"${/^https?:/i.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(c.rotulo)}</a>`; }
       // página do próprio site abre na mesma aba; outro site (checkout, Instagram…) abre em aba nova
       const u = destino(c), fora = /^https?:/i.test(u || '');
       return u ? `<a class="${cls}" href="${esc(u)}"${fora ? ' target="_blank" rel="noopener"' : ''}>${esc(c.rotulo)}</a>` : '';
@@ -1105,7 +1131,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     $('#ficha').innerHTML = `<span class="alca"></span><button class="fechar" data-fechar aria-label="Fechar">✕</button>
       <div class="login-corpo"><img class="avatar" src="${esc(TP.avatar)}" alt=""><h3 class="serif" id="fichaTitulo">${esc(MB.titulo || 'Área de membros')}</h3><p>${esc(MB.texto)}</p>
         <div class="botoes"><a class="b1" href="${esc(url)}"${fora ? ' target="_blank" rel="noopener"' : ''}>${esc(MB.botao || 'Entrar')}</a>
-          <button class="b2" data-ir="#aplicar" data-fechar>${esc(MB.semConta || 'Ainda não sou aluno')}</button></div></div>`;
+          <a class="b2" href="cadastro.html?u=gratis">Ainda não tenho conta: criar acesso grátis</a></div></div>`;
     document.body.classList.add('aberta'); document.body.style.overflow = 'hidden';
     $('#ficha .fechar').focus();
   }

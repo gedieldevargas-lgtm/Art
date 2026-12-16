@@ -28,6 +28,8 @@ button{width:100%;margin-top:20px;background:#fff;color:#1b1f4b;border:0;border-
 button:disabled{opacity:.5}
 .erro{min-height:20px;text-align:center;color:#fca5a5;font-size:13px;font-weight:600;margin-top:12px}
 .ok{text-align:center}.ok .big{font-size:54px;margin-bottom:6px}
+a.go.sec{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);margin-top:10px}
+p.ja{text-align:center;font-size:13px;opacity:.75;margin-top:14px}p.ja a{color:#fff;font-weight:800}
 a.go{display:block;text-decoration:none;text-align:center;margin-top:20px;background:#fff;color:#1b1f4b;border-radius:16px;padding:16px;font-weight:800}
 </style>
 </head>
@@ -35,27 +37,56 @@ a.go{display:block;text-decoration:none;text-align:center;margin-top:20px;backgr
 <div class="bg"><i></i><i></i></div>
 <main class="card" id="box"><p class="s">Conferindo o seu convite…</p></main>
 <script src="origem-via.js?v=1"></script>
+<script src="sb-fallback.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<script src="porta-gratis.js?v=1"></script>
 <script>
 (function(){
   var $=function(s){return document.querySelector(s);};
-  var box=$('#box'),u=(new URLSearchParams(location.search).get('u')||'eom').toLowerCase();
+  var Q=new URLSearchParams(location.search);
+  var box=$('#box'),u=(Q.get('u')||'eom').toLowerCase();
+  // ir: área da plataforma que abre depois do cadastro (jogos, prompts, bussola, prisma, lives, materiais…)
+  // depois: material avulso (de fora da plataforma) que abre logo depois do cadastro
+  var ir=(Q.get('ir')||'').replace(/[^\w-]/g,'').slice(0,30);
+  var depois=Q.get('depois')||'';if(!/^https:\/\//i.test(depois)&&!/^[\w-]+\.html([?#].*)?$/.test(depois))depois='';
+  var entrar='membros.html'+(ir?'?ir='+ir:'');
   var NOME={eom:'English on Mission',culture:'Culture English',gratis:'Plataforma Inteligente · acesso grátis'};
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   var api=function(b){return fetch('/.netlify/functions/universo-cadastro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();}).catch(function(){return {erro:'Sem conexão. Tente de novo.'};});};
   if(!NOME[u]){box.innerHTML='<div class="ok"><div class="big">🔒</div><h1>Link <em>indisponível</em></h1><p class="s">Peça um novo link pro Gediel.</p></div>';return;}
-  box.innerHTML='<div class="k">Bem-vindo(a)</div><h1>Crie o seu <em>acesso</em></h1><p class="s">'+(u==='gratis'?'Cadastro rápido pra entrar na plataforma. Você começa com o acesso grátis e vê o que pode destravar depois.':'Cadastro rápido pra entrar no '+esc(NOME[u])+'. Você já entra direto na sua área.')+'</p>'
+  // quem já tem conta neste aparelho não precisa se cadastrar de novo: vai direto
+  if(window.EBG_PORTA&&EBG_PORTA.temConta()&&(ir||depois)){location.replace(depois||entrar);return;}
+  function pronto(msg){
+    box.innerHTML='<div class="ok"><div class="big">🎉</div><h1>Tudo <em>pronto</em>!</h1><p class="s">'+msg+'</p>'
+      +(depois?'<a class="go" href="'+esc(depois)+'"'+(/^https:/i.test(depois)?' target="_blank" rel="noopener"':'')+'>Abrir o material agora</a>':'')
+      +'<a class="go'+(depois?' sec':'')+'" href="'+esc(entrar)+'">Entrar na plataforma</a></div>';
+  }
+  box.innerHTML='<div class="k">Bem-vindo(a)</div><h1>Crie o seu <em>acesso</em></h1><p class="s">'+(u==='gratis'?(ir||depois?'É grátis e leva 1 minuto. Assim que criar, o que você pediu já abre.':'Cadastro rápido pra entrar na plataforma. Você começa com o acesso grátis e vê o que pode destravar depois.'):'Cadastro rápido pra entrar no '+esc(NOME[u])+'. Você já entra direto na sua área.')+'</p>'
     +'<div class="plano"><span>'+esc(NOME[u])+'</span></div>'
     +'<label>Seu nome completo</label><input id="n" autocomplete="name" placeholder="Seu nome">'
     +'<label>E-mail (será o seu login)</label><input id="e" type="email" autocomplete="email" placeholder="voce@email.com">'
-    +'<label>Crie uma senha (mínimo 6 caracteres)</label><input id="s" type="password" autocomplete="new-password" placeholder="••••••">'
-    +'<label>WhatsApp (opcional)</label><input id="w" type="tel" autocomplete="tel" placeholder="(55) 99999-9999">'
+    +'<label>WhatsApp com DDD</label><input id="w" type="tel" inputmode="tel" autocomplete="tel" placeholder="(55) 99999-9999">'
+    +'<label>Crie uma senha (mínimo 6 caracteres)</label><input id="s" type="password" autocomplete="new-password" placeholder="Sua senha">'
     +'<input id="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">'
-    +'<div class="erro" id="er"></div><button id="b">Criar meu acesso</button>';
+    +'<div class="erro" id="er"></div><button id="b">Criar meu acesso</button>'
+    +'<p class="ja">Já tem conta? <a href="'+esc(entrar)+'">Entrar</a></p>';
   $('#b').onclick=async function(){
-    var b=this,er=$('#er');er.textContent='';b.disabled=true;b.textContent='Criando…';
-    var r=await api({u:u,nome:$('#n').value,email:$('#e').value,senha:$('#s').value,whatsapp:$('#w').value,site:$('#site').value,via:window.EBG_VIA?EBG_VIA():null});
+    var b=this,er=$('#er');er.textContent='';
+    var email=$('#e').value.trim(),senha=$('#s').value,zap=$('#w').value.replace(/\D/g,'');
+    if(zap.length<10){er.textContent='Confira o WhatsApp com DDD.';return;}
+    b.disabled=true;b.textContent='Criando…';
+    var via=window.EBG_VIA?EBG_VIA():null;if(ir){via=via||{};via.quer=ir;}
+    var r=await api({u:u,nome:$('#n').value,email:email,senha:senha,whatsapp:zap,site:$('#site').value,via:via});
     if(!r.ok){er.textContent=r.erro||'Não deu certo. Tente de novo.';b.disabled=false;b.textContent='Criar meu acesso';return;}
-    box.innerHTML='<div class="ok"><div class="big">🎉</div><h1>Tudo <em>pronto</em>!</h1><p class="s">'+(r.existia?'Esse e-mail já tinha conta: entre com a sua senha de sempre.':'Seu acesso está criado. Entre com o e-mail e a senha que você acabou de criar.')+'</p><a class="go" href="membros.html">Entrar na plataforma</a></div>';
+    if(r.existia){pronto('Esse e-mail já tinha conta: entre com a sua senha de sempre.');return;}
+    // conta nova: já entra sozinho, sem digitar de novo
+    try{
+      var sb=supabase.createClient('https://jzdxcefnlwjgimymgsux.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp6ZHhjZWZubHdqZ2lteW1nc3V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMTgzNjMsImV4cCI6MjEwOTc5NDM2M30.Ehq4MCc_0LhgF757ngpimBGzyh0O2o9xSb4Qkr4zybI',{global:{fetch:window.EBG_SB_FETCH}});
+      var li=await sb.auth.signInWithPassword({email:email,password:senha});
+      if(!li.error&&!depois){location.replace(entrar);return;}
+      if(!li.error){pronto('Seu acesso está criado e você já está dentro.');return;}
+    }catch(e){}
+    pronto('Seu acesso está criado. Entre com o e-mail e a senha que você acabou de criar.');
   };
 })();
 </script>
