@@ -1,4 +1,4 @@
-/* COMUNIDADE GAMIFICADA — posts automáticos no mural, estrelas no fim da aula, foto de prova do checklist
+/* COMUNIDADE GAMIFICADA — atividade automática (lista ao lado do mural), posts com foto/texto no mural, estrelas no fim da aula, foto de prova do checklist
    e selinhos "+N pts" (pontos só pra quem está na maratona). SQL: supabase/comunidade-gamificada.sql.
    Tudo é "melhor esforço": se algo falhar (ou o SQL não rodou), a plataforma segue normal. */
 (function () {
@@ -8,7 +8,9 @@
   var LS = { g: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, s: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   var U = null;
   async function usuario() { if (U) return U; try { var s = (await sb().auth.getSession()).data.session; U = s ? s.user : null; } catch (e) {} return U; }
-  function dentro() { try { return !!(window.EBG_MARATONA && EBG_MARATONA.dentro && EBG_MARATONA.dentro()); } catch (e) { return false; } }
+  // professor/admin ou modo editor ligado: nada de pontos, selinhos, posts ou atividade automática
+  function prof() { try { var S = (window.EBG_ACESSO || {}).estado || {}; return !!(window._isAdmin || S.admin || (window.EBG_ED && EBG_ED.on && EBG_ED.on()) || document.body.classList.contains('mi-edit')); } catch (e) { return false; } }
+  function dentro() { if (prof()) return false; try { return !!(window.EBG_MARATONA && EBG_MARATONA.dentro && EBG_MARATONA.dentro()); } catch (e) { return false; } }
   function primeiroNome(u) { var n = (u.user_metadata || {}).full_name || (u.user_metadata || {}).name || (u.email || '').split('@')[0]; return String(n).trim().split(/\s+/)[0] || 'Aluno'; }
   function nomeCompleto(u) { return (u.user_metadata || {}).full_name || (u.user_metadata || {}).name || (u.email || '').split('@')[0]; }
 
@@ -51,9 +53,10 @@
     var ok = await EBG_MARATONA.evento(tipo, ref); if (ok) voa(n); return ok;
   }
 
-  /* ───────── post automático no mural ───────── */
+  /* ───────── post automático (mural ou lista de atividade, conforme o tipo) ───────── */
   async function postarAuto(o) {
     try {
+      if (prof()) return false;
       var u = await usuario(); if (!u || !sb()) return false;
       if (o.k) {
         if (LS.g('gm_' + u.id + '_' + o.k)) return false;
@@ -67,9 +70,16 @@
       }
       if (r.error) return false;
       if (o.k) LS.s('gm_' + u.id + '_' + o.k, '1');
-      if (window.EBG_FEED) EBG_FEED.recarregar();
+      if (window.EBG_FEED) { if (/^(atividade|avaliou|streak|voto|compra|conquista)$/.test(o.tipo || '') && EBG_FEED.atividade) EBG_FEED.atividade(); else EBG_FEED.recarregar(); }
       return true;
     } catch (e) { return false; }
+  }
+
+  /* atividade: vai só pra lista "Atividade da turma" ao lado do mural (não aparece no mural) */
+  async function atividade(acao, k, texto, meta) {
+    if (prof()) return false;
+    var u = await usuario(); if (!u) return false;
+    return postarAuto({ tipo: 'atividade', k: k, meta: Object.assign({ acao: acao }, meta || {}), texto: texto.replace('{n}', primeiroNome(u)) });
   }
 
   /* ───────── 1) ofensiva de 10 em 10 ───────── */
@@ -92,6 +102,7 @@
   }
   async function feedbackAula(l) {
     try {
+      if (prof()) return;
       var u = await usuario(); if (!u || !l || !l.id) return;
       var chave = 'gm_fb_' + u.id + '_' + l.id; if (LS.g(chave)) return;
       var ex = await sb().from('mi_lesson_ratings').select('lesson_id').eq('lesson_id', l.id).eq('user_id', u.id).limit(1);
@@ -110,10 +121,11 @@
         LS.s(chave, '1');
         await sb().from('mi_lesson_ratings').upsert({ lesson_id: l.id, user_id: u.id, estrelas: est, texto: texto || null });
         await sb().from('mi_lesson_comments').insert({ lesson_id: l.id, user_id: u.id, user_name: nomeCompleto(u), body: estrelas + (texto ? ' ' + texto : ''), is_admin: !!window._isAdmin });
-        await postarAuto({ tipo: 'feedback', k: 'fb-' + l.id, pts: 5, meta: { lesson: l.id, estrelas: est },
+        // com texto escrito vai pro mural; só as estrelas vão pra lista de atividade
+        await postarAuto({ tipo: texto ? 'feedback' : 'avaliou', k: 'fb-' + l.id, pts: 5, meta: { lesson: l.id, estrelas: est, escreveu: !!texto },
           texto: estrelas + ' ' + primeiroNome(u) + ' avaliou a aula “' + (l.title || '') + '”' + (texto ? ':\n“' + texto + '”' : '') });
         ganhar('feedback', l.id, 5);
-        ov.remove(); if (window.toast) toast('Valeu pelo feedback! Já está na Comunidade 💬', '#10b981');
+        ov.remove(); if (window.toast) toast(texto ? 'Valeu pelo feedback! Já está no mural 💬' : 'Valeu pela avaliação! ⭐', '#10b981');
         try { if (window.loadComments) loadComments(); } catch (e2) {}
       });
     } catch (e) {}
@@ -132,6 +144,7 @@
   }
   async function provaTarefa(key, i) {
     try {
+      if (prof()) return;
       var u = await usuario(); if (!u) return;
       var t = ((window.CTX_TASKS || {})[key] || [])[i]; if (!t) return;
       var d = new Date().toISOString().slice(0, 10), chave = 'gm_pv_' + u.id + '_' + d + '_' + key + '_' + i; if (LS.g(chave)) return;
@@ -170,10 +183,17 @@
       });
     } catch (e) {}
   }
+  function atvCheck(key, i) {
+    var t = ((window.CTX_TASKS || {})[key] || [])[i]; if (!t) return;
+    var d = new Date().toISOString().slice(0, 10);
+    atividade('check', 'chk-' + d + '-' + key + '-' + i, '✅ {n} fez: ' + (t.icon || '') + ' ' + (t.title || ''), { tarefa: t.title });
+    var lista = (window.CTX_TASKS || {})[key] || [], ok = (window._ctxChecked || {})[key] || [];
+    if (lista.length && lista.every(function (x, j) { return !!ok[j]; })) atividade('checklist', 'chkall-' + d + '-' + key, '🏁 {n} completou o checklist de hoje!');
+  }
   function envolverChecklist() {
     if (!window.chkMarTask || window.chkMarTask._gm) return false;
     var o = window.chkMarTask;
-    window.chkMarTask = function (el, key, i) { var r = o.apply(this, arguments); try { if (el && el.classList.contains('chk')) setTimeout(function () { provaTarefa(key, i); }, 450); } catch (e) {} return r; };
+    window.chkMarTask = function (el, key, i) { var r = o.apply(this, arguments); try { if (el && el.classList.contains('chk')) { setTimeout(function () { provaTarefa(key, i); }, 450); atvCheck(key, i); } } catch (e) {} return r; };
     window.chkMarTask._gm = 1; return true;
   }
 
@@ -204,7 +224,7 @@
     envolverChecklist();
     if (window.altVista && !window.altVista._gm) {
       var o = window.altVista;
-      window.altVista = function () { var antes = window.MI_APP && _stCurLes && MI_APP.vista(_stCurLes.id), l = window._stCurLes; var r = o.apply(this, arguments); try { if (!antes && l) { setTimeout(function () { feedbackAula(l); checarOfensiva(); }, 500); } } catch (e) {} return r; };
+      window.altVista = function () { var antes = window.MI_APP && _stCurLes && MI_APP.vista(_stCurLes.id), l = window._stCurLes; var r = o.apply(this, arguments); try { if (!antes && l) { atividade('assistiu', 'vista-' + l.id, '▶️ {n} assistiu a aula “' + (l.title || '') + '”', { lesson: l.id }); setTimeout(function () { feedbackAula(l); checarOfensiva(); }, 500); } } catch (e) {} return r; };
       window.altVista._gm = 1;
     }
     if (window.postComment && !window.postComment._gm) {
@@ -216,5 +236,5 @@
   setInterval(encaixar, 1000);
   setTimeout(checarOfensiva, 6000); setTimeout(checarCompras, 8000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) checarOfensiva(); });
-  window.EBG_GAME = { aposVoto: aposVoto, feedbackAula: feedbackAula, ganhar: ganhar, voa: voa, dentro: dentro };
+  window.EBG_GAME = { aposVoto: aposVoto, feedbackAula: feedbackAula, ganhar: ganhar, voa: voa, dentro: dentro, prof: prof, atividade: atividade };
 })();
