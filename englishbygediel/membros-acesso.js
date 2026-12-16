@@ -63,13 +63,18 @@
     document.getElementById('pane-materiais').insertAdjacentElement('afterend',pane);
     window.TITLES=window.TITLES||{};window.TITLES.devocionais='Devocionais';
   }
+  // capa das aulas bloqueadas (plano grátis): imagem local pelo número da aula, sem expor o vídeo
+  var CAPAS_EOM=[1,2,3,4,5,6,9,10,11,13,15,16,17,18,19,20,21,22,23,24,25,26,27];
+  function capaEom(t){t=String(t||'');if(/devocional\s+extra/i.test(t))return 'img/capas-eom/devocional-extra.webp';
+    var m=t.match(/(?:aula|devocional)\s*0*(\d+)/i);var n=m?+m[1]:0;
+    return CAPAS_EOM.indexOf(n)>=0?'img/capas-eom/aula'+(n<10?'0':'')+n+'.webp':'';}
   async function desenharDev(){
     var p=document.getElementById('pane-devocionais');if(!p)return;
     var cab='<div style="font-size:21px;font-weight:800;margin-bottom:4px">English On Mission</div><div style="font-size:13px;color:var(--fg2);margin-bottom:18px">Aulas e devocionais ao vivo, toda semana</div>';
     if(!temEom()&&dvg()){
       p.innerHTML=cab+'<div style="color:var(--fg2);font-size:13px">Carregando…</div>';
       var rl=await sb.rpc('devocionais_livre');var ll=rl.data||[];
-      p.innerHTML=cab+(ll.length?'<div class="dev-grid">'+ll.map(function(v){var ab=!!v.video_id;return '<div class="dev'+(ab?'':' dv-lk')+'"'+(ab?' data-vid="'+esc(v.video_id)+'"':'')+'><div style="position:relative">'+(ab?'<img loading="lazy" alt="" src="'+esc(v.capa||'https://i.ytimg.com/vi/'+v.video_id+'/hqdefault.jpg')+'">':'<div style="aspect-ratio:16/9;background:linear-gradient(135deg,#15281f,#2f6b4f)"></div><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px">🔒</span>')+'</div><b>'+esc(v.titulo)+'</b></div>';}).join('')+'</div><p style="font-size:13px;color:var(--fg2);margin-top:14px">🔒 Os devocionais anteriores são para quem assina. O mais recente é liberado pra você.</p>':'<div style="color:var(--fg2);font-size:13px">Os vídeos aparecem aqui sozinhos, logo depois de cada live.</div>');
+      p.innerHTML=cab+(ll.length?'<div class="dev-grid">'+ll.map(function(v){var ab=!!v.video_id;return '<div class="dev'+(ab?'':' dv-lk')+'"'+(ab?' data-vid="'+esc(v.video_id)+'"':'')+'><div style="position:relative">'+(ab?'<img loading="lazy" alt="" src="'+esc(v.capa||'https://i.ytimg.com/vi/'+v.video_id+'/hqdefault.jpg')+'">':'<div style="aspect-ratio:16/9;background:linear-gradient(135deg,#15281f,#2f6b4f)">'+(capaEom(v.titulo)?'<img loading="lazy" alt="" src="'+capaEom(v.titulo)+'" style="filter:brightness(.55)" onerror="this.remove()">':'')+'</div><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><span style="width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font-size:26px">🔒</span></span>')+'</div><b>'+esc(v.titulo)+'</b></div>';}).join('')+'</div><p style="font-size:13px;color:var(--fg2);margin-top:14px">🔒 Os devocionais anteriores são para quem assina. O mais recente é liberado pra você.</p>':'<div style="color:var(--fg2);font-size:13px">Os vídeos aparecem aqui sozinhos, logo depois de cada live.</div>');
       return;
     }
     if(!temEom()){
@@ -84,6 +89,7 @@
     p.innerHTML=cab+(l.length?'<div class="dev-grid">'+l.map(function(v){return '<div class="dev" data-vid="'+esc(v.video_id)+'"><img loading="lazy" alt="" src="'+esc(v.capa||'https://i.ytimg.com/vi/'+v.video_id+'/hqdefault.jpg')+'"><b>'+esc(v.titulo)+'</b></div>';}).join('')+'</div>'
       :'<div style="color:var(--fg2);font-size:13px">Os vídeos aparecem aqui sozinhos, logo depois de cada live.</div>');
   }
+  document.addEventListener('click',function(e){var k=e.target.closest&&e.target.closest('.dev.dv-lk');if(k)irCheckout(S.cfg.checkoutEom||'https://pay.kiwify.com.br/oIjfTK8','Os devocionais anteriores');});
   document.addEventListener('click',function(e){
     var d=e.target.closest('.dev[data-vid]');if(!d)return;
     ov.innerHTML='<div class="pw" style="max-width:780px;padding:14px"><div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000"><iframe referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(d.dataset.vid)+'?autoplay=1&rel=0"></iframe></div>'
