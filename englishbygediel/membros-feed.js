@@ -10,7 +10,7 @@
   var U = null, posts = [], curt = {}, meus = {}, perfis = {}, mais = false, carregando = false, erro = '', anexo = null, enviando = false, confRep = null;
   /* Mural = fotos e textos escritos pela pessoa. O resto (assistiu, avaliou só com estrelas, curtiu, marcou check,
      ofensiva, compra, voto) vai pra lista "Atividade da turma" ao lado. Os pontos continuam contando igual. */
-  var ATV = ['atividade', 'avaliou', 'streak', 'voto', 'compra', 'conquista'], atv = [], atvAberta = false, atvTimer = null;
+  var ATV = ['atividade', 'avaliou', 'streak', 'voto', 'compra', 'conquista'], atv = [];
   function ehAtv(p) {
     var t = p.tipo || ''; if (ATV.indexOf(t) >= 0) return true;
     return t === 'feedback' && !(p.meta && p.meta.escreveu) && !/\n“/.test(p.texto || '');   // avaliação antiga só com estrelas
@@ -53,17 +53,17 @@
     '.fd-med img,.fd-med video{width:auto;max-width:100%;max-height:240px;aspect-ratio:auto;object-fit:cover;border-radius:12px}' +
     '.fd-med .yt{max-width:380px}.fd-prev img,.fd-prev video{max-height:160px}' +
     '.fd-lk{padding:5px 11px;font-size:12.5px}.fd-act{gap:4px}' +
-    /* atividade da turma: coluna ao lado no computador, bloco curto em cima no celular */
+    /* atividade da turma: coluna ao lado do mural só no computador */
     '.fd-wrap{display:flex;gap:20px;justify-content:center;align-items:flex-start}.fd-wrap>.fd{flex:1;min-width:0;margin:0}' +
-    '.fd-atv{width:290px;flex:none;position:sticky;top:12px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 12px 8px}' +
+    '.fd-atv{width:300px;flex:none;align-self:stretch;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 12px 8px}' +
     '.fd-atv h3{font-size:15px;font-weight:800;margin:0 0 8px}' +
     '.fa-r{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--border)}.fa-r:first-of-type{border-top:0}' +
     '.fa-r .fd-ava{width:26px;height:26px;font-size:11px;margin-top:1px}.fa-r .fd-ava img{width:100%;height:100%}' +
     '.fa-t{flex:1;min-width:0;font-size:12.5px;line-height:1.35;color:var(--fg);word-break:break-word}.fa-t small{display:block;color:var(--fg3);font-size:11px;margin-top:1px}' +
     '.fa-p{flex:none;align-self:center;font-size:10.5px;font-weight:800;color:#f97316;background:rgba(249,115,22,.12);border-radius:99px;padding:2px 7px}' +
-    '.fa-mais{display:block;width:100%;border:0;background:none;color:var(--accent);font:inherit;font-weight:800;font-size:12.5px;padding:8px 0 4px;cursor:pointer;text-align:center}' +
+    '.fa-fim{min-height:24px;text-align:center;font-size:12px;color:var(--fg3);padding:8px 0}' +
     '.fa-vz{font-size:12.5px;color:var(--fg2);padding:6px 0 8px}' +
-    '@media (max-width:899px){.fd-wrap{flex-direction:column;gap:10px}.fd-wrap>.fd{width:100%}.fd-atv{order:-1;width:auto;position:static;max-width:560px;margin:0 auto;width:100%;box-sizing:border-box}}';
+    '@media (max-width:899px){.fd-wrap{display:block}.fd-atv{display:none}}';   /* no celular a Comunidade mostra só o mural */
   document.head.appendChild(css);
 
   var inicial = function (n) { return esc(String(n || '?').trim().charAt(0).toUpperCase() || '?'); };
@@ -115,11 +115,20 @@
     carregando = false; desenhar();
   }
 
-  async function carregarAtv() {
-    if (!window._sb) return;
-    var r = await _sb.from('mi_feed_posts').select('id,user_id,nome,texto,tipo,meta,pts,criado').in('tipo', ATV.concat(['feedback'])).order('criado', { ascending: false }).limit(60);
+  var celular = function () { return !!(window.matchMedia && matchMedia('(max-width:899px)').matches); };
+  // carrega 40 de cada vez; "mais" busca as próximas (rolagem infinita), sem "mais" só junta as novas no topo
+  var atvMais = true, atvCarregando = false, atvVisto = 0;
+  async function carregarAtv(mais) {
+    if (!window._sb || celular() || atvCarregando || (mais && !atvMais)) return;
+    atvCarregando = true;
+    var de = mais ? atvVisto : 0;
+    var r = await _sb.from('mi_feed_posts').select('id,user_id,nome,texto,tipo,meta,pts,criado').in('tipo', ATV.concat(['feedback'])).order('criado', { ascending: false }).range(de, de + 39);
+    atvCarregando = false;
     if (r.error) return;
-    atv = (r.data || []).filter(ehAtv).slice(0, 40);
+    var nov = r.data || [];
+    if (mais) { atvVisto += nov.length; atvMais = nov.length === 40; atv = atv.concat(nov.filter(ehAtv)); }
+    else if (!atv.length) { atvVisto = nov.length; atvMais = nov.length === 40; atv = nov.filter(ehAtv); }
+    else { var tem = {}; atv.forEach(function (p) { tem[p.id] = 1; }); var novas = nov.filter(function (p) { return !tem[p.id] && ehAtv(p); }); if (!novas.length) return; atvVisto += novas.length; atv = novas.concat(atv); }
     var falta = {}; atv.forEach(function (p) { if (!perfis[p.user_id]) falta[p.user_id] = 1; });
     var ids = Object.keys(falta);
     if (ids.length) { var pf = await _sb.from('mi_perfis').select('user_id,nome,foto,status,plano').in('user_id', ids); ((pf && pf.data) || []).forEach(function (x) { perfis[x.user_id] = x; }); }
@@ -136,16 +145,18 @@
     return out;
   }
   function htmlAtv() {
-    var g = agruparAtv(), cel = window.matchMedia && matchMedia('(max-width:899px)').matches, lim = atvAberta ? 40 : (cel ? 3 : 15);
-    var linhas = g.slice(0, lim).map(function (x) {
+    var linhas = agruparAtv().map(function (x) {
       var nome = (x.nome || (perfis[x.user_id] || {}).nome || 'Aluno').trim().split(/\s+/)[0];
       var t = x.acao === 'check' && x.n > 1 ? '✅ ' + nome + ' fez ' + x.n + ' tarefas do checklist' : (x.texto || '');
       return '<div class="fa-r">' + ava(x.user_id, x.nome) + '<div class="fa-t">' + esc(t) + '<small>' + quando(x.criado) + '</small></div>' + (x.pts ? '<span class="fa-p">+' + x.pts + '</span>' : '') + '</div>';
     }).join('');
     return '<h3>Atividade da turma</h3>' + (linhas || '<div class="fa-vz">Quando alguém assistir, avaliar ou marcar o checklist, aparece aqui.</div>') +
-      (g.length > lim ? '<button type="button" class="fa-mais" data-fd="atv-mais">Ver mais</button>' : (atvAberta && g.length > (cel ? 3 : 15) ? '<button type="button" class="fa-mais" data-fd="atv-menos">Ver menos</button>' : ''));
+      (atvMais && linhas ? '<div class="fa-fim" id="fa-fim">' + (atvCarregando ? 'Carregando…' : '') + '</div>' : '');
   }
-  function desenharAtv() { var b = $('fd-atv'); if (b) b.innerHTML = htmlAtv(); }
+  // rolagem infinita: quando o fim da lista aparece na tela, carrega mais
+  var atvObs = window.IntersectionObserver ? new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) carregarAtv(true); }, { rootMargin: '400px 0px' }) : null;
+  function vigiarFim() { var f = $('fa-fim'); if (atvObs) { atvObs.disconnect(); if (f) atvObs.observe(f); } }
+  function desenharAtv() { var b = $('fd-atv'); if (b) { b.innerHTML = htmlAtv(); vigiarFim(); } }
 
   /* ───────── tela ───────── */
   function cartao(p) {
@@ -187,6 +198,7 @@
       (carregando ? '<div class="fd-vazio">Carregando…</div>' : '') +
       '<div style="display:flex;gap:8px;justify-content:center">' + (mais && !carregando ? '<button type="button" class="fd-b" data-fd="mais">Ver mais</button>' : '') + '<button type="button" class="fd-b" data-fd="atualizar">↻ Atualizar</button></div></div>' +
       '<aside class="fd-atv" id="fd-atv" aria-label="Atividade da turma">' + htmlAtv() + '</aside></div>';
+    vigiarFim();
     var t = $('fd-tx'); if (t) { t.value = val; $('fd-n').textContent = val.length > 450 ? val.length + '/600' : ''; if (val) { t.style.height = 'auto'; t.style.height = Math.min(160, t.scrollHeight) + 'px'; } if (foco) { t.focus(); try { t.setSelectionRange(ini, ini); } catch (e) {} } }
   }
   function aviso(t) { var e = $('fd-err'); if (e) e.textContent = t || ''; }
@@ -282,8 +294,7 @@
     else if (a === 'reprovar') reprovarFoto(id);
     else if (a === 'mais') carregar(true);
     else if (a === 'atualizar') carregar(false);
-    else if (a === 'atv-mais') { atvAberta = true; desenharAtv(); }
-    else if (a === 'atv-menos') { atvAberta = false; desenharAtv(); }
+
   });
   document.addEventListener('change', function (e) {
     if (e.target.id !== 'fd-foto' && e.target.id !== 'fd-video') return;
