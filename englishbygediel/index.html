@@ -801,6 +801,8 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   const MT = H.mentoria;
   // checkout antigo da Hotmart (conta bloqueada): o botão de compra da Mentoria usa o checkout da Kiwify do Programa Inteligente
   if (/hotmart\.com/i.test(MT.checkout || '')) MT.checkout = CFG.checkoutMentoria;
+  // preço da Mentoria igual ao da Kiwify (6x R$ 297); o texto salvo no painel ainda era o de 6x R$ 197
+  if (/\b197\b/.test(MT.precoPor || '')) MT.precoPor = String(MT.precoPor).replace(/\b197\b/, '297');
   itens.mentoria = { titulo: MT.titulo, img: MT.img, video: MT.video, sinopse: MT.sinopse, meta: String(MT.meta || '').split(',').map(x => x.trim()).filter(Boolean),
     inclui: String(MT.inclui || '').split('\n').map(x => x.trim()).filter(Boolean),
     preco: MT.precoPor ? { separado: MT.precoDe, parcelas: MT.precoPor, nota: MT.nota } : '',
