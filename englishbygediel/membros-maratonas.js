@@ -272,6 +272,7 @@
   }
   // registra pontos que o app já sabe: dia de hoje e aulas novas
   async function registrar() {
+    if (EU.admin || window._isAdmin) return;   // professor/admin não pontua
     var ins = function (linhas) { return linhas.length ? sb.from('maratona_eventos').upsert(linhas, { onConflict: 'email,tipo,ref,dia', ignoreDuplicates: true }) : null; };
     await ins([{ email: EU.email, tipo: 'acesso', ref: '' }]);
     var r = await sb.from('maratona_eventos').select('ref').eq('email', EU.email).eq('tipo', 'aula');
@@ -281,7 +282,7 @@
   }
   // minutos de jogo: conta enquanto a tela de jogos está aberta e visível
   setInterval(function () {
-    var j = $('pane-jogos'); if (!EU.dentro || !j || !j.classList.contains('active') || document.hidden) return;
+    var j = $('pane-jogos'); if (!EU.dentro || EU.admin || !j || !j.classList.contains('active') || document.hidden) return;
     var d = new Date(); sb.from('maratona_eventos').upsert({ email: EU.email, tipo: 'jogo', ref: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') }, { onConflict: 'email,tipo,ref,dia', ignoreDuplicates: true }).then(function () {});
   }, 60000);
 
@@ -642,7 +643,7 @@
   /* resumo pro painel lateral do app: posição no ciclo atual (null se a pessoa não está na maratona) */
   window.EBG_MARATONA = {
     dentro: function () { return !!EU.dentro; },
-    evento: function (tipo, ref) { if (!EU.dentro) return Promise.resolve(false); return sb.from('maratona_eventos').upsert({ email: EU.email, tipo: tipo, ref: String(ref || '') }, { onConflict: 'email,tipo,ref,dia', ignoreDuplicates: true }).then(function (r) { return !r.error; }, function () { return false; }); },
+    evento: function (tipo, ref) { if (!EU.dentro || EU.admin || window._isAdmin) return Promise.resolve(false); return sb.from('maratona_eventos').upsert({ email: EU.email, tipo: tipo, ref: String(ref || '') }, { onConflict: 'email,tipo,ref,dia', ignoreDuplicates: true }).then(function (r) { return !r.error; }, function () { return false; }); },
     async resumo() {
       try {
         if (!EU.dentro) return null;
