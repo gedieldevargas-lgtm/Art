@@ -3,8 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gediel · Hub</title>
-<meta name="description" content="Materiais grátis de inglês do Gediel, materiais completos e a aplicação para a Mentoria Inglês Inteligente.">
+<title>Gediel Vargas · Professor e mentor de inglês</title>
+<meta name="description" content="Gediel Vargas, professor e mentor de inglês para adultos há 11 anos, músico e artista. Materiais grátis, materiais completos e o programa Inglês Inteligente.">
+<link rel="canonical" href="https://gedielvargas.com/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://gedielvargas.com/">
+<meta property="og:title" content="Gediel Vargas · Professor e mentor de inglês">
+<meta property="og:description" content="Professor e mentor de inglês para adultos há 11 anos, músico e artista. Materiais grátis, completos e o programa Inglês Inteligente.">
+<meta property="og:image" content="https://gedielvargas.com/img/gediel-brooklyn.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://gedielvargas.com/",
+ "mainEntity":{"@type":"Person","@id":"https://gedielvargas.com/#gediel","name":"Gediel Vargas",
+  "url":"https://gedielvargas.com/","image":"https://gedielvargas.com/img/gediel-brooklyn.webp",
+  "jobTitle":"Professor e mentor de inglês",
+  "description":"Professor e mentor de inglês para adultos há 11 anos, criador do Método Inteligente, músico e artista visual.",
+  "address":{"@type":"PostalAddress","addressLocality":"Vinhedo","addressRegion":"SP","addressCountry":"BR"},
+  "knowsLanguage":["pt-BR","en"],
+  "sameAs":[
+   "https://www.instagram.com/englishbygediel/",
+   "https://www.instagram.com/metodoinglesinteligente/",
+   "https://www.instagram.com/englishonmission/",
+   "https://www.instagram.com/gedielv/",
+   "https://www.instagram.com/gedielvargas.art/",
+   "https://www.youtube.com/@teachergediel",
+   "https://www.youtube.com/channel/UCpn5_jpNi8WakgXdvZt937Q",
+   "https://www.youtube.com/channel/UCSCnmKq_faF4cbPESg2a1Hg",
+   "https://www.tiktok.com/@englishbygediel",
+   "https://www.tiktok.com/@gedielv",
+   "https://www.threads.net/@gedielv",
+   "https://www.pinterest.com/gedielvargas/"
+  ]}}
+</script>
 <meta name="theme-color" content="#0a1426">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -181,8 +210,11 @@ a{text-decoration:none}
 .ent-topo b{color:var(--cobre2)}
 .ent-titulo{text-align:center;margin-top:3vh;padding:0 16px;position:relative;z-index:6}
 .ent-titulo small{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
-.ent-titulo h1{font-size:clamp(42px,9.5vw,96px);line-height:.98;margin-top:8px;letter-spacing:-.02em}
-.ent-titulo h1 em{color:var(--cobre2)}
+.ent-nome{font-size:clamp(20px,3.4vw,28px);line-height:1.1;color:var(--marfim);letter-spacing:-.01em}
+.ent-nome span{display:block;font-family:Inter,system-ui,sans-serif;font-size:13px;color:var(--dim);margin-top:4px;letter-spacing:0}
+#eRotulo{display:none}
+.ent-titulo #eTitulo{font-size:clamp(42px,9.5vw,96px);line-height:.98;margin-top:8px;letter-spacing:-.02em}
+.ent-titulo #eTitulo em{color:var(--cobre2)}
 .ent-titulo p{font-size:13px;margin-top:8px}
 .anel{position:relative;flex:1;width:100%;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none}
 .anel:active{cursor:grabbing}
@@ -443,7 +475,8 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   <div class="ent-topo"><span id="eMarca">english<b>by</b>gediel</span><button class="entrar-btn" type="button" data-login><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="entrarTxt">Entrar</span></button></div>
   <div class="ent-titulo">
     <small id="eRotulo">Escolha o seu caminho</small>
-    <h1 class="serif" id="eTitulo">Qual modo você quer <em>ligar</em> hoje?</h1>
+    <h1 class="ent-nome serif">Gediel Vargas<span>Professor e mentor de inglês · músico · artista</span></h1>
+    <h2 class="serif" id="eTitulo">Qual modo você quer <em>ligar</em> hoje?</h2>
     <p id="eDica">Toque num card ou arraste pra girar.</p>
   </div>
   <div class="anel" id="anel">
