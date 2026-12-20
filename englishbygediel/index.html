@@ -174,7 +174,8 @@ a{text-decoration:none}
 .aparece.ok{opacity:1;transform:none}
 
 /* ENTRADA: escolher o modo */
-.entrada{position:fixed;inset:0;z-index:30;background:linear-gradient(180deg,rgba(10,20,38,.55),rgba(10,20,38,.15) 45%,rgba(10,20,38,.7)),var(--grad) center/cover,var(--bg);display:flex;flex-direction:column;align-items:center;overflow:hidden;transition:opacity .6s,transform .6s}
+/* fundo da tela de entrada: o mesmo cinza de estúdio da foto do Gediel (mais claro atrás dele, escurecendo nas bordas) */
+.entrada{position:fixed;inset:0;z-index:30;background:radial-gradient(130% 80% at 44% 42%,#4a484b 0%,#3c3b3d 34%,#2d2d2f 64%,#1e1e20 100%),#2d2d2f;display:flex;flex-direction:column;align-items:center;overflow:hidden;transition:opacity .6s,transform .6s}
 .entrada.sai{opacity:0;transform:scale(1.06);pointer-events:none}
 .ent-topo{width:100%;max-width:1120px;display:flex;justify-content:space-between;align-items:center;padding:18px 18px 0;color:#fff;font-weight:700;letter-spacing:-.3px}
 .ent-topo b{color:var(--cobre2)}
@@ -185,8 +186,8 @@ a{text-decoration:none}
 .ent-titulo p{font-size:13px;margin-top:8px}
 .anel{position:relative;flex:1;width:100%;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none}
 .anel:active{cursor:grabbing}
-.gediel{position:absolute;left:50%;bottom:-150px;height:min(81.6vh,912px);max-width:none;transform:translateX(-50%);z-index:5;pointer-events:none;filter:drop-shadow(0 0 22px rgba(255,255,255,.95)) drop-shadow(0 0 60px rgba(255,255,255,.7)) drop-shadow(0 0 110px rgba(255,255,255,.35))}
-.aura{position:absolute;left:50%;bottom:8%;width:min(80vw,620px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(143,166,106,.35),transparent 65%);filter:blur(10px)}
+.gediel{position:absolute;left:50%;bottom:-150px;height:min(81.6vh,912px);max-width:none;transform:translateX(-50%);z-index:5;pointer-events:none;filter:drop-shadow(0 18px 34px rgba(0,0,0,.45))}
+.aura{position:absolute;left:50%;bottom:8%;width:min(80vw,620px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.07),transparent 65%);filter:blur(10px)}
 .giro{position:absolute;left:50%;top:34%;width:0;height:0}
 .modo{clip-path:inset(0 round 18px);-webkit-mask-image:-webkit-radial-gradient(white,black);isolation:isolate;position:absolute;background-image:var(--grad)!important;background-size:cover!important;width:clamp(108px,26vw,170px);aspect-ratio:3/4;margin-left:calc(clamp(108px,26vw,170px)/-2);margin-top:calc(clamp(108px,26vw,170px)*-.66);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#1b2d4d,#0e1b33);border:1px solid var(--linha);backface-visibility:hidden;box-shadow:0 20px 40px -18px #000;transition:box-shadow .3s,border-color .3s;text-align:left}
 .modo.verde{background-image:linear-gradient(180deg,rgba(62,80,44,.82),rgba(26,36,18,.9)),var(--grad)!important}
@@ -446,7 +447,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   <div class="anel" id="anel">
     <span class="aura"></span>
     <div class="giro" id="giro"></div>
-    <img class="gediel" id="eFoto" src="img/modo-fala.webp" alt="Gediel de braços abertos">
+    <img class="gediel" id="eFoto" src="img/gediel-centro-2.webp" alt="Gediel de braços cruzados, sorrindo">
   </div>
   <button class="ligar" id="ligar" type="button">Ligar modo</button>
 </section>
