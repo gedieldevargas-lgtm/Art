@@ -188,7 +188,7 @@ a{text-decoration:none}
 .anel:active{cursor:grabbing}
 .gediel{position:absolute;left:50%;bottom:-125px;height:min(81.6vh,912px);max-width:none;transform:translateX(-50%);z-index:5;pointer-events:none;filter:drop-shadow(0 18px 34px rgba(0,0,0,.45))}
 .aura{position:absolute;left:50%;bottom:8%;width:min(80vw,620px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.07),transparent 65%);filter:blur(10px)}
-.giro{position:absolute;left:50%;top:44%;width:0;height:0}
+.giro{position:absolute;left:50%;top:50%;width:0;height:0}
 /* teste: centro sem a foto do Gediel, só os cards girando */
 .entrada .gediel{display:none}
 .modo{clip-path:inset(0 round 18px);-webkit-mask-image:-webkit-radial-gradient(white,black);isolation:isolate;position:absolute;background-image:var(--grad)!important;background-size:cover!important;width:clamp(108px,26vw,170px);aspect-ratio:3/4;margin-left:calc(clamp(108px,26vw,170px)/-2);margin-top:calc(clamp(108px,26vw,170px)*-.66);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#1b2d4d,#0e1b33);border:1px solid var(--linha);backface-visibility:hidden;box-shadow:0 20px 40px -18px #000;transition:box-shadow .3s,border-color .3s;text-align:left}
@@ -1309,13 +1309,14 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   const cards = $$('#giro .modo');
   const passoAng = 360 / cards.length;
   let ang = 0, alvo = 0, escolhido = null, arrasto = null;
-  const raio = () => Math.min(innerWidth * .62, 520);
+  const raio = () => Math.min(innerWidth * .55, 460);
+  const alturaGiro = () => Math.min(innerHeight * .07, 60);   // giro mais achatado: o card da frente fica no centro e os de trás um pouco acima
   function posicionar() {
     const r = raio();
     cards.forEach((c, i) => {
       const a = (i * passoAng + ang) * Math.PI / 180;
       const z = Math.cos(a);              // 1 = na frente, -1 = atrás da cabeça
-      c.style.transform = `perspective(1100px) translate3d(${Math.sin(a) * r}px, ${z * Math.min(innerHeight * .2, 170)}px, ${z * r * .5}px) rotateY(${Math.sin(a) * -18}deg) scale(${.62 + (z + 1) * .23})`;
+      c.style.transform = `perspective(1100px) translate3d(${Math.sin(a) * r}px, ${(z - 1) * alturaGiro()}px, ${z * r * .5}px) rotateY(${Math.sin(a) * -18}deg) scale(${.62 + (z + 1) * .23})`;
       c.style.zIndex = z > .15 ? 6 + Math.round(z * 10) : 1;
       c.style.opacity = (.35 + (z + 1) * .33).toFixed(2);
       c.style.setProperty('--p', Math.sin(a).toFixed(3));
