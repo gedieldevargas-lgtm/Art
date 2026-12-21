@@ -52,7 +52,7 @@
     return {
       tema: { fundo: '#0a1426', card: '#13233f', destaque: '#4a5a35', destaqueClaro: '#8fa66a', texto: '#ffffff', suave: '#a7b3c6', gradiente: 'img/gradiente-azul.webp' },
       entrada: { marca: 'englishbygediel', rotulo: 'Escolha o seu caminho', titulo: 'Qual modo você quer', palavra: 'ligar', tituloFim: 'hoje?',
-        dica: 'Toque num card ou arraste pra girar.', foto: 'img/gediel-centro.webp', fundo: 'img/gradiente-azul.webp', botao: 'Ligar' },
+        dica: 'Toque num card ou arraste pra girar.', foto: 'img/gediel-centro-2.webp', fundo: 'img/gradiente-azul.webp', botao: 'Ligar' },
       modos: (C.modos || []).map(m => ({ id: m.id, nome: m.nome, img: m.img, marca: m.marca || '', texto: (C.textoModo || {})[m.id] || '',
         recorte: !!m.recorte, tamanho: m.recorte || 100, verde: !!m.verde, ativo: true })),
       topo: { nome: 'Gediel Vargas', verificado: true, cargo: 'Professor · Mentor · Inglês Inteligente',
@@ -204,10 +204,10 @@
     } catch (e) { return null; }
   }
 
-  // a foto retangular antiga do centro vira a versão recortada (PNG sem fundo)
+  // a foto antiga do centro (retangular ou o recorte de camiseta branca) vira o recorte novo, de camiseta preta e braços cruzados
   async function carregarFinal(C, CFG) {
     const H = await carregar(C, CFG);
-    if (H && H.entrada && /0af69522-7693-482b-9cbf-76ce704eab22/.test(H.entrada.foto || '')) H.entrada.foto = 'img/gediel-centro.webp';
+    if (H && H.entrada && /0af69522-7693-482b-9cbf-76ce704eab22|img\/gediel-centro\.webp/.test(H.entrada.foto || '')) H.entrada.foto = 'img/gediel-centro-2.webp';
     return H;
   }
   window.HUB_DADOS = { padrao, juntar, carregar: carregarFinal };
