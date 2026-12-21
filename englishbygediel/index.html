@@ -1310,13 +1310,13 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   const passoAng = 360 / cards.length;
   let ang = 0, alvo = 0, escolhido = null, arrasto = null;
   const raio = () => Math.min(innerWidth * .55, 460);
-  const alturaGiro = () => Math.min(innerHeight * .07, 60);   // giro mais achatado: o card da frente fica no centro e os de trás um pouco acima
+  const alturaGiro = () => Math.min(innerHeight * .1, 90);   // giro mais achatado: o card da frente fica no centro e os de trás um pouco acima
   function posicionar() {
     const r = raio();
     cards.forEach((c, i) => {
       const a = (i * passoAng + ang) * Math.PI / 180;
       const z = Math.cos(a);              // 1 = na frente, -1 = atrás da cabeça
-      c.style.transform = `perspective(1100px) translate3d(${Math.sin(a) * r}px, ${(z - 1) * alturaGiro()}px, ${z * r * .5}px) rotateY(${Math.sin(a) * -18}deg) scale(${.62 + (z + 1) * .23})`;
+      c.style.transform = `perspective(1100px) translate3d(${Math.sin(a) * r}px, ${(z - 1) * alturaGiro()}px, ${z * r * .5}px) rotateY(${Math.sin(a) * -18}deg) scale(${.55 + (z + 1) * .3})`;
       c.style.zIndex = z > .15 ? 6 + Math.round(z * 10) : 1;
       c.style.opacity = (.35 + (z + 1) * .33).toFixed(2);
       c.style.setProperty('--p', Math.sin(a).toFixed(3));
@@ -1332,8 +1332,16 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   let mexeu = false;
   function frente() { const n = modos.length; return ((Math.round(-ang / passoAng) % n) + n) % n; }
   function marcar(m) { escolhido = m; cards.forEach(c => { const on = c.dataset.modo === m.id; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); }); $('#ligar').textContent = (E.botao || 'Ligar') + ' ' + m.nome; }
+  // gira sozinho de card em card: cada um para no centro da tela por uns segundos
+  let proximoPasso = Date.now() + 1500;
   function sozinho() {
-    if (!arrasto && !reduz && !mexeu && Date.now() - parado > 1200) { alvo -= .14; ang = alvo; posicionar(); const f = modos[frente()]; if (f !== escolhido) marcar(f); }
+    if (!arrasto && !reduz && !mexeu && Date.now() - parado > 1200 && Date.now() > proximoPasso) {
+      proximoPasso = Date.now() + 2800;
+      alvo = Math.round(ang / passoAng) * passoAng - passoAng;
+      requestAnimationFrame(animar);
+      const n = modos.length, f = modos[((Math.round(-alvo / passoAng) % n) + n) % n];
+      if (f !== escolhido) marcar(f);
+    }
     if (!$('#entrada').classList.contains('sai')) requestAnimationFrame(sozinho);
   }
   function escolher(id) {
