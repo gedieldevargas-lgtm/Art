@@ -51,7 +51,8 @@
     on: function (a) { return M() ? M().on(a) : false; },
     minhaSala: function () { if (M()) M().minhaSala(); },
     gerenciar: function () { /* fechar o painel já mostra a lista antiga da aba Mentorias (Editar, Pausar, Apagar) */ },
-    entrar: function (a) { if (!a.k) return tx('A sala desse aluno ainda não tem link.', '#ef4444'); window.open(SALA + '?sala=' + encodeURIComponent(a.sala) + '&k=' + encodeURIComponent(a.k), '_blank', 'noopener'); },
+    // Ponte: o professor entra como professor (antes abria o link do aluno e o Sair não gerava o relatório)
+    entrar: function (a) { if (M() && M().entrarProf) return M().entrarProf(a); if (!a.k) return tx('A sala desse aluno ainda não tem link.', '#ef4444'); window.open(SALA + '?sala=' + encodeURIComponent(a.sala) + '&k=' + encodeURIComponent(a.k), '_blank', 'noopener'); },
     link: function (a) {
       if (!a.k) return tx('A sala desse aluno ainda não tem link.', '#ef4444');
       var l = SALA + '?sala=' + encodeURIComponent(a.sala) + '&k=' + encodeURIComponent(a.k);
