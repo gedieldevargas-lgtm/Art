@@ -4,7 +4,8 @@
    Dados: as mentorias vêm de mi_mentorias (cadastradas em Admin → 🎥 Mentorias, supabase/mentorias-salas.sql); aqui entram só os encontros
    (supabase/mentoria-encontros.sql) · presença: netlify/functions/sala-ping.js · sala: gedielcentral.netlify.app/sala.html (LiveKit). */
 (function () {
-  var SALA = 'https://gedielcentral.netlify.app/sala.html';
+  // versão de teste da área de membros (deploy-preview) usa a versão de teste da Ponte (PR #17 da Central)
+  var SALA = /^deploy-preview-/.test(location.hostname) ? 'https://deploy-preview-17--gedielcentral.netlify.app/sala.html' : 'https://gedielcentral.netlify.app/sala.html';
   var linkDe = function (a) { return a && a.k ? SALA + '?sala=' + encodeURIComponent(a.sala) + '&k=' + encodeURIComponent(a.k) : ''; };
   var sb = function () { return window._sb; };
   var S = function () { return (window.EBG_ACESSO || {}).estado || {}; };
@@ -121,6 +122,12 @@
     } catch (e) {}
   }
 
+  // Ponte em aba própria (o relatório e a gravação na pasta do Drive precisam da sala fora de moldura)
+  async function abrirProf(q) {
+    var w = window.open('about:blank', '_blank');
+    var u = await urlProf(q);
+    if (w) { try { w.opener = null; } catch (e) {} w.location.href = u; } else location.href = u;
+  }
   // ───── sala embutida (tela cheia, com voltar)
   function abrirSala(url, titulo) {
     var o = $('mt-ov');
@@ -268,8 +275,8 @@
     if (a === 'abrir-home') return window.goTo && goTo('mentoria', document.getElementById('mi-nav-mentoria'));
     if (a === 'entrar' && al && al.k) abrirSala(linkDe(al), 'Sala do Gediel');
     if (a === 'marcar') { window._mentVoltar = true; window.goTo && goTo('agendar'); }
-    if (a === 'minha') abrirSala(await urlProf('?prof'), 'Minha sala');
-    if (a === 'prof' && al) abrirSala(await urlProf('?sala=' + encodeURIComponent(al.sala) + '&prof'), 'Sala · ' + al.nome);
+    if (a === 'minha') return abrirProf('?prof');
+    if (a === 'prof' && al) return abrirProf('?sala=' + encodeURIComponent(al.sala) + '&prof');
     if (a === 'copiar' && al) {
       await garantirK(al);
       if (!linkDe(al)) return tx('Não consegui gerar o link agora. Tente de novo em instantes.', '#ef4444');
@@ -359,7 +366,9 @@
     registrar: registrar, recarregar: function () { return carregar().then(desenhar); },
     // usado pelo Modo professor (membros-modos.js)
     dados: function () { return { alunos: M.alunos, enc: M.enc, pres: M.pres, ok: M.ok }; },
-    minhaSala: function () { abrirSala(SALA + '?prof', 'Minha sala'); },
+    minhaSala: function () { abrirProf('?prof'); },
+    // Ponte: o professor entra como professor (com o login dele), pra no Sair abrir o relatório da mentoria
+    entrarProf: function (a) { if (!a || !a.sala) return tx('Essa mentoria ainda não tem sala.', '#ef4444'); abrirProf('?sala=' + encodeURIComponent(a.sala) + '&prof'); },
     liveSala: function (id) { var r = M.lives.filter(function (x) { return x.live_id === id && x.ativo !== false && x.k; })[0]; return r ? { on: on(r) } : null; },
     entrarLive: function (id) { var r = M.lives.filter(function (x) { return x.live_id === id; })[0]; if (!r || !r.k) return tx('A sala ainda está sendo preparada.', '#ef4444'); abrirSala(linkDe(r), r.nome); },
     decidir: decidir, avatar: avatar, dt: dt, fixos: fixos, encDe: encDe, feitos: feitos, on: on
