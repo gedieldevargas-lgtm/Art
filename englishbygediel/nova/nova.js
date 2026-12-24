@@ -229,7 +229,7 @@
     var falta = !/^\d+\/\d+$/.test(ck1), w = D.createElement('div'); w.className = 'nv-home';
     w.innerHTML = '<h1 class="nv-h1 nv-ola" data-notr="1" lang="en">' + saudar(AP.nome || nm) + '</h1>' + caixaApelido()
       + '<div class="nv-row nv-bubs" id="nv-r0">' + bolinhas() + '</div>'
-      + '<section><div class="nv-hd"><h2>Suas aulas</h2>' + seta('nv-r1') + '</div><div class="nv-row" id="nv-r1">' + modulosLinha() + '</div></section>'
+      + '<section aria-label="Suas aulas"><div class="nv-row" id="nv-r1">' + modulosLinha() + '</div></section>'
       + '<section class="nv-seg"><div class="nv-hd"><h2 id="nv-cont">Continue de onde parou</h2></div><div class="nv-cont"><div class="nv-slot"></div><div class="nv-st">'
       + '<button type="button" class="nv-li nv-gx" data-nvgo="maratona"><span class="nv-ring" style="--p:' + (tr || falta ? 0 : pct) + '">' + (tr || falta ? svg('check') : E(ck1)) + '</span><span class="tx"><b>Checklist de hoje</b></span><span class="nv-play">' + svg(tr || falta ? 'cadeado' : 'play', 1) + '</span></button>'
       + '<button type="button" class="nv-li nv-gx" data-nvgo="fala">' + ic('falar') + '<span class="tx"><b>Treinar falando</b></span><span class="nv-play">' + svg('microfone', 1) + '</span></button></div></div></section>';
@@ -339,11 +339,12 @@
     }
   }
   var JG = { fl: 'letras', math: 'numeros' };
-  /* a pergunta "Onde você está agora?" não abre mais na frente: a pessoa cai no Início e escolhe nas bolinhas */
+  /* a pergunta "Onde você está agora?" abre com as fotos novas (nova/aluno.js); no grátis ou se a pessoa respondeu há pouco, cai direto no Início */
   function entrada() {
     var e = $('mi-entry'); if (!e || !e.classList.contains('on')) return;
     var pula = function (x) { if (e.classList.contains('nv-pula') !== x) e.classList.toggle('nv-pula', x); };   // só mexe se mudar: senão o observador entra em laço
-    var p1 = e.querySelector('.mi-steps span'); if (p1 && /diga onde você está/.test(p1.textContent)) p1.innerHTML = '<strong>No Início</strong>, toque na bolinha do lugar onde você está. O checklist já abre pronto pro seu momento.';
+    var p1 = e.querySelector('.mi-steps span'); if (p1 && /diga onde você está/.test(p1.textContent)) p1.innerHTML = '<strong>Ao abrir o app</strong>, arraste e escolha onde você está. O checklist já vem pronto pro seu momento.';
+    if (window.NVONDE && NVONDE.assumir(e)) return pula(false);
     var s = e.querySelector('[data-ent="ctx"][data-k=""]'); if (s) { pula(true); if (!e.dataset.indo && !s.dataset.nvok) { s.dataset.nvok = 1; s.click(); } return; }
     var t = e.querySelector('.mi-tmg [data-tm].on') || e.querySelector('.mi-tmg [data-tm="10"]');
     if (t) { pula(true); if (!t.dataset.nvok) { t.dataset.nvok = 1; t.click(); } return; }

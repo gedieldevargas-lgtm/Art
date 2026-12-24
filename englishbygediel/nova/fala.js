@@ -163,8 +163,8 @@
     tela(topo(100) + '<div class="fl-m">' + (n.length ? '<div class="fl-nt ' + (md >= 85 ? 'ok' : md >= 60 ? 'qs' : 'no') + '" style="--p:' + md + '%"><b>' + md + '</b></div><h1>' + (md >= 85 ? 'Mandou bem!' : 'Treino feito') + '</h1>' : '<h1>Treino encerrado</h1>') + (p.length ? '<p>Toque pra ouvir as palavras pra melhorar</p><div class="fl-p">' + p.map(function (w) { return '<button type="button" lang="en" data-fl="w" data-w="' + E(w) + '">' + E(w) + '</button>'; }).join('') + '</div>' : n.length ? '<p>Todas as palavras saíram certas.</p>' : '') + '<button type="button" class="nv-btn fl-c" data-fl="comecar">Treinar mais</button><button type="button" class="fl-l" data-fl="sair">Sair</button></div>'); R.fim = 1;
   }
   /* terminou o treino: marca a tarefa do checklist sozinha */
-  function feito() { try { MI_APP.marcarDia(); } catch (e) {} var T = W.CTX_TASKS || {}, C = W._ctxChecked || {}, el = D.querySelector('#mar-tasks-list'), k = alvo; if (!k) return; var i = (T[k] || []).map(function (t) { return t._fam; }).indexOf('fala'); alvo = ''; if (i < 0 || (C[k] || [])[i]) return; W._curTask = { key: k, i: i }; try { taskDone(); } catch (e) {} }
-  var alvo = '';
+  function feito() { try { MI_APP.marcarDia(); } catch (e) {} if (doCheck) { var q = doCheck; doCheck = null; if (!((W._ctxChecked || {})[q.key] || [])[q.i]) { W._curTask = q; try { taskDone(); } catch (e) {} } return; } var T = W.CTX_TASKS || {}, C = W._ctxChecked || {}, el = D.querySelector('#mar-tasks-list'), k = alvo; if (!k) return; var i = (T[k] || []).map(function (t) { return t._fam; }).indexOf('fala'); alvo = ''; if (i < 0 || (C[k] || [])[i]) return; W._curTask = { key: k, i: i }; try { taskDone(); } catch (e) {} }
+  var alvo = '', doCheck = null;
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-fl]'); if (!b) return; var a = b.dataset.fl;
     if (a === 'sair') { if (R && !R.fim) { R = null; calar(); return inicio(); } return fechar(); } if (a === 'aulas') { fechar(); return NV.go('modulos'); }
@@ -175,8 +175,13 @@
   D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o && o.classList.contains('on')) fechar(); });
   D.addEventListener('visibilitychange', function () { if (D.hidden && R) calar(); });
 
-  function abrir(chave) { alvo = chave || ''; R = null; inicio(); }
-  W.EBG_TREINO = { abrir: abrir, fechar: fechar, minhas: minhas, nota: nota, aprender: aprender, daTarefa: daTarefa };
+  function abrir(chave) { doCheck = null; alvo = chave || ''; R = null; inicio(); }
+  /* treina só as frases de uma tarefa; no fim marca essa tarefa */
+  function com(l, ct) {
+    alvo = ''; doCheck = ct || null; if (W.EBG_GRAVADA) EBG_GRAVADA.para(); var c = ['ouca', 'leia', 'como'];
+    R = { fila: l.slice(0, POR).map(function (x, i) { var t = c[i % 3]; if (t === 'como' && !x.pt) t = 'leia'; return { x: x, t: t }; }), i: 0, tot: Math.min(POR, l.length), notas: [], pal: {}, voz: Math.random() < .5 ? 'f' : 'm' }; carregar(); mostrar();
+  }
+  W.EBG_TREINO = { com: com, abrir: abrir, fechar: fechar, minhas: minhas, nota: nota, aprender: aprender, daTarefa: daTarefa };
 
   /* ───── checklist: aprende com o que foi marcado e ganha a tarefa de fala ───── */
   aulasDados(); var tinha = 0;

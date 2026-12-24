@@ -19,13 +19,13 @@ try {
   const cssRel = Function('return ' + corte.replace(/\+\s*$/, ''))(), av = (dash.match(/'(\.md-av\{[^']*)'/) || [])[1] || '';
   fs.writeFileSync(path.join(raiz, 'nova/relatorio.css'), '/* GERADO por scripts/nova-area.mjs. Não editar aqui. */\n' + av + '\n' + cssRel + '\n@media print{body>*:not(#nv-relv){display:none!important}#nv-relv{position:static!important;background:#fff!important;padding:0!important}.rp{box-shadow:none;border-radius:0;max-width:none}.rp-bar{display:none!important}}\n');
   const troca = (re, por, oque) => { if (!re.test(h)) throw new Error('não achei ' + oque + ' na membros.html'); h = h.replace(re, () => por); };
-  troca(/<\/style>\s*<!-- LOGIN SCREEN -->/, `</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap">\n<link rel="stylesheet" href="${v('nova/nova.css')}">\n<script>document.documentElement.classList.add('nova')</script>\n\n<!-- LOGIN SCREEN -->`, 'o fim do estilo');
+  troca(/<\/style>\s*<!-- LOGIN SCREEN -->/, `</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap">\n<link rel="stylesheet" href="${v('nova/nova.css')}">\n<link rel="stylesheet" href="${v('nova/aluno.css')}">\n<script>document.documentElement.classList.add('nova')</script>\n\n<!-- LOGIN SCREEN -->`, 'o fim do estilo');
   troca(/<script src="membros-modo\.js[^>]*><\/script>/, [js('nova/regras.js'), ...(fs.existsSync(path.join(raiz, 'nova/voz-aulas.js')) ? [js('nova/voz-aulas.js')] : []), js('nova/voz.js')].join('\n'), 'membros-modo.js');
   troca(/<script src="membros-gratis\.js[^>]*><\/script>\n?/, '', 'membros-gratis.js');
   troca(/<script src="membros-topo\.js[^>]*><\/script>\n?/, '', 'membros-topo.js');
   troca(/(?=<script src="membros-idioma\.js)/, js('nova/ingles.js') + '\n', 'membros-idioma.js');
   troca(/livro\/livro\.js\?v=\d+/, v('nova/livro.js'), 'o material das aulas');
-  troca(/<\/body>/, [js('nova/icones.js'), js('nova/capas.js'), js('nova/capas-aulas.js'), js('nova/aulas.js'), js('nova/nova.js'), js('nova/paginas.js'), js('nova/fala.js')].join('\n') + '\n</body>', 'o fim da página');
+  troca(/<\/body>/, [js('nova/icones.js'), js('nova/marcas.js'), js('nova/capas.js'), js('nova/capas-aulas.js'), js('nova/aulas.js'), js('nova/nova.js'), js('nova/paginas.js'), js('nova/fala.js'), js('nova/aluno.js'), js('nova/prompts.js')].join('\n') + '\n</body>', 'o fim da página');
   // jogos em tela cheia, já com a voz gravada (a jogos.html não muda)
   const vozJ = ['nova/voz-aulas.js', 'nova/voz-jogos.js', 'nova/voz.js'].filter(f => fs.existsSync(path.join(raiz, f)));
   h = h.replace('</head>', () => `<script>window.NV_VOZ=${JSON.stringify(vozJ.map(v))}</script>\n</head>`);
