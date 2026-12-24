@@ -127,7 +127,7 @@
   Object.keys(C.modulos).forEach(function (k) { FOTO[norm(k)] = 'nova/img/' + C.modulos[k] + '.webp'; });
   var COR = ['azul', 'ciano', 'roxo', 'verde', 'ambar', 'rosa'];
   function fotoMod(m, i) { return FOTO[norm(m.name)] || m.cover_url || 'img/capas/base-' + COR[(i || 0) % 2] + '.webp'; }
-  function capaMod(m, i) { return '<span class="im" style="background-image:url(\'' + E(fotoMod(m, i)) + '\')"><span class="tt' + (/\S{13}/.test(m.name) ? ' lg' : '') + '">' + E(m.name) + '</span></span>'; }
+  function capaMod(m, i) { return '<span class="im" style="background-image:url(\'' + E(fotoMod(m, i)) + '\')"><span class="tt' + (/\S{13}/.test(m.name) ? ' lg' : '') + '">' + E(m.name) + '</span></span>' + (window.NVR && !NVR.quantas(m) ? '<i class="nv-sel mod">' + svg('cadeado', 1) + '</i>' : ''); }
   var doPrograma = function (l) { return (l || []).filter(function (m) { return (m.trilha || 'programa') === 'programa'; }); };
   window._modHtml = function (mods, byMod) {
     var vis = doPrograma(mods);
@@ -178,9 +178,28 @@
     var au = $('hm-aula'), mes = p.querySelector('.hm-mes'), ins = p.querySelector('.hm-install');
     [].forEach.call(p.children, function (e) { if (/hm-greet|hm-sub|hm-row|sec-hd|mi-lg-marca/.test(e.className)) e.classList.add('nv-velho'); });
     p.insertBefore(w, p.firstChild);
-    if (au) { w.querySelector('.nv-slot').appendChild(au); kick(au); }
+    if (au) { w.querySelector('.nv-slot').appendChild(au); kick(au); livI = -1; aulaLivre(); }
     if (ins) w.insertBefore(ins, w.children[2]); if (mes) w.appendChild(mes);
   }
+  /* quem não tem o Programa: o card de aula do Início mostra só as aulas abertas (as 4 de Sons & Pronúncia), nunca uma trancada */
+  var LIV = null, livI = -1, livPede = false;
+  async function lerLivres() {
+    if (LIV || livPede) return; var m = doPrograma(window._stMods).filter(function (x) { return NVR.quantas(x); })[0]; if (!m) return; livPede = true;
+    try { var r = await _sb.from('mi_lessons').select('*').eq('module_id', m.id).order('ord').order('created_at').limit(NVR.quantas(m)); if (!r.error && r.data && r.data.length) LIV = r.data.map(function (l, i) { return { m: m, l: l, n: i + 1 }; }); } catch (e) {}
+    livPede = false; aulaLivre();
+  }
+  function aulaLivre() {
+    var b = $('hm-aula'), S = (window.EBG_ACESSO || {}).estado || {}; if (!b || !window.NVR || !S.pronto || NVR.temPrograma()) return;
+    if (!LIV) { if (!b.classList.contains('nv-esp')) b.classList.add('nv-esp'); lerLivres(); return; }
+    b.classList.remove('nv-esp'); if (!b.querySelector('[data-hm]') && b.querySelector('[data-nvau]')) return;
+    var visto = LIV.filter(function (x) { return vista(x.l.id); }).length;
+    if (livI < 0) { livI = 0; for (var i = 0; i < LIV.length; i++) if (!vista(LIV[i].l.id)) { livI = i; break; } }
+    var x = LIV[livI], cov = window.lessonCover ? lessonCover(x.l) : '', v = vista(x.l.id);
+    b.innerHTML = '<div class="cv" data-nvau="abrir">' + (cov ? '<img src="' + E(cov) + '" alt="">' : '') + '<span class="kick">' + (v ? 'JÁ ASSISTIDA' : visto ? 'PRÓXIMA AULA' : 'COMECE POR AQUI') + '</span><span class="play">' + ic('play') + '</span></div>'
+      + '<div class="bd"><div class="md">' + E(x.m.name) + ' · AULA ' + x.n + ' DE ' + LIV.length + '</div><div class="tt">' + E(x.l.title) + '</div><div class="hm-nav"><button data-nvau="ant" ' + (livI ? '' : 'disabled') + ' aria-label="Aula anterior">◀</button><button class="main" data-nvau="abrir">▶ Assistir</button><button data-nvau="prox" ' + (livI < LIV.length - 1 ? '' : 'disabled') + ' aria-label="Próxima aula">▶</button></div></div>';
+    kick(b);
+  }
+  D.addEventListener('click', function (e) { var a = e.target.closest('[data-nvau]'); if (!a || !LIV) return; var q = a.dataset.nvau; if (q === 'abrir') return MI_APP.abrirAula(LIV[livI].m.id, LIV[livI].l.id); livI = Math.max(0, Math.min(LIV.length - 1, livI + (q === 'prox' ? 1 : -1))); $('hm-aula').innerHTML = ''; aulaLivre(); });
   function kick(au) { var k = au.querySelector('.kick'), t = $('nv-cont'); if (!k || !t) return; var s = k.dataset.pt || k.textContent; t.textContent = { 'COMECE POR AQUI': 'Comece por aqui', 'JÁ ASSISTIDA': 'Assistir de novo', 'PRÓXIMA AULA': 'Próxima aula', 'START HERE': 'Start here', 'WATCHED': 'Watch again', 'NEXT LESSON': 'Next lesson', 'KEEP GOING': 'Keep going' }[s.trim()] || 'Continue de onde parou'; }
   D.addEventListener('click', function (e) {
     var s = e.target.closest('[data-nvsl]'); if (s) { var a = s.dataset.nvsl.split(':'), r = $(a[0]); if (r) r.scrollBy({ left: +a[1] * r.clientWidth * .8, behavior: 'smooth' }); return; }
@@ -218,10 +237,10 @@
   }
   /* o nome de verdade da tela é o título grande; frase de enfeite sai */
   var TIT = { planos: ['.pl-top h1', 'Planos'], indicar: ['.in-hero h1', 'Indique e ganhe'], culture: ['.th-cult h1', 'Culture English'], feed: ['.fd h2', 'Comunidade'], viagens: [':scope>[style*="font-size:21px"]', 'Viagens'], plano: ['.pl h2', 'Meu plano'], devocionais: [':scope>[style*="font-size:21px"]', 'Devocionais'] };
-  /* primeiro acesso do grátis: a 1ª aula de cada módulo agora é aberta */
+  /* primeiro acesso do grátis: 4 aulas de Sons & Pronúncia abertas */
   function tutorial() {
     var t = $('mi-tut'); if (!t || !t.isConnected || !window.NVR || !NVR.gratis()) return;
-    [].forEach.call(t.querySelectorAll('li:not([data-nvl]),span:not([data-nvl]),div:not([data-nvl])'), function (e) { if (e.children.length > 2) return; if (/^\s*Aulas, módulos e Checklist de hoje/.test(e.textContent)) { e.dataset.nvl = 1; [].forEach.call(e.childNodes, function (n) { if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace('Aulas, módulos e Checklist de hoje', 'Todas as aulas e o Checklist de hoje'); }); } if (/^\s*Jogos liberados pra praticar/.test(e.textContent) && !e.children[2]) { e.dataset.nvl = 1; var b = e.querySelector('b'); if (b && b.nextSibling) { b.textContent = 'Primeira aula'; b.nextSibling.nodeValue = ' de cada módulo e jogos pra praticar'; } } });
+    [].forEach.call(t.querySelectorAll('li:not([data-nvl]),span:not([data-nvl]),div:not([data-nvl])'), function (e) { if (e.children.length > 2) return; if (/^\s*Aulas, módulos e Checklist de hoje/.test(e.textContent)) { e.dataset.nvl = 1; [].forEach.call(e.childNodes, function (n) { if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace('Aulas, módulos e Checklist de hoje', 'Todas as aulas e o Checklist de hoje'); }); } if (/^\s*Jogos liberados pra praticar/.test(e.textContent) && !e.children[2]) { e.dataset.nvl = 1; var b = e.querySelector('b'); if (b && b.nextSibling) { b.textContent = '4 aulas'; b.nextSibling.nodeValue = ' de Sons & Pronúncia e jogos pra praticar'; } } });
   }
   function titulos() {
     var k = window.currentPage, p = $('pane-' + k), t = TIT[k]; if (!p) return;
@@ -292,9 +311,9 @@
       if (m.type === 'attributes') { if (m.target.id === 'mi-entry') entrada(); return; }
       [].forEach.call(m.addedNodes, function (n) { if (!n.isConnected) return; if (n.nodeType === 1 && n.tagName === 'STYLE') return estilo(n); pintar(n); if (n.nodeType === 1) telas(n); });
       var t = m.target; if (t.nodeType !== 1) return;
-      if (t.id === 'pane-home') casa = true; else if (t.classList.contains('right-rail')) rail = true; else if (t.closest('.sidebar')) lado = true; else if (t.id === 'hm-aula') kick(t); else if (t.id === 'mi-entry') entrada(); else if (t.closest('.topbar')) lado = true;
+      if (t.id === 'pane-home') casa = true; else if (t.classList.contains('right-rail')) rail = true; else if (t.closest('.sidebar')) lado = true; else if (t.id === 'hm-aula') { kick(t); aulaLivre(); } else if (t.id === 'mi-entry') entrada(); else if (t.closest('.topbar')) lado = true;
     });
-    if (casa) inicio(); titulos(); if (rail) trilho(); if (lado) { menu(); topo(); }
+    if (casa) { inicio(); aulaLivre(); } titulos(); if (rail) trilho(); if (lado) { menu(); topo(); }
   }).observe(D.documentElement, { childList: true, subtree: true });
   var en = $('mi-entry'); if (en) { new MutationObserver(entrada).observe(en, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true }); entrada(); }
   var ult = '', pedi = 0;
@@ -302,7 +321,7 @@
     var S = (window.EBG_ACESSO || {}).estado || {}, sig = [S.pronto, S.programa, S.admin, window._isAdmin, (window._stMods || []).length, D.body.classList.contains('nv-dv')].join();
     pagina(); titulos(); tutorial(); if (window.currentPage === 'jogos') jogos(); if (sig !== ult) { ult = sig; menu(); var h = $('pane-home'), w = h && h.querySelector('.nv-home'); if (w && window.MI_APP) MI_APP.renderHome(); trilho(true); if (window.currentPage === 'mais') mais(); }
     if (S.pronto && !(window._stMods || []).length && Date.now() - pedi > 4000) { pedi = Date.now(); loadStudentModules(true); }
-    topo(); if (S.pronto && window.currentPage === 'home') lerTurma();
+    topo(); if (S.pronto && window.currentPage === 'home') { lerTurma(); aulaLivre(); }
   }, 700);
   window.NV = { ic: ic, svg: svg, pintar: pintar, inicio: inicio, menu: menu, go: go };
 })();

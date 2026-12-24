@@ -356,3 +356,7 @@
 .nova #pane-mentoria h1,.nova #pane-mentoria h2:first-of-type,.nova .cm-h1{font:700 clamp(33px,3.5vw,50px)/1.05 Advercase,Georgia,serif!important}
 .nova .admin-tabs{border:0!important}
 @media(max-width:1080px){.nova .admin-tabs{overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.nova .admin-tab{flex:none}}
+
+.nova .nv-sel.mod{right:10px;top:10px;bottom:auto;width:34px;height:34px;padding:8px;box-shadow:none;background:rgba(10,16,38,.72)}
+.nova .nv-esp{visibility:hidden}
+.nova body:not(.nv-semprog) .nv-sel.mod{display:none}

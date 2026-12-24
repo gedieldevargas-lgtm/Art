@@ -1,6 +1,7 @@
 /* ÁREA NOVA · regras de acesso (entra no lugar de membros-modo.js e membros-gratis.js, só na area.html).
    · Grátis, Mission e pago usam a MESMA área: todo mundo vê tudo, e o que não é da pessoa tem cadeado.
-   · A 1ª aula de cada módulo do Programa é sempre aberta (24/12: "Pode deixar a primeira aula de cada módulo de graça sempre").
+   · No grátis abrem só as 4 primeiras aulas de Sons & Pronúncia; as outras têm cadeado (24/12: "so libera 4 aulas de pronuncia os outros pode fechar").
+     Pra mudar: troque o nome ou o número em ABERTAS, logo abaixo.
    · Quem está no grátis vê a plataforma toda em português.
    · Continua igual: Marcar aula do grátis é pelo WhatsApp, e a Comunidade de quem veio pelo link do devocional fica protegida.
    O cadeado das outras aulas é visual, igual ao que já existe na área atual. */
@@ -31,9 +32,11 @@
     };
   })();
 
-  function primeira(mod, id) { var l = ((window._stLessons || {})[mod && mod.id] || [])[0]; return !!l && l.id === id; }
+  var ABERTAS = { 'Sons & Pronúncia': 4 };
+  function quantas(mod) { return ABERTAS[String((mod && mod.name) || '').trim()] || 0; }
+  function aberta(mod, id) { return ((window._stLessons || {})[mod && mod.id] || []).slice(0, quantas(mod)).some(function (l) { return l.id === id; }); }
   /* aula liberada pra esta pessoa? (não olha se a gravação já saiu, só o plano) */
-  function podeAula(mod, id) { if (temPrograma() || !mod || (mod.trilha || 'programa') !== 'programa') return true; return primeira(mod, id); }
+  function podeAula(mod, id) { if (temPrograma() || !mod || (mod.trilha || 'programa') !== 'programa') return true; return aberta(mod, id); }
 
   function oferta(nome) { if (window.irCheckout) irCheckout('', nome); }
 
@@ -90,5 +93,5 @@
     if (fd && !fd.isConnected && d) $('pane-feed').insertAdjacentElement('afterbegin', fd);
   }, 400);
 
-  window.NVR = { ligar: ligar, podeAula: podeAula, primeira: primeira, temPrograma: temPrograma, gratis: gratis, admin: admin, oferta: oferta, trancado: function (p) { return !temPrograma() && (p === 'maratona' || p === 'indicar'); } };
+  window.NVR = { ligar: ligar, podeAula: podeAula, quantas: quantas, temPrograma: temPrograma, gratis: gratis, admin: admin, oferta: oferta, trancado: function (p) { return !temPrograma() && (p === 'maratona' || p === 'indicar'); } };
 })();
