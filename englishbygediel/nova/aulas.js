@@ -29,8 +29,39 @@
     var s = d.event === 'onStateChange' ? d.info : d.event === 'infoDelivery' && d.info ? d.info.playerState : null; if (s === 1 || s === 3) cap(false); else if (s === 0) { cap(true); try { f.blur(); } catch (x) {} }
   });
 
+  /* aula por dentro (24/12): vídeo, e logo embaixo Praticar, e-book e aula vista; depois reações e comentários. Os exercícios só aparecem no Praticar */
+  var ic = W.NV && NV.ic, aberta = '';
+  function arruma(v) {
+    if (v.querySelector('.au-bar') || !v.querySelector('.react-row') || !W._stCurLes) return; ic = ic || NV.ic;
+    var l = W._stCurLes, pw = v.querySelector('.player-wrap,.waiting-box'), gr = v.querySelector('.aula-grid'), lv = v.querySelector('#aula-livro'), base = gr || pw, bv = v.querySelector('#btn-vista'), b = D.createElement('div'); if (!base) return;
+    var h1 = v.querySelector('.nv-cap img'), ts = [].filter.call(v.children, function (x) { return x.tagName === 'DIV' && !x.className && !x.children.length; });
+    if (ts[0]) ts[0].classList.add('au-esc'); if (ts[1] && h1) ts[1].classList.add('au-esc');   // número da aula e título: a capa já mostra
+    var d = v.querySelector('.lesson-desc'); if (d) d.classList.add('au-esc');
+    b.className = 'au-bar'; b.innerHTML = '<button type="button" class="nv-btn" data-au="praticar" disabled>' + ic('jogos', 1) + '<span>Praticar</span></button><a class="au-b" data-au="ebook" target="_blank" rel="noopener" hidden>' + ic('livro') + '<span>E-book</span></a>' + (bv ? '<button type="button" class="au-b au-v' + (bv.classList.contains('on') ? ' on' : '') + '" data-au="vista" aria-pressed="' + bv.classList.contains('on') + '">' + ic('ok') + '<span>Vista</span></button>' : '');
+    base.insertAdjacentElement('afterend', b); if (bv) bv.parentNode.classList.add('au-esc');
+    var rr = v.querySelector('.react-row'), bt = v.querySelector('.lesson-btns'), nav = v.querySelector('.les-nav'), pt = b;
+    if (lv) { lv.classList.add('au-lv'); pt.insertAdjacentElement('afterend', lv); pt = lv; }
+    if (bt) { pt.insertAdjacentElement('afterend', bt); pt = bt; } pt.insertAdjacentElement('afterend', rr); if (nav) v.appendChild(nav);
+    var fim = v.querySelector('.comment-box'), com = v.querySelector('#les-comments'), sh = com && com.previousElementSibling; if (sh && sh.classList.contains('sec-hd')) sh.classList.add('au-esc'); if (fim && com) com.parentNode.insertBefore(fim, com);
+    var t = v.querySelector('#les-comment-txt'); if (t) { t.placeholder = 'Escreva um comentário'; t.rows = 1; }
+    if (!lv) { b.classList.add('so'); return; }
+    var n = 0, tm = setInterval(function () {
+      if (!lv.isConnected || ++n > 40) { clearInterval(tm); if (lv.isConnected && !lv.querySelector('.lv-sec')) { b.classList.add('so'); lv.remove(); } return; }
+      if (!lv.querySelector('.lv-sec')) return; clearInterval(tm); var e = lv.querySelector('.lv-baixar'), a = b.querySelector('[data-au=ebook]'); if (e) { a.href = e.getAttribute('href'); if (e.hasAttribute('download')) a.setAttribute('download', ''); a.hidden = false; }
+      b.querySelector('[data-au=praticar]').disabled = false; if (aberta === l.id) praticar(1);
+    }, 150);
+  }
+  function praticar(sem) {
+    var v = D.getElementById('mod-view-lesson'), lv = v.querySelector('.au-lv'), b = v.querySelector('[data-au=praticar]'), on = sem ? true : !lv.classList.contains('on'); if (!lv) return; aberta = on ? W._stCurLes.id : ''; lv.classList.toggle('on', on); b.setAttribute('aria-expanded', on); b.querySelector('span').textContent = on ? 'Fechar' : 'Praticar';
+    if (on) { lv.querySelectorAll('details.lv-sec').forEach(function (d) { d.open = true; }); if (!sem) setTimeout(function () { b.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60); }
+  }
+  D.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-au]'); if (!b || b.tagName === 'A') return; if (b.dataset.au === 'praticar') return praticar();
+    if (b.dataset.au === 'vista') { var o = D.getElementById('btn-vista'); if (!o) return; o.click(); var on = o.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+  });
+
   function olha(id, fn) { var v = D.getElementById(id); if (!v) return setTimeout(function () { olha(id, fn); }, 400); fn(v); new MutationObserver(function () { fn(v); }).observe(v, { childList: true, subtree: true }); }
-  olha('mod-view-lesson', video);
+  olha('mod-view-lesson', function (v) { video(v); arruma(v); });
   /* card do Início: o título já vem escrito embaixo, então a foto vai sem ele */
   olha('pane-home', function (v) { var m = v.querySelector('#hm-aula .cv img'); if (m && /img\/aulas\/[a-z0-9-]*\d\.webp$/.test(m.getAttribute('src'))) m.src = m.getAttribute('src').replace(/\.webp$/, '-l.webp'); });
 })();

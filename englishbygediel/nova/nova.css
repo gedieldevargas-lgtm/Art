@@ -230,9 +230,6 @@
 .nova .live-title{font-size:15.5px!important;font-weight:600!important}.nova .live-status-next{background:none!important;color:var(--fg2)!important;padding:0!important;font-size:13.5px!important;font-weight:500!important;margin:0!important;border:0!important}
 .nova .live-actions{display:flex!important;gap:8px;margin:0!important;align-items:center;flex-wrap:wrap}.nova .live-btn{flex:none!important;width:auto!important;height:44px!important;min-height:0!important;padding:0 16px!important;border-radius:14px!important;border:0!important;font-size:14.5px!important;font-weight:600!important;display:inline-flex!important;align-items:center;gap:7px;box-shadow:none!important;text-decoration:none}
 .nova .live-btn-off{background:none!important;color:var(--fg2)!important}.nova .live-btn-cal,.nova .live-btn-lock{background:var(--card)!important;color:var(--fg)!important}
-.nova #live-cards-container>.live-card:first-child{position:relative;min-height:330px;align-items:flex-end;padding:28px!important;border-radius:30px;background:url(img/live-w.webp) center/cover!important;color:#fff;box-shadow:0 30px 44px -28px #1b2fb0!important}
-.nova #live-cards-container>.live-card:first-child .live-top{flex:1 0 100%}.nova #live-cards-container>.live-card:first-child .live-icon{display:none!important}.nova #live-cards-container>.live-card:first-child .live-title{font:700 clamp(28px,3vw,42px)/1.05 Advercase,Georgia,serif!important;color:#fff;max-width:11ch;margin-bottom:8px}.nova #live-cards-container>.live-card:first-child .live-status-next,.nova #live-cards-container>.live-card:first-child .live-status-live{color:#fff!important;font-size:17px!important}
-.nova #live-cards-container>.live-card:first-child .live-btn-cal,.nova #live-cards-container>.live-card:first-child .live-btn-lock,.nova #live-cards-container>.live-card:first-child .live-btn-on{background:#fff!important;color:#1a2f8f!important}.nova #live-cards-container>.live-card:first-child .live-btn-off{background:rgba(10,18,60,.5)!important;color:#fff!important}
 
 /* cards de universo, e-books e devocionais */
 .nova .uni-card,.nova .dev{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;opacity:1!important}
@@ -313,7 +310,6 @@
  .nova #pane-maratona .ctx-grid{margin:0 -18px;padding-inline:18px;gap:14px}.nova #nv-ck{width:72px;height:72px;font-size:18px}
  .nova .mar-task{flex-wrap:nowrap;gap:10px;padding:12px!important}.nova .mi-ini{flex-wrap:wrap}
  .nova .nv-prem{grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0}.nova .nv-pr{flex-direction:row;align-items:center;padding:14px 16px}.nova .nv-pr .pi{width:54px;height:54px;border-radius:17px;--s:28px;flex:none}.nova .nv-pr .tx{flex:1}.nova .nv-pr>.nvi{position:static}
- .nova #live-cards-container>.live-card:first-child{background-image:linear-gradient(transparent 35%,rgba(6,10,30,.9)),url(img/live.webp)!important;background-position:center 0!important;min-height:400px;padding:22px!important}
  .nova #pane-eom .eom-lr.first{flex-wrap:wrap}.nova #pane-indicar .pl-btn{width:100%!important;justify-content:center}
  .nova .uni-hero button{width:100%}
 }
@@ -349,7 +345,6 @@
 }
 .nova .pp-h{font:700 clamp(33px,3.5vw,50px)/1.05 Advercase,Georgia,serif!important;letter-spacing:-.01em!important;margin:0 0 8px!important}
 .nova .pp-pas{border:0!important;box-shadow:0 14px 30px -20px var(--lift)!important;background:var(--card)!important}.nova .pp-pas b,.nova .pp-pas .pp-t,.nova .pp-pas h4{color:var(--fg)!important}
-.nova #live-cards-container>.live-card:first-child{align-content:flex-end}
 
 .nova .sec-hd{justify-content:flex-start!important;gap:9px}
 .nova .les-nav-b{min-height:48px;border:0!important;border-radius:16px!important;font-size:15.5px!important;padding:0 20px!important;background:var(--card)!important;color:var(--fg)!important}.nova .les-nav{justify-content:space-between}.nova .les-nav-b.next{flex:0 1 auto!important;flex-direction:row!important;align-items:center!important;gap:8px!important;background:var(--g)!important;color:#fff!important}.nova .les-nav-b.next small{display:none}

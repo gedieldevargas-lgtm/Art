@@ -29,3 +29,13 @@ html.nvj.esc{--tx:#f1f3f8;--tx2:#a7afc1;--tx3:#949db1;--glass:rgba(255,255,255,.
 .nvj .lvbar{border:0!important;border-radius:22px!important;background:var(--glass)!important;box-shadow:0 14px 30px -20px rgba(40,55,100,.3);padding:18px 20px!important}
 .nvj .lvseg button{border:0!important;border-radius:16px!important;background:var(--glass2)!important;color:var(--tx)!important;font-family:"Albert Sans",sans-serif!important}.nvj .lvseg button.on{background:linear-gradient(135deg,#5b95ff,#2a5df0)!important;color:#fff!important}.nvj .lvseg button.on *{color:#fff!important}.nvj .lvseg span{font-size:26px!important}.nvj .lvseg b{font-family:inherit!important;font-size:16px!important}.nvj .lvseg small{font-size:13.5px!important}
 .nvj .fsync{font-size:14px!important}
+
+/* 24/12: sem descrição, sem XP/ofensiva/partidas (ficam no perfil) e sem título em cima de botão que já se explica */
+html.nvj{color-scheme:light}html.nvj.esc{color-scheme:dark}
+.nvj.nvm .kpis,.nvj.nvm .fsync,.nvj.nvm .lvbar .row.sp>.mono,.nvj.nvm .lvbar>.mono,.nvj.nvm .lvbar>p.mut{display:none!important}
+.nvj .lvbar .row.sp{justify-content:flex-end}.nvj.nvm .lvbar .row.sp:not(:has(button)){display:none!important}
+.nvj .lvseg{margin-top:0!important}.nvj .lvbar .row.sp+.lvseg{margin-top:12px!important}.nvj .lvseg button b,.nvj .lvseg button small{white-space:nowrap}
+.nvj .chips{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;margin-right:-2px}.nvj .chips::-webkit-scrollbar{display:none}
+.nvj.nvm .lvbar p.mut.sm{display:none!important}
+.nvj.nvm .lvbar:has(>.chip){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px!important}
+.nvj .lvbar>.chip{border:0!important;border-radius:14px!important;min-height:48px;padding:0 4px!important;background:var(--glass2)!important;color:var(--tx)!important;font:600 14.5px "Albert Sans",sans-serif!important;white-space:nowrap;justify-content:center;text-align:center}.nvj .lvbar>.chip.on{background:linear-gradient(135deg,#5b95ff,#2a5df0)!important;color:#fff!important}

@@ -328,13 +328,14 @@
     var f = $('games-frame'), d; try { d = f && f.contentDocument; } catch (e) { return; } if (!d || !d.head || !d.body || d.URL === 'about:blank') return;
     var esc = getComputedStyle(D.documentElement).getPropertyValue('--rcx').trim() === '1'; d.documentElement.classList.toggle('esc', esc);
     vozNo(d);
-    if (!d.getElementById('nvj')) { d.documentElement.classList.add('nvj'); var l = d.createElement('link'); l.id = 'nvj'; l.rel = 'stylesheet'; l.href = 'nova/jogos.css?v=' + (window.NVV || 1); d.head.appendChild(l); var g = d.createElement('link'); g.rel = 'stylesheet'; g.href = 'https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap'; d.head.appendChild(g); }
+    if (!d.getElementById('nvj')) { d.documentElement.classList.add('nvj'); var ap = d.getElementById('app'); if (ap && f.contentWindow.MutationObserver) new f.contentWindow.MutationObserver(function () { jogos(); }).observe(ap, { childList: true }); var l = d.createElement('link'); l.id = 'nvj'; l.rel = 'stylesheet'; l.href = 'nova/jogos.css?v=' + (window.NVV || 1); d.head.appendChild(l); var g = d.createElement('link'); g.rel = 'stylesheet'; g.href = 'https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap'; d.head.appendChild(g); }
     [].forEach.call(d.querySelectorAll('.cv:not([data-nvc])'), function (c) { c.dataset.nvc = 1; var m = (c.getAttribute('onclick') || '').match(/'[gs]\/(\w+)'/), i = c.querySelector('.ce'); if (!i) { i = d.createElement('div'); i.className = 'ce'; c.insertBefore(i, c.firstChild); } var k = m && (ARQ['jogo-' + m[1]] || JG[m[1]]); i.innerHTML = svg(k || 'jogos'); c.classList.remove('art'); });
     [].forEach.call(d.querySelectorAll('.ttl:not([data-nvc])'), function (t) { t.dataset.nvc = 1; t.style.display = 'none'; });
     var menuJ = d.querySelector('.covers'); d.documentElement.classList.toggle('nvm', !!menuJ);
     if (menuJ) {
       [].forEach.call(d.querySelectorAll('img.ic3d:not([data-nvc])'), function (m) { m.dataset.nvc = 1; var s = m.getAttribute('src') || ''; m.outerHTML = '<i class="nvi" aria-hidden="true">' + svg(/fogo/.test(s) ? 'fogo' : /jogos/.test(s) ? 'jogos' : 'conversa') + '</i>'; });
       [].forEach.call(d.querySelectorAll('.lvseg button>span:not([data-nvc])'), function (e, i) { e.dataset.nvc = 1; e.innerHTML = '<i class="nvi" aria-hidden="true">' + svg(['planta', 'folha', 'natureza'][i % 3]) + '</i>'; });
+      [].forEach.call(d.querySelectorAll('.lvbar>.chip:not([data-nvc])'), function (e) { e.dataset.nvc = 1; e.textContent = e.textContent.replace(/^[^\p{L}]+/u, ''); });
       [].forEach.call(d.querySelectorAll('#mut,.lvbar .mono,.fsync,.lvbar .mut,.fsync button'), function (e) { pintar(e); });
     }
   }
@@ -387,5 +388,5 @@
     if (S.pronto && !(window._stMods || []).length && Date.now() - pedi > 4000) { pedi = Date.now(); loadStudentModules(true); }
     topo(); if (S.pronto && window.currentPage === 'home') { lerTurma(); aulaLivre(); }
   }, 700);
-  window.NV = { ic: ic, svg: svg, pintar: pintar, inicio: inicio, menu: menu, go: go };
+  window.NV = { ic: ic, fotoMod: fotoMod, svg: svg, pintar: pintar, inicio: inicio, menu: menu, go: go };
 })();

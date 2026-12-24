@@ -2,7 +2,7 @@
    De onde vêm as frases: aulas que a pessoa já viu (vocab/aulas.js) e tarefas do checklist que ela marcou.
    Como volta: frase que não saiu volta logo; frase que saiu bem volta em 1, 3, 7, 16, 35 e 90 dias (mesma régua dos jogos).
    Nota: compara o que o celular entendeu com a frase. Onde o navegador não entende fala (app do Instagram, tela de início do iPhone), a pessoa se grava, compara com a voz e se dá a nota.
-   Memória: fica no aparelho; se existir a tabela mi_fala (supabase/RODAR-20-FALA.sql), vale em todos os aparelhos. */
+   Memória: fica no aparelho; se existir a tabela mi_fala (supabase/RODAR-21-COLEGAS-CONVERSAS-USO-FALA.sql), vale em todos os aparelhos. */
 (function () {
   var D = document, NV = window.NV, ic = NV.ic, $ = function (id) { return D.getElementById(id); }, W = window;
   var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
