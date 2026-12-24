@@ -8,12 +8,18 @@ try {
   const v = f => f + '?v=' + crypto.createHash('md5').update(fs.readFileSync(path.join(raiz, f))).digest('hex').slice(0, 8);
   const js = f => `<script src="${v(f)}"></script>`;
   let h = fs.readFileSync(path.join(raiz, 'membros.html'), 'utf8');
+  // material das aulas (Get By): cópia do livro/livro.js que limpa o texto antes de falar (o original não muda)
+  const livro = fs.readFileSync(path.join(raiz, 'livro/livro.js'), 'utf8').replace(/return s \? s\.replace\([^\n]*;/, "return 'livro/';")
+    .replace(/function falar\(txt, devagar\) \{/, m => m + ' if (window.EBG_FALA) txt = EBG_FALA(txt);');
+  if (!livro.includes("return 'livro/';") || !livro.includes('EBG_FALA(txt)')) throw new Error('livro/livro.js mudou de forma');
+  fs.writeFileSync(path.join(raiz, 'nova/livro.js'), '/* GERADO por scripts/nova-area.mjs a partir de livro/livro.js. Não editar aqui. */\n' + livro);
   const troca = (re, por, oque) => { if (!re.test(h)) throw new Error('não achei ' + oque + ' na membros.html'); h = h.replace(re, () => por); };
   troca(/<\/style>\s*<!-- LOGIN SCREEN -->/, `</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap">\n<link rel="stylesheet" href="${v('nova/nova.css')}">\n<script>document.documentElement.classList.add('nova')</script>\n\n<!-- LOGIN SCREEN -->`, 'o fim do estilo');
   troca(/<script src="membros-modo\.js[^>]*><\/script>/, js('nova/regras.js'), 'membros-modo.js');
   troca(/<script src="membros-gratis\.js[^>]*><\/script>\n?/, '', 'membros-gratis.js');
   troca(/<script src="membros-topo\.js[^>]*><\/script>\n?/, '', 'membros-topo.js');
   troca(/(?=<script src="membros-idioma\.js)/, js('nova/ingles.js') + '\n', 'membros-idioma.js');
+  troca(/livro\/livro\.js\?v=\d+/, v('nova/livro.js'), 'o material das aulas');
   troca(/<\/body>/, [js('nova/icones.js'), js('nova/capas.js'), js('nova/nova.js')].join('\n') + '\n</body>', 'o fim da página');
   h = h.replace('<!doctype html>', '<!doctype html>\n<!-- GERADA por scripts/nova-area.mjs a partir da membros.html. Não editar aqui: mexa na pasta nova/. -->');
   fs.writeFileSync(path.join(raiz, 'area.html'), h);

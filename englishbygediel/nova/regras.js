@@ -95,3 +95,15 @@
 
   window.NVR = { ligar: ligar, podeAula: podeAula, quantas: quantas, temPrograma: temPrograma, gratis: gratis, admin: admin, oferta: oferta, trancado: function (p) { return !temPrograma() && (p === 'maratona' || p === 'indicar'); } };
 })();
+
+/* O que é só sinal escrito nas regras ("subject + verb", "go → went") aparece na tela, mas não é falado: vira uma pausa curta.
+   O emoji do cartão também não é falado.
+   Só mexe no sinal solto entre espaços: "18+" e "+55" continuam iguais. */
+window.EBG_FALA = function (t) {
+  return String(t == null ? '' : t).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, ' ').replace(/\s+(?:\+|→)\s+/g, ', ').replace(/^\s*(?:\+|→)\s+|\s+(?:\+|→)\s*$/g, '').trim() || ' ';
+};
+(function () {
+  if (!('speechSynthesis' in window)) return;
+  var fala = speechSynthesis.speak.bind(speechSynthesis);
+  speechSynthesis.speak = function (u) { try { var t = EBG_FALA(u.text); if (t !== u.text) u.text = t; } catch (e) {} return fala(u); };
+})();
