@@ -4,7 +4,8 @@
   base = "englishbygediel"
   publish = "."
   # copia as capas do Hub do Supabase pra dentro do site (economiza a cota de tráfego do Supabase)
-  command = "node scripts/capas-hub.mjs"
+  # e monta a área nova (area.html) a partir da membros.html, sem mexer nela
+  command = "node scripts/capas-hub.mjs && node scripts/nova-area.mjs"
 
 # cadastra sozinho os devocionais da playlist do YouTube na área de membros
 [functions."devocionais-sync"]
@@ -13,6 +14,11 @@
 # a página da área de membros sempre confere se tem versão nova (evita ficar com tela antiga guardada)
 [[headers]]
   for = "/membros.html"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/area.html"
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"
 

@@ -1,0 +1,31 @@
+/* ÁREA NOVA · a tela de jogos (jogos.html) quando está dentro da area.html. Só cor, letra e forma; as regras dos jogos não mudam. */
+html.nvj{--bg:transparent;--tx:#20242e;--tx2:#4d5567;--tx3:#5d6474;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.8);--bd:rgba(30,40,70,.13);--ac:#2258e0;--ac2:#2258e0;--ok:#0b7d4e;--warn:#8a5a00;--bad:#c9342f;background:transparent}
+html.nvj.esc{--tx:#f1f3f8;--tx2:#a7afc1;--tx3:#949db1;--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);--bd:rgba(255,255,255,.13);--ac:#8db4ff;--ac2:#8db4ff;--ok:#7ee0a8;--warn:#ffd36e;--bad:#ff8a9b}
+.nvj body{background:none!important;font-family:"Albert Sans",system-ui,sans-serif}
+.nvj #app{max-width:none;padding:0 2px 60px}
+.nvj .ttl,.nvj .mono,.nvj .cv .tt b,.nvj .word{font-family:"Albert Sans",system-ui,sans-serif!important;letter-spacing:0}
+.nvj .word{font-family:Advercase,Georgia,serif!important}
+.nvj .mono{text-transform:none;font-size:14px}
+.nvj .card{border:0;border-radius:22px;box-shadow:0 14px 30px -20px rgba(40,55,100,.3)}
+.nvj .btn{border:0;border-radius:14px;font-weight:600}.nvj .btn:hover{background:var(--glass2);filter:brightness(.97)}
+.nvj .btn.pri,.nvj .chips .chip.on,.nvj .bar i{background:linear-gradient(135deg,#5b95ff,#2a5df0)!important;color:#fff!important}
+.nvj .chips{background:none!important;border:0!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;gap:8px!important}
+.nvj .chips .chip{flex:none!important;border-radius:14px!important;padding:0 16px!important;font-weight:600!important;font-size:15px!important;box-shadow:none!important}.nvj .chips .chip:not(.on){background:var(--glass)!important;color:var(--tx2)!important}
+.nvj .opt,.nvj .tile,.nvj .kb button{border-color:transparent}
+.nvj input[type=text],.nvj textarea{background:var(--glass2);border-color:transparent}
+.nvj .covers{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important;gap:26px 12px!important}
+.nvj .cv{aspect-ratio:auto!important;background:none!important;box-shadow:none!important;border-radius:18px!important;overflow:visible!important;padding:6px 4px!important;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.nvj .cv:hover{transform:scale(1.06)!important;box-shadow:none!important}
+.nvj .cv .fl,.nvj .cv .sh,.nvj .cv .cvi,.nvj .cv .tt small,.nvj .cv .tt i,.nvj .cv .nw,.nvj .cv .rec{display:none!important}
+.nvj .cv .ce{position:static!important;transform:none!important;filter:none!important;width:52px;height:52px;font-size:0!important;color:var(--tx)}
+.nvj .cv .ce svg{width:52px;height:52px;fill:currentColor;display:block}
+.nvj .cv .tt{position:static!important;padding:0!important;background:none!important;color:var(--tx)!important}
+.nvj .cv .tt b{font-size:15px!important;font-weight:600!important;line-height:1.2!important;text-shadow:none!important}
+.nvj .nvi{display:inline-block;width:1.18em;height:1.18em;vertical-align:-.22em;line-height:0}.nvj .nvi svg{width:100%;height:100%;fill:currentColor;display:block}
+@media(max-width:520px){.nvj .covers{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+.nvj.nvm #app>.row.sp:first-child,.nvj.nvm #app>p.mut,.nvj.nvm .lvbar>p.mut.sm{display:none!important}
+.nvj .tabs{background:none!important;border:0!important;padding:0!important;gap:8px;margin:4px 0 18px!important}.nvj .tabs button{height:46px;padding:0 18px!important;border-radius:15px!important;background:var(--glass);color:var(--tx2)!important;font:600 16px "Albert Sans",sans-serif!important}.nvj .tabs button.on{background:linear-gradient(135deg,#5b95ff,#2a5df0)!important;color:#fff!important}.nvj .tabs button *{color:inherit!important}
+.nvj .lvbar{border:0!important;border-radius:22px!important;background:var(--glass)!important;box-shadow:0 14px 30px -20px rgba(40,55,100,.3);padding:18px 20px!important}
+.nvj .lvseg button{border:0!important;border-radius:16px!important;background:var(--glass2)!important;color:var(--tx)!important;font-family:"Albert Sans",sans-serif!important}.nvj .lvseg button.on{background:linear-gradient(135deg,#5b95ff,#2a5df0)!important;color:#fff!important}.nvj .lvseg button.on *{color:#fff!important}.nvj .lvseg span{font-size:26px!important}.nvj .lvseg b{font-family:inherit!important;font-size:16px!important}.nvj .lvseg small{font-size:13.5px!important}
+.nvj .fsync{font-size:14px!important}
