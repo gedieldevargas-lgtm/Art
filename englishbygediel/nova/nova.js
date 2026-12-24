@@ -133,7 +133,7 @@
     var vis = doPrograma(mods);
     return { vis: vis, html: vis.map(function (m, i) { var c = byMod[m.id] || { t: 0 }; return '<div class="module-card ready nv-cd" role="button" tabindex="0" data-m="' + E(m.id) + '" ' + (c.t ? 'onclick="openModule(\'' + E(m.id) + '\')"' : '') + '>' + capaMod(m, i) + '</div>'; }).join('') };
   };
-  D.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.nv-cd[role=button],.lesson-item[role=button],.ctx-chip')) { e.preventDefault(); e.target.click(); } });
+  D.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.nv-nome,.nv-cd[role=button],.lesson-item[role=button],.ctx-chip')) { e.preventDefault(); e.target.click(); } });
   var vista = function (id) { try { return !!MI_APP.vista(id); } catch (e) { return false; } };
   function listaAulas(m) {
     var v = $('mod-view-lessons'), ls = (window._stLessons || {})[m.id] || [], i0 = doPrograma(window._stMods).indexOf(m), foto = (m.trilha || 'programa') === 'programa' || m.cover_url;
@@ -155,7 +155,32 @@
 
   /* ───────── 5. início ───────── */
   var seta = function (id) { return '<span class="nv-ars"><button type="button" data-nvsl="' + id + ':-1" aria-label="Anterior">' + ic('esq') + '</button><button type="button" data-nvsl="' + id + ':1" aria-label="Próximo">' + ic('dir') + '</button></span>'; };
-  function hoje() { var s = new Date().toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' }); return s.charAt(0).toUpperCase() + s.slice(1); }
+  /* saudação: sempre em inglês, muda a cada visita e nas datas que o Gediel quer (sem Halloween) */
+  var OLA = ['Hello, #!', "What's up, #?", "How's it going, #?", 'Hey, #!', 'Good to see you, #!', 'How are you doing, #?', 'Welcome back, #!', 'Hi there, #!', 'Ready to learn, #?', 'Nice to see you, #!', "How's your day, #?"], olaDe = '';
+  function festa(d) {
+    var m = d.getMonth() + 1, x = d.getDate(), y = d.getFullYear();
+    if (m === 12 && (x === 24 || x === 25)) return ['Merry Christmas, #!', 'Hi, #! Merry Christmas!', 'Have a blessed Christmas, #!'];
+    if ((m === 12 && x === 31) || (m === 1 && x === 1)) return ['Happy New Year, #!', 'Hi, #! Happy New Year!'];
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30, l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, k = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * k + 114;
+    if (m === Math.floor(n / 31) && x === n % 31 + 1) return ['Happy Easter, #!', 'Hi, #! Happy Easter!'];
+    if (m === 11 && d.getDay() === 4 && x > 21 && x < 29) return ['Happy Thanksgiving, #!', 'Hi, #! Happy Thanksgiving!'];
+    return null;
+  }
+  function saudar(nm) {
+    if (!olaDe) { var L = festa(new Date()) || OLA, u = ''; try { u = localStorage.getItem('nv_ola') || ''; } catch (e) {} var R = L.filter(function (x) { return x !== u; }); olaDe = R[Math.floor(Math.random() * R.length)]; try { localStorage.setItem('nv_ola', olaDe); } catch (e) {} }
+    if (!nm) return E(olaDe.replace(', #', ''));
+    var q = olaDe.split('#'); return E(q[0]) + '<span role="button" tabindex="0" class="nv-nome" data-nvap="abrir" title="Trocar apelido">' + E(nm) + '</span>' + E(q[1]);
+  }
+  /* apelido: a pessoa diz como gosta de ser chamada. Fica no cadastro dela (user_metadata), sem mexer no banco */
+  var AP = { lido: false, nome: '', abrir: false };
+  function lerApelido() {
+    if (AP.lido || !window._sb) return; AP.lido = true;
+    _sb.auth.getSession().then(function (r) { var u = r.data && r.data.session && r.data.session.user; if (!u) { AP.lido = false; return; } var a = (u.user_metadata || {}).apelido; AP.nome = a && a !== '-' ? String(a) : ''; AP.abrir = !a; var h = $('pane-home'), w = h && h.querySelector('.nv-home'); if (w && window.MI_APP) MI_APP.renderHome(); }, function () { AP.lido = false; });
+  }
+  function caixaApelido() { return AP.abrir ? '<form class="nv-ap nv-gx" data-nvapf><label for="nv-apin">Como você gosta de ser chamado?</label><div><input id="nv-apin" type="text" maxlength="18" autocomplete="nickname" placeholder="Seu apelido" value="' + E(AP.nome) + '"><button type="submit" class="nv-btn">Salvar</button><button type="button" class="nv-apx" data-nvap="fechar" aria-label="Agora não">' + ic('x') + '</button></div></form>' : ''; }
+  function gravarApelido(v) { AP.abrir = false; if (v !== '-') AP.nome = v; if (window._sb) _sb.auth.updateUser({ data: { apelido: v } }).catch(function () {}); if (window.MI_APP) MI_APP.renderHome(); }
+  D.addEventListener('submit', function (e) { if (!e.target.matches('[data-nvapf]')) return; e.preventDefault(); var v = $('nv-apin').value.replace(/[^\p{L}\p{M}\p{N}\s.'-]/gu, '').replace(/\s+/g, ' ').trim(); gravarApelido(v || AP.nome || '-'); });
+  D.addEventListener('click', function (e) { var b = e.target.closest('[data-nvap]'); if (!b) return; if (b.dataset.nvap === 'fechar') return gravarApelido(AP.nome || '-'); AP.abrir = !AP.abrir; MI_APP.renderHome(); if (AP.abrir) setTimeout(function () { var i = $('nv-apin'); if (i) { i.focus(); i.select(); } }, 60); });
   function ctxDoDia() { try { var c = JSON.parse(localStorage.getItem('mi_ctx') || '{}'), d = new Date(), k = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); return c.d === k ? c.k : ''; } catch (e) { return ''; } }
   function bolinhas() {
     var tr = window.NVR && NVR.trancado('maratona'), at = tr ? '' : ctxDoDia();
@@ -164,12 +189,39 @@
       return '<button type="button" class="nv-bub" data-nvctx="' + E(k) + '" aria-pressed="' + (k === at) + '"><span class="ph" style="background-image:url(nova/img/' + (C.lugares[k] || 'c-casa') + '.webp)">' + (tr ? '<i class="nv-sel">' + svg('cadeado', 1) + '</i>' : '') + '</span><span>' + E(s ? s.textContent : k) + '</span></button>';
     }).join('');
   }
-  function modulosLinha() { return doPrograma(window._stMods).map(function (m, i) { return '<button type="button" class="nv-cd" data-nvm="' + E(m.id) + '">' + capaMod(m, i) + '</button>'; }).join(''); }
+  /* cards das aulas no Início: módulo já visto fica mais escuro com um check cinza; a fila abre no próximo */
+  var AULAS = null, aulasPede = false;
+  function lerAulas() {
+    if (AULAS || aulasPede || !window._sb) return; aulasPede = true;
+    _sb.from('mi_lessons').select('id,module_id,ord,created_at,title,description,published,release_at,youtube_url').order('ord').order('created_at').then(function (r) {
+      aulasPede = false; if (r.error || !r.data || !r.data.length) return; AULAS = {}; r.data.forEach(function (l) { (AULAS[l.module_id] = AULAS[l.module_id] || []).push(l); });
+      var h = $('pane-home'); if (h && h.querySelector('.nv-home') && window.MI_APP) MI_APP.renderHome();
+    }, function () { aulasPede = false; });
+  }
+  function andamento() {
+    lerAulas(); var L = AULAS || {}, prox = '', algum = false, feitos = {};
+    doPrograma(window._stMods).forEach(function (m) {
+      var ab = (L[m.id] || []).filter(function (l) { return isOpen(l) && (!window.NVR || NVR.temPrograma() || L[m.id].indexOf(l) < NVR.quantas(m)); }), v = ab.filter(function (l) { return vista(l.id); }).length;
+      if (v) algum = true; if (ab.length && v === ab.length) feitos[m.id] = 1; else if (ab.length && !prox) prox = m.id;
+    });
+    return { feitos: feitos, prox: prox, algum: algum };
+  }
+  function modulosLinha() {
+    var A = andamento();
+    return doPrograma(window._stMods).map(function (m, i) { var f = A.feitos[m.id], x = m.id === A.prox; return '<button type="button" class="nv-cd' + (f ? ' feito' : '') + '" data-nvm="' + E(m.id) + '"' + (x ? ' data-prox="1"' : '') + '>' + capaMod(m, i) + (f ? '<i class="nv-ok" title="Já assistido">' + svg('ok') + '</i>' : '') + (x ? '<span class="nv-aq">' + (A.algum ? 'Continue daqui' : 'Comece aqui') + '</span>' : '') + '</button>'; }).join('');
+  }
+  var filaX = null;
+  function abrirFila() {
+    var r = $('nv-r1'); if (!r) return; var c = r.querySelector('[data-prox]'); if (c && c.previousElementSibling && c.previousElementSibling.classList.contains('feito')) c = c.previousElementSibling;   // o último já visto aparece ao lado do próximo
+    r.style.scrollBehavior = 'auto'; r.scrollLeft = filaX != null ? filaX : c ? Math.max(0, c.offsetLeft - r.offsetLeft - parseFloat(getComputedStyle(r).paddingLeft)) : 0; r.style.scrollBehavior = '';
+    ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { r.addEventListener(ev, function () { r.dataset.mexeu = 1; }, { passive: true }); });
+    r.addEventListener('scroll', function () { if (r.dataset.mexeu) filaX = r.scrollLeft; }, { passive: true });
+  }
   function inicio() {
     var p = $('pane-home'), g = p && p.querySelector('.hm-greet'); if (!g || p.querySelector('.nv-home')) return;
     var nm = (g.textContent.split(',')[1] || '').replace(/[^\p{L}\p{M}\s'-]/gu, '').trim(), ck = p.querySelector('.hm-check .pg'), ck1 = ck ? ck.textContent.trim() : '', bar = p.querySelector('.hm-check .bar i'), pct = bar ? bar.style.width : '0%', tr = window.NVR && NVR.trancado('maratona');
     var falta = !/^\d+\/\d+$/.test(ck1), w = D.createElement('div'); w.className = 'nv-home';
-    w.innerHTML = '<h1 class="nv-h1"><span>Oi</span>' + (nm ? ', ' + E(nm) : '') + '</h1><p class="nv-day">' + E(hoje()) + '</p>'
+    w.innerHTML = '<h1 class="nv-h1 nv-ola" data-notr="1" lang="en">' + saudar(AP.nome || nm) + '</h1>' + caixaApelido()
       + '<div class="nv-row nv-bubs" id="nv-r0">' + bolinhas() + '</div>'
       + '<section><div class="nv-hd"><h2>Suas aulas</h2>' + seta('nv-r1') + '</div><div class="nv-row" id="nv-r1">' + modulosLinha() + '</div></section>'
       + '<section class="nv-seg"><div class="nv-hd"><h2 id="nv-cont">Continue de onde parou</h2></div><div class="nv-cont"><div class="nv-slot"></div><div class="nv-st">'
@@ -177,9 +229,9 @@
       + '<button type="button" class="nv-li nv-gx" data-nvgo="prompts">' + ic('falar') + '<span class="tx"><b>Treinar falando</b></span><span class="nv-play">' + svg('microfone', 1) + '</span></button></div></div></section>';
     var au = $('hm-aula'), mes = p.querySelector('.hm-mes'), ins = p.querySelector('.hm-install');
     [].forEach.call(p.children, function (e) { if (/hm-greet|hm-sub|hm-row|sec-hd|mi-lg-marca/.test(e.className)) e.classList.add('nv-velho'); });
-    p.insertBefore(w, p.firstChild);
+    p.insertBefore(w, p.firstChild); abrirFila(); lerApelido();
     if (au) { w.querySelector('.nv-slot').appendChild(au); kick(au); livI = -1; aulaLivre(); }
-    if (ins) w.insertBefore(ins, w.children[2]); if (mes) w.appendChild(mes);
+    if (ins) w.insertBefore(ins, w.querySelector('section')); if (mes) w.appendChild(mes);
   }
   /* quem não tem o Programa: o card de aula do Início mostra só as aulas abertas (as 4 de Sons & Pronúncia), nunca uma trancada */
   var LIV = null, livI = -1, livPede = false;
@@ -202,7 +254,7 @@
   D.addEventListener('click', function (e) { var a = e.target.closest('[data-nvau]'); if (!a || !LIV) return; var q = a.dataset.nvau; if (q === 'abrir') return MI_APP.abrirAula(LIV[livI].m.id, LIV[livI].l.id); livI = Math.max(0, Math.min(LIV.length - 1, livI + (q === 'prox' ? 1 : -1))); $('hm-aula').innerHTML = ''; aulaLivre(); });
   function kick(au) { var k = au.querySelector('.kick'), t = $('nv-cont'); if (!k || !t) return; var s = k.dataset.pt || k.textContent; t.textContent = { 'COMECE POR AQUI': 'Comece por aqui', 'JÁ ASSISTIDA': 'Assistir de novo', 'PRÓXIMA AULA': 'Próxima aula', 'START HERE': 'Start here', 'WATCHED': 'Watch again', 'NEXT LESSON': 'Next lesson', 'KEEP GOING': 'Keep going' }[s.trim()] || 'Continue de onde parou'; }
   D.addEventListener('click', function (e) {
-    var s = e.target.closest('[data-nvsl]'); if (s) { var a = s.dataset.nvsl.split(':'), r = $(a[0]); if (r) r.scrollBy({ left: +a[1] * r.clientWidth * .8, behavior: 'smooth' }); return; }
+    var s = e.target.closest('[data-nvsl]'); if (s) { var a = s.dataset.nvsl.split(':'), r = $(a[0]); if (r) r.dataset.mexeu = 1; if (r) r.scrollBy({ left: +a[1] * r.clientWidth * .8, behavior: 'smooth' }); return; }
     var m = e.target.closest('[data-nvm]'); if (m) { MI_APP.abrirAula(m.dataset.nvm); return; }
     var c = e.target.closest('[data-nvctx]'); if (c) {
       if (window.NVR && NVR.trancado('maratona')) return go('maratona');

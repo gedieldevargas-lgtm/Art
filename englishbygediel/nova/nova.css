@@ -92,6 +92,12 @@
 .nova .nv-cd:hover .im{transform:scale(1.035)}
 .nova .nv-cd .tt{position:absolute;left:8.5%;right:6%;bottom:7%;color:#fff;font:700 23px/1.02 Advercase,Georgia,serif;font:700 13.6cqi/1.02 Advercase,Georgia,serif;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .nova .nv-cd .tt.lg{font-size:11.3cqi}
+.nova .nv-cd.feito .im::after{content:"";position:absolute;inset:0;background:rgba(9,11,20,.52)}.nova .nv-cd.feito .tt{opacity:.62}
+.nova .nv-cd .nv-ok{position:absolute;left:50%;top:42%;width:46px;height:46px;margin:-23px 0 0 -23px;padding:12px;border-radius:50%;background:rgba(200,206,218,.2);color:rgba(226,230,238,.82);line-height:0;font-style:normal;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.nova .nv-cd .nv-ok svg{width:100%;height:100%;display:block;fill:currentColor}
+.nova .nv-cd .nv-aq{position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.92);color:#16203c;font-size:12.5px;font-weight:700;line-height:1.2}
+.nova .nv-ola .nv-nome{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.nova .nv-ap{display:block;margin:12px 0 4px;padding:14px 16px;border-radius:20px;max-width:460px}.nova .nv-ap label{display:block;font-weight:600;margin-bottom:9px}.nova .nv-ap>div{display:flex;gap:9px;align-items:center}
+.nova .nv-ap input{flex:1;min-width:0;height:44px;padding:0 14px;border:0;border-radius:14px;background:var(--card2);color:var(--fg);font-size:16px}.nova .nv-ap .nv-btn{height:44px;margin:0;flex:none}.nova .nv-apx{width:40px;height:44px;border:0;background:none;color:var(--fg2);cursor:pointer;padding:0;--s:18px;flex:none}
 .nova .nv-play{width:46px;height:46px;border-radius:50%;padding:14px;background:var(--g);color:#fff;flex:none;box-shadow:0 10px 18px -6px var(--gs);transition:transform .16s;line-height:0}
 .nova .nv-li:hover .nv-play{transform:scale(1.08)}
 .nova .nv-ring{--p:0%;width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--fg);background:radial-gradient(closest-side,var(--rc,#f3f6fa) 80%,transparent 81%),conic-gradient(#2f6bff var(--p),var(--line) 0)}

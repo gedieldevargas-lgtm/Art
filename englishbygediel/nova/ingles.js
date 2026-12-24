@@ -1,5 +1,6 @@
 /* ÁREA NOVA · frases em inglês que só existem aqui (entra junto com o dicionário da área atual). */
 window.EBG_DIC9 = Object.assign(window.EBG_DIC9 || {}, {
+  'Como você gosta de ser chamado?': 'What do you like to be called?', 'Seu apelido': 'Your nickname', 'Continue daqui': 'Continue here', 'Comece aqui': 'Start here',
   'Oi': 'Hi', 'Suas aulas': 'Your lessons', 'Sua turma': 'Your class', 'Mais': 'More', 'Meu perfil': 'My profile', 'Meu plano': 'My plan', 'Planos': 'Plans', 'Suporte': 'Support',
   'Indique e ganhe': 'Refer and earn', 'Fazer o tour': 'Take the tour', 'Treinar falando': 'Speaking practice', 'Ver lives': 'See lives', 'Buscar aula, jogo ou livro': 'Search lessons, games or books',
   'Copiar': 'Copy', 'Como funciona': 'How it works', 'Mandar meu convite no WhatsApp': 'Send my invite on WhatsApp', 'Seus amigos': 'Your friends', 'Você ganhou': 'You got it',
