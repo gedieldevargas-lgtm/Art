@@ -68,7 +68,8 @@
 
   /* ───────── 3. moldura: menu, topo, barra do celular ───────── */
   var LADO = ['home', 'maratona', 'lives', 'modulos', 'jogos', 'materiais', 'feed', '|', 'eom', 'culture', 'viagens', '+', '|', 'mentoria', 'admin', 'mais'];
-  var MENU_IC = { home: 'home', maratona: 'check', lives: 'lives', modulos: 'modulos', jogos: 'jogos', materiais: 'materiais', feed: 'feed', eom: 'eom', culture: 'culture', viagens: 'viagens', mentoria: 'giz', admin: 'escudo', mais: 'mais', plano: 'alvo', devocionais: 'oracao', prompts: 'prompts', agendar: 'agendar', planos: 'planos', indicar: 'indicar', bussola: 'bussola', prisma: 'prisma', suporte: 'suporte', config: 'config', mt10: 'bandeira', maratonas: 'corrida', perfil: 'perfil', filmes: 'culture' };
+  var MENU_IC = { home: 'home', maratona: 'check', lives: 'lives', modulos: 'modulos', jogos: 'jogos', materiais: 'materiais', feed: 'feed', eom: 'eom', culture: 'culture', viagens: 'viagens', mentoria: 'giz', admin: 'escudo', mais: 'mais', plano: 'calendario', devocionais: 'oracao', prompts: 'prompts', agendar: 'agendar', planos: 'planos', indicar: 'indicar', bussola: 'bussola', prisma: 'prisma', suporte: 'suporte', config: 'config', mt10: 'bandeira', maratonas: 'corrida', perfil: 'perfil', filmes: 'culture', diagnostico: 'alvo', relatorios: 'arquivo' };
+  var JUNTO = ['devocionais', 'bussola', 'prisma'];   // moram dentro de English on Mission e de Diagnóstico
   var GUARDADO = ['plano', 'devocionais', 'prompts', 'agendar', 'planos', 'indicar', 'mt10', 'maratonas', 'bussola', 'prisma', 'suporte', 'config', 'filmes'];
   function chave(n) { var o = n.getAttribute('onclick') || '', m = o.match(/goTo\('([\w-]+)'/); return m ? m[1] : n.id === 'nav-suporte' ? 'suporte' : /openSettings/.test(o) ? 'config' : n.dataset.k || ''; }
   var CURTO = { maratona: 'Checklist', eom: 'English on Mission' };
@@ -95,12 +96,13 @@
     var p = $('pane-mais'); if (!p) return; var h = '', cel = celular();
     var it = function (k, t, trava) { h += '<button type="button" data-nvgo="' + k + '">' + ic(MENU_IC[k] || 'brilho') + (trava ? '<i class="nv-sel">' + svg('cadeado', 1) + '</i>' : '') + '<span>' + E(t) + '</span></button>'; };
     it('perfil', 'Meu perfil');
-    var vis = [].filter.call(D.querySelectorAll('.sidebar .nav-pill'), function (n) { var k = chave(n); if (!k || k === 'mais' || !visivel(n)) return false; return cel ? ['home', 'maratona', 'lives', 'modulos'].indexOf(k) < 0 : GUARDADO.indexOf(k) >= 0; });
-    vis.sort(function (a, b) { return (+a.style.order || 99) - (+b.style.order || 99); });
-    var feito = {}; vis.forEach(function (n) { var k = chave(n); if (feito[k]) return; feito[k] = 1; var s = n.querySelectorAll(':scope>span')[1]; it(k, (s || n).textContent.trim(), !!n.querySelector('.nv-cad')); });
+    var vis = [].filter.call(D.querySelectorAll('.sidebar .nav-pill'), function (n) { var k = chave(n); if (!k || k === 'mais' || JUNTO.indexOf(k) >= 0 || !visivel(n)) return false; return cel ? ['home', 'maratona', 'lives', 'modulos'].indexOf(k) < 0 : GUARDADO.indexOf(k) >= 0; });
+    var ordem = function (n) { return chave(n) === 'mentoria' ? 39 : +n.style.order || 99; }; vis.sort(function (a, b) { return ordem(a) - ordem(b); });
+    var feito = {}, novos = 0, junto = function () { if (novos) return; novos = 1; it('diagnostico', 'Diagnóstico'); it('relatorios', 'Relatórios e documentos'); };
+    vis.forEach(function (n) { var k = chave(n); if (feito[k]) return; feito[k] = 1; if (k !== 'mentoria' && ordem(n) >= 40) junto(); var s = n.querySelectorAll(':scope>span')[1]; it(k, k === 'mentoria' ? 'Mentorias' : (s || n).textContent.trim(), !!n.querySelector('.nv-cad')); }); junto();
     if (window.miTour && !cel) h += '<button type="button" data-nvgo="tour">' + ic('bussola') + '<span>Fazer o tour</span></button>';
     if (window.EBG_LANG && !D.body.classList.contains('nv-gratis')) h += '<button type="button" data-nvgo="idioma">' + ic('idioma') + '<span>' + (EBG_LANG.get() === 'en' ? 'Português' : 'English') + '</span></button>';
-    p.innerHTML = '<h1 class="nv-h1">Mais</h1><div class="nv-ig">' + h + '</div>';
+    p.innerHTML = '<h1 class="nv-h1">' + (cel ? 'Menu' : 'Mais') + '</h1><div class="nv-ig">' + h + '</div>';
   }
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-nvgo]'); if (!b) return; var k = b.dataset.nvgo;
@@ -111,14 +113,14 @@
     var n = [].filter.call(D.querySelectorAll('.sidebar .nav-pill'), function (x) { return chave(x) === k; })[0]; if (n) n.click(); else go(k);
   });
   function topo() {
-    var t = D.querySelector('.topbar'); if (!t) return;
+    var t = D.querySelector('.topbar'); if (!t) return; var vt = $('mm-volta'); D.body.classList.toggle('nv-vendo', !!(vt && vt.offsetHeight));
     var b = $('bs-btn'); if (b && !b.dataset.nvok) { b.dataset.nvok = 1; b.innerHTML = ic('lupa') + '<span>Buscar aula, jogo ou livro</span>'; b.removeAttribute('data-notr'); }
     var f = $('nv-fogo'); if (!f) { f = D.createElement('button'); f.id = 'nv-fogo'; f.type = 'button'; f.title = 'Dias seguidos'; f.setAttribute('aria-label', 'Dias seguidos'); f.dataset.nvgo = 'perfil'; t.appendChild(f); }
     var n = 0; try { n = MI_APP.sequencia().n || 0; } catch (e) {} if (f.dataset.n !== String(n)) { f.dataset.n = n; f.innerHTML = ic('fogo', 1) + n; }
     var v = $('mi-voltar'); if (v && !v.querySelector('.nvi')) v.innerHTML = ic('esq') + '<span>Voltar</span>';
     var bn = $('mi-bnav'); if (bn && !bn.dataset.nvok) {
       bn.dataset.nvok = 1; var pg = window.currentPage || 'home';
-      bn.innerHTML = [['home', 'Início'], ['maratona', 'Checklist'], ['lives', 'Lives'], ['modulos', 'Módulos'], ['mais', 'Mais']].map(function (x) { return '<button type="button" data-bn="' + x[0] + '" aria-label="' + x[1] + '" title="' + x[1] + '"' + (x[0] === pg ? ' class="on"' : '') + '><span class="pl"><span class="r">' + svg(MENU_IC[x[0]]) + '</span><span class="f">' + svg(MENU_IC[x[0]], 1) + '</span></span></button>'; }).join('');
+      bn.innerHTML = [['home', 'Início'], ['maratona', 'Checklist'], ['lives', 'Lives'], ['modulos', 'Módulos'], ['mais', 'Menu']].map(function (x) { return '<button type="button" data-bn="' + x[0] + '"' + (x[0] === 'lives' ? ' data-dv="1"' : '') + ' aria-label="' + x[1] + '" title="' + x[1] + '"' + (x[0] === pg ? ' class="on"' : '') + '><span class="pl"><span class="r">' + svg(MENU_IC[x[0]]) + '</span><span class="f">' + svg(MENU_IC[x[0]], 1) + '</span></span></button>'; }).join('');
     }
   }
 

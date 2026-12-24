@@ -13,6 +13,11 @@ try {
     .replace(/function falar\(txt, devagar\) \{/, m => m + ' if (window.EBG_FALA) txt = EBG_FALA(txt);');
   if (!livro.includes("return 'livro/';") || !livro.includes('EBG_FALA(txt)')) throw new Error('livro/livro.js mudou de forma');
   fs.writeFileSync(path.join(raiz, 'nova/livro.js'), '/* GERADO por scripts/nova-area.mjs a partir de livro/livro.js. Não editar aqui. */\n' + livro);
+  // desenho do relatório da mentoria (a pessoa vê o mesmo que o professor): sai do membros-mentoria-dash.js
+  const dash = fs.readFileSync(path.join(raiz, 'membros-mentoria-dash.js'), 'utf8'), corte = dash.slice(dash.indexOf("'.rp{max-width"), dash.indexOf("'#md-sair{position"));
+  if (corte.length < 2000) throw new Error('membros-mentoria-dash.js mudou de forma');
+  const cssRel = Function('return ' + corte.replace(/\+\s*$/, ''))(), av = (dash.match(/'(\.md-av\{[^']*)'/) || [])[1] || '';
+  fs.writeFileSync(path.join(raiz, 'nova/relatorio.css'), '/* GERADO por scripts/nova-area.mjs. Não editar aqui. */\n' + av + '\n' + cssRel + '\n@media print{body>*:not(#nv-relv){display:none!important}#nv-relv{position:static!important;background:#fff!important;padding:0!important}.rp{box-shadow:none;border-radius:0;max-width:none}.rp-bar{display:none!important}}\n');
   const troca = (re, por, oque) => { if (!re.test(h)) throw new Error('não achei ' + oque + ' na membros.html'); h = h.replace(re, () => por); };
   troca(/<\/style>\s*<!-- LOGIN SCREEN -->/, `</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap">\n<link rel="stylesheet" href="${v('nova/nova.css')}">\n<script>document.documentElement.classList.add('nova')</script>\n\n<!-- LOGIN SCREEN -->`, 'o fim do estilo');
   troca(/<script src="membros-modo\.js[^>]*><\/script>/, js('nova/regras.js'), 'membros-modo.js');
@@ -20,7 +25,7 @@ try {
   troca(/<script src="membros-topo\.js[^>]*><\/script>\n?/, '', 'membros-topo.js');
   troca(/(?=<script src="membros-idioma\.js)/, js('nova/ingles.js') + '\n', 'membros-idioma.js');
   troca(/livro\/livro\.js\?v=\d+/, v('nova/livro.js'), 'o material das aulas');
-  troca(/<\/body>/, [js('nova/icones.js'), js('nova/capas.js'), js('nova/nova.js')].join('\n') + '\n</body>', 'o fim da página');
+  troca(/<\/body>/, [js('nova/icones.js'), js('nova/capas.js'), js('nova/nova.js'), js('nova/paginas.js')].join('\n') + '\n</body>', 'o fim da página');
   h = h.replace('<!doctype html>', '<!doctype html>\n<!-- GERADA por scripts/nova-area.mjs a partir da membros.html. Não editar aqui: mexa na pasta nova/. -->');
   fs.writeFileSync(path.join(raiz, 'area.html'), h);
   console.log('area.html montada (' + Math.round(h.length / 1024) + ' KB)');
