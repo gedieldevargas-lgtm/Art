@@ -85,7 +85,7 @@
       if (k === 'feed' && s && s.querySelector('img')) s.innerHTML = '<i class="r">' + svg(ico) + '</i><i class="f">' + svg(ico, 1) + '</i>';
       n.classList.toggle('nv-fora', GUARDADO.indexOf(k) >= 0);
       var p = LADO.indexOf(k); n.style.order = p < 0 ? 40 : p < 7 ? p : p < 11 ? 30 + p : 70 + p;
-      var l = n.querySelectorAll(':scope>span')[1]; if (l && CURTO[k] && !l.dataset.nv && /Checklist de hoje|English On Mission/i.test(l.textContent)) { l.dataset.nv = 1; l.textContent = CURTO[k]; }
+      var l = n.querySelectorAll(':scope>span')[1]; if (l && CURTO[k] && !l.dataset.nvok && /Checklist de hoje|English On Mission/i.test(l.textContent)) { l.dataset.nvok = 1; l.textContent = CURTO[k]; }
       var t = window.NVR && NVR.trancado(k) || (n.classList.contains('trancado') && k !== 'modulos'), cd = n.querySelector('.nv-cad');
       if (t && !cd) n.insertAdjacentHTML('beforeend', ic('cadeado', 1, 'nv-cad')); else if (!t && cd) cd.remove();
     });
@@ -112,12 +112,12 @@
   });
   function topo() {
     var t = D.querySelector('.topbar'); if (!t) return;
-    var b = $('bs-btn'); if (b && !b.dataset.nv) { b.dataset.nv = 1; b.innerHTML = ic('lupa') + '<span>Buscar aula, jogo ou livro</span>'; b.removeAttribute('data-notr'); }
+    var b = $('bs-btn'); if (b && !b.dataset.nvok) { b.dataset.nvok = 1; b.innerHTML = ic('lupa') + '<span>Buscar aula, jogo ou livro</span>'; b.removeAttribute('data-notr'); }
     var f = $('nv-fogo'); if (!f) { f = D.createElement('button'); f.id = 'nv-fogo'; f.type = 'button'; f.title = 'Dias seguidos'; f.setAttribute('aria-label', 'Dias seguidos'); f.dataset.nvgo = 'perfil'; t.appendChild(f); }
     var n = 0; try { n = MI_APP.sequencia().n || 0; } catch (e) {} if (f.dataset.n !== String(n)) { f.dataset.n = n; f.innerHTML = ic('fogo', 1) + n; }
     var v = $('mi-voltar'); if (v && !v.querySelector('.nvi')) v.innerHTML = ic('esq') + '<span>Voltar</span>';
-    var bn = $('mi-bnav'); if (bn && !bn.dataset.nv) {
-      bn.dataset.nv = 1; var pg = window.currentPage || 'home';
+    var bn = $('mi-bnav'); if (bn && !bn.dataset.nvok) {
+      bn.dataset.nvok = 1; var pg = window.currentPage || 'home';
       bn.innerHTML = [['home', 'Início'], ['maratona', 'Checklist'], ['lives', 'Lives'], ['modulos', 'Módulos'], ['mais', 'Mais']].map(function (x) { return '<button type="button" data-bn="' + x[0] + '" aria-label="' + x[1] + '" title="' + x[1] + '"' + (x[0] === pg ? ' class="on"' : '') + '><span class="pl"><span class="r">' + svg(MENU_IC[x[0]]) + '</span><span class="f">' + svg(MENU_IC[x[0]], 1) + '</span></span></button>'; }).join('');
     }
   }
@@ -333,9 +333,9 @@
   function entrada() {
     var e = $('mi-entry'); if (!e || !e.classList.contains('on')) return;
     var pula = function (x) { if (e.classList.contains('nv-pula') !== x) e.classList.toggle('nv-pula', x); };   // só mexe se mudar: senão o observador entra em laço
-    var s = e.querySelector('[data-ent="ctx"][data-k=""]'); if (s) { pula(true); if (!e.dataset.indo && !s.dataset.nv) { s.dataset.nv = 1; s.click(); } return; }
+    var s = e.querySelector('[data-ent="ctx"][data-k=""]'); if (s) { pula(true); if (!e.dataset.indo && !s.dataset.nvok) { s.dataset.nvok = 1; s.click(); } return; }
     var t = e.querySelector('.mi-tmg [data-tm].on') || e.querySelector('.mi-tmg [data-tm="10"]');
-    if (t) { pula(true); if (!t.dataset.nv) { t.dataset.nv = 1; t.click(); } return; }
+    if (t) { pula(true); if (!t.dataset.nvok) { t.dataset.nvok = 1; t.click(); } return; }
     pula(false);
   }
 
