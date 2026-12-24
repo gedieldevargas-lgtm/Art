@@ -10,7 +10,7 @@ try {
   let h = fs.readFileSync(path.join(raiz, 'membros.html'), 'utf8');
   // material das aulas (Get By): cópia do livro/livro.js que limpa o texto antes de falar (o original não muda)
   const livro = fs.readFileSync(path.join(raiz, 'livro/livro.js'), 'utf8').replace(/return s \? s\.replace\([^\n]*;/, "return 'livro/';")
-    .replace(/function falar\(txt, devagar\) \{/, m => m + ' if (window.EBG_FALA) txt = EBG_FALA(txt);');
+    .replace(/function falar\(txt, devagar\) \{/, m => m + ' if (window.EBG_FALA) txt = EBG_FALA(txt); if (window.EBG_GRAVADA && EBG_GRAVADA.toca(txt, devagar, function () { vozNavegador(txt, devagar); })) return;');
   if (!livro.includes("return 'livro/';") || !livro.includes('EBG_FALA(txt)')) throw new Error('livro/livro.js mudou de forma');
   fs.writeFileSync(path.join(raiz, 'nova/livro.js'), '/* GERADO por scripts/nova-area.mjs a partir de livro/livro.js. Não editar aqui. */\n' + livro);
   // desenho do relatório da mentoria (a pessoa vê o mesmo que o professor): sai do membros-mentoria-dash.js
@@ -20,12 +20,17 @@ try {
   fs.writeFileSync(path.join(raiz, 'nova/relatorio.css'), '/* GERADO por scripts/nova-area.mjs. Não editar aqui. */\n' + av + '\n' + cssRel + '\n@media print{body>*:not(#nv-relv){display:none!important}#nv-relv{position:static!important;background:#fff!important;padding:0!important}.rp{box-shadow:none;border-radius:0;max-width:none}.rp-bar{display:none!important}}\n');
   const troca = (re, por, oque) => { if (!re.test(h)) throw new Error('não achei ' + oque + ' na membros.html'); h = h.replace(re, () => por); };
   troca(/<\/style>\s*<!-- LOGIN SCREEN -->/, `</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap">\n<link rel="stylesheet" href="${v('nova/nova.css')}">\n<script>document.documentElement.classList.add('nova')</script>\n\n<!-- LOGIN SCREEN -->`, 'o fim do estilo');
-  troca(/<script src="membros-modo\.js[^>]*><\/script>/, js('nova/regras.js'), 'membros-modo.js');
+  troca(/<script src="membros-modo\.js[^>]*><\/script>/, [js('nova/regras.js'), ...(fs.existsSync(path.join(raiz, 'nova/voz-aulas.js')) ? [js('nova/voz-aulas.js')] : []), js('nova/voz.js')].join('\n'), 'membros-modo.js');
   troca(/<script src="membros-gratis\.js[^>]*><\/script>\n?/, '', 'membros-gratis.js');
   troca(/<script src="membros-topo\.js[^>]*><\/script>\n?/, '', 'membros-topo.js');
   troca(/(?=<script src="membros-idioma\.js)/, js('nova/ingles.js') + '\n', 'membros-idioma.js');
   troca(/livro\/livro\.js\?v=\d+/, v('nova/livro.js'), 'o material das aulas');
   troca(/<\/body>/, [js('nova/icones.js'), js('nova/capas.js'), js('nova/nova.js'), js('nova/paginas.js')].join('\n') + '\n</body>', 'o fim da página');
+  // jogos em tela cheia, já com a voz gravada (a jogos.html não muda)
+  const vozJ = ['nova/voz-aulas.js', 'nova/voz-jogos.js', 'nova/voz.js'].filter(f => fs.existsSync(path.join(raiz, f)));
+  h = h.replace('</head>', () => `<script>window.NV_VOZ=${JSON.stringify(vozJ.map(v))}</script>\n</head>`);
+  const jg = fs.readFileSync(path.join(raiz, 'jogos.html'), 'utf8');
+  if (/<script src="voz\.js[^>]*><\/script>/.test(jg)) { fs.writeFileSync(path.join(raiz, 'jogos-area.html'), jg.replace(/<script src="voz\.js[^>]*><\/script>/, m => m + '\n' + vozJ.map(js).join('\n'))); h = h.replace('<a href="jogos.html" target="_blank"', '<a href="jogos-area.html" target="_blank"'); }
   h = h.replace('<!doctype html>', '<!doctype html>\n<!-- GERADA por scripts/nova-area.mjs a partir da membros.html. Não editar aqui: mexa na pasta nova/. -->');
   fs.writeFileSync(path.join(raiz, 'area.html'), h);
   console.log('area.html montada (' + Math.round(h.length / 1024) + ' KB)');

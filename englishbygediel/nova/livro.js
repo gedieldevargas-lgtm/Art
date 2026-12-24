@@ -65,7 +65,7 @@
     return pt > en;
   }
   function chave(t) { return String(t || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
-  function falar(txt, devagar) { if (window.EBG_FALA) txt = EBG_FALA(txt);
+  function falar(txt, devagar) { if (window.EBG_FALA) txt = EBG_FALA(txt); if (window.EBG_GRAVADA && EBG_GRAVADA.toca(txt, devagar, function () { vozNavegador(txt, devagar); })) return;
     // 1º: áudio gravado (ex.: os áudios do Canva), se a aula tiver
     var url = AUDIOS[chave(txt)];
     if (url) {

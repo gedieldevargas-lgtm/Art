@@ -22,6 +22,12 @@
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"
 
+# voz gravada da área nova: o celular guarda por 30 dias e não baixa de novo
+[[headers]]
+  for = "/nova/voz/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
 # plano B de conexão: se o aparelho não consegue falar direto com o Supabase, passa por aqui
 [[redirects]]
   from = "/sb/*"

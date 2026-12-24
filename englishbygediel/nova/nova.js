@@ -317,9 +317,13 @@
   }
   function anel(p) { var l = p.querySelectorAll('#mar-tasks-list .mar-task'), a = $('nv-ck'), f = p.querySelectorAll('#mar-tasks-list .mar-task.done').length, x = f + '/' + l.length; if (!l.length) { if (a) a.remove(); return; } if (!a) { a = D.createElement('span'); a.id = 'nv-ck'; a.className = 'nv-ring'; p.appendChild(a); } if (a.dataset.x !== x) { a.dataset.x = x; a.textContent = x; a.style.setProperty('--p', f / l.length * 100 + '%'); } }
   /* jogos: a página é a mesma (jogos.html), aqui só recebe a cor e os ícones novos */
+  /* voz gravada também dentro dos jogos e dos testes (são páginas à parte) */
+  function vozNo(d) { if (!d || !d.head || d.getElementById('nvz')) return; (window.NV_VOZ || []).forEach(function (f, i) { var s = d.createElement('script'); if (!i) s.id = 'nvz'; s.async = false; s.src = f; d.head.appendChild(s); }); }
+  function vozTeste() { var f = D.querySelector('#mi-teste.on iframe'), d; try { d = f && f.contentDocument; } catch (e) { return; } if (d && d.URL !== 'about:blank' && d.readyState !== 'loading') vozNo(d); }
   function jogos() {
     var f = $('games-frame'), d; try { d = f && f.contentDocument; } catch (e) { return; } if (!d || !d.head || !d.body || d.URL === 'about:blank') return;
     var esc = getComputedStyle(D.documentElement).getPropertyValue('--rcx').trim() === '1'; d.documentElement.classList.toggle('esc', esc);
+    vozNo(d);
     if (!d.getElementById('nvj')) { d.documentElement.classList.add('nvj'); var l = d.createElement('link'); l.id = 'nvj'; l.rel = 'stylesheet'; l.href = 'nova/jogos.css?v=' + (window.NVV || 1); d.head.appendChild(l); var g = d.createElement('link'); g.rel = 'stylesheet'; g.href = 'https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap'; d.head.appendChild(g); }
     [].forEach.call(d.querySelectorAll('.cv:not([data-nvc])'), function (c) { c.dataset.nvc = 1; var m = (c.getAttribute('onclick') || '').match(/'[gs]\/(\w+)'/), i = c.querySelector('.ce'); if (!i) { i = d.createElement('div'); i.className = 'ce'; c.insertBefore(i, c.firstChild); } var k = m && (ARQ['jogo-' + m[1]] || JG[m[1]]); i.innerHTML = svg(k || 'jogos'); c.classList.remove('art'); });
     [].forEach.call(d.querySelectorAll('.ttl:not([data-nvc])'), function (t) { t.dataset.nvc = 1; t.style.display = 'none'; });
@@ -373,7 +377,7 @@
   var ult = '', pedi = 0;
   setInterval(function () {
     var S = (window.EBG_ACESSO || {}).estado || {}, sig = [S.pronto, S.programa, S.admin, window._isAdmin, (window._stMods || []).length, D.body.classList.contains('nv-dv')].join();
-    pagina(); titulos(); tutorial(); if (window.currentPage === 'jogos') jogos(); if (sig !== ult) { ult = sig; menu(); var h = $('pane-home'), w = h && h.querySelector('.nv-home'); if (w && window.MI_APP) MI_APP.renderHome(); trilho(true); if (window.currentPage === 'mais') mais(); }
+    pagina(); titulos(); tutorial(); vozTeste(); if (window.currentPage === 'jogos') jogos(); if (sig !== ult) { ult = sig; menu(); var h = $('pane-home'), w = h && h.querySelector('.nv-home'); if (w && window.MI_APP) MI_APP.renderHome(); trilho(true); if (window.currentPage === 'mais') mais(); }
     if (S.pronto && !(window._stMods || []).length && Date.now() - pedi > 4000) { pedi = Date.now(); loadStudentModules(true); }
     topo(); if (S.pronto && window.currentPage === 'home') { lerTurma(); aulaLivre(); }
   }, 700);
