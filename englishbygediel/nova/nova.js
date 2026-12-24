@@ -207,7 +207,7 @@
     var c = e.target.closest('[data-nvctx]'); if (c) {
       if (window.NVR && NVR.trancado('maratona')) return go('maratona');
       go('maratona'); if (window.currentPage !== 'maratona') return;
-      var k = c.dataset.nvctx; setTimeout(function () { var ch = D.querySelector('#pane-maratona .ctx-chip[data-k="' + k + '"]'); if (ch) selCtx(ch); }, 170);
+      var k = c.dataset.nvctx; setTimeout(function () { var ch = D.querySelector('#pane-maratona .ctx-chip[data-k="' + k + '"]'); if (!ch) return; selCtx(ch); var g = ch.parentNode; g.scrollLeft = Math.max(0, ch.offsetLeft - g.offsetLeft - (g.clientWidth - ch.offsetWidth) / 2); }, 170);
     }
   });
 
