@@ -54,7 +54,7 @@
   function materiais() {
     var p = $('pane-materiais'), g = $('mat-grid'); if (!p || !g) return; var w = $('nv-mat');
     if (!w) {
-      w = D.createElement('div'); w.id = 'nv-mat'; w.innerHTML = '<div class="nv-seg" role="tablist"><button type="button" role="tab" data-mta="aulas">Das aulas</button><button type="button" role="tab" data-mta="livros">E-books</button></div><div class="mtl"></div>'; g.parentNode.insertBefore(w, g);
+      w = D.createElement('div'); w.id = 'nv-mat'; w.innerHTML = '<div class="nv-seg2" role="tablist"><button type="button" role="tab" data-mta="aulas">Das aulas</button><button type="button" role="tab" data-mta="livros">E-books</button></div><div class="mtl"></div>'; g.parentNode.insertBefore(w, g);
     }
     p.dataset.aba = M.aba; [].forEach.call(w.querySelectorAll('[data-mta]'), function (b) { b.setAttribute('aria-selected', b.dataset.mta === M.aba); });
     var h = matHtml(), l = w.querySelector('.mtl'); if (l.dataset.h !== h) { l.innerHTML = h; l.dataset.h = h; }

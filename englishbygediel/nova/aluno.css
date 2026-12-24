@@ -114,7 +114,7 @@
 
 /* materiais */
 .nova #pane-materiais>div:nth-child(2),.nova #mat-aulas,.nova #pane-materiais .mat-tabs{display:none!important}
-.nv-seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;border-radius:19px;background:var(--card);margin:16px 0 18px;max-width:420px}.nv-seg button{height:46px;border:0;border-radius:15px;background:none;color:var(--fg2);font:600 16px "Albert Sans",sans-serif;cursor:pointer;white-space:nowrap}.nv-seg [aria-selected=true]{background:var(--g);color:#fff}
+.nv-seg2{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;border-radius:19px;background:var(--card);margin:16px 0 18px;max-width:420px}.nv-seg2 button{height:46px;border:0;border-radius:15px;background:none;color:var(--fg2);font:600 16px "Albert Sans",sans-serif;cursor:pointer;white-space:nowrap}.nv-seg2 [aria-selected=true]{background:var(--g);color:#fff}
 .nova #pane-materiais:not([data-aba=livros]) #mat-grid,.nova #pane-materiais[data-aba=livros] .mtl{display:none!important}.nova #pane-materiais[data-aba=livros] #mat-grid{display:block!important}
 .nova .mat-v .mat-ds,.nova .mat-chips small{display:none}
 .mtl{display:grid;gap:10px;max-width:860px}.mtx{background:var(--card);border-radius:22px;overflow:hidden}
