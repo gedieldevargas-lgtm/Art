@@ -139,11 +139,14 @@
   D.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.nv-nome,.nv-cd[role=button],.lesson-item[role=button],.ctx-chip')) { e.preventDefault(); e.target.click(); } });
   var vista = function (id) { try { return !!MI_APP.vista(id); } catch (e) { return false; } };
   function listaAulas(m) {
-    var v = $('mod-view-lessons'), ls = (window._stLessons || {})[m.id] || [], i0 = doPrograma(window._stMods).indexOf(m), foto = (m.trilha || 'programa') === 'programa' || m.cover_url;
+    var v = $('mod-view-lessons'), ls = (window._stLessons || {})[m.id] || [], i0 = doPrograma(window._stMods).indexOf(m), prog = (m.trilha || 'programa') === 'programa';
     var h = '<div class="nv-modh"><span class="im" style="background-image:url(\'' + E(fotoMod(m, Math.max(0, i0))) + '\')"></span><div><h1 class="nv-h1">' + E(m.name) + '</h1>' + (m.sub ? '<p class="nv-day">' + E(m.sub) + '</p>' : '') + '</div></div>';
     if (!ls.length) { v.innerHTML = h + '<p class="nv-day">As aulas deste módulo ainda vão entrar.</p>'; return; }
-    h += '<div class="lesson-list nv-st">' + ls.map(function (l, i) {
+    h += '<div class="lesson-list nv-st' + (prog && window.lessonCover ? ' nv-aus' : '') + '">' + ls.map(function (l, i) {
       var op = isOpen(l), pode = !window.NVR || NVR.podeAula(m, l.id), vi = op && vista(l.id), st = !pode ? '' : relFuture(l) ? fmtRel(l) : !op ? 'Em breve' : '';
+      if (prog && window.lessonCover) { var cv = lessonCover(l), au = /img\/aulas\//.test(cv || '');
+        return '<div class="lesson-item nv-au' + (op && pode ? '' : ' locked') + (vi ? ' vista' : '') + '" role="button" tabindex="0" onclick="openLesson(\'' + E(l.id) + '\')"><span class="cp">' + (cv ? '<img loading="lazy" alt="" src="' + E(au ? cv.replace(/\.webp$/, '-p.webp') : cv) + '">' : capaAuto(l.title, i)) + (pode ? '' : '<i class="nvi cadn" title="Nos planos">' + svg('cadeado', 1) + '</i>') + '<span class="no">' + (vi ? svg('ok') : i + 1) + '</span>' + (st ? '<small>' + E(st) + '</small>' : '') + '</span><b class="lt">' + E(l.title) + '</b></div>';
+      }
       return '<div class="lesson-item nv-li nv-gx' + (op && pode ? '' : ' locked') + (vi ? ' vista' : '') + '" role="button" tabindex="0" onclick="openLesson(\'' + E(l.id) + '\')"><span class="nv-ring" style="--p:' + (vi ? 100 : 0) + '%">' + (vi ? svg('ok') : i + 1) + '</span><span class="tx"><b class="lt">' + E(l.title) + '</b>' + (st ? '<small>' + E(st) + '</small>' : '') + '</span>' + (!pode ? '<i class="nvi cadn" title="Nos planos">' + svg('cadeado', 1) + '</i>' : op ? '<span class="nv-play">' + svg('play') + '</span>' : ic('ampulheta')) + '</div>';
     }).join('') + '</div>';
     v.innerHTML = h;

@@ -412,3 +412,26 @@
 #nv-fala .en{font-size:25px;font-weight:600;line-height:1.35;color:#fff}.en b.ok{color:#8df0bd;font-weight:700}.en b.no{color:#ffa39b;font-weight:700;text-decoration:underline;text-underline-offset:5px}#nv-fala .ent{font-size:15px}
 .fl-2,.fl-3,.fl-p{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.fl-2 button,.fl-3 button,.fl-p button{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:0 17px;border:0;border-radius:15px;background:rgba(255,255,255,.14);font-weight:600!important;font-size:15.5px;--s:19px}.fl-3 button{min-width:98px;justify-content:center;background:#fff;color:#1a2f8f!important}
 @media(max-height:640px){.fl-m{gap:10px}.fl-nt{width:96px;height:96px}.fl-nt b{font-size:34px}.fl-mic{width:78px;height:78px;--s:34px}}
+/* ── capas das aulas: a capa é o card, com o título dentro dela ── */
+.nova .nv-aus{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:16px}
+.nova .nv-au{position:relative;display:block;padding:0;margin:0;background:none;box-shadow:none;cursor:pointer;border-radius:18px}
+.nova .nv-au .cp{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0a1738;box-shadow:0 14px 26px -16px rgba(4,12,40,.7);transition:transform .2s,box-shadow .2s}
+.nova .nv-au:hover .cp{transform:scale(1.025);box-shadow:0 20px 34px -16px rgba(4,12,40,.85)}
+.nova .nv-au:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.nova .nv-au .cp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nova .nv-au .no{position:absolute;left:9px;top:9px;min-width:26px;height:26px;padding:0 7px;box-sizing:border-box;border-radius:13px;background:rgba(6,14,42,.66);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.nova .nv-au.vista .no{padding:0;background:#fff;color:#1d4ed8}.nova .nv-au .no svg{width:16px;height:16px}
+.nova .nv-au small{position:absolute;right:9px;top:9px;height:26px;padding:0 10px;border-radius:13px;background:rgba(6,14,42,.66);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+.nova .nv-au .cadn{position:absolute;right:9px;top:9px;--s:26px;color:#fff}
+.nova .nv-au.locked .cp img{filter:brightness(.82) saturate(.85)}
+.nova .nv-au .lt{position:absolute;right:10px;bottom:8px;font-size:0;line-height:1}
+@media(max-width:600px){.nova .nv-aus{grid-template-columns:1fr 1fr;gap:11px}.nova .nv-au,.nova .nv-au .cp{border-radius:15px}.nova .nv-au .no,.nova .nv-au small{top:7px;height:23px}.nova .nv-au .no{left:7px;min-width:23px;font-size:12px}.nova .nv-au small,.nova .nv-au .cadn{right:7px}}
+.player-wrap{position:relative}
+.nv-cap{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;border-radius:inherit;background:#07122f;transition:opacity .25s}
+.nv-cap.off{opacity:0;visibility:hidden}
+.nv-cap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nv-cap .pl{position:absolute;right:5%;bottom:9%;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.94);color:#0b1f63;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.nv-cap .pl svg{width:30px;height:30px;margin-left:3px}
+.nv-cap .g{position:absolute;left:0;right:0;height:26%;pointer-events:auto;cursor:pointer}.nv-cap .g.a{top:0}.nv-cap .g.z{bottom:0}
+.nv-cap.off .g{pointer-events:none}
+@media(max-width:600px){.nv-cap .pl{width:50px;height:50px}.nv-cap .pl svg{width:25px;height:25px}}
