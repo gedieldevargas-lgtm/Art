@@ -106,6 +106,7 @@
   }
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-nvgo]'); if (!b) return; var k = b.dataset.nvgo;
+    if (k === 'fala') return window.EBG_TREINO && EBG_TREINO.abrir();
     if (k === 'tour') { go('home'); setTimeout(function () { miTour('todos'); }, 500); return; }
     if (k === 'idioma') return EBG_LANG.set(EBG_LANG.get() === 'en' ? 'pt' : 'en', true);
     if (k === 'perfil') { var m = $('mi-meuperfil'); return m ? m.click() : go('perfil'); }
@@ -228,7 +229,7 @@
       + '<section><div class="nv-hd"><h2>Suas aulas</h2>' + seta('nv-r1') + '</div><div class="nv-row" id="nv-r1">' + modulosLinha() + '</div></section>'
       + '<section class="nv-seg"><div class="nv-hd"><h2 id="nv-cont">Continue de onde parou</h2></div><div class="nv-cont"><div class="nv-slot"></div><div class="nv-st">'
       + '<button type="button" class="nv-li nv-gx" data-nvgo="maratona"><span class="nv-ring" style="--p:' + (tr || falta ? 0 : pct) + '">' + (tr || falta ? svg('check') : E(ck1)) + '</span><span class="tx"><b>Checklist de hoje</b></span><span class="nv-play">' + svg(tr || falta ? 'cadeado' : 'play', 1) + '</span></button>'
-      + '<button type="button" class="nv-li nv-gx" data-nvgo="prompts">' + ic('falar') + '<span class="tx"><b>Treinar falando</b></span><span class="nv-play">' + svg('microfone', 1) + '</span></button></div></div></section>';
+      + '<button type="button" class="nv-li nv-gx" data-nvgo="fala">' + ic('falar') + '<span class="tx"><b>Treinar falando</b></span><span class="nv-play">' + svg('microfone', 1) + '</span></button></div></div></section>';
     var au = $('hm-aula'), mes = p.querySelector('.hm-mes'), ins = p.querySelector('.hm-install');
     [].forEach.call(p.children, function (e) { if (/hm-greet|hm-sub|hm-row|sec-hd|mi-lg-marca/.test(e.className)) e.classList.add('nv-velho'); });
     p.insertBefore(w, p.firstChild); abrirFila(); lerApelido();
@@ -339,6 +340,7 @@
   function entrada() {
     var e = $('mi-entry'); if (!e || !e.classList.contains('on')) return;
     var pula = function (x) { if (e.classList.contains('nv-pula') !== x) e.classList.toggle('nv-pula', x); };   // só mexe se mudar: senão o observador entra em laço
+    var p1 = e.querySelector('.mi-steps span'); if (p1 && /diga onde você está/.test(p1.textContent)) p1.innerHTML = '<strong>No Início</strong>, toque na bolinha do lugar onde você está. O checklist já abre pronto pro seu momento.';
     var s = e.querySelector('[data-ent="ctx"][data-k=""]'); if (s) { pula(true); if (!e.dataset.indo && !s.dataset.nvok) { s.dataset.nvok = 1; s.click(); } return; }
     var t = e.querySelector('.mi-tmg [data-tm].on') || e.querySelector('.mi-tmg [data-tm="10"]');
     if (t) { pula(true); if (!t.dataset.nvok) { t.dataset.nvok = 1; t.click(); } return; }
