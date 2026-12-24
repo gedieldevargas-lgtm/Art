@@ -14,11 +14,12 @@
   /* ───────── 1. cores e letras: tira o roxo antigo dos estilos que cada arquivo injeta ───────── */
   function recolor(t) {
     return t.replace(/#4f6ef7\s*,\s*#8b5cf6/gi, '#5b95ff,#2a5df0').replace(/#4f6ef7\s*,\s*#7c3aed/gi, '#5b95ff,#2a5df0').replace(/#4f6ef7/gi, '#2f6bff').replace(/#8b5cf6|#7c3aed|#6366f1/gi, '#2a5df0')
-      .replace(/rgba\(79,\s*110,\s*247/g, 'rgba(47,107,255').replace(/rgba\(139,\s*92,\s*246/g, 'rgba(42,93,240').replace(/['"]?Plus Jakarta Sans['"]?/g, '"Albert Sans"').replace(/['"]Archivo Black['"]/g, 'Advercase');
+      .replace(/rgba\(79,\s*110,\s*247/g, 'rgba(47,107,255').replace(/rgba\(139,\s*92,\s*246/g, 'rgba(42,93,240').replace(/['"]?Plus Jakarta Sans['"]?/g, '"Albert Sans"').replace(/['"]Archivo Black['"]/g, 'Advercase')
+      .replace(/background:\s*var\(--accent(?:,\s*#\w+)?\)(?=\s*(?:!important\s*)?[;}"']|\s*$)/g, 'background:var(--g)');   // no escuro o azul do destaque é claro: botão com letra branca usa o degradê
   }
   var letra = function (t) { return t.replace(/font-size:\s*(\d+(?:\.\d+)?)px/g, function (m, n) { n = +n; return n < 9 ? 'font-size:11px' : n < 12 ? 'font-size:12.5px' : n < 14 ? 'font-size:' + (n + 1.5) + 'px' : m; }); };
   function estilo(s) { if (s.__nv || !s.textContent) return; s.__nv = 1; var a = s.textContent, b = letra(recolor(a)); if (a !== b) s.textContent = b; }
-  function inline(e) { var a = e.getAttribute('style'); if (!a || !/#4f6ef7|#8b5cf6|#7c3aed|79,\s*110|139,\s*92|font-size:\s*(9|1[0-3])(\.\d+)?px/i.test(a)) return; var b = letra(recolor(a)); if (a !== b) e.setAttribute('style', b); }
+  function inline(e) { var a = e.getAttribute('style'); if (!a || !/background:\s*var\(--accent(?:,\s*#\w+)?\)|#4f6ef7|#8b5cf6|#7c3aed|79,\s*110|139,\s*92|font-size:\s*(9|1[0-3])(\.\d+)?px/i.test(a)) return; var b = letra(recolor(a)); if (a !== b) e.setAttribute('style', b); }
 
   /* ───────── 2. ícones de linha no lugar dos 3D e dos emojis de menu e botão ───────── */
   var ARQ = { maratona: 'bandeira', agendar2: 'agendar', 'aula-casal': 'casal', 'aula-conversa': 'conversa', 'aula-grupo': 'grupo', calendario: 'calendario', admin: 'escudo', editar: 'lapis', menu: 'mais', pin: 'alfinete', refazer: 'repetir', 'tema-claro': 'sol', 'tema-escuro': 'lua',
@@ -33,7 +34,7 @@
     var s = D.createElement('i'); s.className = 'nvi ' + m.className.replace('ic3d', '').trim(); s.setAttribute('aria-hidden', 'true'); s.innerHTML = svg(k); m.replaceWith(s);
   }
   var EMO = {};
-  ('🛍carrinho ✅okc 💬feed ✓ok ▶play 🙏oracao ✕x ✖x ❌x 🎬culture 🔥fogo 🔒cadeado 🔓cadeado 🔐cadeado 🏁bandeira ⏳ampulheta ⌛ampulheta 📚modulos 🎓formado 🎵musica 🎶musica 🗣falar 📖ler 🎮jogos 🗑lixo 🎯alvo ❤coracao 🤍coracao 🎉confete 🎊confete 📘livro 📗livro 📙livro 📕livro 📔livro ✏lapis 🖼imagem 🙋mao 🏆trofeu 📋lista 📱celular 📲celular 📅calendario 🗓calendario 📆calendario ✍escrever 🔗link 🎙microfone ⚠aviso 📺tv 🎧ouvir ⏱cronometro ⏰relogio 📝nota ✨brilho 📸camera 📷camera 🌍globo 🌎globo 🌐globo ⭐estrela 🌟estrela ★estrela 🚀foguete 🛒carrinho 👂orelha 💼trabalho 🔄trocar 🔁repetir ↻trocar 🧭bussola ✈viagens 🔔sino 🧠cerebro 👑planos 👀olho 👁olho 💾salvar 🌱planta 🌿folha 🍃folha 💪peso 🏋peso 🧩peca 🔊som 🔇mudo 👥grupo 🔑chave ➕mais1 ⬇baixar 📥baixar 📤subir ⬆subir 📧email ✉email 📨email 🎁presente 🏠home 👇seta-b 👉seta-d 👆seta-c ⬅seta-e 🎥gravar 🎞filme 🙂rosto 😊rosto 😄rosto 😉rosto 😕triste 😔triste 😴dormir 🥱acordar 👏palmas 🙌palmas ☀sol 🌅acordar 🌙lua 🛡escudo 🤖robo 🏅medalha 🥇medalha 🥈medalha 🥉medalha 🔎lupa 🔍lupa 🤝aperto 💑casal 👫casal 👩pessoa 👨pessoa 👧pessoa 👤pessoa 🧑pessoa ✝cruz ⛪igreja 🎤palco ☕cafe 📦caixa 📊grafico 📈tendencia 🔷prisma 💎prisma 👋acenar ⚙config 🏫predio 🏢predio 🏨predio ⚡raio 🏃corrida 🚶caminhada 🔤letras 🔠letras ❓pergunta ❔pergunta 🤔pergunta 🚌transporte 🚗carro 🎨paleta 📄arquivo 📃arquivo 🕓relogio 🕐relogio 🚫proibido 💻laptop 📍local 📌alfinete 🗽local 🛠ferramenta 🔧ferramenta 📰jornal 📣megafone 📢megafone 📡sinal 💳cartao 💰dinheiro 💵dinheiro 🎲dado 🆕brilho 🍳cozinha 🍽almoco 🚿banho 🧹limpeza 🛋sofa 🛒mercado 🧘foco 💡5min 🎭culture 🎹musica 🎸musica 🧰ferramenta 🔀trocar 🪪visto 🛂visto 🗂arquivo 🧾arquivo 🏷indicar 🫂familia 👪familia 🪞espelho 🔢numeros 🧮numeros 🥳confete 🎈confete ☎suporte 📞suporte 💭feed 🗨feed ⏸pausa 🧪ferramenta 🪜tendencia 🐾natureza 🌳natureza 🏡casa 🛌dormir 🧳viagens ✋mao 🖐mao 🖊lapis 🖍lapis 🏪mercado 🕹jogos 🤓ler ⚽bola 🟦prisma').split(' ').forEach(function (x) { var m = x.match(/^(\W+)([\w-]+)$/); if (m && I[m[2]]) EMO[m[1]] = m[2]; });
+  ('🛍carrinho 🚪sair ✅okc 💬feed ✓ok ▶play 🙏oracao ✕x ✖x ❌x 🎬culture 🔥fogo 🔒cadeado 🔓cadeado 🔐cadeado 🏁bandeira ⏳ampulheta ⌛ampulheta 📚modulos 🎓formado 🎵musica 🎶musica 🗣falar 📖ler 🎮jogos 🗑lixo 🎯alvo ❤coracao 🤍coracao 🎉confete 🎊confete 📘livro 📗livro 📙livro 📕livro 📔livro ✏lapis 🖼imagem 🙋mao 🏆trofeu 📋lista 📱celular 📲celular 📅calendario 🗓calendario 📆calendario ✍escrever 🔗link 🎙microfone ⚠aviso 📺tv 🎧ouvir ⏱cronometro ⏰relogio 📝nota ✨brilho 📸camera 📷camera 🌍globo 🌎globo 🌐globo ⭐estrela 🌟estrela ★estrela 🚀foguete 🛒carrinho 👂orelha 💼trabalho 🔄trocar 🔁repetir ↻trocar 🧭bussola ✈viagens 🔔sino 🧠cerebro 👑planos 👀olho 👁olho 💾salvar 🌱planta 🌿folha 🍃folha 💪peso 🏋peso 🧩peca 🔊som 🔇mudo 👥grupo 🔑chave ➕mais1 ⬇baixar 📥baixar 📤subir ⬆subir 📧email ✉email 📨email 🎁presente 🏠home 👇seta-b 👉seta-d 👆seta-c ⬅seta-e 🎥gravar 🎞filme 🙂rosto 😊rosto 😄rosto 😉rosto 😕triste 😔triste 😴dormir 🥱acordar 👏palmas 🙌palmas ☀sol 🌅acordar 🌙lua 🛡escudo 🤖robo 🏅medalha 🥇medalha 🥈medalha 🥉medalha 🔎lupa 🔍lupa 🤝aperto 💑casal 👫casal 👩pessoa 👨pessoa 👧pessoa 👤pessoa 🧑pessoa ✝cruz ⛪igreja 🎤palco ☕cafe 📦caixa 📊grafico 📈tendencia 🔷prisma 💎prisma 👋acenar ⚙config 🏫predio 🏢predio 🏨predio ⚡raio 🏃corrida 🚶caminhada 🔤letras 🔠letras ❓pergunta ❔pergunta 🤔pergunta 🚌transporte 🚗carro 🎨paleta 📄arquivo 📃arquivo 🕓relogio 🕐relogio 🚫proibido 💻laptop 📍local 📌alfinete 🗽local 🛠ferramenta 🔧ferramenta 📰jornal 📣megafone 📢megafone 📡sinal 💳cartao 💰dinheiro 💵dinheiro 🎲dado 🆕brilho 🍳cozinha 🍽almoco 🚿banho 🧹limpeza 🛋sofa 🛒mercado 🧘foco 💡5min 🎭culture 🎹musica 🎸musica 🧰ferramenta 🔀trocar 🪪visto 🛂visto 🗂arquivo 🧾arquivo 🏷indicar 🫂familia 👪familia 🪞espelho 🔢numeros 🧮numeros 🥳confete 🎈confete ☎suporte 📞suporte 💭feed 🗨feed ⏸pausa 🧪ferramenta 🪜tendencia 🐾natureza 🌳natureza 🏡casa 🛌dormir 🧳viagens ✋mao 🖐mao 🖊lapis 🖍lapis 🏪mercado 🕹jogos 🤓ler ⚽bola 🟦prisma').split(' ').forEach(function (x) { var m = x.match(/^(\W+)([\w-]+)$/); if (m && I[m[2]]) EMO[m[1]] = m[2]; });
   EMO['5'] && delete EMO['5'];
   var PONTO = { '🟢': '#12a150', '🔴': '#e5484d', '🟡': '#e0a100', '🔵': '#2f6bff', '🟠': '#e8702a', '⚪': '#aab2c4', '⚫': '#333a4c', '🟣': '#2a5df0' };
   var RX = /(?:\p{Extended_Pictographic}|[✕✖✓★↻])(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}]|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu;
@@ -80,8 +81,8 @@
     }
     [].forEach.call(D.querySelectorAll('.sidebar .nav-pill'), function (n) {
       var k = chave(n), s = n.querySelector('.nav-icon'), ico = MENU_IC[k]; if (n.closest('.sidebar-footer') || n.id === 'mi-meuperfil') { n.classList.add('nv-fora'); return; }
-      if (s && !s.querySelector('.r')) { s.dataset.ic3d = '1'; s.innerHTML = ico ? '<span class="r">' + svg(ico) + '</span><span class="f">' + svg(ico, 1) + '</span>' : (s.innerHTML || ''); if (!ico) { var i = s.querySelector('svg'); s.innerHTML = '<span class="r f2">' + (i ? i.outerHTML : svg('brilho')) + '</span>'; } }
-      if (k === 'feed' && s && s.querySelector('img')) s.innerHTML = '<span class="r">' + svg(ico) + '</span><span class="f">' + svg(ico, 1) + '</span>';
+      if (s && !s.querySelector('.r')) { s.dataset.ic3d = '1'; s.innerHTML = ico ? '<i class="r">' + svg(ico) + '</i><i class="f">' + svg(ico, 1) + '</i>' : (s.innerHTML || ''); if (!ico) { var i = s.querySelector('svg'); s.innerHTML = '<i class="r f2">' + (i ? i.outerHTML : svg('brilho')) + '</i>'; } }
+      if (k === 'feed' && s && s.querySelector('img')) s.innerHTML = '<i class="r">' + svg(ico) + '</i><i class="f">' + svg(ico, 1) + '</i>';
       n.classList.toggle('nv-fora', GUARDADO.indexOf(k) >= 0);
       var p = LADO.indexOf(k); n.style.order = p < 0 ? 40 : p < 7 ? p : p < 11 ? 30 + p : 70 + p;
       var l = n.querySelectorAll(':scope>span')[1]; if (l && CURTO[k] && !l.dataset.nv && /Checklist de hoje|English On Mission/i.test(l.textContent)) { l.dataset.nv = 1; l.textContent = CURTO[k]; }
@@ -217,6 +218,11 @@
   }
   /* o nome de verdade da tela é o título grande; frase de enfeite sai */
   var TIT = { planos: ['.pl-top h1', 'Planos'], indicar: ['.in-hero h1', 'Indique e ganhe'], culture: ['.th-cult h1', 'Culture English'], feed: ['.fd h2', 'Comunidade'], viagens: [':scope>[style*="font-size:21px"]', 'Viagens'], plano: ['.pl h2', 'Meu plano'], devocionais: [':scope>[style*="font-size:21px"]', 'Devocionais'] };
+  /* primeiro acesso do grátis: a 1ª aula de cada módulo agora é aberta */
+  function tutorial() {
+    var t = $('mi-tut'); if (!t || !t.isConnected || !window.NVR || !NVR.gratis()) return;
+    [].forEach.call(t.querySelectorAll('li:not([data-nvl]),span:not([data-nvl]),div:not([data-nvl])'), function (e) { if (e.children.length > 2) return; if (/^\s*Aulas, módulos e Checklist de hoje/.test(e.textContent)) { e.dataset.nvl = 1; [].forEach.call(e.childNodes, function (n) { if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace('Aulas, módulos e Checklist de hoje', 'Todas as aulas e o Checklist de hoje'); }); } if (/^\s*Jogos liberados pra praticar/.test(e.textContent) && !e.children[2]) { e.dataset.nvl = 1; var b = e.querySelector('b'); if (b && b.nextSibling) { b.textContent = 'Primeira aula'; b.nextSibling.nodeValue = ' de cada módulo e jogos pra praticar'; } } });
+  }
   function titulos() {
     var k = window.currentPage, p = $('pane-' + k), t = TIT[k]; if (!p) return;
     if (t) { var h = p.querySelector(t[0]); if (h && h.dataset.nvt !== '1') { h.dataset.nvt = '1'; h.textContent = t[1]; } }
@@ -294,7 +300,7 @@
   var ult = '', pedi = 0;
   setInterval(function () {
     var S = (window.EBG_ACESSO || {}).estado || {}, sig = [S.pronto, S.programa, S.admin, window._isAdmin, (window._stMods || []).length, D.body.classList.contains('nv-dv')].join();
-    pagina(); titulos(); if (window.currentPage === 'jogos') jogos(); if (sig !== ult) { ult = sig; menu(); var h = $('pane-home'), w = h && h.querySelector('.nv-home'); if (w && window.MI_APP) MI_APP.renderHome(); trilho(true); if (window.currentPage === 'mais') mais(); }
+    pagina(); titulos(); tutorial(); if (window.currentPage === 'jogos') jogos(); if (sig !== ult) { ult = sig; menu(); var h = $('pane-home'), w = h && h.querySelector('.nv-home'); if (w && window.MI_APP) MI_APP.renderHome(); trilho(true); if (window.currentPage === 'mais') mais(); }
     if (S.pronto && !(window._stMods || []).length && Date.now() - pedi > 4000) { pedi = Date.now(); loadStudentModules(true); }
     topo(); if (S.pronto && window.currentPage === 'home') lerTurma();
   }, 700);

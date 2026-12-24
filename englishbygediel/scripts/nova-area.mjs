@@ -13,6 +13,7 @@ try {
   troca(/<script src="membros-modo\.js[^>]*><\/script>/, js('nova/regras.js'), 'membros-modo.js');
   troca(/<script src="membros-gratis\.js[^>]*><\/script>\n?/, '', 'membros-gratis.js');
   troca(/<script src="membros-topo\.js[^>]*><\/script>\n?/, '', 'membros-topo.js');
+  troca(/(?=<script src="membros-idioma\.js)/, js('nova/ingles.js') + '\n', 'membros-idioma.js');
   troca(/<\/body>/, [js('nova/icones.js'), js('nova/capas.js'), js('nova/nova.js')].join('\n') + '\n</body>', 'o fim da página');
   h = h.replace('<!doctype html>', '<!doctype html>\n<!-- GERADA por scripts/nova-area.mjs a partir da membros.html. Não editar aqui: mexa na pasta nova/. -->');
   fs.writeFileSync(path.join(raiz, 'area.html'), h);
