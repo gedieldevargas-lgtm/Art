@@ -16,7 +16,18 @@
     var l = await q(_sb.rpc('colegas_lista').select('user_id,nome,plano')); if (!l || !l.length) l = await q(_sb.from('mi_perfis').select('user_id,nome,plano').limit(1000)) || [];
     var o = {}; l.forEach(function (x) { if (x.nome) o[x.user_id] = x; }); P.nomes = o; P.em = Date.now(); return o;
   }
-  function nm(id) { return ((P.nomes || {})[id] || {}).nome || 'Colega'; }
+  /* o Gediel é colega de todo mundo, sem pedido nem aceite (25/12): é uma regra da tela, nenhum vínculo é gravado. Vale também pra quem se cadastrar depois.
+     Conversar direto depende da regra do banco (RODAR-23): enquanto professor_id() não existir, o aluno fala por "Falar com o professor", como sempre. */
+  function souProf() { return !!(W._isAdmin || (((W.EBG_ACESSO || {}).estado) || {}).admin); }
+  function ehProf(id) { return /professor/.test(((P.nomes || {})[id] || {}).plano || ''); }
+  /* a palavra segue o papel da pessoa, não o login: professor tem alunos, aluno tem colegas (pedido de 25/12) */
+  function prof() { return souProf() || !!(P.eu && ehProf(P.eu.id)); }
+  function pal(n) { return prof() ? (n === 1 ? 'aluno' : 'alunos') : (n === 1 ? 'colega' : 'colegas'); }
+  async function regra() { if (P.regra === undefined && W._sb) { var x = null; try { var r = await _sb.rpc('professor_id'); x = r.error ? null : r.data; } catch (e) {} P.regra = x || null; } return P.regra; }
+  function todos() { var me = P.eu && P.eu.id; return Object.keys(P.nomes || {}).filter(function (i) { return i !== me && !ehProf(i); }); }
+  function meus() { var c = (P.col || []).filter(function (x) { return x.st === 'colega'; }); if (souProf()) return todos().map(function (i) { return { u: i, st: 'colega' }; }); Object.keys(P.nomes || {}).filter(ehProf).slice(0, 1).forEach(function (i) { c = [{ u: i, st: 'colega' }].concat(c.filter(function (x) { return x.u !== i; })); }); return c; }
+  function podeConv(id) { return (P.col || []).some(function (x) { return x.u === id && x.st === 'colega'; }) || !!(P.regra && P.eu && (P.eu.id === P.regra || id === P.regra)); }
+  function nm(id) { return ((P.nomes || {})[id] || {}).nome || (prof() ? 'Aluno' : 'Colega'); }
   function ini(n) { return String(n || '?').trim().split(/\s+/).map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase(); }
   function av(id, n, c) { var f = P.foto[id]; return '<span class="gp-av ' + (c || '') + '"' + (f === undefined ? ' data-gpa="' + E(id) + '"' : '') + (f ? ' style="background-image:url(\'' + E(f) + '\')"' : '') + '>' + (f ? '' : E(ini(n))) + '</span>'; }
   var fila = {}, tf = 0, IO = 'IntersectionObserver' in W ? new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { IO.unobserve(x.target); pede(x.target); } }); }) : null;
@@ -33,9 +44,10 @@
     var r = await Promise.all([q(_sb.from('mi_colegas').select('*').eq('de', u.id)), q(_sb.from('mi_colegas').select('*').eq('para', u.id))]); if (!r[0] || !r[1]) return P.col || [];
     P.col = r[0].concat(r[1]).map(function (x) { var m = x.de === u.id; return { id: x.id, u: m ? x.para : x.de, st: x.aceito_em ? 'colega' : m ? 'pedi' : 'pediu' }; }); return P.col;
   }
-  function est(id) { return (P.col || []).filter(function (x) { return x.u === id; })[0] || { st: 'nada' }; }
+  function est(id) { if (souProf() || ehProf(id)) return { st: 'colega', fixo: 1 }; return (P.col || []).filter(function (x) { return x.u === id; })[0] || { st: 'nada' }; }
   function botao(id, g) {
     var s = est(id).st, c = g ? 'nv-btn' : 'gp-b'; if (/professor/.test(((P.nomes || {})[id] || {}).plano || '')) return '<button type="button" class="' + c + ' m" data-gp="prof">' + ic('conversa') + 'Conversar</button>';
+    if (s === 'colega' && !podeConv(id)) return '';
     return s === 'colega' ? '<button type="button" class="' + c + ' m" data-gp="conv" data-u="' + E(id) + '">' + ic('conversa') + 'Conversar</button>' : s === 'pedi' ? '<button type="button" class="' + c + ' q" data-gp="desf" data-u="' + E(id) + '">Pedido enviado</button>' : s === 'pediu' ? '<button type="button" class="' + c + '" data-gp="ok" data-u="' + E(id) + '">Aceitar</button>' : '<button type="button" class="' + c + '" data-gp="add" data-u="' + E(id) + '">' + ic('novo-usuario') + 'Adicionar</button>';
   }
   async function mexe(a, id) {
@@ -45,10 +57,11 @@
     await colegas(true); [].forEach.call(D.querySelectorAll('[data-gpk="' + id + '"]'), function (e) { e.innerHTML = botao(id, e.dataset.gpg); }); var pd = D.querySelector('.gp-ped[data-u="' + id + '"]'); if (pd) pd.remove(); faixa(); conta();
   }
   async function lista() {
-    NV.folha('<h2>Colegas</h2><label class="gp-s">' + ic('lupa') + '<input id="gp-q" type="search" placeholder="Buscar pelo nome" autocomplete="off"></label><div class="gp-l" id="gp-l"></div>', 'fo-gp', 'Colegas');
-    await Promise.all([nomes(), colegas(true)]); var me = P.eu && P.eu.id, pesa = { pediu: 0, colega: 1, pedi: 2, nada: 3 }, n = 40;
-    var tds = Object.keys(P.nomes).filter(function (i) { return i !== me; }).map(function (i) { return { i: i, n: P.nomes[i].nome, p: pesa[est(i).st] }; }).sort(function (a, b) { return a.p - b.p || a.n.localeCompare(b.n); });
+    var tt = prof() ? 'Alunos' : 'Colegas'; NV.folha('<h2 id="gp-h2">' + tt + '</h2><label class="gp-s">' + ic('lupa') + '<input id="gp-q" type="search" placeholder="Buscar pelo nome" autocomplete="off"></label><div class="gp-l" id="gp-l"></div>', 'fo-gp', tt);
+    await Promise.all([nomes(), colegas(true), regra()]); var me = P.eu && P.eu.id, pesa = { pediu: 0, colega: 1, pedi: 2, nada: 3 }, n = 40;
+    var tds = (souProf() ? todos() : Object.keys(P.nomes).filter(function (i) { return i !== me; })).map(function (i) { return { i: i, n: P.nomes[i].nome, p: pesa[est(i).st] }; }).sort(function (a, b) { return a.p - b.p || a.n.localeCompare(b.n); });
     var pinta = function () { var l = $('gp-l'), t = ($('gp-q') || {}).value; if (!l) return; t = sem(t); var f = tds.filter(function (x) { return !t || sem(x.n).indexOf(t) >= 0; }); l.innerHTML = f.slice(0, n).map(function (x) { return '<div class="gp-li"><button type="button" class="p" data-gp="ver" data-u="' + x.i + '">' + av(x.i, x.n) + '<b>' + E(x.n) + '</b></button><span data-gpk="' + x.i + '">' + botao(x.i) + '</span></div>'; }).join('') + (f.length > n ? '<button type="button" class="nv-btn m2" id="gp-m">Ver mais</button>' : f.length ? '' : '<p class="gp-z">Ninguém com esse nome.</p>'); fotos(l); if ($('gp-m')) $('gp-m').onclick = function () { n += 60; pinta(); }; };
+    if (souProf() && $('gp-h2')) $('gp-h2').textContent = tds.length + ' ' + pal(tds.length);
     pinta(); if ($('gp-q')) $('gp-q').oninput = function () { n = 40; pinta(); };
   }
   function sem(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
@@ -57,12 +70,13 @@
   async function pessoa(id, nome) {
     if (!id) return; await eu(); if (P.eu && id === P.eu.id) { NV.fechaFolha(); return NV.go ? NV.go('perfil') : goTo('perfil'); }
     var o = NV.folha('<div class="gp-pe"><p class="gp-z">Carregando</p></div>', 'fo-gp', 'Perfil');
-    var r = await Promise.all([nomes(), colegas(), q(_sb.from('mi_perfil_pub').select('nivel,ofensiva,vistas').eq('user_id', id).limit(1)), q(_sb.from('mi_conquistas').select('badge').eq('user_id', id)), q(_sb.from('mi_feed_posts').select('texto,criado,tipo').eq('user_id', id).order('criado', { ascending: false }).limit(12)), q(_sb.from('mi_colegas').select('id,aceito_em').eq('de', id)), q(_sb.from('mi_colegas').select('id,aceito_em').eq('para', id))]);
-    var n = (r[0][id] || {}).nome || nome || 'Colega', pub = (r[2] || [])[0] || {}, cq = r[3] || [], po = (r[4] || []).filter(function (x) { return x.texto && !x.tipo; }).slice(0, 4), pr = /professor/.test((r[0][id] || {}).plano || ''), nc = (r[5] || []).concat(r[6] || []).filter(function (x) { return x.aceito_em; }).length;
+    var r = await Promise.all([nomes(), colegas(), q(_sb.from('mi_perfil_pub').select('nivel,ofensiva,vistas').eq('user_id', id).limit(1)), q(_sb.from('mi_conquistas').select('badge').eq('user_id', id)), q(_sb.from('mi_feed_posts').select('texto,criado,tipo').eq('user_id', id).order('criado', { ascending: false }).limit(12)), q(_sb.from('mi_colegas').select('id,para,aceito_em').eq('de', id)), q(_sb.from('mi_colegas').select('id,de,aceito_em').eq('para', id)), regra()]);
+    var n = (r[0][id] || {}).nome || nome || (prof() ? 'Aluno' : 'Colega'), pub = (r[2] || [])[0] || {}, cq = r[3] || [], po = (r[4] || []).filter(function (x) { return x.texto && !x.tipo; }).slice(0, 4), pr = /professor/.test((r[0][id] || {}).plano || ''), nc = (r[5] || []).concat(r[6] || []).filter(function (x) { return x.aceito_em && !ehProf(x.para || x.de); }).length + 1;   // o professor conta como colega de todos
+    if (pr) nc = Object.keys(r[0]).filter(function (i) { return i !== id && !ehProf(i); }).length;
     var st = [[pub.ofensiva || 0, 'dias seguidos'], [pub.vistas || 0, 'aulas'], [nc, nc === 1 ? 'colega' : 'colegas']];
     var b = o.querySelector('.gp-pe'); if (!b) return;
-    b.innerHTML = av(id, n, 'g') + '<h2>' + E(n) + '</h2>' + (pr ? '<p class="nv">Professor</p>' : pub.nivel ? '<p class="nv">Nível ' + E(pub.nivel) + '</p>' : '') + (pr ? '<button type="button" class="nv-btn" data-gp="prof">' + ic('conversa') + 'Falar com o professor</button>' : '<div data-gpk="' + E(id) + '" data-gpg="1">' + botao(id, 1) + '</div><div class="st">' + st.map(function (x) { return '<span><b>' + x[0] + '</b>' + x[1] + '</span>'; }).join('') + '</div>') +
-      (cq.length ? '<div class="gp-cq">' + ic('trofeu') + '<b>' + cq.length + '</b><span class="fx">' + cq.map(function (c) { return selo(c.badge); }).join('') + '</span></div>' : '') + po.map(function (x) { return '<div class="po nv-cru">' + E(x.texto) + '<small>' + quando(x.criado) + '</small></div>'; }).join('') + (est(id).st === 'colega' ? '<button type="button" class="tira" data-gp="desf" data-u="' + E(id) + '">Remover dos colegas</button>' : '');
+    b.innerHTML = av(id, n, 'g') + '<h2>' + E(n) + '</h2>' + (pr ? '<p class="nv">Professor · ' + nc + (nc === 1 ? ' aluno</p>' : ' alunos</p>') : pub.nivel ? '<p class="nv">Nível ' + E(pub.nivel) + '</p>' : '') + (pr ? '<button type="button" class="nv-btn" data-gp="prof">' + ic('conversa') + 'Falar com o professor</button>' : '<div data-gpk="' + E(id) + '" data-gpg="1">' + botao(id, 1) + '</div><div class="st">' + st.map(function (x) { return '<span><b>' + x[0] + '</b>' + x[1] + '</span>'; }).join('') + '</div>') +
+      (cq.length ? '<div class="gp-cq">' + ic('trofeu') + '<b>' + cq.length + '</b><span class="fx">' + cq.map(function (c) { return selo(c.badge); }).join('') + '</span></div>' : '') + po.map(function (x) { return '<div class="po nv-cru">' + E(x.texto) + '<small>' + quando(x.criado) + '</small></div>'; }).join('') + (est(id).st === 'colega' && !est(id).fixo ? '<button type="button" class="tira" data-gp="desf" data-u="' + E(id) + '">Remover dos ' + pal(2) + '</button>' : '');
     fotos(b);
   }
 
@@ -87,18 +101,18 @@
   function desenha() { var b = $('zp-m'); if (!b || !C) return; var me = P.eu.id; b.innerHTML = C.m.map(function (x) { return bolha({ meu: x.de === me, t: x.texto, h: quando(x.criado_em), lida: x.lido_em }); }).join(''); b.scrollTop = b.scrollHeight; }
   D.addEventListener('submit', async function (e) {
     if (e.target.id !== 'zp-f') return; e.preventDefault(); var t = $('zp-t'), v = t.value.trim(), c = C; if (!v || !c) return; t.value = '';
-    var r = await _sb.from('mi_conversas').insert({ para: c.u, texto: v }).select().single(); if (r.error) { t.value = v; return aviso('Não foi. Vocês ainda são colegas?'); } if (C === c) { c.m.push(r.data); c.ult = r.data.id; desenha(); }
+    var r = await _sb.from('mi_conversas').insert({ para: c.u, texto: v }).select().single(); if (r.error) { t.value = v; return aviso('Não foi. ' + (prof() ? 'Tenta de novo.' : 'Vocês ainda são colegas?')); } if (C === c) { c.m.push(r.data); c.ult = r.data.id; desenha(); }
   });
   async function conversas() {
-    NV.folha('<h2>Conversas</h2><div class="gp-l" id="gp-l"></div>', 'fo-gp', 'Conversas'); await Promise.all([nomes(), colegas(true)]); var me = P.eu.id;
+    NV.folha('<h2>Conversas</h2><div class="gp-l" id="gp-l"></div>', 'fo-gp', 'Conversas'); await Promise.all([nomes(), colegas(true), regra()]); var me = P.eu.id;
     var a = await Promise.all([q(_sb.from('mi_conversas').select('id,para,texto,criado_em').eq('de', me).order('id', { ascending: false }).limit(150)), q(_sb.from('mi_conversas').select('id,de,texto,criado_em,lido_em').eq('para', me).order('id', { ascending: false }).limit(150))]), u = {};
     (a[0] || []).concat(a[1] || []).sort(function (x, y) { return y.id - x.id; }).forEach(function (x) { var k = x.para || x.de; u[k] = u[k] || { m: x, n: 0 }; if (x.de && !x.lido_em) u[k].n++; });
-    var c = (P.col || []).filter(function (x) { return x.st === 'colega'; }).sort(function (x, y) { return ((u[y.u] || {}).m || { id: 0 }).id - ((u[x.u] || {}).m || { id: 0 }).id; }), l = $('gp-l'); if (!l) return;
-    l.innerHTML = c.map(function (x) { var y = u[x.u]; return '<button type="button" class="gp-cv" data-gp="conv" data-u="' + x.u + '">' + av(x.u, nm(x.u)) + '<span class="tx"><b>' + E(nm(x.u)) + '</b><small class="nv-cru">' + (y ? (y.m.para ? 'Você: ' : '') + E(y.m.texto) : 'Manda um oi') + '</small></span>' + (y && y.n ? '<i>' + y.n + '</i>' : '') + '</button>'; }).join('') || '<p class="gp-z">Suas conversas aparecem aqui quando você tiver colegas.</p>'; l.insertAdjacentHTML('beforeend', '<button type="button" class="nv-btn m2" data-gp="lista">' + ic('novo-usuario') + 'Adicionar colegas</button>'); fotos(l);
+    var c = meus().filter(function (x) { return u[x.u] || (!souProf() && !ehProf(x.u)); }).sort(function (x, y) { return ((u[y.u] || {}).m || { id: 0 }).id - ((u[x.u] || {}).m || { id: 0 }).id; }), l = $('gp-l'); if (!l) return;
+    l.innerHTML = c.map(function (x) { var y = u[x.u]; return '<button type="button" class="gp-cv" data-gp="conv" data-u="' + x.u + '">' + av(x.u, nm(x.u)) + '<span class="tx"><b>' + E(nm(x.u)) + '</b><small class="nv-cru">' + (y ? (y.m.para ? 'Você: ' : '') + E(y.m.texto) : 'Manda um oi') + '</small></span>' + (y && y.n ? '<i>' + y.n + '</i>' : '') + '</button>'; }).join('') || '<p class="gp-z">' + (prof() ? 'As conversas com os seus alunos aparecem aqui.' : 'Suas conversas aparecem aqui quando você tiver colegas.') + '</p>'; l.insertAdjacentHTML('beforeend', '<button type="button" class="nv-btn m2" data-gp="lista">' + ic(prof() ? 'pessoas' : 'novo-usuario') + (prof() ? 'Meus alunos' : 'Adicionar colegas') + '</button>'); fotos(l);
   }
   /* mensagens novas e pedidos de colega: um pontinho no perfil e no Menu */
   async function conta() {
-    var u = await eu(); if (!u || D.hidden) return; var a = await Promise.all([q(_sb.from('mi_conversas').select('id').eq('para', u.id).is('lido_em', null).limit(99)), colegas(true)]); P.novas = (a[0] || []).length; var pd = (P.col || []).filter(function (x) { return x.st === 'pediu'; }).length;
+    var u = await eu(); if (!u || D.hidden) return; var a = await Promise.all([q(_sb.from('mi_conversas').select('id').eq('para', u.id).is('lido_em', null).limit(99)), colegas(true)]); P.novas = (a[0] || []).length; var pd = souProf() ? 0 : (P.col || []).filter(function (x) { return x.st === 'pediu'; }).length;
     D.body.classList.toggle('gp-novo', P.novas + pd > 0); var b = $('gp-nv'); if (b) { b.textContent = P.novas; b.hidden = !P.novas; }
   }
   setTimeout(conta, 6000); setInterval(conta, 90000);
@@ -108,7 +122,7 @@
     var f = p.querySelector('.pf'); if (!f || f.dataset.gp) return; f.dataset.gp = 1; var top = f.querySelector('.pf-top'), st = f.querySelector('.pf-st'), cq = f.querySelector('.pf-cq'); if (!top) return;
     var a = top.firstElementChild, cam = top.querySelector('.pf-ed'), w = D.createElement('span'); w.className = 'gp-ft'; top.insertBefore(w, a); w.appendChild(a); if (cam) { cam.innerHTML = ic('camera'); cam.setAttribute('aria-label', 'Trocar foto'); w.appendChild(cam); }
     var n = st ? [].map.call(st.querySelectorAll('b'), function (b) { return b.textContent; }) : [0, 0, 0], jg = ld('jogos:v1', {}), pl = Object.keys(jg.plays || {}).reduce(function (s, k) { return s + jg.plays[k]; }, 0);
-    top.insertAdjacentHTML('afterend', '<div class="gp-cl" id="gp-cl"></div><div class="gp-ac"><button type="button" class="nv-btn" data-gp="lista">' + ic('novo-usuario') + 'Adicionar colegas</button><button type="button" class="nv-btn m2" data-gp="convs">' + ic('conversa') + 'Conversas<i id="gp-nv"' + (P.novas ? '' : ' hidden') + '>' + P.novas + '</i></button></div><div id="gp-ped"></div>');
+    top.insertAdjacentHTML('afterend', '<div class="gp-nc" id="gp-nc" hidden></div><div class="gp-cl" id="gp-cl"></div><div class="gp-ac"><button type="button" class="nv-btn" data-gp="lista">' + ic(prof() ? 'pessoas' : 'novo-usuario') + (prof() ? 'Meus alunos' : 'Adicionar colegas') + '</button><button type="button" class="nv-btn m2" data-gp="convs">' + ic('conversa') + 'Conversas<i id="gp-nv"' + (P.novas ? '' : ' hidden') + '>' + P.novas + '</i></button></div><div id="gp-ped"></div>');
     if (st) { st.className = 'gp-st'; st.innerHTML = [[n[0], 'dias seguidos', 'fogo'], [n[1], 'aulas vistas', 'play'], ['', 'de uso', 'relogio', 'gp-h'], [jg.xp || 0, 'XP', 'raio'], [pl, pl === 1 ? 'partida' : 'partidas', 'jogos']].map(function (x) { return '<div' + (x[3] ? ' hidden id="' + x[3] + '"' : '') + '>' + ic(x[2]) + '<b>' + E(x[0]) + '</b><span>' + x[1] + '</span></div>'; }).join(''); }
     if (cq) { var h = cq.previousElementSibling, m = h && h.textContent.match(/\d+\/\d+/); if (h) h.remove(); cq.parentNode.className = 'gp-cq'; cq.classList.add('fx'); cq.insertAdjacentHTML('beforebegin', ic('trofeu') + '<b>' + (m ? m[0] : '') + '</b>'); [].slice.call(cq.children).forEach(function (b) { if (b.classList.contains('off')) cq.appendChild(b); }); }
     [].forEach.call(f.querySelectorAll('h3'), function (h) { if (/Meus posts/.test(h.textContent)) h.remove(); });
@@ -116,9 +130,9 @@
     faixa();
   }
   async function faixa() {
-    if (!$('gp-cl')) return; await Promise.all([nomes(), colegas()]); var c = $('gp-cl'), pd = $('gp-ped'); if (!c) return; var l = P.col.filter(function (x) { return x.st === 'colega'; });
-    c.innerHTML = l.map(function (x) { return '<button type="button" data-gp="ver" data-u="' + x.u + '">' + av(x.u, nm(x.u)) + '<small>' + E(nm(x.u).split(' ')[0]) + '</small></button>'; }).join(''); c.hidden = !l.length;
-    if (pd) pd.innerHTML = P.col.filter(function (x) { return x.st === 'pediu'; }).map(function (x) { return '<div class="gp-ped" data-u="' + x.u + '"><button type="button" class="p" data-gp="ver" data-u="' + x.u + '">' + av(x.u, nm(x.u)) + '<span><b>' + E(nm(x.u)) + '</b><small>quer ser seu colega</small></span></button><button type="button" class="gp-b" data-gp="ok" data-u="' + x.u + '">Aceitar</button><button type="button" class="x" data-gp="desf" data-u="' + x.u + '" aria-label="Agora não">' + ic('x') + '</button></div>'; }).join(''); fotos($('pane-perfil'));
+    if (!$('gp-cl')) return; await Promise.all([nomes(), colegas()]); var c = $('gp-cl'), pd = $('gp-ped'); if (!c) return; var l = meus(), nc = $('gp-nc'); if (nc) { nc.innerHTML = '<b>' + l.length + '</b> ' + pal(l.length); nc.hidden = !l.length; } var bl = D.querySelector('.gp-ac [data-gp="lista"]'); if (bl && prof()) bl.innerHTML = ic('pessoas') + 'Meus alunos';
+    c.innerHTML = l.slice(0, 40).map(function (x) { return '<button type="button" data-gp="ver" data-u="' + x.u + '">' + av(x.u, nm(x.u)) + '<small>' + E(nm(x.u).split(' ')[0]) + '</small></button>'; }).join(''); c.hidden = !l.length;
+    if (pd) pd.innerHTML = (souProf() ? [] : P.col).filter(function (x) { return x.st === 'pediu'; }).map(function (x) { return '<div class="gp-ped" data-u="' + x.u + '"><button type="button" class="p" data-gp="ver" data-u="' + x.u + '">' + av(x.u, nm(x.u)) + '<span><b>' + E(nm(x.u)) + '</b><small>quer ser seu ' + pal(1) + '</small></span></button><button type="button" class="gp-b" data-gp="ok" data-u="' + x.u + '">Aceitar</button><button type="button" class="x" data-gp="desf" data-u="' + x.u + '" aria-label="Agora não">' + ic('x') + '</button></div>'; }).join(''); fotos($('pane-perfil'));
   }
 
   /* ───────── fale com o professor: jeito de WhatsApp, com respostas prontas divertidas (marcadas como automáticas) ───────── */
