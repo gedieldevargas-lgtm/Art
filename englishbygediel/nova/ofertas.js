@@ -1,14 +1,15 @@
 /* ÁREA NOVA · preços e produtos do modo professor. Um lugar só: mudou aqui, muda no gerador, na página do aluno e na aba Produtos.
-   Mentorias: tabela de valores de 11/11/2026. Casal quinzenal = metade, mensal = um quarto (04/12). Horas avulsas = programa do mês + R$ 300 por hora. */
+   Mentorias: tabela de valores de 11/11/2026. Casal quinzenal = metade, mensal = um quarto (04/12). Valor 0 = sob consulta.
+   Horas avulsas = programa do mês + R$ 300 por hora: conta nossa, a confirmar com o Gediel (aConfirmar). */
 (function () {
   'use strict';
   var PROGRAMA = 297, HORA = 300;
   var TIPOS = {
-    ind: { n: 'Individual', ic: 'pessoa', gente: 1, plano: 'Gênio', f: { quinz: ['Quinzenal', 779, 2], x1: ['1x por semana', 1500, 4], x2: ['2x por semana', 2600, 8], x3: ['3x por semana', 3400, 12], int: ['Intensivo 30 dias', 15000, 0] } },
+    ind: { n: 'Individual', ic: 'pessoa', gente: 1, plano: 'Gênio', f: { quinz: ['Quinzenal', 779, 2], x1: ['1x por semana', 1500, 4], x2: ['2x por semana', 2600, 8], x3: ['3x por semana', 3400, 12], x4: ['4x por semana', 0, 16], int: ['Intensivo 30 dias', 15000, 0] } },
     casal: { n: 'Casal', ic: 'casal', gente: 2, plano: 'Inteligente', f: { mes: ['1x por mês', 482, 1], quinz: ['Quinzenal', 965, 2], x1: ['1x por semana', 1929, 4] } },
     grupo: { n: 'Grupo', ic: 'pessoas', gente: 4, plano: 'Inteligente', f: { x1: ['1x por semana', 447, 4] } },
-    pres: { n: 'Presencial', ic: 'alfinete', gente: 1, plano: 'Gênio', f: { quinz: ['Quinzenal', 1625, 2], x1: ['1x por semana', 2500, 4] } },
-    horas: { n: 'Horas', ic: 'relogio', gente: 1, plano: 'Gênio' }
+    pres: { n: 'Presencial', ic: 'alfinete', gente: 1, plano: 'Gênio', f: { quinz: ['Quinzenal', 1625, 2], x1: ['1x por semana', 2500, 4], x2: ['2x por semana', 0, 8] } },
+    horas: { n: 'Horas', ic: 'relogio', gente: 1, plano: 'Gênio', aConfirmar: true }
   };
   var OBJ = {
     conversa: { n: 'Conversar', t: 'conversar sem travar', img: 'm-conversa', e: [['Destravar a boca', 'Suas frases de todo dia, em voz alta'], ['Entender e responder', 'Conversa real, no seu ritmo'], ['Contar histórias', 'Falar de ontem, de hoje e de planos'], ['Conversa solta', 'Assunto livre, sem roteiro']] },
@@ -47,12 +48,12 @@
   function confere(q) {
     if (!q || typeof q !== 'object' || !TIPOS[q.t] || !OBJ[q.o]) return null; var s = function (x, n) { return String(x == null ? '' : x).replace(/\s+/g, ' ').trim().slice(0, n); }, i = function (x, a, b, d) { x = Math.round(+x); return x >= a && x <= b ? x : d; };
     var o = { t: q.t, o: q.o, n: s(q.n, 40), m: i(q.m, 1, 24, 6), h: i(q.h, 1, 60, 4), q: i(q.q, 1, 60, TIPOS[q.t].gente), f: q.f, ni: NIVEL[q.ni] ? q.ni : '', td: TEMPO[q.td] ? +q.td : 0, x: s(q.x, 220), pr: s(q.pr, 60), w: String(q.w || '').replace(/\D/g, '').slice(0, 15), g: q.g ? 1 : 0, d: /^\d{4}-\d\d-\d\d$/.test(q.d) ? q.d : '', val: i(q.val, 1, 60, 7) };
-    if (q.t !== 'horas' && !TIPOS[q.t].f[q.f]) return null; o.i = (Array.isArray(q.i) ? q.i : []).filter(function (k) { return /^[a-z]{4,14}$/.test(k); }).slice(0, 2); o.tr = (Array.isArray(q.tr) ? q.tr : []).filter(function (k) { return TRAVA[k]; }).slice(0, 3); o.p = i(q.p, 1, 200000, preco(o)); return o;
+    if (q.t !== 'horas' && !TIPOS[q.t].f[q.f]) return null; o.i = (Array.isArray(q.i) ? q.i : []).filter(function (k) { return /^[a-z]{4,14}$/.test(k); }).slice(0, 2); o.tr = (Array.isArray(q.tr) ? q.tr : []).filter(function (k) { return TRAVA[k]; }).slice(0, 3); o.p = i(q.p, 1, 200000, preco(o)); return o.p ? o : null;
   }
   var P = 'https://pay.kiwify.com.br/', N = '.netlify.app/';
   /* captador: 3 perguntas rápidas e a oferta. pagar: direto no pagamento, pra quem já decidiu. Conferidos em 25/12/2026 */
   var PROD = [
-    { k: 'programa', n: 'Programa Inteligente', v: '6x R$ 297', img: 'nova/img/live.webp', s: ['curso'], l: 'https://diagnosticogediel' + N, p: P + 'CohRPDI', m: 'esse teste rápido mostra por onde começar o seu inglês e como o programa pode te ajudar' },
+    { k: 'programa', n: 'Programa Inteligente', v: '6x ' + rs(PROGRAMA), img: 'nova/img/live.webp', s: ['curso'], l: 'https://diagnosticogediel' + N, p: P + 'CohRPDI', m: 'esse teste rápido mostra por onde começar o seu inglês e como o programa pode te ajudar' },
     { k: 'mission', n: 'Plano Mission', v: 'R$ 25 por mês', img: 'nova/img/devocional.webp', s: ['curso', 'fe'], l: 'https://captadoreom' + N, p: P + 'oIjfTK8', m: 'aqui você aprende inglês com a Bíblia, em devocionais curtos' },
     { k: 'secreta', n: 'Aula Secreta', v: 'R$ 47', img: 'nova/img/m-idioms.webp', s: ['curso', 'fala'], l: 'https://aulasecreta' + N, p: P + 'jykOqZL', m: 'essa aula mostra o que destrava a fala antes de estudar mais' },
     { k: 'viagem', n: 'Passaporte do Inglês', v: 'R$ 27', img: 'img/capa-viagens.webp', s: ['viagem', 'livro'], l: 'https://ebookviagens' + N, p: P + 'KLUPohN', m: 'pra sua viagem: o que falar do aeroporto ao restaurante' },

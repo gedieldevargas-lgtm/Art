@@ -133,6 +133,7 @@ create table public.orcamentos (
   id text primary key default substr(replace(gen_random_uuid()::text, '-', ''), 1, 20),
   professor_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   dados jsonb not null check (octet_length(dados::text) <= 3000),
+  mentoria_id uuid references public.mi_mentorias(id) on delete set null,
   criado_em timestamptz not null default now(),
   visto_em timestamptz
 );
@@ -140,9 +141,9 @@ create index orcamentos_prof on public.orcamentos (professor_id, criado_em desc)
 alter table public.orcamentos enable row level security;
 revoke all on public.orcamentos from anon, authenticated;
 grant select, delete on public.orcamentos to authenticated;
-grant insert (dados) on public.orcamentos to authenticated;
+grant insert (dados, mentoria_id) on public.orcamentos to authenticated;
 create policy orc_ler on public.orcamentos for select to authenticated using (professor_id = (select auth.uid()));
-create policy orc_criar on public.orcamentos for insert to authenticated with check (professor_id = (select auth.uid()) and (public.is_admin() or public.sou_professor()));
+create policy orc_criar on public.orcamentos for insert to authenticated with check (professor_id = (select auth.uid()) and (public.is_admin() or public.sou_professor()) and (mentoria_id is null or public.prof_minha(mentoria_id)));
 create policy orc_apagar on public.orcamentos for delete to authenticated using (professor_id = (select auth.uid()));
 create function public.orcamento_ver(p_id text) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare r jsonb;
