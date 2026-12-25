@@ -7,7 +7,7 @@
   function arq(l) { var t = n(l && l.title); return M[t] || M[t.replace(/^listening/, '')] || null; }
   function programa(l) { var m = (W._stMods || []).filter(function (x) { return x.id === l.module_id; })[0]; return !m || (m.trilha || 'programa') === 'programa'; }
   W.lessonCover = function (l) {
-    if (!l) return null; if (!programa(l)) return velha ? velha(l) : null;
+    if (!l) return null; var mx = (((W.EBG_ACESSO || {}).estado || {}).cfg || {}).nvCapas; if (mx && mx[l.id]) return mx[l.id]; if (!programa(l)) return velha ? velha(l) : null;
     var a = arq(l); return a ? 'nova/img/aulas/' + a + '.webp' : l.cover_url || null;
   };
 
