@@ -18,10 +18,12 @@
   function assumir(e) {
     if (e.querySelector('.nv-on')) return true; if (W.NVR && NVR.trancado('maratona')) return false;
     var c = e.querySelector('.mi-ctx'), t = e.querySelector('.mi-tmg');
-    if (c) { if (recente()) return false; lugar(e, c); return true; }
-    if (t) { if (!passo && recente()) return false; tempo(e, t); return true; }
+    if (c) { if (recente()) return ja(); lugar(e, c); return true; }
+    if (t) { if (!passo && recente()) return ja(); tempo(e, t); return true; }
     return false;
   }
+  /* já escolheu há pouco: não pergunta de novo, mas também entra pelo Checklist (quem tocou em "Agora não" entra pelo Início) */
+  function ja() { var x = LS.get('mi_ctx', {}), d = new Date(), h = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); if (x.k && x.d === h && !LS.get('nv_pulou', 0)) vai = Date.now(); return false; }
   function caixa(e, h, cl) { var o = D.createElement('div'); o.className = 'nv-on ' + (cl || ''); o.innerHTML = h; e.appendChild(o); e.scrollTop = 0; return o; }
   function lugar(e, c) {
     var sm = $('mi-som'); if (sm) sm.remove();   // o botão de som da tela antiga se repinta sem parar
@@ -33,7 +35,7 @@
     requestAnimationFrame(function () { var h = new Date().getHours(), ini = h < 8 ? 'Acabei de acordar' : h >= 22 ? 'Prestes a dormir' : 'Em Casa', a = bs.filter(function (b) { return b.dataset.k === ini; })[0] || bs[0]; if (a) r.scrollLeft = a.offsetLeft + a.offsetWidth / 2 - r.clientWidth / 2; cresce(); arrasta(r); });
     o.addEventListener('click', function (ev) {
       if (r.dataset.arr) return;
-      if (ev.target.closest('.on-p')) { LS.set('nv_onde', Date.now()); passo = null; o.remove(); e.classList.add('nv-pula'); return toque(e, '[data-ent="ctx"][data-k=""]'); }
+      if (ev.target.closest('.on-p')) { LS.set('nv_onde', Date.now()); passo = null; vai = 0; LS.set('nv_pulou', 1); o.remove(); e.classList.add('nv-pula'); return toque(e, '[data-ent="ctx"][data-k=""]'); }
       var b = ev.target.closest('.on-b'); if (!b || o.dataset.foi) return; o.dataset.foi = 1; b.setAttribute('aria-selected', 'true');
       var s = b.querySelector('.ph').getBoundingClientRect(); passo = { k: b.dataset.k, x: s.left + s.width / 2, y: s.top + s.height / 2, w: s.width }; o.classList.add('foi'); b.classList.add('eu');
       try { navigator.vibrate && navigator.vibrate(12); } catch (x) {}
@@ -57,7 +59,7 @@
     r.addEventListener('keydown', function (ev) { var d = ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowUp' ? -1 : 0; if (d) { ev.preventDefault(); r.scrollTo({ top: Math.max(0, sel + d) * it[0].offsetHeight }); } });
     var y = null, s0 = 0; r.addEventListener('mousedown', function (ev) { y = ev.clientY; s0 = r.scrollTop; r.style.scrollSnapType = 'none'; }); W.addEventListener('mousemove', function (ev) { if (y !== null) r.scrollTop = s0 - (ev.clientY - y); }); W.addEventListener('mouseup', function () { if (y !== null) { y = null; r.style.scrollSnapType = ''; } });
     requestAnimationFrame(function () { r.scrollTop = at * it[0].offsetHeight; pinta(); });
-    o.querySelector('.on-ok').addEventListener('click', function () { if (o.dataset.foi) return; o.dataset.foi = 1; LS.set('nv_onde', Date.now()); passo = null; vai = Date.now(); o.classList.add('foi'); setTimeout(function () { toque(e, '[data-tm="' + l[sel].m + '"]'); }, calmo ? 0 : 220); });
+    o.querySelector('.on-ok').addEventListener('click', function () { if (o.dataset.foi) return; o.dataset.foi = 1; LS.set('nv_onde', Date.now()); passo = null; vai = Date.now(); LS.set('nv_pulou', 0); o.classList.add('foi'); setTimeout(function () { toque(e, '[data-tm="' + l[sel].m + '"]'); }, calmo ? 0 : 220); });
   }
   var vai = 0;   // marcado quando a pessoa termina de escolher: a tela seguinte é o Checklist, não o Início
   W.NVONDE = { assumir: assumir, pronto: function () { var x = vai && Date.now() - vai < 8000; vai = 0; return !!x; } };
