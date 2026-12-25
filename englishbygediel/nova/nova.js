@@ -39,7 +39,7 @@
   var PONTO = { '🟢': '#12a150', '🔴': '#e5484d', '🟡': '#e0a100', '🔵': '#2f6bff', '🟠': '#e8702a', '⚪': '#aab2c4', '⚫': '#333a4c', '🟣': '#2a5df0' };
   var RX = /(?:\p{Extended_Pictographic}|[✕✖✓★↻])(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}]|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu;
   /* não mexe no que é conteúdo de aluno ou de aula (recados, comentários, Get By, quiz) nem onde emoji é o próprio assunto (reações, seletor de emoji) */
-  var PULA = 'script,style,textarea,select,option,[contenteditable="true"],.fd-tx,.react-row,.react-btn,.lesson-desc,.cm-body,#les-comments,#aula-livro,.aula-livro,.mr-tx,.mur-tx,.nv-cru,[class*="emoji"],[class*="emo-"],.gf-pop,#game-grid,pre,.topbar .tb-btn,.tb-theme-btn';
+  var PULA = '.ai-msgs,.nv-emo,script,style,textarea,select,option,[contenteditable="true"],.fd-tx,.react-row,.react-btn,.lesson-desc,.cm-body,#les-comments,#aula-livro,.aula-livro,.mr-tx,.mur-tx,.nv-cru,[class*="emoji"],[class*="emo-"],.gf-pop,#game-grid,pre,.topbar .tb-btn,.tb-theme-btn';
   function emo(raiz) {
     var w = D.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), l = [], n;
     if (raiz.nodeType === 3) l.push(raiz); else while ((n = w.nextNode())) l.push(n);
@@ -271,20 +271,15 @@
 
   /* ───────── 6. barra da direita (só no Início) ───────── */
   var TURMA = null, turmaEm = 0;
+  /* só quem faz mentoria em grupo tem turma: a do Programa não existe */
   async function lerTurma() {
     if (Date.now() - turmaEm < 60000 || !window._sb) return; turmaEm = Date.now();
-    try {
-      var r = await _sb.from('mi_feed_posts').select('user_id,nome,tipo,texto,criado').order('criado', { ascending: false }).limit(24); if (r.error) return;
-      var vis = {}, l = (r.data || []).filter(function (x) { if (vis[x.user_id]) return false; vis[x.user_id] = 1; return true; }).slice(0, 4), f = {};
-      if (l.length) { var q = await _sb.from('mi_perfis').select('user_id,nome,foto').in('user_id', l.map(function (x) { return x.user_id; })); (q.data || []).forEach(function (x) { f[x.user_id] = x; }); }
-      TURMA = l.map(function (x) { var y = f[x.user_id] || {}; return { n: x.nome || y.nome || 'Aluno', f: y.foto, t: { streak: 'está em sequência', feedback: 'avaliou uma aula', comentario: 'comentou numa aula', voto: 'espera uma aula nova', compra: 'pegou um material', prova: 'fez uma tarefa', conquista: 'ganhou uma conquista' }[x.tipo] || 'deixou um recado' }; });
-      trilho(true);
-    } catch (e) {}
+    try { var u = (await _sb.auth.getSession()).data.session, r = u && await _sb.from('mi_mentorias').select('nome,emails,dias,hora,live_id').eq('ativo', true).eq('tipo', 'turma'); if (!r || r.error) return; TURMA = (r.data || []).filter(function (x) { return !x.live_id && (x.emails || []).some(function (m) { return String(m).toLowerCase() === u.user.email.toLowerCase(); }); }); trilho(true); } catch (e) {}
   }
   function trilho(forca) {
     var r = D.querySelector('.right-rail'); if (!r || (!forca && r.querySelector('.nv-rail'))) return; var a = r.querySelector('.nv-rail'); if (a) a.remove();
     var w = D.createElement('div'), dv = D.body.classList.contains('nv-dv'), h = '', lv = null; w.className = 'nv-rail'; try { lv = MI_APP.proxLives()[0]; } catch (e) {}
-    if (TURMA && TURMA.length && !dv) h += '<div class="nv-hd"><h2>Sua turma</h2><button type="button" class="ar" data-nvgo="feed" aria-label="Abrir a comunidade">' + ic('dir') + '</button></div>' + TURMA.map(function (x, i) { return '<div class="nv-act">' + (x.f ? '<img class="ini" src="' + E(x.f) + '" alt="">' : '<span class="ini c' + i + '">' + E(x.n.split(/\s+/).map(function (y) { return y[0]; }).slice(0, 2).join('').toUpperCase()) + '</span>') + '<span class="tx"><b>' + E(x.n) + '</b><small>' + x.t + '</small></span></div>'; }).join('');
+    if (TURMA && TURMA.length && !dv) h += '<div class="nv-hd"><h2>Sua turma</h2></div>' + TURMA.map(function (x, i) { return '<button type="button" class="nv-act" data-nvgo="mentoria"><span class="ini c' + i % 4 + '">' + ic('grupo') + '</span><span class="tx"><b>' + E(x.nome) + '</b><small>' + E((x.dias || []).map(function (d) { return ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'][d]; }).join(' e ') + (x.hora ? ' às ' + x.hora : '')) + '</small></span></button>'; }).join('');
     if (lv) h += '<div class="nv-live"><div class="bx"><b>' + E(lv.lv.title) + '</b><small>' + (lv.aoVivo ? 'Ao vivo agora' : E(lv.st.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })) + ', ' + lv.st.getHours() + 'h' + (lv.st.getMinutes() ? ('0' + lv.st.getMinutes()).slice(-2) : '')) + '</small><button type="button" class="nv-btn br" data-nvgo="lives">' + (lv.aoVivo ? 'Entrar' : 'Ver lives') + '</button></div></div>';
     w.innerHTML = h; r.insertBefore(w, r.firstChild);
   }
@@ -307,17 +302,7 @@
     if (k === 'eom') { var et = p.querySelector('.nv-eomt'), fb = $('eom-fab'); if (et && fb && fb.parentNode !== et) et.appendChild(fb); }
     if (k === 'perfil' && window.NVR && NVR.gratis()) [].forEach.call(p.querySelectorAll('h3'), function (h) { if (/^Achievements/.test(h.textContent)) h.textContent = h.textContent.replace('Achievements', 'Conquistas'); });
     [].forEach.call(p.querySelectorAll(':scope>[style*="font-size:21px"]:not([data-nvs]),:scope>div>[style*="font-size:21px"]:not([data-nvs]),.pl>div>h2:not([data-nvs]),.mr-h:not([data-nvs])'), function (h) { h.dataset.nvs = 1; var n = h.nextElementSibling; if (n && k !== 'modulos' && (/^(DIV|P)$/.test(n.tagName)) && !n.children.length && n.textContent.length > 12 && !n.id && !n.onclick) n.classList.add('nv-sub'); });
-    if (k === 'indicar') indicar(p); if (k === 'maratona') anel(p);
-  }
-  /* indique e ganhe: uma barra com quantos amigos já entraram e um card por prêmio (os prêmios e a contagem são os da área atual) */
-  function indicar(p) {
-    var t = p.querySelectorAll('.in-passo'); if (!t.length || !t[0].parentNode) return; var tr = t[0].parentNode; if (tr.dataset.nvp) return; tr.dataset.nvp = 1;
-    var n = 0, pr = []; [].forEach.call(t, function (e, i) { var ok = e.classList.contains('ok'), b = e.querySelector('.in-tx b'); if (ok) n++; if (e.classList.contains('premio')) pr.push([i + 1, ok, b ? b.textContent.replace(/^[^\p{L}\d+]+/u, '').trim() : '']); });
-    var IC = { 1: 'ler', 2: 'planos', 5: 'trofeu' }, v = p.querySelector('.nv-ind'); if (v) v.remove(); v = D.createElement('div'); v.className = 'nv-ind';
-    v.innerHTML = '<div class="nv-indb"><div class="hd"><b>Seus amigos</b><b>' + n + ' de ' + t.length + '</b></div><div class="seg" role="img" aria-label="' + n + ' de ' + t.length + '">' + [].map.call(t, function (_, i) { return '<i class="' + (i < n ? 'y' : '') + '"></i>'; }).join('') + '</div></div><div class="nv-prem">' + pr.map(function (x) {
-      return '<div class="nv-pr' + (x[1] ? ' ok' : '') + '"><span class="pi">' + ic(IC[x[0]] || 'presente') + '</span><span class="tx"><b></b><small>' + (x[1] ? 'Você ganhou' : x[0] + (x[0] > 1 ? ' amigos' : ' amigo')) + '</small></span>' + (x[1] ? ic('okc') : '') + '</div>'; }).join('') + '</div>';
-    [].forEach.call(v.querySelectorAll('.nv-pr b'), function (b, i) { b.textContent = pr[i][2]; });
-    tr.parentNode.insertBefore(v, tr);
+    if (k === 'maratona') anel(p);
   }
   function anel(p) { var l = p.querySelectorAll('#mar-tasks-list .mar-task'), a = $('nv-ck'), f = p.querySelectorAll('#mar-tasks-list .mar-task.done').length, x = f + '/' + l.length; if (!l.length) { if (a) a.remove(); return; } if (!a) { a = D.createElement('span'); a.id = 'nv-ck'; a.className = 'nv-ring'; p.appendChild(a); } if (a.dataset.x !== x) { a.dataset.x = x; a.textContent = x; a.style.setProperty('--p', f / l.length * 100 + '%'); } }
   /* jogos: a página é a mesma (jogos.html), aqui só recebe a cor e os ícones novos */
@@ -388,5 +373,5 @@
     if (S.pronto && !(window._stMods || []).length && Date.now() - pedi > 4000) { pedi = Date.now(); loadStudentModules(true); }
     topo(); if (S.pronto && window.currentPage === 'home') { lerTurma(); aulaLivre(); }
   }, 700);
-  window.NV = { ic: ic, fotoMod: fotoMod, svg: svg, pintar: pintar, inicio: inicio, menu: menu, go: go };
+  window.NV = { ic: ic, fotoMod: fotoMod, svg: svg, pintar: pintar, inicio: inicio, menu: menu, go: go, apelido: function (v) { AP.nome = v === '-' ? '' : v; AP.abrir = false; } };
 })();
