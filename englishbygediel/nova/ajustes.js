@@ -51,9 +51,17 @@
   /* ───────── configurações ───────── */
   async function dados() { try { var u = (await _sb.auth.getSession()).data.session.user; return u; } catch (e) { return null; } }
   function linha(k, i, t, c) { return '<button type="button" class="cf-l ' + (c || '') + '" data-cf="' + k + '">' + ic(i) + '<b>' + t + '</b>' + ic('dir') + '</button>'; }
+  function seg(k, i, t, l, at) { return '<div class="cf-l cf-s">' + ic(i) + '<b>' + t + '</b><div class="cf-sg" role="group" aria-label="' + t + '">' + l.map(function (x) { return '<button type="button" data-cfs="' + k + ':' + x[0] + '" aria-pressed="' + (x[0] === at) + '"' + (x[2] ? ' title="' + x[2] + '"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div></div>'; }
+  function tema() { try { return localStorage.getItem('mi_tema') || 'auto'; } catch (e) { return 'auto'; } }
+  D.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cfs]'); if (!b) return; var x = b.dataset.cfs.split(':'), v = x[1];
+    if (x[0] === 'lg') { if (EBG_LANG.get() !== v) { NV.fechaFolha(); EBG_LANG.set(v, true); } return; }
+    if (tema() === v) return; var o = ['auto', 'claro', 'escuro']; try { localStorage.setItem('mi_tema', o[(o.indexOf(v) + 2) % 3]); } catch (z) { return; } W.toggleTheme();
+    [].forEach.call(b.parentNode.children, function (n) { n.setAttribute('aria-pressed', n === b); });
+  });
   async function config() {
     var u = await dados(), m = (u && u.user_metadata) || {}, im = D.querySelector('#sidebar-ava img,#mi-meuperfil .pa img'), n = m.full_name || m.name || (W.profile || {}).name || '';
-    NV.folha('<div class="cf-t"><button type="button" class="gp-ft" data-cf="foto" aria-label="Trocar foto"><span class="gp-av g"' + (im ? ' style="background-image:url(\'' + E(im.src) + '\')"' : '') + '>' + (im ? '' : E((n[0] || 'A').toUpperCase())) + '</span><i class="pf-ed">' + ic('camera') + '</i></button><h2>' + E(n) + '</h2><p>' + E(u ? u.email : '') + '</p></div><div class="cf-g">' + linha('dados', 'pessoa', 'Meus dados') + linha('tour', 'bussola', 'Tutorial') + ($('btn-gerenciar') ? linha('ger', 'ferramenta', 'Acessos e materiais') : '') + '</div><div class="cf-g">' + linha('troca', 'trocar', 'Trocar de conta') + linha('sair', 'sair', 'Sair', 'v') + '</div>', 'fo-cf', 'Configurações');
+    NV.folha('<div class="cf-t"><button type="button" class="gp-ft" data-cf="foto" aria-label="Trocar foto"><span class="gp-av g"' + (im ? ' style="background-image:url(\'' + E(im.src) + '\')"' : '') + '>' + (im ? '' : E((n[0] || 'A').toUpperCase())) + '</span><i class="pf-ed">' + ic('camera') + '</i></button><h2>' + E(n) + '</h2><p>' + E(u ? u.email : '') + '</p></div><div class="cf-g">' + linha('dados', 'pessoa', 'Meus dados') + linha('tour', 'bussola', 'Tutorial') + ($('btn-gerenciar') ? linha('ger', 'ferramenta', 'Acessos e materiais') : '') + '</div><div class="cf-g">' + seg('tm', 'lua', 'Tema', [['claro', 'Claro'], ['escuro', 'Escuro'], ['auto', 'Auto', 'Escuro das 20h às 6h']], tema()) + (W.EBG_LANG && !D.body.classList.contains('nv-gratis') ? seg('lg', 'idioma', 'Idioma', [['pt', 'Português'], ['en', 'English']], EBG_LANG.get() === 'en' ? 'en' : 'pt') : '') + '</div>' + ($('mi-ed-btn') && W.EBG_MODOS ? '<div class="cf-g">' + linha('editar', 'lapis', D.body.classList.contains('mi-edit') ? 'Concluir a edição' : 'Editar a tela') + linha('modo', 'escudo', 'Trocar de modo') + '</div>' : '') + '<div class="cf-g">' + linha('troca', 'trocar', 'Trocar de conta') + linha('sair', 'sair', 'Sair', 'v') + '</div>', 'fo-cf', 'Configurações');
   }
   async function editar() {
     var u = await dados(), m = (u && u.user_metadata) || {}; if (!u) return; var c = function (id, r, v, x) { return '<label class="cf-c"><span>' + r + '</span><input id="' + id + '" value="' + E(v || '') + '" ' + x + '></label>'; };
@@ -67,7 +75,7 @@
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-cf]'); if (!b) return; var k = b.dataset.cf;
     if (k === 'dados') return editar(); if (k === 'sair' || k === 'troca') { if (!b.dataset.ok) { b.dataset.ok = 1; b.querySelector('b').textContent = k === 'sair' ? 'Toque de novo pra sair' : 'Toque de novo pra trocar'; return; } NV.fechaFolha(); return confirmLogout(); }
-    NV.fechaFolha(); if (k === 'foto') return pickPhoto(); if (k === 'ger') return $('btn-gerenciar').click(); if (k === 'tour') { goTo('home'); setTimeout(function () { miTour('todos'); }, 500); }
+    NV.fechaFolha(); if (k === 'foto') return pickPhoto(); if (k === 'editar') return MI_EDIT.ligar(!D.body.classList.contains('mi-edit')); if (k === 'modo') return EBG_MODOS.abrir(); if (k === 'ger') return $('btn-gerenciar').click(); if (k === 'tour') { goTo('home'); setTimeout(function () { miTour('todos'); }, 500); }
   });
   function ligaCfg() { W.openSettings = config; }
 

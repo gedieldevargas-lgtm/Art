@@ -380,7 +380,7 @@
 .nova .nv-dev .dev .im img{width:100%;height:100%;object-fit:cover;display:block}.nova .nv-dev .dev.dv-lk .im img{filter:brightness(.6)}.nova .nv-dev .dev b{display:block}
 .nova #pane-eom .uni-card.nv-fora{display:none!important}
 @media(max-width:680px){.nova .nv-dgc{min-height:196px}.nova .nv-dev .nv-row .dev{width:200px}
- .nova .nv-vendo .topbar .mm-troca{display:none!important}.nova .topbar:has(.mm-troca.on) #mi-voltar>span:last-child{display:none}.nova .topbar:has(.mm-troca.on) #mi-voltar{padding-inline:12px!important}.nova .topbar:has(.mm-troca.on) #nv-fogo{display:none}}
+ .nova .nv-vendo .topbar .mm-troca{display:none!important}}
 
 /* leitura: textos que sumiam no fundo novo */
 .nova #pane-culture .uni-card .tt{color:var(--fg)!important}
@@ -458,8 +458,26 @@
 }
 .nova #nv-lat-coluna{display:none}
 @media(min-width:1181px){
- .nova body[data-pg="home"] #nv-lat-coluna{display:grid;order:20;width:44px;height:44px;border-radius:14px;color:var(--fg);--s:24px}.nova #nv-lat-coluna .nvi{transform:scaleX(-1)}
+ .nova body[data-pg="home"] #nv-lat-coluna{display:grid;position:absolute;right:316px;top:50%;margin-top:-32px;width:26px;height:64px;border-radius:13px;background:var(--card);color:var(--fg2);box-shadow:0 8px 18px -10px var(--lift);z-index:5;--s:16px}.nova #nv-lat-coluna:hover{color:var(--fg)}.nova body.nv-semcol[data-pg="home"] #nv-lat-coluna{right:6px}.nova body.nv-semcol #nv-lat-coluna .nvi{transform:scaleX(-1)}
  .nova body[data-pg="home"] .right-rail{width:330px;min-width:330px;padding-left:24px}
  .nova body.nv-semcol[data-pg="home"] .right-rail{display:none!important}
  .nova body.nv-mini.nv-semcol[data-pg="home"] .content>.pane{max-width:none!important}
 }
+
+/* topo só com lupa, sino e ofensiva (25/12): tema, idioma, Editar e modos ficam em Configurações */
+.nova #bs-btn{order:6;flex:0 0 44px;width:44px!important;padding:0!important;justify-content:center;background:none!important;color:var(--fg);--s:24px}.nova #bs-btn:hover{background:var(--card)!important}
+.nova .topbar #lang-btn,.nova .topbar #theme-toggle,.nova .topbar .mm-troca,.nova .topbar #mi-ed-btn:not(.on),.nova .nv-vendo .topbar #mi-ed-btn{display:none!important}
+.nova #nv-fogo{order:4}.nova .topbar{gap:6px!important}
+.nova #mm-volta{gap:8px}.nova #mm-volta #nv-ed{display:inline-flex;align-items:center;gap:6px;--s:16px}
+.nova #meta-sem{display:none!important}   /* a meta de aulas da semana (3/3) repetia o relatório do mês */
+/* próxima live: a foto aparece inteira em cima e o texto fica embaixo, sem cobrir nada */
+.nova .nv-live{display:block;min-height:0;background:var(--card);box-shadow:0 22px 30px -24px var(--lift)}
+.nova .nv-live .im{display:block;aspect-ratio:16/10;background:center 60%/cover}
+.nova .nv-live .bx{margin:0;width:auto;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--fg);padding:14px 16px 16px}.nova .nv-live small{color:var(--fg2)}
+/* configurações: escolhas na própria linha */
+.cf-s{cursor:default}.cf-sg{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:14px;background:var(--card)}
+.cf-sg button{height:36px;padding:0 13px;border:0;border-radius:11px;background:none;color:var(--fg2);font:600 14.5px "Albert Sans",sans-serif;cursor:pointer}.cf-sg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.nova .topbar .tb-btn{position:relative}.nova .topbar .tb-btn .notif-dot{position:absolute!important;top:9px!important;right:10px!important}
+/* engrenagem ao lado do perfil: atalho pras Configurações */
+.nova #nv-cfg{margin-left:auto;width:38px;height:38px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--fg2);cursor:pointer;--s:22px}.nova #nv-cfg:hover,.nova #nv-cfg:focus-visible{background:var(--card);color:var(--fg)}
+.nova body.nv-mini #nv-cfg{display:none!important}

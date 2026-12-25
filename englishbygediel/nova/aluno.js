@@ -57,9 +57,10 @@
     r.addEventListener('keydown', function (ev) { var d = ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowUp' ? -1 : 0; if (d) { ev.preventDefault(); r.scrollTo({ top: Math.max(0, sel + d) * it[0].offsetHeight }); } });
     var y = null, s0 = 0; r.addEventListener('mousedown', function (ev) { y = ev.clientY; s0 = r.scrollTop; r.style.scrollSnapType = 'none'; }); W.addEventListener('mousemove', function (ev) { if (y !== null) r.scrollTop = s0 - (ev.clientY - y); }); W.addEventListener('mouseup', function () { if (y !== null) { y = null; r.style.scrollSnapType = ''; } });
     requestAnimationFrame(function () { r.scrollTop = at * it[0].offsetHeight; pinta(); });
-    o.querySelector('.on-ok').addEventListener('click', function () { if (o.dataset.foi) return; o.dataset.foi = 1; LS.set('nv_onde', Date.now()); passo = null; o.classList.add('foi'); setTimeout(function () { toque(e, '[data-tm="' + l[sel].m + '"]'); }, calmo ? 0 : 220); });
+    o.querySelector('.on-ok').addEventListener('click', function () { if (o.dataset.foi) return; o.dataset.foi = 1; LS.set('nv_onde', Date.now()); passo = null; vai = Date.now(); o.classList.add('foi'); setTimeout(function () { toque(e, '[data-tm="' + l[sel].m + '"]'); }, calmo ? 0 : 220); });
   }
-  W.NVONDE = { assumir: assumir };
+  var vai = 0;   // marcado quando a pessoa termina de escolher: a tela seguinte é o Checklist, não o Início
+  W.NVONDE = { assumir: assumir, pronto: function () { var x = vai && Date.now() - vai < 8000; vai = 0; return !!x; } };
 
   /* ───────── 2. checklist: sem o aviso dos 30 minutos ───────── */
   function semAviso() { [].forEach.call(D.querySelectorAll('#mi-inicio .mi-ini.beg'), function (x) { var b = x.querySelector('b'); if (b && /Aula fica pra quando/.test(b.textContent)) x.remove(); }); }
