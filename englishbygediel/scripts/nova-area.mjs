@@ -25,7 +25,7 @@ try {
   troca(/<script src="membros-topo\.js[^>]*><\/script>\n?/, '', 'membros-topo.js');
   troca(/(?=<script src="membros-idioma\.js)/, js('nova/ingles.js') + '\n', 'membros-idioma.js');
   troca(/livro\/livro\.js\?v=\d+/, v('nova/livro.js'), 'o material das aulas');
-  troca(/<\/body>/, [js('nova/icones.js'), js('nova/marcas.js'), js('nova/capas.js'), js('nova/capas-aulas.js'), js('nova/aulas.js'), js('nova/nova.js'), js('nova/paginas.js'), js('nova/fala.js'), js('nova/aluno.js'), js('nova/prompts.js'), js('nova/telas.js'), js('nova/mundos.js'), js('nova/gente.js'), js('nova/ajustes.js'), js('nova/admin.js')].join('\n') + '\n</body>', 'o fim da página');
+  troca(/<\/body>/, [js('nova/icones.js'), js('nova/marcas.js'), js('nova/capas.js'), js('nova/capas-aulas.js'), js('nova/aulas.js'), js('nova/nova.js'), js('nova/paginas.js'), js('nova/fala.js'), js('nova/aluno.js'), js('nova/prompts.js'), js('nova/telas.js'), js('nova/mundos.js'), js('nova/gente.js'), js('nova/ajustes.js'), js('nova/admin.js'), js('nova/flutua.js')].join('\n') + '\n</body>', 'o fim da página');
   // jogos em tela cheia, já com a voz gravada (a jogos.html não muda)
   const vozJ = ['nova/voz-aulas.js', 'nova/voz-jogos.js', 'nova/voz.js'].filter(f => fs.existsSync(path.join(raiz, f)));
   h = h.replace('</head>', () => `<script>window.NV_VOZ=${JSON.stringify(vozJ.map(v))}</script>\n</head>`);
