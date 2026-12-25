@@ -80,7 +80,7 @@
     var v = vez; alunos(op && op.novo).then(function () { if (v === vez) lista(); });
   } };
   /* no endereço de teste a chave que lista os logins não está ligada: a tela diz isso em vez de mostrar zero */
-  var SEMCH = 'Os logins ainda não abrem neste endereço de teste. Na área que está no ar, abrem normal.', dsl = null;
+  var SEMCH = 'A lista de alunos e logins abre quando a área nova for pro ar.', dsl = null;
   function desligado() { if (!dsl) dsl = admFetch('/auth/v1/admin/users?page=1&per_page=1').then(function (r) { return r.json(); }).then(function (j) { return /MEMBROS_SERVICE_KEY/.test(JSON.stringify(j)); }).catch(function () { dsl = null; return false; }); return dsl; }
   function avisaCh() { var v = vez; desligado().then(function (x) { if (x && v === vez) { C.insertAdjacentHTML('afterbegin', '<p class="adn-av2">' + ic('cadeado') + SEMCH + '</p>'); H.classList.add('sem-ch'); } }); }
   function passa(u, semPl) { var n = u.n, t = n.p.pago ? 'pago' : n.p.lib ? 'lib' : 'gratis'; return (semPl || F.pl === 'todos' || n.p.k === F.pl) && (F.sit === 'todos' || (F.sit === 'conf' ? !n.conf : n.sit === F.sit)) && (F.or === 'todas' || (n.o && n.o.k === F.or)) && (F.pg === 'todos' || t === F.pg) && (!F.q || sem(n.nome + ' ' + n.email).indexOf(sem(F.q)) >= 0); }
