@@ -31,6 +31,7 @@ try {
   h = h.replace('</head>', () => `<script>window.NV_VOZ=${JSON.stringify(vozJ.map(v))}</script>\n</head>`);
   const jg = fs.readFileSync(path.join(raiz, 'jogos.html'), 'utf8');
   if (/<script src="voz\.js[^>]*><\/script>/.test(jg)) { fs.writeFileSync(path.join(raiz, 'jogos-area.html'), jg.replace(/<script src="voz\.js[^>]*><\/script>/, m => m + '\n' + vozJ.map(js).join('\n'))); h = h.replace('<a href="jogos.html" target="_blank"', '<a href="jogos-area.html" target="_blank"'); }
+  troca(/&enablejsapi=1&origin=/, '&enablejsapi=1&playsinline=1&origin=', 'o vídeo da aula');   // no iPhone o vídeo toca na página, e assim consegue ir pro canto
   h = h.replace('<!doctype html>', '<!doctype html>\n<!-- GERADA por scripts/nova-area.mjs a partir da membros.html. Não editar aqui: mexa na pasta nova/. -->');
   fs.writeFileSync(path.join(raiz, 'area.html'), h);
   console.log('area.html montada (' + Math.round(h.length / 1024) + ' KB)');

@@ -527,7 +527,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="nova/nova.css?v=78e3ad1c">
-<link rel="stylesheet" href="nova/aluno.css?v=f24b01aa">
+<link rel="stylesheet" href="nova/aluno.css?v=70b955e3">
 <link rel="stylesheet" href="nova/admin.css?v=5bf16385">
 <script>document.documentElement.classList.add('nova')</script>
 
@@ -2247,7 +2247,7 @@ async function renderLesson(){
   var id=ytId(l.youtube_url);
   var livroId=livroDaAula(l);
   if(isOpen(l)){
-    var player=id?'<div class="player-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" id="les-yt" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><div id="lv-box" aria-hidden="true"></div></div>'
+    var player=id?'<div class="player-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" id="les-yt" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&enablejsapi=1&playsinline=1&origin='+encodeURIComponent(location.origin)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><div id="lv-box" aria-hidden="true"></div></div>'
       :'<div class="player-wrap" style="display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(80% 80% at 70% 20%,#3b2a8f,#0d0b16);padding:20px"><div><div style="font-size:46px">🎧</div><div style="font-weight:800;font-size:18px">Aula de listening</div><div style="opacity:.8;font-size:13px;margin-top:4px">O áudio e os exercícios estão no livro da aula'+(livroId?' ao lado':'')+'.</div></div></div>';
     html+=livroId?'<div class="aula-grid"><div class="aula-video">'+player+'</div><aside class="aula-livro" id="aula-livro"></aside></div>':player;
   }else{
@@ -2949,7 +2949,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-mentorias-admin.js?v=8"></script>
 <script src="membros-mentoria-dash.js?v=1"></script>
 <script src="membros-mentoria-fonte.js?v=1"></script>
-<script src="nova/icones.js?v=c7b4a19b"></script>
+<script src="nova/icones.js?v=339effee"></script>
 <script src="nova/marcas.js?v=8344d0ca"></script>
 <script src="nova/capas.js?v=ad7e0da7"></script>
 <script src="nova/capas-aulas.js?v=ec7d2a10"></script>
@@ -2961,7 +2961,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="nova/prompts.js?v=3031e37d"></script>
 <script src="nova/telas.js?v=d0b39ea3"></script>
 <script src="nova/mundos.js?v=e1f93626"></script>
-<script src="nova/gente.js?v=3e737a6f"></script>
+<script src="nova/gente.js?v=e4655218"></script>
 <script src="nova/ajustes.js?v=e458f7e1"></script>
 <script src="nova/admin.js?v=d7874506"></script>
 </body>
