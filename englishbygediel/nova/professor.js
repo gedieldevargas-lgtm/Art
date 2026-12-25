@@ -1,0 +1,275 @@
+/* ÁREA NOVA · Modo professor (pedido de 25/12): o mesmo pra qualquer professor, com o próprio login, sem nada de administrador.
+   Início (próxima aula e o que espera resposta), Alunos, Orçamentos, Produtos e Respostas.
+   Os dados vêm da função prof_painel do banco, que só devolve o que é daquele professor (supabase/RODAR-22-PROFESSORES.sql).
+   Enquanto ela não existe, só o administrador abre, lendo as mesmas tabelas de hoje. */
+(function () {
+  'use strict';
+  var W = window, D = document, NV = W.NV, O = W.EBG_OFERTAS, ic = NV.ic, $ = function (i) { return D.getElementById(i); };
+  var P = $('mm-prof'); if (!P || !O) return;
+  var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var ld = function (k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, sv = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  var aviso = function (t, ok) { if (W.toast) toast(t, ok ? '#10b981' : '#ef4444'); }, low = function (x) { return String(x || '').trim().toLowerCase(); };
+  var A = function () { return (W.EBG_ACESSO || {}).estado || {}; }, admin = function () { return !!(A().admin || W._isAdmin); }, M = function () { return W.EBG_MENTORIA; };
+  var ini = function (n) { var p = String(n || '?').trim().split(/\s+/); return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); };
+  var n1 = function (n) { return String(n || '').trim().split(' ')[0]; }, sTit = function (n) { return String(n || '').replace(/^(professora?|prof\.?|teacher)\s+/i, ''); };
+  var pad = function (n) { return String(n).padStart(2, '0'); }, ymd = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var zap = function (n, t) { W.open('https://wa.me/' + String(n || '').replace(/\D/g, '') + (t ? '?text=' + encodeURIComponent(t) : ''), '_blank', 'noopener'); };
+  var copia = function (t, m) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { aviso(m || 'Link copiado', 1); }, function () { W.prompt('Copie:', t); }); };
+  var EU = null, BANCO = false, X = { alunos: [], enc: [], duvidas: [], comentarios: [], ok: false }, orcs = [];
+
+  /* ───────── dados ───────── */
+  async function rpc(f, a) { var r = await _sb.rpc(f, a || {}); if (r.error) throw r.error; return r.data; }
+  async function quem() {
+    if (EU) return EU; var r = null; try { r = await rpc('prof_eu'); BANCO = true; } catch (e) { BANCO = false; }
+    if (!r) r = { professor: admin(), admin: admin(), nome: 'Gediel Vargas' }; var l = BANCO ? {} : ld('nv_prof_eu', {});
+    EU = { professor: !!r.professor, admin: !!r.admin, nome: r.nome || l.nome || 'Gediel Vargas', whatsapp: r.whatsapp || l.whatsapp || (r.admin ? '5555999895429' : ''), foto: r.admin ? 'nova/img/prof.webp' : r.foto || '' }; return EU;
+  }
+  async function carrega() {
+    await quem(); if (!EU.professor) return;
+    if (BANCO) { try { var r = await rpc('prof_painel'); X = Object.assign({ ok: true }, r); } catch (e) { X.ok = false; } }
+    else {
+      if (M()) await M().recarregar(); var d = M() ? M().dados() : { alunos: [], enc: [], ok: false }, q = async function (p) { try { var r = await p; return r.error ? [] : r.data || []; } catch (e) { return []; } };
+      var r = await Promise.all([q(_sb.from('mi_questions').select('id,user_id,user_name,body,answer,created_at,answered_at').order('created_at', { ascending: false }).limit(80)), q(_sb.from('mi_lesson_comments').select('*').order('created_at', { ascending: false }).limit(160)), q(_sb.from('mi_lessons').select('id,title'))]), t = {}; r[2].forEach(function (l) { t[l.id] = l.title; });
+      X = { ok: d.ok, alunos: d.alunos, enc: d.enc, duvidas: r[0], comentarios: r[1].filter(function (c) { return !c.is_admin; }).slice(0, 80).map(function (c) { var z = r[1].filter(function (y) { return y.is_admin && y.lesson_id === c.lesson_id && y.created_at > c.created_at; }).pop(); return Object.assign({ aula: t[c.lesson_id], resposta: z && z.body }, c); }) };
+    }
+    if (BANCO) { var o = await _sb.from('orcamentos').select('id,dados,criado_em,visto_em').order('criado_em', { ascending: false }).limit(60); orcs = (o.data || []).map(function (x) { return Object.assign({}, x.dados, { id: x.id, d: ymd(new Date(x.criado_em)), visto: x.visto_em }); }); } else orcs = ld('nv_prof_orc', []);
+    pontos();
+  }
+  var gente = function () { return X.alunos.filter(function (a) { return !a.live_id; }); }, ativos = function () { return gente().filter(function (a) { return a.ativo !== false; }); };
+  var aluno = function (id) { return X.alunos.filter(function (a) { return a.id === id; })[0]; }, encDe = function (a) { return X.enc.filter(function (e) { return e.mentoria_id === a.id; }); };
+  var dt = function (x) { return M().dt(x instanceof Date ? x.toISOString() : x); };
+  function agenda(dias) {
+    var l = [], ag = Date.now(), fim = ag + dias * 864e5;
+    X.alunos.forEach(function (a) { if (a.ativo === false) return; encDe(a).forEach(function (e) { var t = +new Date(e.inicio); if (e.status === 'confirmado' && t > ag - 90 * 6e4 && t < fim) l.push({ a: a, t: t }); }); M().fixos(a, 8).forEach(function (f) { if (+f < fim && !l.some(function (y) { return y.a === a && Math.abs(y.t - f) < 36e5; })) l.push({ a: a, t: +f }); }); });
+    return l.sort(function (x, y) { return x.t - y.t; });
+  }
+  var pedidos = function () { return X.enc.filter(function (e) { return e.status === 'pedido' && aluno(e.mentoria_id); }).sort(function (a, b) { return new Date(a.inicio) - new Date(b.inicio); }); };
+  /* plano que acaba neste mês ou no que vem */
+  function acabando() { var h = new Date(), a = h.getFullYear() * 12 + h.getMonth(); return ativos().filter(function (x) { if (!x.fim) return false; var m = +x.fim.slice(0, 4) * 12 + +x.fim.slice(5, 7) - 1 - a; return m === 0 || m === 1; }); }
+  var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var duvN = function () { return X.duvidas.filter(function (q) { return !q.answer; }); }, comN = function () { return X.comentarios.filter(function (c) { return !c.resposta; }); };
+
+  /* ───────── moldura ───────── */
+  var ABAS = [['inicio', 'home', 'Início'], ['alunos', 'pessoas', 'Alunos'], ['orc', 'cartao', 'Orçamentos'], ['prod', 'carrinho', 'Produtos'], ['resp', 'conversa', 'Respostas']];
+  var R = D.createElement('div'); R.id = 'prf';
+  R.innerHTML = '<div class="prp-w"><header class="prp-h"><button type="button" class="prp-v" data-prp="volta" aria-label="Voltar">' + ic('esq') + '</button><h1></h1><button type="button" class="prp-eu" data-prp="eu" aria-label="Meu perfil de professor"></button></header><nav class="prp-n" aria-label="Modo professor">' + ABAS.map(function (x) { return '<button type="button" data-prp="aba" data-v="' + x[0] + '" aria-label="' + x[2] + '" title="' + x[2] + '">' + ic(x[1]) + '<span>' + x[2] + '</span><i class="pt" hidden></i></button>'; }).join('') + '</nav><div id="prp-c"></div></div><div id="prp-pe"></div>';
+  P.appendChild(R); var C = $('prp-c'), T = { t: 'inicio', id: null }, pilha = [], vez = 0;
+  function pontos() { var n = R.querySelector('[data-v="resp"] .pt'), i = R.querySelector('[data-v="inicio"] .pt'); n.hidden = !(duvN().length + comN().length); i.hidden = !pedidos().length; }
+  function bola(nome, foto, c) { return '<span class="prp-av ' + (c || '') + '"' + (foto ? ' style="background-image:url(\'' + E(foto) + '\')"' : '') + '>' + (foto ? '' : E(ini(nome))) + '</span>'; }
+  function fotoA(a) { if (a.live_id) return 'nova/img/live.webp'; if (a.foto) return a.foto; var c = (a.contas || []).filter(function (x) { return x.foto; })[0]; return c ? c.foto : ''; }
+  var av = function (a, c) { if (!a.foto && !a.contas && !a.live_id && M()) return '<span class="prp-mt ' + (c || '') + '">' + M().avatar(a) + '</span>'; return bola(a.nome, fotoA(a), c); };
+  function vaiPra(t, id, y) { T = { t: t, id: id || null }; pinta(); P.scrollTop = y || 0; }
+  function abre(t, id) { pilha.push({ t: T.t, id: T.id, y: P.scrollTop }); vaiPra(t, id); }
+  function volta() { var x = pilha.pop(); if (x) return vaiPra(x.t, x.id, x.y); if (T.t !== 'inicio') return vaiPra('inicio'); var b = P.querySelector('.hd [data-mm="inicio"]'); if (b) b.click(); }
+  var nada = function (i, t) { return '<div class="prp-0">' + ic(i) + '<b>' + t + '</b></div>'; };
+  function pinta() {
+    var K = { inicio: inicio, alunos: alunos, aluno: ficha, orc: lista, novo: novo, prod: prod, resp: resp }, tit = { inicio: 'Olá, ' + E(n1(sTit(EU && EU.nome))), alunos: 'Alunos', aluno: '', orc: 'Orçamentos', novo: 'Novo orçamento', prod: 'Produtos', resp: 'Respostas' };
+    R.dataset.t = T.t; R.querySelector('.prp-h h1').innerHTML = tit[T.t]; R.querySelector('.prp-eu').innerHTML = EU ? bola(sTit(EU.nome), EU.foto) : ''; $('prp-pe').innerHTML = '';
+    var on = { aluno: 'alunos', novo: 'orc' }[T.t] || T.t; [].forEach.call(R.querySelectorAll('.prp-n button'), function (b) { b.classList.toggle('on', b.dataset.v === on); if (b.dataset.v === on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    if (!EU) { C.innerHTML = '<div class="prp-ld"><i></i><i></i><i></i></div>'; return; } K[T.t]();
+  }
+
+  /* ───────── início: a próxima aula primeiro ───────── */
+  function inicio() {
+    var ag = agenda(7), p = ag[0], h = /^deploy-preview|^localhost/.test(location.hostname) ? '<p class="prp-av2">' + ic('raio') + 'Teste: responder, marcar e salvar aluno aqui já vale na área de hoje. Orçamento não.</p>' : '';
+    if (!X.ok) h += nada('calendario', 'Não consegui abrir suas aulas agora');
+    else if (p) { var ja = p.t < Date.now(); h += '<div class="prp-px"><div class="qx">' + av(p.a, 'g') + '<span><small>' + (ja ? 'Agora' : 'Próxima aula') + '</small><b>' + E(p.a.nome) + '</b><em>' + E(dt(new Date(p.t))) + '</em></span></div><button type="button" class="prp-bt" data-prp="sala" data-id="' + p.a.id + '">' + ic('camera') + 'Entrar na sala</button></div>'; }
+    else h += '<div class="prp-px z"><div class="qx">' + ic('calendario') + '<span><b>Semana livre</b><em>Nenhuma aula nos próximos 7 dias</em></span></div></div>';
+    h += '<div class="prp-at"><button type="button" data-prp="novo"><span>' + ic('cartao') + '</span><b>Fazer orçamento</b></button><button type="button" data-prp="aba" data-v="prod"><span>' + ic('compartilhar') + '</span><b>Enviar produto</b></button>' + (EU.admin ? '<button type="button" data-mt="minha"><span>' + ic('camera') + '</span><b>Minha sala</b></button>' : '') + '</div>';
+    var es = pedidos().slice(0, 6).map(function (e) { var a = aluno(e.mentoria_id); return '<div class="prp-li pd">' + av(a) + '<span class="tx"><b>' + E(a.nome) + '</b><small>' + E(dt(e.inicio)) + '</small></span><button type="button" class="prp-x" data-prp="nao" data-id="' + e.id + '" aria-label="Recusar">' + ic('x') + '</button><button type="button" class="prp-ok" data-prp="sim" data-id="' + e.id + '">Confirmar</button></div>'; });
+    var nr = duvN().length + comN().length; if (nr) es.push('<button type="button" class="prp-li" data-prp="aba" data-v="resp"><span class="prp-ic">' + ic('conversa') + '</span><span class="tx"><b>' + nr + (nr > 1 ? ' mensagens' : ' mensagem') + ' sem resposta</b></span>' + ic('dir') + '</button>');
+    acabando().forEach(function (a) { es.push('<div class="prp-li pd">' + av(a) + '<span class="tx"><b>' + E(a.nome) + '</b><small>Plano acaba em ' + MESES[+a.fim.slice(5, 7) - 1] + '</small></span><button type="button" class="prp-ok" data-prp="renova" data-id="' + a.id + '">Renovar</button></div>'); });
+    h += '<h2>Esperando você</h2>' + (es.length ? '<div class="prp-l">' + es.join('') + '</div>' : '<p class="prp-em">' + ic('okc') + 'Tudo em dia</p>');
+    if (ag.length > 1) h += '<h2>Sua semana</h2><div class="prp-l">' + ag.slice(1, 8).map(function (x) { return '<button type="button" class="prp-li" data-prp="' + (x.a.live_id ? 'sala' : 'aluno') + '" data-id="' + x.a.id + '">' + av(x.a) + '<span class="tx"><b>' + E(x.a.nome) + '</b><small>' + E(dt(new Date(x.t))) + '</small></span>' + ic(x.a.live_id ? 'camera' : 'dir') + '</button>'; }).join('') + '</div>';
+    C.innerHTML = h;
+  }
+  async function sala(a) {
+    if (!a) return; if (a.live_id) return M().entrarLive(a.live_id);
+    if (EU.admin) { var b = D.createElement('button'); b.dataset.mt = 'prof'; b.dataset.id = a.id; b.hidden = true; b.className = 'mt-al'; P.appendChild(b); b.click(); b.remove(); return; }
+    if (!a.k) return aviso('A sala ainda está sendo preparada'); W.open(linkSala(a), '_blank', 'noopener');
+  }
+  /* relatórios abertos pelo professor: sem compras e sem o botão de gerenciar, que são do administrador */
+  function semAdm() {
+    var F = W.EBG_MDASH_FONTE; if (!F || F.prp) return; F.prp = 1; var g = F.ficha, d = F.dados, b = F.gerenciar, on = function () { return D.body.classList.contains('prp-on'); };
+    F.ficha = async function () { var r = await g.apply(F, arguments); if (on()) r.compras = []; return r; }; F.dados = function () { return on() ? { alunos: gente(), enc: X.enc, ok: X.ok } : d.apply(F, arguments); };
+    Object.defineProperty(F, 'gerenciar', { get: function () { return on() ? null : b; } });
+  }
+  var linkSala = function (a) { return a.k ? 'https://gedielcentral.netlify.app/sala.html?sala=' + encodeURIComponent(a.sala) + '&k=' + encodeURIComponent(a.k) : ''; };
+  async function encontro(id, st) { var r = await _sb.from('mi_mentoria_encontros').update({ status: st }).eq('id', id).select('id'); if (r.error || !(r.data || []).length) return aviso('Não salvou. Tenta de novo.'); X.enc.forEach(function (e) { if (e.id === id) e.status = st; }); aviso(st === 'confirmado' ? 'Aula confirmada' : st === 'cancelado' ? 'Pedido recusado' : 'Salvo', 1); pontos(); pinta(); }
+
+  /* ───────── alunos ───────── */
+  var TP = { particular: 'Individual', casal: 'Casal', turma: 'Turma' }, filtroA = 'on';
+  function alunos() {
+    var on = ativos(), off = gente().filter(function (a) { return a.ativo === false; }), l = filtroA === 'off' ? off : on, ag = agenda(28);
+    C.innerHTML = (off.length ? '<div class="prp-pl"><button type="button" data-prp="fa" data-v="on" class="' + (filtroA === 'on' ? 'on' : '') + '">Ativos</button><button type="button" data-prp="fa" data-v="off" class="' + (filtroA === 'off' ? 'on' : '') + '">Pausados</button></div>' : '') +
+      (l.length ? '<div class="prp-g">' + l.map(function (a) { var p = ag.filter(function (x) { return x.a === a; })[0]; return '<button type="button" class="prp-al" data-prp="aluno" data-id="' + a.id + '">' + av(a, 'm') + '<b>' + E(a.nome) + '</b><small>' + (p ? E(dt(new Date(p.t))) : TP[a.tipo] || '') + '</small></button>'; }).join('') + '</div>' : nada('pessoas', EU.admin ? 'Nenhum aluno aqui' : 'Seus alunos aparecem aqui quando a mentoria começar'));
+  }
+  function ficha() {
+    var a = aluno(T.id); if (!a) return vaiPra('alunos'); var f = M().fixos(a, 1)[0], enc = encDe(a), feitos = enc.filter(function (e) { return e.status === 'feito'; }).length, ac = function (k, i, t) { return '<button type="button" data-prp="' + k + '" data-id="' + a.id + '"><span>' + ic(i) + '</span><b>' + t + '</b></button>'; };
+    var ST = { pedido: 'Pedido', confirmado: 'Confirmada', feito: 'Feita', cancelado: 'Cancelada' }, prox = enc.filter(function (e) { return e.status !== 'cancelado'; }).sort(function (x, y) { return new Date(y.inicio) - new Date(x.inicio); }).slice(0, 8);
+    C.innerHTML = '<div class="prp-fh">' + av(a, 'gg') + '<h2>' + E(a.nome) + '</h2><p>' + [TP[a.tipo], a.nivel, feitos ? feitos + (a.encontros_total ? ' de ' + a.encontros_total : '') + (feitos > 1 ? ' aulas' : ' aula') : ''].filter(Boolean).map(E).join(' · ') + '</p>' + (f ? '<p class="px">' + ic('calendario') + E(dt(f)) + '</p>' : '') + '</div>' +
+      '<div class="prp-at f">' + ac('sala', 'camera', 'Entrar na sala') + ac('zapa', 'conversa', 'WhatsApp') + ac('renova', 'cartao', 'Orçamento') + (W.EBG_MDASH ? ac('relat', 'grafico', 'Relatórios') : '') + ac('link', 'link', 'Link da sala') + ac('marca', 'mais1', 'Marcar aula') + '</div>' +
+      '<form class="prp-fm" data-id="' + a.id + '"><label><span>Resumo da última aula <small>o aluno vê</small></span><textarea name="resumo" rows="3">' + E(a.resumo) + '</textarea></label><div class="d2"><label><span>Nível</span><input name="nivel" maxlength="20" value="' + E(a.nivel) + '"></label><label><span>Objetivo</span><input name="objetivo" maxlength="160" value="' + E(a.objetivo) + '"></label></div><label><span>Suas anotações <small>só você vê</small></span><textarea name="notas" rows="3">' + E(a.notas) + '</textarea></label><button type="submit" class="prp-bt">Salvar</button></form>' +
+      (prox.length ? '<h2>Aulas</h2><div class="prp-l">' + prox.map(function (e) { var pas = e.status === 'confirmado' && new Date(e.inicio) < Date.now(); return '<div class="prp-li"><span class="prp-ic">' + ic(e.status === 'feito' ? 'okc' : 'calendario') + '</span><span class="tx"><b>' + E(dt(e.inicio)) + '</b><small>' + ST[e.status] + '</small></span>' + (e.status === 'pedido' ? '<button type="button" class="prp-ok" data-prp="sim" data-id="' + e.id + '">Confirmar</button>' : pas ? '<button type="button" class="prp-ok" data-prp="feita" data-id="' + e.id + '">Foi feita</button>' : '') + '</div>'; }).join('') + '</div>' : '');
+  }
+  D.addEventListener('submit', async function (e) {
+    var f = e.target.closest('.prp-fm:not([id])'); if (f) { e.preventDefault(); var a = aluno(f.dataset.id), v = function (k) { return f.elements[k].value.trim(); }, b = f.querySelector('.prp-bt'); b.disabled = true;
+      try { if (BANCO) await rpc('prof_salvar_aluno', { p_id: a.id, p_nivel: v('nivel'), p_objetivo: v('objetivo'), p_notas: v('notas'), p_resumo: v('resumo') }); else { var r = await _sb.from('mi_mentoria_notas').upsert({ mentoria_id: a.id, nivel: v('nivel') || null, objetivo: v('objetivo') || null, notas: v('notas') || null }); if (r.error) throw r.error; if (v('resumo') !== (a.resumo || '')) { r = await _sb.from('mi_mentorias').update({ resumo: v('resumo') || null, resumo_em: v('resumo') ? new Date().toISOString() : null }).eq('id', a.id); if (r.error) throw r.error; } }
+        ['nivel', 'objetivo', 'notas', 'resumo'].forEach(function (k) { a[k] = v(k) || null; }); aviso('Salvo', 1); if (T.id === a.id) ficha(); } catch (x) { b.disabled = false; aviso('Não salvou. Tenta de novo.'); } return; }
+    f = e.target.closest('#prp-mc'); if (f) { e.preventDefault(); var i = f.elements.q.value; if (!i) return; var r2 = await _sb.from('mi_mentoria_encontros').insert({ mentoria_id: f.dataset.id, inicio: new Date(i).toISOString(), status: 'confirmado' }).select().single(); if (r2.error) return aviso('Não marcou. Tenta de novo.'); X.enc.push(r2.data); NV.fechaFolha(); aviso('Aula marcada', 1); pinta(); return; }
+    f = e.target.closest('#prp-me'); if (f) { e.preventDefault(); var n = f.elements.n.value.replace(/\s+/g, ' ').trim(), w = f.elements.w.value.replace(/\D/g, ''); if (n.length < 2) return f.elements.n.focus(); if (w && w.length < 12) w = '55' + w; if (w && (w.length < 12 || w.length > 15)) return aviso('Confira o WhatsApp com DDD');
+      try { if (BANCO) await rpc('prof_salvar_eu', { p_nome: n, p_whatsapp: w }); else sv('nv_prof_eu', { nome: n, whatsapp: w }); EU.nome = n; EU.whatsapp = w; NV.fechaFolha(); aviso('Salvo', 1); pinta(); } catch (x) { aviso('Não salvou. Tenta de novo.'); } }
+  });
+  function perfil() { NV.folha('<div class="prp-fh">' + bola(sTit(EU.nome), EU.foto, 'gg') + '</div><form id="prp-me" class="prp-fm"><label><span>Como você assina</span><input name="n" maxlength="60" value="' + E(EU.nome) + '" autocomplete="name"></label><label><span>WhatsApp que recebe os alunos</span><input name="w" inputmode="tel" maxlength="20" value="' + E(EU.whatsapp) + '" autocomplete="tel"></label><button type="submit" class="nv-btn">Salvar</button></form>', 'fo-prp', 'Meu perfil de professor'); }
+
+  /* ───────── respostas: dúvidas e comentários num lugar só, assinadas com o nome do professor ───────── */
+  var filtroR = 'esp';
+  function resp() {
+    var l = X.duvidas.map(function (q) { return { k: 'd', id: q.id, n: q.user_name, t: String(q.body).replace(/\n?\[\[img:[^\]]*\]\]/g, ' [foto]').replace(/^\[[^\]\[]{2,20}\] /, ''), o: 'Dúvida', em: q.created_at, r: q.answer }; }).concat(X.comentarios.map(function (c) { return { k: 'c', id: c.id, n: c.user_name, t: c.body, o: c.aula || 'Aula', em: c.created_at, r: c.resposta }; })).filter(function (x) { return filtroR === 'esp' ? !x.r : x.r; }).sort(function (a, b) { return new Date(b.em) - new Date(a.em); }).slice(0, 40);
+    C.innerHTML = '<div class="prp-pl"><button type="button" data-prp="fr" data-v="esp" class="' + (filtroR === 'esp' ? 'on' : '') + '">Esperando</button><button type="button" data-prp="fr" data-v="ok" class="' + (filtroR === 'ok' ? 'on' : '') + '">Respondidas</button></div>' + (l.length ? '<div class="prp-l">' + l.map(function (x) { return '<div class="prp-ms"><div class="qx">' + bola(x.n, '') + '<span class="tx"><b>' + E(x.n) + '</b><small>' + E(x.o) + '</small></span></div><p>' + E(x.t) + '</p>' + (x.r ? '<div class="rs">' + E(x.r) + '</div>' : '<div class="rp"><textarea rows="1" maxlength="2000" aria-label="Responder ' + E(x.n) + '" placeholder="Responder"></textarea><button type="button" data-prp="env" data-k="' + x.k + '" data-id="' + x.id + '" aria-label="Enviar">' + ic('seta-c') + '</button></div>') + '</div>'; }).join('') + '</div>' : nada(filtroR === 'esp' ? 'okc' : 'conversa', filtroR === 'esp' ? 'Tudo respondido' : 'Nada por aqui ainda'));
+  }
+  async function envia(b) {
+    var t = b.parentNode.querySelector('textarea'), x = t.value.trim(), id = +b.dataset.id; if (!x) return t.focus(); b.disabled = true;
+    try {
+      if (b.dataset.k === 'd') { if (BANCO) await rpc('prof_responder', { p_id: id, p_texto: x }); else { var r = await _sb.from('mi_questions').update({ answer: x, answered_at: new Date().toISOString() }).eq('id', id); if (r.error) throw r.error; } X.duvidas.forEach(function (q) { if (q.id === id) q.answer = x; }); }
+      else { var c = X.comentarios.filter(function (y) { return y.id === id; })[0]; if (BANCO) await rpc('prof_comentar', { p_id: id, p_texto: x }); else { var u = (await _sb.auth.getUser()).data.user, r2 = await _sb.from('mi_lesson_comments').insert({ lesson_id: c.lesson_id, user_id: u.id, user_name: 'Professor ' + n1(sTit(EU.nome)), body: x, is_admin: true }); if (r2.error) throw r2.error; } c.resposta = x; }
+      aviso('Resposta enviada', 1); pontos(); if (T.t === 'resp') resp();
+    } catch (e) { b.disabled = false; aviso('Não enviou. Tenta de novo.'); }
+  }
+
+  /* ───────── produtos ───────── */
+  var filtroP = '';
+  function prod() {
+    C.innerHTML = '<div class="prp-pl">' + O.FILTRO.map(function (f) { return '<button type="button" data-prp="fp" data-v="' + f[0] + '" class="' + (filtroP === f[0] ? 'on' : '') + '">' + f[1] + '</button>'; }).join('') + '</div><div class="prp-pr">' + O.PROD.filter(function (p) { return !filtroP || p.s.indexOf(filtroP) >= 0; }).map(function (p) { return '<button type="button" data-prp="prod" data-id="' + p.k + '"><span class="im"><img src="' + p.img + '" alt="" loading="lazy"></span><b>' + p.n + '</b><small>' + p.v + '</small></button>'; }).join('') + '</div>';
+  }
+  function envProd(k, dir) {
+    var p = O.PROD.filter(function (x) { return x.k === k; })[0]; if (!p) return; var paga = dir ? 1 : !p.l, l = paga ? p.p : p.l, msg = 'Oi! ' + p.m.replace(/^./, function (c) { return c.toUpperCase(); }) + '.\n' + l;
+    NV.folha('<div class="prp-ph"><img src="' + p.img + '" alt=""><div><h2>' + p.n + '</h2><p>' + p.v + '</p></div></div>' + (p.l && p.p ? '<div class="prp-pl i"><button type="button" data-prp="via" data-id="' + k + '" data-v="" class="' + (paga ? '' : 'on') + '">Quer conhecer</button><button type="button" data-prp="via" data-id="' + k + '" data-v="1" class="' + (paga ? 'on' : '') + '">Já quer pagar</button></div>' : '') + '<div class="prp-fm"><textarea id="prp-tx" rows="4" aria-label="Mensagem">' + E(msg) + '</textarea></div><button type="button" class="nv-btn wa" data-prp="pzap">' + NV.marca('whatsapp') + 'Mandar no WhatsApp</button><div class="prp-2"><button type="button" class="prp-b2" data-prp="pcop" data-l="' + l + '">' + ic('link') + 'Copiar link</button><a class="prp-b2" href="' + l + '" target="_blank" rel="noopener">' + ic('olho') + 'Abrir</a></div>', 'fo-prp', p.n);
+  }
+
+  /* ───────── orçamentos ───────── */
+  var Q = null, valorMeu = false;
+  var linkOrc = function (q) { var b = location.origin + location.pathname.replace(/[^/]*$/, '') + 'orcamento.html'; if (q.id && BANCO) return b + '?q=' + q.id; var z = Object.assign({}, q); delete z.id; delete z.visto; return b + '#o=' + O.codifica(z); };
+  var vence = function (q) { var f = new Date(q.d + 'T23:59:59'); f.setDate(f.getDate() + (q.val || 7)); return f; };
+  function lista() {
+    C.innerHTML = '<button type="button" class="prp-bt n" data-prp="novo">' + ic('mais1') + 'Novo orçamento</button>' + (orcs.length ? '<div class="prp-l">' + orcs.map(function (q, i) { var o = O.OBJ[q.o] || O.OBJ.conversa, v = vence(q) < Date.now(); return '<button type="button" class="prp-li" data-prp="orc" data-id="' + i + '"><span class="prp-av" style="background-image:url(nova/img/' + o.img + '.webp)"></span><span class="tx"><b>' + E(q.n || o.n) + '</b><small>' + E(O.rs(q.p) + ' · ' + O.TIPOS[q.t].n) + '</small></span>' + (v ? '<em class="v">Venceu</em>' : q.visto ? '<em class="s">Abriu</em>' : '') + ic('dir') + '</button>'; }).join('') + '</div>' : nada('cartao', 'Seus orçamentos ficam guardados aqui'));
+  }
+  function abreOrc(i) {
+    var q = orcs[i]; if (!q) return; var o = O.OBJ[q.o] || O.OBJ.conversa, v = vence(q) < Date.now();
+    NV.folha('<div class="prp-ph"><img src="nova/img/' + o.img + '.webp" alt=""><div><h2>' + E(q.n || o.n) + '</h2><p>' + E(O.resumo(q)) + '<br><b>' + O.rs(q.p) + '</b> ' + (v ? 'venceu em ' : 'até ') + vence(q).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' }).replace('.', '') + '</p></div></div><button type="button" class="nv-btn wa" data-prp="ozap" data-id="' + i + '">' + NV.marca('whatsapp') + 'Mandar no WhatsApp</button><div class="prp-2"><a class="prp-b2" href="' + E(linkOrc(q)) + '" target="_blank" rel="noopener">' + ic('olho') + 'Ver</a><button type="button" class="prp-b2" data-prp="ocop" data-id="' + i + '">' + ic('link') + 'Copiar link</button><button type="button" class="prp-b2" data-prp="ocomo" data-id="' + i + '">' + ic('repetir') + 'Usar de novo</button><button type="button" class="prp-b2 r" data-prp="oapaga" data-id="' + i + '">' + ic('lixo') + 'Apagar</button></div>', 'fo-prp', 'Orçamento');
+  }
+  function base() { return { t: 'ind', f: 'x1', m: 6, h: 4, q: 4, o: 'conversa', n: '', ni: '', td: 0, i: [], tr: [], x: '', val: 7 }; }
+  function comeca(q) { Q = Object.assign(base(), q || {}); valorMeu = !!(q && q.p && q.p !== O.preco(Q)); if (!valorMeu) Q.p = O.preco(Q); if (T.t === 'novo') pinta(); else abre('novo'); }
+  function deAluno(a) {
+    var c = a.contas || [], q = { n: a.tipo === 'turma' ? a.nome : a.nome.split(/ e /).map(n1).join(' e '), t: a.tipo === 'casal' ? 'casal' : a.tipo === 'turma' ? 'grupo' : 'ind' }; q.f = 'x1'; if (a.tipo !== 'casal' && a.tipo !== 'turma') { var d = (a.dias || []).length; q.f = d >= 3 ? 'x3' : d === 2 ? 'x2' : 'x1'; }
+    if (a.tipo === 'turma') q.q = Math.max(4, (a.emails || c).length); var nv = String(a.nivel || '').toUpperCase().match(/[ABC][12]/); if (nv && O.NIVEL[nv[0]]) q.ni = nv[0];
+    var ob = low(a.objetivo).normalize('NFD').replace(/[\u0300-\u036f]/g, ''); q.o = /entrevista/.test(ob) ? 'entrevista' : /viag|viaj/.test(ob) ? 'viagem' : /trabalh|carreira|reuni|empresa/.test(ob) ? 'trabalho' : /morar|exterior|intercambio/.test(ob) ? 'fora' : /toefl|ielts|prova|certific/.test(ob) ? 'prova' : /music|cant|louvor/.test(ob) ? 'musica' : 'conversa'; q.zap = a.whatsapp || ''; return q;
+  }
+  var chips = function (k, l, sel, c) { return '<div class="prp-op ' + (c || '') + '" data-k="' + k + '">' + l.map(function (x) { var on = Array.isArray(sel) ? sel.indexOf(x[0]) >= 0 : String(sel) === String(x[0]); return '<button type="button" data-prp="op" data-v="' + x[0] + '" aria-pressed="' + on + '">' + (x[2] || '') + x[1] + '</button>'; }).join('') + '</div>'; };
+  var pares = function (o, f) { return Object.keys(o).map(function (k) { return [k, f ? f(o[k], k) : o[k]]; }); };
+  var conta = function (k, v, u) { return '<div class="prp-ct" data-k="' + k + '"><button type="button" data-prp="menos" aria-label="Menos"><i></i></button><b>' + v + '<small>' + u + '</small></b><button type="button" data-prp="mais" aria-label="Mais">' + ic('mais1') + '</button></div>'; };
+  var plural = function (n, a, b) { return n > 1 ? b : a; };
+  function ritmoHtml() {
+    if (Q.t === 'horas') return '<h3>Quantas horas</h3>' + conta('h', Q.h, plural(Q.h, 'hora', 'horas')) + '<h3>Em quanto tempo</h3>' + chips('m', [1, 2, 3].map(function (m) { return [m, m + plural(m, ' mês', ' meses')]; }), Q.m);
+    var f = O.TIPOS[Q.t].f, fr = Object.keys(f); return (fr.length > 1 ? '<h3>Frequência</h3>' + chips('f', pares(f, function (x) { return x[0]; }), Q.f) : '') + (Q.t === 'grupo' ? '<h3>Quantas pessoas</h3>' + conta('q', Q.q, 'pessoas') : '') + (Q.f === 'int' ? '' : '<h3>Duração</h3>' + chips('m', [1, 3, 6, 12].map(function (m) { return [m, m + plural(m, ' mês', ' meses')]; }), Q.m));
+  }
+  function valorHtml() {
+    var un = Q.t === 'horas' || Q.f === 'int', m = O.meses(Q), prog = Q.t === 'horas' ? O.PROGRAMA * m : O.PROGRAMA, l = [];
+    if (!valorMeu && Q.f !== 'int') { l.push(['Programa', prog]); l.push([Q.t === 'horas' ? Q.h + plural(Q.h, ' hora', ' horas') + ' com você' : 'Encontros', Q.p - prog]); } var tot = Q.p * (un ? 1 : m) * (Q.t === 'grupo' ? Q.q : 1);
+    return '<div class="prp-va"><label><small>' + (un ? 'Valor total' : Q.t === 'grupo' ? 'Por pessoa, por mês' : 'Por mês') + '</small><span>R$ <input id="prp-p" inputmode="numeric" value="' + Number(Q.p).toLocaleString('pt-BR') + '" aria-label="Valor" size="7"></span></label>' + l.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + O.rs(x[1]) + '</b></div>'; }).join('') + (un ? '' : '<div class="t"><span>Total' + (Q.t === 'grupo' ? ' do grupo' : '') + ' em ' + m + plural(m, ' mês', ' meses') + '</span><b>' + O.rs(tot) + '</b></div>') + (valorMeu ? '<button type="button" class="prp-tb" data-prp="tabela">' + ic('repetir') + 'Voltar pra tabela, ' + O.rs(O.preco(Q)) + '</button>' : '') + '</div>';
+  }
+  function novo() {
+    if (!Q) Q = Object.assign(base(), { p: O.preco(base()) }); var K = (W.EBG_PERFIS || { ordem: [], k: {} }), al = ativos().slice(0, 14);
+    var tp = Object.keys(O.TIPOS).filter(function (k) { return k !== 'pres' || EU.admin; }).map(function (k) { return [k, O.TIPOS[k].n, ic(O.TIPOS[k].ic)]; });
+    C.innerHTML = '<div class="prp-or"><div class="cs"><section><h3>Pra quem</h3><input class="prp-in" id="prp-nm" maxlength="40" placeholder="Nome" autocomplete="off" value="' + E(Q.n) + '">' + (al.length ? '<div class="prp-bo">' + al.map(function (a) { return '<button type="button" data-prp="dea" data-id="' + a.id + '">' + av(a, 'm') + '<small>' + E(n1(a.nome)) + '</small></button>'; }).join('') + '</div>' : '') + '</section>' +
+      '<section><h3>Mentoria</h3>' + chips('t', tp, Q.t, 'tp') + '<div id="prp-rt">' + ritmoHtml() + '</div></section>' +
+      '<section><h3>Objetivo</h3><div class="prp-ob" data-k="o">' + Object.keys(O.OBJ).map(function (k) { return '<button type="button" data-prp="op" data-v="' + k + '" aria-pressed="' + (Q.o === k) + '"><span style="background-image:url(nova/img/' + O.OBJ[k].img + '.webp)"></span><small>' + O.OBJ[k].n + '</small></button>'; }).join('') + '</div></section>' +
+      '<section><h3>Nível de hoje</h3>' + chips('ni', pares(O.NIVEL), Q.ni) + '<h3>O que trava <small>até 3</small></h3>' + chips('tr', pares(O.TRAVA, function (x) { return x[0]; }), Q.tr) + '<h3>Inteligência <small>até 2</small></h3>' + chips('i', K.ordem.map(function (k) { return [k, K.k[k].nome.split('-')[0]]; }), Q.i) + '<h3>Tempo por dia</h3>' + chips('td', pares(O.TEMPO), Q.td) + '</section>' +
+      '<section><h3>Recado pessoal <small>opcional</small></h3><textarea class="prp-in" id="prp-rc" rows="3" maxlength="220" placeholder="O que a pessoa te contou">' + E(Q.x) + '</textarea></section></div>' +
+      '<aside><h3>Valor</h3><div id="prp-vl">' + valorHtml() + '</div><h3>Vale por</h3>' + chips('val', [[3, '3 dias'], [7, '7 dias'], [15, '15 dias']], Q.val) + '<button type="button" class="prp-bt" data-prp="pronto">' + ic('raio') + 'Criar orçamento</button></aside></div>';
+  }
+  function recalc(rt) { if (!valorMeu) Q.p = O.preco(Q); if (rt) $('prp-rt').innerHTML = ritmoHtml(); $('prp-vl').innerHTML = valorHtml(); }
+  function opcao(b) {
+    var g = b.closest('[data-k]'), k = g.dataset.k, v = b.dataset.v;
+    if (k === 'tr' || k === 'i') { var l = Q[k], i = l.indexOf(v); if (i >= 0) l.splice(i, 1); else { l.push(v); if (l.length > (k === 'i' ? 2 : 3)) l.shift(); } } else if (k === 'ni' || k === 'td') Q[k] = String(Q[k]) === v ? (k === 'td' ? 0 : '') : k === 'td' ? +v : v; else Q[k] = /^(m|val)$/.test(k) ? +v : v;
+    if (k === 't') { valorMeu = false; if (v === 'horas') Q.m = 1; else { var f = O.TIPOS[v].f; if (!f[Q.f]) Q.f = 'x1'; if (Q.m === 2) Q.m = 3; } } if (k === 'f' || (k === 'm' && Q.t === 'horas')) valorMeu = false;
+    [].forEach.call(g.querySelectorAll('[data-v]'), function (x) { var on = Array.isArray(Q[k]) ? Q[k].indexOf(x.dataset.v) >= 0 : String(Q[k]) === x.dataset.v; x.setAttribute('aria-pressed', on); }); if (/^(t|f|m)$/.test(k)) recalc(k !== 'm');
+  }
+  async function pronto() {
+    var nm = $('prp-nm'); Q.n = nm.value.trim(); Q.x = $('prp-rc').value.trim(); if (!Q.n) { nm.scrollIntoView({ block: 'center' }); nm.focus(); return aviso('Coloque o nome'); } if (!(Q.p > 0)) return aviso('Coloque o valor'); if (!EU.whatsapp) { perfil(); return aviso('Coloque o seu WhatsApp primeiro'); }
+    var z = Q.zap, q = O.confere(Object.assign({}, Q, { pr: sTit(EU.nome), w: EU.whatsapp, g: EU.admin ? 1 : 0, d: ymd(new Date()) })), dd = q.d;
+    if (BANCO) { var g = {}; ['t', 'f', 'm', 'h', 'q', 'o', 'n', 'ni', 'td', 'i', 'tr', 'x', 'p', 'val'].forEach(function (k) { g[k] = q[k]; }); var r = await _sb.from('orcamentos').insert({ dados: g }).select('id').single(); if (r.error) return aviso('Não salvou. Tenta de novo.'); q.id = r.data.id; }
+    q.d = dd; orcs.unshift(q); if (!BANCO) { orcs = orcs.slice(0, 40); sv('nv_prof_orc', orcs); } if (z) zapDe[linkOrc(q)] = z; Q = null; pilha = []; T = { t: 'orc', id: null }; pinta(); P.scrollTop = 0; abreOrc(0);
+  }
+  var zapDe = {};
+  C.addEventListener('input', function (e) {
+    if (e.target.id === 'prp-nm') Q.n = e.target.value; else if (e.target.id === 'prp-rc') Q.x = e.target.value;
+    else if (e.target.id === 'prp-p') { Q.p = +e.target.value.replace(/\D/g, '') || 0; valorMeu = Q.p !== O.preco(Q); }
+    else if (e.target.matches('.rp textarea')) { e.target.style.height = 'auto'; e.target.style.height = Math.min(180, e.target.scrollHeight) + 'px'; }
+  });
+  C.addEventListener('change', function (e) { if (e.target.id === 'prp-p') recalc(); });
+
+  /* ───────── toques ───────── */
+  D.addEventListener('click', async function (e) {
+    var b = e.target.closest('[data-prp]'); if (!b) return; var k = b.dataset.prp, id = b.dataset.id, v = b.dataset.v, a = id && aluno(id), q;
+    if (k === 'volta') return volta(); if (k === 'aba') { pilha = []; return vaiPra(v); } if (k === 'eu') return perfil(); if (k === 'aluno') return abre('aluno', id); if (k === 'sala') return sala(a);
+    if (k === 'sim') return encontro(id, 'confirmado'); if (k === 'nao') return encontro(id, 'cancelado'); if (k === 'feita') return encontro(id, 'feito');
+    if (k === 'fa') { filtroA = v; return alunos(); } if (k === 'fr') { filtroR = v; return resp(); } if (k === 'fp') { filtroP = v; var x = b.parentNode.scrollLeft; prod(); C.querySelector('.prp-pl').scrollLeft = x; return; } if (k === 'env') return envia(b);
+    if (k === 'zapa') return a.whatsapp ? zap(a.whatsapp) : aviso('Esse aluno ainda não tem WhatsApp cadastrado'); if (k === 'link') return linkSala(a) ? copia(linkSala(a), 'Link da sala copiado') : aviso('A sala ainda está sendo preparada');
+    if (k === 'marca') return NV.folha('<h2>Marcar aula</h2><form id="prp-mc" class="prp-fm" data-id="' + id + '"><label><span>Dia e horário</span><input type="datetime-local" name="q" required></label><button type="submit" class="nv-btn">Marcar</button></form>', 'fo-prp', 'Marcar aula');
+    if (k === 'relat') { semAdm(); if (W.EBG_MDASH.abrir() !== false) W.EBG_MDASH.aluno(id); return; }
+    if (k === 'novo') { Q = null; return comeca(); } if (k === 'renova') return comeca(deAluno(a)); if (k === 'dea') { var g = deAluno(a); return comeca(Object.assign({}, Q, g, { p: 0 })); }
+    if (k === 'op') return opcao(b); if (k === 'tabela') { valorMeu = false; return recalc(); } if (k === 'pronto') { b.disabled = true; await pronto(); if (b.isConnected) b.disabled = false; return; }
+    if (k === 'mais' || k === 'menos') { var c = b.closest('[data-k]').dataset.k, mn = c === 'q' ? 4 : 1; Q[c] = Math.max(mn, Math.min(60, Q[c] + (k === 'mais' ? 1 : -1))); if (c === 'h') valorMeu = false; return recalc(1); }
+    if (k === 'orc') return abreOrc(+id); if (k === 'prod') return envProd(id); if (k === 'via') return envProd(id, v); if (k === 'pzap') return zap('', $('prp-tx').value); if (k === 'pcop') return copia(b.dataset.l);
+    q = orcs[+id]; if (!q) return; if (k === 'ocop') return copia(linkOrc(q)); if (k === 'ocomo') { NV.fechaFolha(); var y = Object.assign({}, q); ['id', 'visto', 'd'].forEach(function (z) { delete y[z]; }); return comeca(y); }
+    if (k === 'ozap') return zap(zapDe[linkOrc(q)] || '', 'Oi, ' + n1(q.n) + '! Montei o seu plano de inglês. Dá uma olhada:\n' + linkOrc(q));
+    if (k === 'oapaga') { if (!b.dataset.ok) { b.dataset.ok = 1; b.lastChild.nodeValue = 'Apagar mesmo'; return; } if (q.id && BANCO) { var r = await _sb.from('orcamentos').delete().eq('id', q.id); if (r.error) return aviso('Não apagou. Tenta de novo.'); } orcs.splice(+id, 1); if (!BANCO) sv('nv_prof_orc', orcs); NV.fechaFolha(); lista(); }
+  });
+  /* Esc volta uma tela, sem pular pra entrada */
+  D.addEventListener('keydown', function (e) { if (e.key !== 'Escape' || !P.classList.contains('on')) return; if (D.querySelector('.fol')) return; if (D.querySelector('#md-root.on,#mt-ov.on') || /INPUT|TEXTAREA|SELECT/.test((D.activeElement || {}).tagName)) return; e.stopImmediatePropagation(); volta(); }, true);
+
+  /* ───────── entrar e sair ───────── */
+  var aberto = false;
+  async function entrou() { pilha = []; T = { t: 'inicio', id: null }; pinta(); var v = ++vez; await carrega(); if (v !== vez) return; if (!EU.professor) { P.classList.remove('on'); return; } if (T.t !== 'novo') pinta(); }
+  new MutationObserver(function () { var on = P.classList.contains('on'); if (on === aberto) return; aberto = on; D.body.classList.toggle('prp-on', on); if (on) entrou(); }).observe(P, { attributes: true, attributeFilter: ['class'] });
+  var digita = function () { var a = D.activeElement; return D.querySelector('.fol') || (a && P.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)); };
+  setInterval(async function () { if (!aberto || D.hidden || digita() || T.t === 'novo' || T.t === 'aluno') return; var y = P.scrollTop; await carrega(); if (aberto && !digita() && T.t !== 'novo' && T.t !== 'aluno') { pinta(); P.scrollTop = y; } }, 60000);
+
+  /* ───────── professor que não é administrador: na entrada, só professor e aluno ───────── */
+  function ajustaPorta() { var o = $('mm-oi'); if (o && EU && /Gediel/.test(o.textContent)) o.textContent = 'Olá, ' + n1(sTit(EU.nome)); }
+  async function soProfessor() {
+    D.body.classList.add('prp-so'); ajustaPorta(); var o = $('mm-oi'); if (o) new MutationObserver(ajustaPorta).observe(o, { childList: true, characterData: true, subtree: true });
+    /* os relatórios usam a lista de logins do administrador: aqui entram só os alunos dele */
+    var F = W.EBG_MDASH_FONTE; if (F) { F.minhaSala = null; F.on = function () { return false; }; }
+    var g = W.fetch; W.fetch = function (u, op) { if (/\/membros-admin$/.test(String(u && u.url || u)) && op && /auth\/v1\/admin\/users\?/.test(op.body || '')) { var us = []; X.alunos.forEach(function (a) { (a.contas || []).forEach(function (c) { us.push({ id: c.id, email: c.email, created_at: c.created_at, last_sign_in_at: c.last_sign_in_at, user_metadata: { avatar_url: c.foto || '' } }); }); }); return Promise.resolve(new Response(JSON.stringify({ users: us }), { status: 200, headers: { 'Content-Type': 'application/json' } })); } return g.apply(this, arguments); };
+    /* nas listas de pessoas ele aparece como professor (o perfil grava o plano ao entrar, por isso a espera) */
+    setTimeout(async function () { try { var u = (await _sb.auth.getUser()).data.user; await _sb.from('mi_perfis').update({ plano: 'professor' }).eq('user_id', u.id); } catch (e) {} }, 7000);
+    var ok = 0; try { ok = sessionStorage.getItem('mm_ok'); } catch (e) {} if (!ok && !/[?&](modo|porta)=/.test(location.search) && W.EBG_MODOS) EBG_MODOS.abrir();
+  }
+  /* o aluno de outro professor vê o nome e a foto do professor dele */
+  async function meuProf() {
+    var l = []; try { l = await rpc('meus_professores'); } catch (e) { return; } if (!l || !l.length) return; var por = {}; l.forEach(function (x) { por[x.mentoria] = x; }); var u = l[0].nome, um = l.every(function (x) { return x.nome === u; }) && M() && M().dados().alunos.every(function (a) { return por[a.id]; }); NV.prof = um ? l[0] : null;
+    var tr = function (n, nm) { var w = D.createTreeWalker(n, 4), t; while ((t = w.nextNode())) if (/Gediel/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/\b(do|o) Gediel( Vargas)?\b/g, 'de ' + nm).replace(/Gediel( Vargas)?/g, nm); };
+    var p = $('pane-mentoria'), f = function () { [].forEach.call(p.querySelectorAll('[data-id]'), function (n) { if (por[n.dataset.id]) tr(n, sTit(por[n.dataset.id].nome)); }); }; if (p) { new MutationObserver(f).observe(p, { childList: true, subtree: true }); f(); }
+    if (um) { var h = function () { var c = D.querySelector('#ai-panel .ai-head'); if (!c) return; tr(c, sTit(u)); [].forEach.call(D.querySelectorAll('#ai-panel img[src="nova/img/prof.webp"]'), function (i) { if (l[0].foto) i.src = l[0].foto; else { var s = D.createElement('span'); s.className = 'prp-av ch'; s.textContent = ini(sTit(u)); i.replaceWith(s); } }); }, a = $('ai-panel'); if (a) { new MutationObserver(h).observe(a, { childList: true, subtree: true }); h(); }
+      var g = W.toast; if (g) W.toast = function (t) { var x = [].slice.call(arguments); if (/^\W*Gediel entrou na sala/.test(t || '')) x[0] = String(t).replace('Gediel', sTit(u)); return g.apply(this, x); }; }
+  }
+  /* ───────── administrador: quem é professor e com quais alunos (só depois que o banco estiver pronto) ───────── */
+  async function profs() {
+    var r = await Promise.all([_sb.from('professores').select('*').order('nome'), _sb.from('mi_mentorias').select('id,nome,professor_id,ativo,live_id').order('nome')]), l = (r[0].data || []), m = (r[1].data || []).filter(function (x) { return !x.live_id && x.ativo !== false; }), eu = (await _sb.auth.getUser()).data.user.id;
+    NV.folha('<h2>Professores</h2>' + l.filter(function (p) { return p.user_id !== eu; }).map(function (p) { return '<div class="prp-adm' + (p.ativo ? '' : ' off') + '"><div class="prp-li">' + bola(sTit(p.nome), '') + '<span class="tx"><b>' + E(p.nome) + '</b><small>' + (p.ativo ? m.filter(function (x) { return x.professor_id === p.user_id; }).length + ' mentorias' : 'Sem acesso') + '</small></span><button type="button" class="prp-ok g" data-prpa="' + (p.ativo ? 'tira' : 'poe') + '" data-id="' + p.user_id + '">' + (p.ativo ? 'Tirar' : 'Devolver') + '</button></div>' + (p.ativo && m.length ? '<div class="prp-op">' + m.map(function (x) { return '<button type="button" data-prpa="aluno" data-id="' + p.user_id + '" data-m="' + x.id + '" aria-pressed="' + (x.professor_id === p.user_id) + '">' + E(x.nome) + '</button>'; }).join('') + '</div>' : '') + '</div>'; }).join('') +
+      '<form id="prp-np" class="prp-fm"><label><span>Novo professor</span><input name="n" maxlength="60" placeholder="Nome" required></label><input name="e" type="email" placeholder="E-mail do login" aria-label="E-mail do login" required><button type="submit" class="nv-btn">Adicionar</button></form>', 'fo-prp', 'Professores');
+  }
+  D.addEventListener('click', async function (e) {
+    var b = e.target.closest('[data-prpa]'); if (!b) return; var k = b.dataset.prpa, r; if (k === 'abre') return profs(); b.disabled = true;
+    if (k === 'aluno') r = await _sb.from('mi_mentorias').update({ professor_id: b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.id }).eq('id', b.dataset.m); else r = await _sb.from('professores').update({ ativo: k === 'poe' }).eq('user_id', b.dataset.id);
+    if (r.error) { b.disabled = false; return aviso('Não salvou. Tenta de novo.'); } profs();
+  });
+  D.addEventListener('submit', async function (e) { if (e.target.id !== 'prp-np') return; e.preventDefault(); var f = e.target.elements; try { await rpc('prof_criar', { p_email: f.e.value, p_nome: f.n.value }); aviso('Professor adicionado', 1); profs(); } catch (x) { aviso(/login/.test(x.message || '') ? 'Esse e-mail ainda não tem login' : 'Não salvou. Tenta de novo.'); } });
+  async function adm() {
+    await quem(); if (!BANCO) return; var c = $('adn-c'); if (!c) return; var f = function () { var m = c.querySelector('[data-adn="mentorias"].adn-t'); if (m && !c.querySelector('[data-prpa="abre"]')) m.insertAdjacentHTML('afterend', '<button type="button" class="adn-t" data-prpa="abre"><span>' + ic('formado') + '</span><b>Professores</b></button>'); }; new MutationObserver(f).observe(c, { childList: true }); f();
+  }
+  var t0 = setInterval(async function () { if (!A().pronto) return; clearInterval(t0); if (admin()) return adm(); await quem(); if (EU.professor) soProfessor(); meuProf(); }, 250);
+  W.EBG_PROF = { abrir: abre, eu: quem };
+})();
