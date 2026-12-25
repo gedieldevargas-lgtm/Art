@@ -316,14 +316,24 @@
   /* voz gravada também dentro dos jogos e dos testes (são páginas à parte) */
   function vozNo(d) { if (!d || !d.head || d.getElementById('nvz')) return; (window.NV_VOZ || []).forEach(function (f, i) { var s = d.createElement('script'); if (!i) s.id = 'nvz'; s.async = false; s.src = f; d.head.appendChild(s); }); }
   function vozTeste() { var f = D.querySelector('#mi-teste.on iframe'), d; try { d = f && f.contentDocument; } catch (e) { return; } if (d && d.URL !== 'about:blank' && d.readyState !== 'loading') vozNo(d); }
+  /* no menu dos jogos a tela rola inteira, sem cortar as caixas no meio; dentro de um jogo volta a caber na janela */
+  var jgMenu = null;
+  function alturaJogos(f, d, menu) {
+    var w = f.parentNode, ap = d.getElementById('app'); if (!w || !ap) return;
+    if (ap.dataset.nvAlt !== '1' && f.contentWindow.ResizeObserver) { ap.dataset.nvAlt = '1'; new f.contentWindow.ResizeObserver(function () { if (d.documentElement.classList.contains('nvm')) alturaJogos(f, d, true); }).observe(ap); }
+    var c = w.closest('.content'), muda = jgMenu !== null && jgMenu !== menu && window.currentPage === 'jogos'; if (muda && !menu && c) jgY = c.scrollTop;
+    if (menu) { var h = Math.ceil(ap.getBoundingClientRect().height); if (h > 200 && Math.abs(h - (parseFloat(w.style.height) || 0)) > 2) w.style.height = h + 'px'; } else if (w.style.height) w.style.height = '';
+    w.classList.toggle('menu', menu); if (muda && c) { var y = menu ? jgY : 0; c.scrollTop = y; if (y) setTimeout(function () { if (jgMenu) c.scrollTop = y; }, 120); } jgMenu = menu;
+  }
+  var jgY = 0;
   function jogos() {
     var f = $('games-frame'), d; try { d = f && f.contentDocument; } catch (e) { return; } if (!d || !d.head || !d.body || d.URL === 'about:blank') return;
     var esc = getComputedStyle(D.documentElement).getPropertyValue('--rcx').trim() === '1'; d.documentElement.classList.toggle('esc', esc);
     vozNo(d);
     if (!d.getElementById('nvj')) { d.documentElement.classList.add('nvj'); var ap = d.getElementById('app'); if (ap && f.contentWindow.MutationObserver) new f.contentWindow.MutationObserver(function () { jogos(); }).observe(ap, { childList: true }); var l = d.createElement('link'); l.id = 'nvj'; l.rel = 'stylesheet'; l.href = 'nova/jogos.css?v=' + (window.NVV || 1); d.head.appendChild(l); var g = d.createElement('link'); g.rel = 'stylesheet'; g.href = 'https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap'; d.head.appendChild(g); }
-    [].forEach.call(d.querySelectorAll('.cv:not([data-nvc])'), function (c) { c.dataset.nvc = 1; var m = (c.getAttribute('onclick') || '').match(/'[gs]\/(\w+)'/), i = c.querySelector('.ce'); if (!i) { i = d.createElement('div'); i.className = 'ce'; c.insertBefore(i, c.firstChild); } var k = m && (ARQ['jogo-' + m[1]] || JG[m[1]]); i.innerHTML = svg(k || 'jogos'); c.classList.remove('art'); });
+    [].forEach.call(d.querySelectorAll('.cv:not([data-nvc])'), function (c) { c.dataset.nvc = 1; var m = (c.getAttribute('onclick') || '').match(/'[gs]\/(\w+)'/), i = c.querySelector('.ce'); if (!i) { i = d.createElement('div'); i.className = 'ce'; c.insertBefore(i, c.firstChild); } var k = m && (JG[m[1]] || ARQ['jogo-' + m[1]]); i.innerHTML = svg(k || 'jogos'); c.classList.remove('art'); if (c.title) { c.setAttribute('aria-description', c.title); c.removeAttribute('title'); } });
     [].forEach.call(d.querySelectorAll('.ttl:not([data-nvc])'), function (t) { t.dataset.nvc = 1; t.style.display = 'none'; });
-    var menuJ = d.querySelector('.covers'); d.documentElement.classList.toggle('nvm', !!menuJ);
+    var menuJ = d.querySelector('.covers'); d.documentElement.classList.toggle('nvm', !!menuJ); alturaJogos(f, d, !!menuJ);
     if (menuJ) {
       [].forEach.call(d.querySelectorAll('img.ic3d:not([data-nvc])'), function (m) { m.dataset.nvc = 1; var s = m.getAttribute('src') || ''; m.outerHTML = '<i class="nvi" aria-hidden="true">' + svg(/fogo/.test(s) ? 'fogo' : /jogos/.test(s) ? 'jogos' : 'conversa') + '</i>'; });
       [].forEach.call(d.querySelectorAll('.lvseg button>span:not([data-nvc])'), function (e, i) { e.dataset.nvc = 1; e.innerHTML = '<i class="nvi" aria-hidden="true">' + svg(['planta', 'folha', 'natureza'][i % 3]) + '</i>'; });
@@ -331,7 +341,7 @@
       [].forEach.call(d.querySelectorAll('#mut,.lvbar .mono,.fsync,.lvbar .mut,.fsync button'), function (e) { pintar(e); });
     }
   }
-  var JG = { fl: 'letras', math: 'numeros' };
+  var JG = { fl: 'letras', math: 'numeros', fc: 'cartas', snake: 'cobra', gq: 'escada', quiz: 'relampago', scr: 'embaralhar', build: 'quebra', five: 'cinco', dict: 'orelha', ice: 'gelo', deep: 'ondas', stop: 'cronometro' };
   /* a pergunta "Onde você está agora?" abre com as fotos novas (nova/aluno.js); no grátis ou se a pessoa respondeu há pouco, cai direto no Início */
   function entrada() {
     var e = $('mi-entry'); if (e && !e.classList.contains('on') && window.NVONDE && NVONDE.pronto()) go('maratona');   // escolheu onde está e quanto tempo tem: cai direto no Checklist

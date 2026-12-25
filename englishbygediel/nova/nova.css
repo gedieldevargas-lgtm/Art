@@ -481,3 +481,6 @@
 /* engrenagem ao lado do perfil: atalho pras Configurações */
 .nova #nv-cfg{margin-left:auto;width:38px;height:38px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--fg2);cursor:pointer;--s:22px}.nova #nv-cfg:hover,.nova #nv-cfg:focus-visible{background:var(--card);color:var(--fg)}
 .nova body.nv-mini #nv-cfg{display:none!important}
+
+.nova .games-frame-wrap.menu{min-height:0;overflow:visible}
+.nova #pane-jogos .gf-btn{display:inline-flex!important;align-items:center;justify-content:center;line-height:1}
