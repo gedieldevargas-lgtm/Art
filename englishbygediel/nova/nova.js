@@ -331,7 +331,7 @@
     var esc = getComputedStyle(D.documentElement).getPropertyValue('--rcx').trim() === '1'; d.documentElement.classList.toggle('esc', esc);
     vozNo(d);
     if (!d.getElementById('nvj')) { d.documentElement.classList.add('nvj'); var ap = d.getElementById('app'); if (ap && f.contentWindow.MutationObserver) new f.contentWindow.MutationObserver(function () { jogos(); }).observe(ap, { childList: true }); var l = d.createElement('link'); l.id = 'nvj'; l.rel = 'stylesheet'; l.href = 'nova/jogos.css?v=' + (window.NVV || 1); d.head.appendChild(l); var g = d.createElement('link'); g.rel = 'stylesheet'; g.href = 'https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap'; d.head.appendChild(g); }
-    [].forEach.call(d.querySelectorAll('.cv:not([data-nvc])'), function (c) { c.dataset.nvc = 1; var m = (c.getAttribute('onclick') || '').match(/'[gs]\/(\w+)'/), i = c.querySelector('.ce'); if (!i) { i = d.createElement('div'); i.className = 'ce'; c.insertBefore(i, c.firstChild); } var k = m && (JG[m[1]] || ARQ['jogo-' + m[1]]); i.innerHTML = svg(k || 'jogos'); c.classList.remove('art'); if (c.title) { c.setAttribute('aria-description', c.title); c.removeAttribute('title'); } });
+    [].forEach.call(d.querySelectorAll('.cv:not([data-nvc])'), function (c) { c.dataset.nvc = 1; var m = (c.getAttribute('onclick') || '').match(/'[gs]\/(\w+)'/), i = c.querySelector('.ce'); if (!i) { i = d.createElement('div'); i.className = 'ce'; c.insertBefore(i, c.firstChild); } var k = m && (JG[m[1]] || ARQ['jogo-' + m[1]]); if (m && JGIMG.indexOf(' ' + m[1] + ' ') >= 0) { i.className = 'ce nv3'; i.innerHTML = '<img src="nova/img/jogos/' + m[1] + '.webp?v=1" alt="" width="112" height="112" draggable="false">'; } else i.innerHTML = svg(k || 'jogos'); c.classList.remove('art'); if (c.title) { c.setAttribute('aria-description', c.title); c.removeAttribute('title'); } });
     [].forEach.call(d.querySelectorAll('.ttl:not([data-nvc])'), function (t) { t.dataset.nvc = 1; t.style.display = 'none'; });
     var menuJ = d.querySelector('.covers'); d.documentElement.classList.toggle('nvm', !!menuJ); alturaJogos(f, d, !!menuJ);
     if (menuJ) {
@@ -341,6 +341,8 @@
       [].forEach.call(d.querySelectorAll('#mut,.lvbar .mono,.fsync,.lvbar .mut,.fsync button'), function (e) { pintar(e); });
     }
   }
+  /* ícones 3D dos jogos (25/12): desenhos próprios em nova/img/jogos; a imagem é o botão. Jogo novo sem imagem cai no ícone de linha */
+  var JGIMG = ' border build couple cw deep dice dict draw drop duel faith fc five gq hang heads hotel ice job mem pitch pro quiz remote scr show snake speak stop story student sudo taboo verse visa who ws wyr ';
   var JG = { fl: 'letras', math: 'numeros', fc: 'cartas', snake: 'cobra', gq: 'escada', quiz: 'relampago', scr: 'embaralhar', build: 'quebra', five: 'cinco', dict: 'orelha', ice: 'gelo', deep: 'ondas', stop: 'cronometro' };
   /* a pergunta "Onde você está agora?" abre com as fotos novas (nova/aluno.js); no grátis ou se a pessoa respondeu há pouco, cai direto no Início */
   function entrada() {
