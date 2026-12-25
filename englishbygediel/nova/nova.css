@@ -314,7 +314,7 @@
  .nova .uni-hero button{width:100%}
 }
 
-.nova #pane-eom .eom-lr .lv-cd,.nova .eom-hl .lv-cd{display:none!important}
+
 .nova .th-hero h1,.nova .th-cult h1{font-family:Advercase,Georgia,serif!important;font-size:clamp(33px,3.5vw,50px)!important;line-height:1.05!important;color:var(--fg)!important;text-shadow:none!important;text-transform:none!important;letter-spacing:-.01em!important;margin:0 0 6px!important}
 .nova .mi-ini .tx b>.nvi{display:none!important}
 .nova .mi-ini .bt .ok .nvi{display:none}
