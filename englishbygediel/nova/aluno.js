@@ -162,3 +162,23 @@
     }
   });
 })();
+
+/* o convite pra mandar foto ou GIF aparece uma vez, quando a lista inteira fica pronta (e não a cada tarefa marcada) */
+(function () {
+  var W = window, D = document, FIM = { classList: { contains: function () { return true; } } };
+  function hoje() { return new Date().toISOString().slice(0, 10); }
+  function guarda(k) { try { localStorage.setItem(k, '1'); } catch (e) {} }
+  function calar(k, i) { try { _sb.auth.getSession().then(function (r) { var s = r.data.session; if (s) guarda('gm_pv_' + s.user.id + '_' + hoje() + '_' + k + '_' + i); }); } catch (e) {} }
+  function completa(k) { var t = (W.CTX_TASKS || {})[k] || [], c = (W._ctxChecked || {})[k] || []; return t.length > 0 && t.every(function (x, i) { return c[i]; }); }
+  function aberto(id) { var e = D.getElementById(id); return !!(e && (e.classList.contains('on') || e.classList.contains('open'))); }
+  function pedir(k) {
+    if (!k || !completa(k)) return; var f = 'nv_prova_' + hoje() + '_' + k, nk = '_fim ' + k; try { if (localStorage.getItem(f)) return; } catch (e) {} guarda(f);
+    if (!CTX_TASKS[nk]) Object.defineProperty(CTX_TASKS, nk, { value: [{ icon: '✅', title: 'Checklist concluído' }], enumerable: false });
+    var n = 0; setTimeout(function vez() { if (!completa(k)) { try { localStorage.removeItem(f); } catch (e) {} return; } if ((aberto('mi-festa') || aberto('mi-story') || D.querySelector('.gm-ov') || !W.chkMarTask._gm) && n++ < 1200) return setTimeout(vez, 500); W.chkMarTask(FIM, nk, 0); }, 1100);
+  }
+  (function instala() {
+    var ant = W.chkMarTask, feita = W.taskDone; if (!ant) return setTimeout(instala, 200);
+    W.chkMarTask = function (el, k, i) { if (el === FIM) return; calar(k, i); var r = ant.apply(this, arguments); pedir(k); return r; };
+    if (feita) W.taskDone = function () { var q = W._curTask, r = feita.apply(this, arguments); if (q) pedir(q.key); return r; };
+  })();
+})();

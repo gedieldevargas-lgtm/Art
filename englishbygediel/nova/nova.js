@@ -118,8 +118,21 @@
     if (k === 'busca') { var q = $('bs-btn'); return q && q.click(); }
     var n = [].filter.call(D.querySelectorAll('.sidebar .nav-pill'), function (x) { return chave(x) === k; })[0]; if (n) n.click(); else go(k);
   });
+  /* laterais que minimizam no computador: o menu vira só ícones e a coluna do Início some. Fica guardado no aparelho */
+  var LADOS = { menu: ['nv-mini', 'o menu'], coluna: ['nv-semcol', 'a coluna'] };
+  function lerLado(k) { try { return localStorage.getItem('nv_lat_' + k); } catch (e) { return null; } }
+  function rotulo(k) { var b = $('nv-lat-' + k), f = D.body.classList.contains(LADOS[k][0]), t = (f ? 'Abrir ' : 'Minimizar ') + LADOS[k][1]; if (b && b.title !== t) { b.title = t; b.setAttribute('aria-label', t); b.setAttribute('aria-expanded', String(!f)); } }
+  function laterais() {
+    /* quem já minimizava na área antiga continua minimizado aqui */
+    [['menu', 'mi-mini'], ['coluna', 'rail-off']].forEach(function (x) { if (D.body.classList.contains(x[1])) { D.body.classList.remove(x[1]); if (lerLado(x[0]) === null) D.body.classList.add(LADOS[x[0]][0]); } });
+    [['menu', '.sidebar-logo'], ['coluna', '.topbar']].forEach(function (x) {
+      var p = D.querySelector(x[1]); if (p && !$('nv-lat-' + x[0])) { var b = D.createElement('button'); b.type = 'button'; b.id = 'nv-lat-' + x[0]; b.className = 'nv-lat'; b.innerHTML = ic('lateral'); b.addEventListener('click', function (e) { e.stopPropagation(); var on = D.body.classList.toggle(LADOS[x[0]][0]); try { localStorage.setItem('nv_lat_' + x[0], on ? '1' : '0'); } catch (z) {} rotulo(x[0]); setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 260); }); p.appendChild(b); }
+      rotulo(x[0]);
+    });
+  }
+  Object.keys(LADOS).forEach(function (k) { if (lerLado(k) === '1') D.body.classList.add(LADOS[k][0]); });
   function topo() {
-    var t = D.querySelector('.topbar'); if (!t) return; var vt = $('mm-volta'); D.body.classList.toggle('nv-vendo', !!(vt && vt.offsetHeight));
+    var t = D.querySelector('.topbar'); laterais(); if (!t) return; var vt = $('mm-volta'); D.body.classList.toggle('nv-vendo', !!(vt && vt.offsetHeight));
     var b = $('bs-btn'); if (b && !b.dataset.nvok) { b.dataset.nvok = 1; b.innerHTML = ic('lupa') + '<span>Buscar aula, jogo ou livro</span>'; b.removeAttribute('data-notr'); }
     var f = $('nv-fogo'); if (!f) { f = D.createElement('button'); f.id = 'nv-fogo'; f.type = 'button'; f.title = 'Dias seguidos'; f.setAttribute('aria-label', 'Dias seguidos'); f.dataset.nvgo = 'perfil'; t.appendChild(f); }
     var n = 0; try { n = MI_APP.sequencia().n || 0; } catch (e) {} if (f.dataset.n !== String(n)) { f.dataset.n = n; f.innerHTML = ic('fogo', 1) + n; }
@@ -309,7 +322,8 @@
     [].forEach.call(p.querySelectorAll(':scope>[style*="font-size:21px"]:not([data-nvs]),:scope>div>[style*="font-size:21px"]:not([data-nvs]),.pl>div>h2:not([data-nvs]),.mr-h:not([data-nvs])'), function (h) { h.dataset.nvs = 1; var n = h.nextElementSibling; if (n && k !== 'modulos' && (/^(DIV|P)$/.test(n.tagName)) && !n.children.length && n.textContent.length > 12 && !n.id && !n.onclick) n.classList.add('nv-sub'); });
     if (k === 'maratona') anel(p);
   }
-  function anel(p) { var l = p.querySelectorAll('#mar-tasks-list .mar-task'), a = $('nv-ck'), f = p.querySelectorAll('#mar-tasks-list .mar-task.done').length, x = f + '/' + l.length; if (!l.length) { if (a) a.remove(); return; } if (!a) { a = D.createElement('span'); a.id = 'nv-ck'; a.className = 'nv-ring'; p.appendChild(a); } if (a.dataset.x !== x) { a.dataset.x = x; a.textContent = x; a.style.setProperty('--p', f / l.length * 100 + '%'); } }
+  D.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[onclick*="chkMarTask"]')) setTimeout(function () { var p = $('pane-maratona'); if (p) anel(p); }, 30); });
+  function anel(p) { var l = p.querySelectorAll('#mar-tasks-list .mar-task'), a = $('nv-ck'), f = [].filter.call(l, function (t) { var c = t.querySelector('[onclick*="chkMarTask"]'); return c ? c.classList.contains('chk') : t.classList.contains('done'); }).length, x = f + '/' + l.length; if (!l.length) { if (a) a.remove(); return; } if (!a) { a = D.createElement('span'); a.id = 'nv-ck'; a.className = 'nv-ring'; p.appendChild(a); } if (a.dataset.x !== x) { a.dataset.x = x; a.textContent = x; a.style.setProperty('--p', f / l.length * 100 + '%'); } }
   /* jogos: a página é a mesma (jogos.html), aqui só recebe a cor e os ícones novos */
   /* voz gravada também dentro dos jogos e dos testes (são páginas à parte) */
   function vozNo(d) { if (!d || !d.head || d.getElementById('nvz')) return; (window.NV_VOZ || []).forEach(function (f, i) { var s = d.createElement('script'); if (!i) s.id = 'nvz'; s.async = false; s.src = f; d.head.appendChild(s); }); }
