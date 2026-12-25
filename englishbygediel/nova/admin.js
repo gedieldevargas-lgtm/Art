@@ -79,11 +79,15 @@
     C.innerHTML = '<label class="adn-bs">' + ic('lupa') + '<input id="adn-q" type="search" placeholder="Nome ou e-mail" aria-label="Buscar aluno" value="' + E(F.q) + '"></label><div id="adn-al">' + carregando + '</div>'; if (op && op.foco) $('adn-q').focus();
     var v = vez; alunos(op && op.novo).then(function () { if (v === vez) lista(); });
   } };
+  /* no endereço de teste a chave que lista os logins não está ligada: a tela diz isso em vez de mostrar zero */
+  var SEMCH = 'Os logins ainda não abrem neste endereço de teste. Na área que está no ar, abrem normal.', dsl = null;
+  function desligado() { if (!dsl) dsl = admFetch('/auth/v1/admin/users?page=1&per_page=1').then(function (r) { return r.json(); }).then(function (j) { return /MEMBROS_SERVICE_KEY/.test(JSON.stringify(j)); }).catch(function () { dsl = null; return false; }); return dsl; }
+  function avisaCh() { var v = vez; desligado().then(function (x) { if (x && v === vez) { C.insertAdjacentHTML('afterbegin', '<p class="adn-av2">' + ic('cadeado') + SEMCH + '</p>'); H.classList.add('sem-ch'); } }); }
   function passa(u, semPl) { var n = u.n, t = n.p.pago ? 'pago' : n.p.lib ? 'lib' : 'gratis'; return (semPl || F.pl === 'todos' || n.p.k === F.pl) && (F.sit === 'todos' || (F.sit === 'conf' ? !n.conf : n.sit === F.sit)) && (F.or === 'todas' || (n.o && n.o.k === F.or)) && (F.pg === 'todos' || t === F.pg) && (!F.q || sem(n.nome + ' ' + n.email).indexOf(sem(F.q)) >= 0); }
   function lista() {
     var b = $('adn-al'); if (!b) return; if (!U.l.length) {
       b.innerHTML = vazio('pessoas', 'Não consegui carregar os alunos') + '<button type="button" class="nv-btn adn-c1" data-adn="recarrega">Tentar de novo</button>';
-      admFetch('/auth/v1/admin/users?page=1&per_page=1').then(function (r) { return r.json(); }).then(function (j) { if (/MEMBROS_SERVICE_KEY/.test(JSON.stringify(j)) && b.isConnected) b.innerHTML = vazio('cadeado', 'Os logins ainda não abrem neste endereço de teste. Na área que está no ar, abrem normal.'); }).catch(function () {}); return;
+      desligado().then(function (x) { if (x && b.isConnected) b.innerHTML = vazio('cadeado', SEMCH); }); return;
     }
     var base = U.l.filter(function (u) { return passa(u, true); }), c = {}; base.forEach(function (u) { c[u.n.p.k] = (c[u.n.p.k] || 0) + 1; });
     var l = base.filter(function (u) { return passa(u); }), at = { conf: 'Sem confirmar o e-mail', ativo: 'Ativos', parado: 'Parados', inativo: 'Sumidos' }[F.sit];
@@ -119,13 +123,13 @@
   T.logins = { t: 'Logins', m: function () {
     C.innerHTML = pilulas('lg', [['link', 'Mandar um link'], ['criar', 'Criar eu mesmo']], Lg);
     var d = D.createElement('div'); d.className = 'adn-lx'; d.innerHTML = linha('alunos', 'chave', 'Trocar a senha de alguém') + linha('alunos', 'email', 'Confirmar e-mail', 'data-arg="conf"') + linha('links', 'link', 'Todos os links');
-    H.className = 'lg-' + Lg; painelAntigo('criar').then(function () { var p = $('adm-criar'); if (p && p.classList.contains('adn-in')) { [].forEach.call(p.querySelectorAll('.admin-form'), function (f, i) { f.dataset.lg = ['link', 'criar', 'info'][i] || ''; }); H.appendChild(d); } });
+    H.className = 'lg-' + Lg; avisaCh(); painelAntigo('criar').then(function () { var p = $('adm-criar'); if (p && p.classList.contains('adn-in')) { [].forEach.call(p.querySelectorAll('.admin-form'), function (f, i) { f.dataset.lg = ['link', 'criar', 'info'][i] || ''; }); H.appendChild(d); } });
   } };
 
   /* 5. mentorias (junta Mentorias do professor, Central das Mentorias e Salas fixas) */
   T.mentorias = { t: 'Mentorias', d: function () { return '<button type="button" class="adn-v p" data-mt="novo" aria-label="Nova mentoria">' + ic('mais1') + '</button>'; }, m: function () {
     C.innerHTML = '<div class="adn-as t3">' + '<button type="button" class="adn-ac" data-mt="minha"><span>' + ic('camera') + '</span><b>Minha sala</b></button>' + acao('relat', 'jornal', 'Relatórios') + '<button type="button" class="adn-ac" data-mt="importar"><span>' + ic('baixar') + '</span><b>Importar</b></button></div><div id="adn-me">' + carregando + '</div>';
-    var v = vez; (W.EBG_MENTORIA ? EBG_MENTORIA.recarregar() : Promise.resolve()).then(function () { if (v === vez) mentorias(); });
+    var v = vez; if (men().alunos.length) mentorias(); (W.EBG_MENTORIA ? EBG_MENTORIA.recarregar() : Promise.resolve()).then(function () { if (v === vez) mentorias(); });
   } };
   var hhmm = function (d) { return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }, SEM = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function mentorias() {
@@ -170,8 +174,8 @@
   T.universos = { t: 'Universos', m: function () { C.innerHTML = pilulas('un', [['cards', 'Cards'], ['boas', 'Boas-vindas'], ['tour', 'Tutorial']], Un); H.className = 'un-' + Un; painelAntigo('universos'); } };
   T.maratona = { t: 'Maratona', m: function () { C.innerHTML = ''; painelAntigo('mt10'); } };
   T.links = { t: 'Links', m: function () { C.innerHTML = ''; painelAntigo('links'); } };
-  T.numeros = { t: 'Números', m: function () { C.innerHTML = ''; painelAntigo('painel'); } };
-  T.planilha = { t: 'Planilha', d: function () { return '<button type="button" class="adn-v p" data-adn="csv" aria-label="Baixar a planilha">' + ic('baixar') + '</button>'; }, m: function () { C.innerHTML = ''; painelAntigo('planilha'); } };
+  T.numeros = { t: 'Números', m: function () { C.innerHTML = ''; painelAntigo('painel'); avisaCh(); } };
+  T.planilha = { t: 'Planilha', d: function () { return '<button type="button" class="adn-v p" data-adn="csv" aria-label="Baixar a planilha">' + ic('baixar') + '</button>'; }, m: function () { C.innerHTML = ''; painelAntigo('planilha'); avisaCh(); } };
 
   /* o menu do aluno: nome, ícone, quem vê e a ordem (arrastando). A ordem e o ícone valem só na área nova. */
   var cfg = function () { return AS().cfg || {}; }, BAIXO = ['home', 'maratona', 'lives', 'modulos'], DENTRO = ['devocionais', 'bussola', 'prisma', 'admin', 'mais', 'agendar-x'];

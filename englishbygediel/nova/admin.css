@@ -118,3 +118,5 @@
 @media(max-width:720px){.nova #md-root .md-top>*:has(>input),.nova #md-root .md-top>input{order:9;flex:1 0 100%!important;max-width:none!important;width:100%}.nova #md-root .md-top input{min-height:48px;font-size:16.5px}.nova #lv-modal .bar{padding-bottom:env(safe-area-inset-bottom,0px);display:flex;gap:8px}}
 .nova #lv-modal .f:has(#lm-s){display:none}.nova #md-root svg{overflow:visible}
 @media(max-width:720px){.nova #md-root .md-top>h1{flex:1 1 40%;font-size:28px}.nova #md-root .md-top:has(>h1)>.md-b:not(:first-child){order:8;flex:1 1 40%}}
+body.adn-on #mi-entry,body.mm-ed #mi-entry{display:none!important}.sem-ch #adm-painel .ds-n:not(:last-child),.sem-ch #adm-planilha{display:none!important}
+.sem-ch #adm-painel .ds-c:nth-child(1),.sem-ch #adm-painel .ds-c:nth-child(3),.sem-ch #adm-painel .ds-c:nth-child(5){display:none!important}
