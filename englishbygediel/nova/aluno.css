@@ -233,3 +233,16 @@ body.vf #pane-modulos:not(.active),body.vf #mod-view-lesson:not([style*="block"]
  .vf-ex .player-wrap.vf-on iframe{width:103px!important;height:58px!important}.vf-ex .vf-on .vf-bar{left:103px;height:58px}.vf-ex .vf-bar button{height:58px}
  .nova body.vf-ex .content{padding-bottom:calc(172px + env(safe-area-inset-bottom))!important}
 }
+
+/* 27/12: o fundo no mesmo azul-marinho das capas dos módulos (mesma imagem, outro tom). Modo professor e English on Mission seguem com os deles. */
+.nova,.nova body:not(.prp-on):not(.theme-eom){background-color:#0d1a2d}
+.nova body:not(.prp-on):not(.theme-eom){--bg:#0d1a2d;background-image:url(img/silk-marinho.webp)}
+.nova body:not(.prp-on):not(.theme-eom)::before{-webkit-backdrop-filter:blur(34px);backdrop-filter:blur(34px);box-shadow:0 40px 90px -20px rgba(2,8,14,.7)}
+.nova[data-theme="dark"] body:not(.prp-on):not(.theme-eom){--bg:#0d1a2d;--surface:#172b45;--surface2:#203a5a;--panel:rgba(15,29,48,.93)}
+@media(prefers-color-scheme:dark){.nova:not([data-theme="light"]) body:not(.prp-on):not(.theme-eom){--bg:#0d1a2d;--surface:#172b45;--surface2:#203a5a;--panel:rgba(15,29,48,.93)}}
+.nova[data-theme="dark"] body:not(.prp-on):not(.theme-eom) :is(#mi-bnav){background:rgba(19,35,57,.95)!important}
+.nova[data-theme="dark"] body:not(.prp-on):not(.theme-eom) .content .nv-feedlk{background:#172b45}
+.nova #login-screen{background:#0d1a2d url(img/silk-marinho.webp) center/cover!important}
+.nova #mi-entry{background:linear-gradient(180deg,rgba(9,18,32,.2),rgba(9,18,32,.7)),url(img/silk-marinho.webp) center/cover #0d1a2d}
+.nova #nv-fala{background:linear-gradient(180deg,rgba(9,18,32,.35),rgba(9,18,32,.75)),url(img/silk-marinho.webp) center/cover #0d1a2d}
+.nova .im,.nova #hm-aula,.nova #hm-aula .cv{background-color:#172b45}
