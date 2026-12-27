@@ -246,3 +246,8 @@ body.vf #pane-modulos:not(.active),body.vf #mod-view-lesson:not([style*="block"]
 .nova #mi-entry{background:linear-gradient(180deg,rgba(9,18,32,.2),rgba(9,18,32,.7)),url(img/silk-marinho.webp) center/cover #0d1a2d}
 .nova #nv-fala{background:linear-gradient(180deg,rgba(9,18,32,.35),rgba(9,18,32,.75)),url(img/silk-marinho.webp) center/cover #0d1a2d}
 .nova .im,.nova #hm-aula,.nova #hm-aula .cv{background-color:#172b45}
+/* porta de entrada e conversas no mesmo azul */
+.nova #mm-porta{background:linear-gradient(rgba(9,18,32,.35),rgba(9,18,32,.35)),#0d1a2d url(img/silk-marinho.webp) center/cover!important}
+.zp,.nova .ai-panel.open{background:#0d1a2d}.zp-m{background-color:#0d1a2d}
+.zp-h,.zp-i,.nova .ai-input{background:#172b45!important}
+.zp-i input,.nova .ai-input #ai-txt{background:#203a5a!important}
