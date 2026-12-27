@@ -19,22 +19,33 @@
 
   /* ───────── dados ───────── */
   async function rpc(f, a) { var r = await _sb.rpc(f, a || {}); if (r.error) throw r.error; return r.data; }
-  async function quem() {
-    if (EU) return EU; var r = null; try { r = await rpc('prof_eu'); BANCO = true; } catch (e) { BANCO = false; }
-    if (!r) r = { professor: admin(), admin: admin(), nome: 'Gediel Vargas' }; var l = BANCO ? {} : ld('nv_prof_eu', {});
+  var LE = 0;   /* 0 carregando, 1 carregado, -1 não deu: erro só aparece depois de tentar de novo sozinho */
+  var espera = function (ms) { return new Promise(function (f) { setTimeout(f, ms); }); };
+  async function ate(f, ms) { var fim = Date.now() + ms; while (!f() && Date.now() < fim) await espera(80); return !!f(); }
+  var prazo = function (p, ms) { return Promise.race([p, espera(ms).then(function () { throw new Error('demorou'); })]); };
+  var QP = null;
+  function quem() { if (EU) return Promise.resolve(EU); if (!QP) QP = quem1().catch(function (e) { QP = null; throw e; }); return QP; }
+  async function quem1() {
+    await ate(function () { return A().pronto; }, 30000); var r = null;
+    for (var i = 0; ; i++) { try { r = await prazo(rpc('prof_eu'), 15000); BANCO = true; break; } catch (e) { if (/^(PGRST202|42883)$/.test(e.code || '')) { BANCO = false; break; } if (i === 3) throw e; await espera(1000 << i); } }
+    if (!r) { if (!admin() && await prazo(rpc('sou_admin'), 15000) === true && W.EBG_ACESSO.recarregar) await EBG_ACESSO.recarregar(); r = { professor: admin(), admin: admin(), nome: 'Gediel Vargas' }; } var l = BANCO ? {} : ld('nv_prof_eu', {});
     EU = { professor: !!r.professor, admin: !!r.admin, nome: r.nome || l.nome || 'Gediel Vargas', whatsapp: r.whatsapp || l.whatsapp || (r.admin ? '5555999895429' : ''), foto: r.admin ? 'nova/img/prof.webp' : r.foto || '' }; return EU;
   }
-  async function carrega() {
-    await quem(); if (!EU.professor) return;
-    if (BANCO) { try { var r = await rpc('prof_painel'); X = Object.assign({ ok: true }, r); } catch (e) { X.ok = false; } }
+  /* primeiro as aulas (chama pronto), depois fotos, planos e orçamentos, que demoram mais */
+  async function carrega(pronto) {
+    await quem(); if (!EU.professor) return; var fim = null;
+    if (BANCO) { var r = await prazo(rpc('prof_painel'), 20000); X = Object.assign({ ok: true }, r); }
     else {
-      if (M()) await M().recarregar(); var d = M() ? M().dados() : { alunos: [], enc: [], ok: false }, q = async function (p) { try { var r = await p; return r.error ? [] : r.data || []; } catch (e) { return []; } };
-      var r = await Promise.all([q(_sb.from('mi_questions').select('id,user_id,user_name,body,answer,created_at,answered_at').order('created_at', { ascending: false }).limit(80)), q(_sb.from('mi_lesson_comments').select('*').order('created_at', { ascending: false }).limit(160)), q(_sb.from('mi_lessons').select('id,title'))]), t = {}; r[2].forEach(function (l) { t[l.id] = l.title; });
-      X = { ok: d.ok, alunos: d.alunos, enc: d.enc, duvidas: r[0], comentarios: r[1].filter(function (c) { return !c.is_admin; }).slice(0, 80).map(function (c) { var z = r[1].filter(function (y) { return y.is_admin && y.lesson_id === c.lesson_id && y.created_at > c.created_at; }).pop(); return Object.assign({ aula: t[c.lesson_id], resposta: z && z.body }, c); }) };
+      var m = M(); if (!m) throw new Error('sem mentorias'); var velho = m.dados().alunos, d; fim = m.recarregar();
+      if (LE === 1) await prazo(fim, 60000); else await Promise.race([fim, ate(function () { var z = m.dados(); return z.ok && z.alunos !== velho; }, 20000)]);
+      d = m.dados(); if (!d.ok) throw new Error('sem aulas'); var q = async function (p) { try { var r = await p; return r.error ? null : r.data || []; } catch (e) { return null; } };
+      var r = await prazo(Promise.all([q(_sb.from('mi_questions').select('id,user_id,user_name,body,answer,created_at,answered_at').order('created_at', { ascending: false }).limit(80)), q(_sb.from('mi_lesson_comments').select('*').order('created_at', { ascending: false }).limit(160)), q(_sb.from('mi_lessons').select('id,title'))]), 20000), t = {}; if (LE !== 1 && !(r[0] && r[1])) throw new Error('sem mensagens'); (r[2] || []).forEach(function (l) { t[l.id] = l.title; });
+      X = { ok: true, alunos: d.alunos, enc: d.enc, duvidas: r[0] || X.duvidas, comentarios: r[1] ? r[1].filter(function (c) { return !c.is_admin; }).slice(0, 80).map(function (c) { var z = r[1].filter(function (y) { return y.is_admin && y.lesson_id === c.lesson_id && y.created_at > c.created_at; }).pop(); return Object.assign({ aula: t[c.lesson_id], resposta: z && z.body }, c); }) : X.comentarios };
     }
-    await contas(); await Promise.all([fotos(), compras()]);
-    if (BANCO) { var o = await _sb.from('orcamentos').select('id,dados,criado_em,visto_em,mentoria_id').order('criado_em', { ascending: false }).limit(60); orcs = (o.data || []).map(function (x) { return Object.assign({}, x.dados, { id: x.id, d: ymd(new Date(x.criado_em)), visto: x.visto_em, al: x.mentoria_id }); }); } else orcs = ld('nv_prof_orc', []);
-    pontos();
+    if (!BANCO) orcs = ld('nv_prof_orc', []); LE = 1; pontos(); if (pronto) pronto();
+    if (fim && pronto) { try { await prazo(fim, 60000); } catch (e) {} }
+    try { await contas(); await Promise.all([fotos(), compras()]); } catch (e) {}
+    if (BANCO) { var o = await _sb.from('orcamentos').select('id,dados,criado_em,visto_em,mentoria_id').order('criado_em', { ascending: false }).limit(60); if (!o.error) orcs = (o.data || []).map(function (x) { return Object.assign({}, x.dados, { id: x.id, d: ymd(new Date(x.criado_em)), visto: x.visto_em, al: x.mentoria_id }); }); }
   }
   /* a conta de cada aluno, pelo e-mail da mentoria (o login grava o e-mail ao entrar) */
   async function contas() {
@@ -96,16 +107,16 @@
     var K = { inicio: inicio, alunos: alunos, aluno: ficha, orc: lista, novo: novo, prod: prod, resp: resp, com: coment }, tit = { inicio: 'Olá, ' + E(n1(sTit(EU && EU.nome))), alunos: 'Alunos', aluno: '', orc: 'Orçamentos', novo: 'Novo orçamento', prod: 'Produtos', resp: 'Respostas', com: 'Comentários' };
     R.dataset.t = T.t; R.querySelector('.prp-h h1').innerHTML = tit[T.t]; R.querySelector('.prp-eu').innerHTML = EU ? bola(sTit(EU.nome), EU.foto) : ''; $('prp-pe').innerHTML = '';
     var on = { aluno: 'alunos', novo: 'orc' }[T.t] || T.t; [].forEach.call(R.querySelectorAll('.prp-n button'), function (b) { b.classList.toggle('on', b.dataset.v === on); if (b.dataset.v === on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    if (!EU) { C.innerHTML = '<div class="prp-ld"><i></i><i></i><i></i></div>'; return; } K[T.t]();
+    if (LE < 0) { C.innerHTML = '<div class="prp-0">' + ic('calendario') + '<b>Não consegui abrir suas aulas agora</b><button type="button" class="prp-bt" data-prp="denovo">Tentar de novo</button></div>'; return; }
+    if (!EU || (!LE && !/^(prod|orc|novo)$/.test(T.t))) { C.innerHTML = '<div class="prp-ld" role="status" aria-label="Carregando"><i></i><i></i><i></i></div>'; return; } K[T.t]();
   }
 
   /* ───────── início: a próxima aula primeiro ───────── */
   function inicio() {
     var ag = agenda(7), p = ag[0], h = /^deploy-preview|^localhost/.test(location.hostname) ? '<p class="prp-av2">' + ic('raio') + 'Teste: responder, marcar e salvar aluno aqui já vale na área de hoje. Orçamento não.</p>' : '';
-    if (!X.ok) h += nada('calendario', 'Não consegui abrir suas aulas agora');
-    else if (p) { var ja = p.t < Date.now(); h += '<div class="prp-px"><div class="qx">' + av(p.a, 'g') + '<span><small>' + (ja ? 'Agora' : 'Próxima aula') + '</small><b>' + E(p.a.nome) + '</b><em>' + E(dt(new Date(p.t))) + '</em></span></div><button type="button" class="prp-bt" data-prp="sala" data-id="' + p.a.id + '">' + ic('camera') + 'Entrar na sala</button></div>'; }
+    if (p) { var ja = p.t < Date.now(); h += '<div class="prp-px"><div class="qx">' + av(p.a, 'g') + '<span><small>' + (ja ? 'Agora' : 'Próxima aula') + '</small><b>' + E(p.a.nome) + '</b><em>' + E(dt(new Date(p.t))) + '</em></span></div><button type="button" class="prp-bt" data-prp="sala" data-id="' + p.a.id + '">' + ic('camera') + 'Entrar na sala</button></div>'; }
     else h += '<div class="prp-px z"><div class="qx">' + ic('calendario') + '<span><b>Semana livre</b><em>Nenhuma aula nos próximos 7 dias</em></span></div></div>';
-    if (X.ok) h += particular();
+    h += particular();
     h += '<div class="prp-at"><button type="button" data-prp="novo"><span>' + ic('cartao') + '</span><b>Fazer orçamento</b></button><button type="button" data-prp="aba" data-v="prod"><span>' + ic('compartilhar') + '</span><b>Enviar produto</b></button>' + (EU.admin ? '<button type="button" data-mt="minha"><span>' + ic('camera') + '</span><b>Minha sala</b></button>' : '') + '</div>';
     var es = [];
     var nr = duvN().length; if (nr) es.push('<button type="button" class="prp-li" data-prp="aba" data-v="resp"><span class="prp-ic">' + ic('pergunta') + '</span><span class="tx"><b>' + nr + (nr > 1 ? ' dúvidas' : ' dúvida') + ' sem resposta</b></span>' + ic('dir') + '</button>');
@@ -298,7 +309,7 @@
   /* ───────── toques ───────── */
   D.addEventListener('click', async function (e) {
     var b = e.target.closest('[data-prp]'); if (!b) return; var k = b.dataset.prp, id = b.dataset.id, v = b.dataset.v, a = id && aluno(id), q;
-    if (k === 'volta') return volta(); if (k === 'aba') { pilha = []; return vaiPra(v); } if (k === 'eu') return perfil(); if (k === 'pedido') return verPedido(id); if (/^(sim|nao|aluno|sala)$/.test(k) && b.closest('.fol')) { var fx = D.querySelector('.fol .fol-x'); if (fx) fx.click(); } if (k === 'aluno') return abre('aluno', id); if (k === 'sala') return sala(a);
+    if (k === 'denovo') return entrou(); if (k === 'volta') return volta(); if (k === 'aba') { pilha = []; return vaiPra(v); } if (k === 'eu') return perfil(); if (k === 'pedido') return verPedido(id); if (/^(sim|nao|aluno|sala)$/.test(k) && b.closest('.fol')) { var fx = D.querySelector('.fol .fol-x'); if (fx) fx.click(); } if (k === 'aluno') return abre('aluno', id); if (k === 'sala') return sala(a);
     if (k === 'sim') return encontro(id, 'confirmado'); if (k === 'nao') return encontro(id, 'cancelado'); if (k === 'feita') return encontro(id, 'feito');
     if (k === 'fa') { filtroA = v; return alunos(); } if (k === 'fr') { filtroR = v; return resp(); } if (k === 'fo') { filtroO = v; return lista(); } if (k === 'tab') { Q = null; return comeca(b.dataset.t === 'horas' ? { t: 'horas', h: +v, m: 1 } : { t: b.dataset.t, f: v }); } if (k === 'fp') { filtroP = v; var x = b.parentNode.scrollLeft; prod(); C.querySelector('.prp-pl').scrollLeft = x; return; } if (k === 'env') return envia(b); if (k === 'coab') { aberto1 = aberto1 === +id ? 0 : +id; var yc = P.scrollTop; await coment(); P.scrollTop = yc; return; }
     if (k === 'zapa') return a.whatsapp ? zap(a.whatsapp) : aviso('Esse aluno ainda não tem WhatsApp cadastrado'); if (k === 'link') return linkSala(a) ? copia(linkSala(a), 'Link da sala copiado') : aviso('A sala ainda está sendo preparada');
@@ -317,11 +328,20 @@
 
   /* ───────── entrar e sair ───────── */
   var aberto = false;
-  async function entrou() { pilha = []; T = { t: 'inicio', id: null }; pinta(); var v = ++vez; await carrega(); if (v !== vez) return; if (!EU.professor) { P.classList.remove('on'); return; } if (T.t !== 'novo') pinta(); }
-  new MutationObserver(function () { var on = P.classList.contains('on'); if (on === aberto) return; aberto = on; D.body.classList.toggle('prp-on', on); if (on) entrou(); }).observe(P, { attributes: true, attributeFilter: ['class'] });
+  /* repinta sem apagar o que o professor está escrevendo */
+  function repinta() { var f = C.querySelector('.prp-fm'), sujo = f && [].some.call(f.elements, function (x) { return 'defaultValue' in x && x.value !== x.defaultValue; }); if (!aberto || T.t === 'novo' || sujo || digita() || (T.t === 'com' && aberto1)) return; var y = P.scrollTop; pinta(); P.scrollTop = y; }
+  async function entrou() {
+    pilha = []; T = { t: 'inicio', id: null }; if (LE < 0) LE = 0; pinta(); var v = ++vez, vale = function () { return v === vez && aberto; };
+    for (var i = 0; ; i++) {
+      try { await carrega(function () { if (vale()) repinta(); }); if (!vale()) return; if (!EU.professor) { P.classList.remove('on'); return; } return repinta(); }
+      catch (e) { if (!vale()) return; if (LE === 1) return; if (i === 3) { LE = -1; return pinta(); } await espera(1000 << i); if (!vale()) return; }
+    }
+  }
+  function olhaP() { var on = P.classList.contains('on'); if (on === aberto) return; aberto = on; D.body.classList.toggle('prp-on', on); if (on) entrou(); }
+  new MutationObserver(olhaP).observe(P, { attributes: true, attributeFilter: ['class'] });
   var digita = function () { var a = D.activeElement; return D.querySelector('.fol') || (a && P.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)); };
   var volta1 = 0; D.addEventListener('visibilitychange', function () { if (!D.hidden && Date.now() - volta1 > 2e4) atualiza(); }); setInterval(atualiza, 60000);
-  async function atualiza() { if (!aberto || D.hidden || digita() || T.t === 'novo' || T.t === 'aluno' || (T.t === 'com' && aberto1)) return; volta1 = Date.now(); var y = P.scrollTop; await carrega(); if (aberto && !digita() && T.t !== 'novo' && T.t !== 'aluno') { pinta(); P.scrollTop = y; } }
+  async function atualiza() { if (!aberto || D.hidden || digita() || T.t === 'novo' || T.t === 'aluno' || (T.t === 'com' && aberto1) || !LE) return; volta1 = Date.now(); if (LE < 0) return entrou(); try { await carrega(); } catch (e) { return; } if (T.t !== 'aluno') repinta(); }
 
   /* ───────── professor que não é administrador: na entrada, só professor e aluno ───────── */
   function ajustaPorta() { var o = $('mm-oi'); if (o && EU && /Gediel/.test(o.textContent)) o.textContent = 'Olá, ' + n1(sTit(EU.nome)); }
@@ -355,8 +375,9 @@
   });
   D.addEventListener('submit', async function (e) { if (e.target.id !== 'prp-np') return; e.preventDefault(); var f = e.target.elements; try { await rpc('prof_criar', { p_email: f.e.value, p_nome: f.n.value }); aviso('Professor adicionado', 1); profs(); } catch (x) { aviso(/login/.test(x.message || '') ? 'Esse e-mail ainda não tem login' : 'Não salvou. Tenta de novo.'); } });
   async function adm() {
-    await quem(); if (!BANCO) return; var c = $('adn-c'); if (!c) return; var f = function () { var m = c.querySelector('[data-adn="mentorias"].adn-t'); if (m && !c.querySelector('[data-prpa="abre"]')) m.insertAdjacentHTML('afterend', '<button type="button" class="adn-t" data-prpa="abre"><span>' + ic('formado') + '</span><b>Professores</b></button>'); }; new MutationObserver(f).observe(c, { childList: true }); f();
+    try { await quem(); } catch (e) { return; } if (!BANCO) return; var c = $('adn-c'); if (!c) return; var f = function () { var m = c.querySelector('[data-adn="mentorias"].adn-t'); if (m && !c.querySelector('[data-prpa="abre"]')) m.insertAdjacentHTML('afterend', '<button type="button" class="adn-t" data-prpa="abre"><span>' + ic('formado') + '</span><b>Professores</b></button>'); }; new MutationObserver(f).observe(c, { childList: true }); f();
   }
-  var t0 = setInterval(async function () { if (!A().pronto) return; clearInterval(t0); if (admin()) return adm(); await quem(); if (EU.professor) soProfessor(); meuProf(); }, 250);
+  var t0 = setInterval(async function () { if (!A().pronto) return; clearInterval(t0); if (admin()) return adm(); try { await quem(); } catch (e) { return; } if (EU.professor) soProfessor(); meuProf(); }, 250);
   W.EBG_PROF = { abrir: abre, eu: quem };
+  olhaP();   /* tocou em Modo professor antes de este arquivo chegar: abre agora */
 })();
