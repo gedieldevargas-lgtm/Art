@@ -271,7 +271,7 @@
 
   function previa() {
     try { localStorage.setItem('ebg:hubrascunho', JSON.stringify(H)); } catch (e) { aviso('O navegador não deixou guardar a prévia.'); return; }
-    window.open('../?rascunho=1', '_blank', 'noopener');
+    window.open('../hub.html?rascunho=1', '_blank', 'noopener');
   }
 
   async function restaurar() {
@@ -291,7 +291,7 @@
         $('#hubPrevia').addEventListener('click', previa);
         $('#hubRestaurar').addEventListener('click', restaurar);
         $('#hubDesfazer').addEventListener('click', () => { if (!sujo || confirm('Descartar o que você mudou desde o último salvar?')) carregar(); });
-        const ed = $('#hubEditarPagina'); if (ed) ed.addEventListener('click', () => window.open('../?editar', '_blank'));
+        const ed = $('#hubEditarPagina'); if (ed) ed.addEventListener('click', () => window.open('../hub.html?editar', '_blank'));
       }
       if (!H) carregar();
     }
