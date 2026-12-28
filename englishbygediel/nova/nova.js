@@ -132,7 +132,7 @@
   }
   Object.keys(LADOS).forEach(function (k) { if (lerLado(k) === '1') D.body.classList.add(LADOS[k][0]); });
   function topo() {
-    var t = D.querySelector('.topbar'); laterais(); if (!t) return; var vt = $('mm-volta'); D.body.classList.toggle('nv-vendo', !!(vt && vt.offsetHeight));
+    var t = D.querySelector('.topbar'); laterais(); if (!t) return; var vt = $('mm-volta'); D.body.classList.toggle('nv-vendo', !!(vt && getComputedStyle(vt).display !== 'none'));
     if (vt && $('mi-ed-btn') && window.MI_EDIT) { var ed = $('nv-ed'), le = D.body.classList.contains('mi-edit'); if (!ed) { ed = D.createElement('button'); ed.id = 'nv-ed'; ed.type = 'button'; ed.addEventListener('click', function () { MI_EDIT.ligar(!D.body.classList.contains('mi-edit')); topo(); }); vt.insertBefore(ed, vt.querySelector('.mm-troca')); } if (ed.dataset.on !== String(le)) { ed.dataset.on = le; ed.innerHTML = ic(le ? 'ok' : 'lapis') + (le ? 'Concluir' : 'Editar'); } }
     var b = $('bs-btn'); if (b && !b.dataset.nvok) { b.dataset.nvok = 1; b.innerHTML = ic('lupa'); b.title = 'Buscar'; b.setAttribute('aria-label', 'Buscar aula, jogo ou livro'); b.removeAttribute('data-notr'); }
     var mp = $('mi-meuperfil'); if (mp && !$('nv-cfg')) { var cf = D.createElement('button'); cf.id = 'nv-cfg'; cf.type = 'button'; cf.title = 'Configurações'; cf.setAttribute('aria-label', 'Configurações'); cf.innerHTML = ic(icDe('config') || 'ferramenta'); mp.appendChild(cf); }

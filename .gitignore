@@ -5,3 +5,6 @@ central/
 deploy/
 central-repo/
 .taste-skill/
+
+# gerado na publicação por englishbygediel/scripts/nova-area.mjs
+englishbygediel/nova/versoes.json

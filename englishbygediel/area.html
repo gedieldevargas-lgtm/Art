@@ -7,6 +7,8 @@
 <script>try{if(localStorage.getItem('mi_adm_ok')==='1'&&!/[?&](modo|porta)=/.test(location.search)&&!sessionStorage.getItem('mm_ok')){document.documentElement.classList.add('mm-pre');setTimeout(function(){document.documentElement.classList.remove('mm-pre')},4000)}}catch(e){}</script>
 <style>html.mm-pre body>*:not(#mm-porta){visibility:hidden}.task-spk{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:6px;vertical-align:middle;border:0;border-radius:50%;background:rgba(79,110,247,.14);color:#4f6ef7;cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s}.task-spk:hover{transform:scale(1.1);box-shadow:0 4px 10px rgba(79,110,247,.3)}.task-spk.on{background:#4f6ef7;color:#fff}
 </style>
+<link rel="preconnect" href="https://jzdxcefnlwjgimymgsux.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <meta name="theme-color" content="#000818">
 <link rel="apple-touch-icon" href="img/app-180.png?v=2">
@@ -15,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Inteligente">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
 @font-face{font-family:'Advercase';src:url('fonts/advercase.woff2') format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Advercase';src:url('fonts/advercase-bold.woff2') format('woff2');font-weight:700 900;font-display:swap}
 :root{
@@ -525,11 +527,11 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 .login-footer{text-align:center;font-size:11px;color:var(--fg3);margin-top:20px}
 .mat-ds{font-size:12.5px!important;line-height:1.4;color:var(--fg2,#5b5b66);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}.mat-ds b{font-weight:700;color:var(--fg,#1a1a22)}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="nova/nova.css?v=cef55172">
 <link rel="stylesheet" href="nova/aluno.css?v=640eb5a9">
 <link rel="stylesheet" href="nova/admin.css?v=5bf16385">
 <link rel="stylesheet" href="nova/professor.css?v=b3abe33a">
+<link rel="stylesheet" href="nova/leve.css?v=9b5a2921">
 <link rel="stylesheet" href="nova/tamanho.css?v=4ad4e5f9">
 <script>document.documentElement.classList.add('nova')</script>
 
@@ -1129,6 +1131,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 
 <script src="membros-datas.js?v=2"></script>
 <script src="sb-fallback.js?v=1"></script>
+<script src="nova/leve.js?v=7a81177e"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
 <script>
 // ═══════════════════════════ LIVES ═══════════════════════════
@@ -2941,7 +2944,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="voz.js?v=2"></script>
 <script src="vocab/motor.js?v=1"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
-<script src="membros-app.js?v=202612141200"></script>
+<script src="nova/app.js?v=955c9ceb"></script>
 <script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>
@@ -2956,7 +2959,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="nova/capas.js?v=ad7e0da7"></script>
 <script src="nova/capas-aulas.js?v=ec7d2a10"></script>
 <script src="nova/aulas.js?v=31129054"></script>
-<script src="nova/nova.js?v=480ce4cc"></script>
+<script src="nova/nova.js?v=61640a14"></script>
 <script src="nova/paginas.js?v=80cc1145"></script>
 <script src="nova/fala.js?v=1f76d0ae"></script>
 <script src="nova/aluno.js?v=17e824a3"></script>
@@ -2972,5 +2975,6 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="nova/curriculo.js?v=9b62172e"></script>
 <script src="nova/professor.js?v=6e21bd1b"></script>
 <script src="nova/setas.js?v=98f5edd5"></script>
+<script>document.documentElement.classList.add('nv-ok')</script>
 </body>
 </html>
