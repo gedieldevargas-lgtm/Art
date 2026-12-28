@@ -6,7 +6,8 @@
 <title>Gediel Vargas · Professor e mentor de inglês</title>
 <script src="origem-via.js?v=1"></script>
 <script>
-/* LANDING (gedielvargas.com): a porta de quem chega frio, do reel ou do anúncio. Uma decisão só: começar grátis.
+/* LANDING (gedielvargas.com): a porta de quem chega frio, do reel ou do anúncio. Uma decisão só: escolher o modo.
+   Cada card abre a landing daquele modo (modo.html?m=…): dados rapidinho, o principal e os planos.
    O Hub completo (materiais, maratonas, planos, chat, modo editor) mora em hub.html.
    Todo link antigo que já circula (?abrir=, ?editar, ?rascunho, #planos…) segue abrindo no Hub. */
 (function () {
@@ -89,28 +90,16 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 .cta svg{width:20px;height:20px}
 .topo .cta{position:relative;z-index:3;margin-bottom:clamp(40px,8vh,84px)}
 
-/* 2 e 3 · o que ganha de graça, e quem quer ir além */
-section.bloco{max-width:1040px;margin:0 auto;padding:clamp(48px,8vw,88px) 18px 0}
-.bloco h2,.fim h2{font-size:clamp(38px,6.4vw,64px);line-height:1;text-align:center}
-.gratis{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,20px);margin-top:clamp(24px,4vw,40px)}
-.gratis a{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:clamp(18px,3vw,32px) 6px;border-radius:24px;background:linear-gradient(165deg,rgba(38,84,170,.38),rgba(10,26,62,.55));border:1px solid var(--linha);color:#fff;font-weight:600;font-size:clamp(14px,2vw,18px);line-height:1.2;transition:transform .25s var(--sobe),border-color .25s}
-.gratis a:hover{transform:translateY(-4px);border-color:rgba(106,162,255,.6)}
-.ico{width:clamp(58px,9vw,78px);aspect-ratio:1;border-radius:28%;display:grid;place-items:center;background:linear-gradient(145deg,#5b97fb,#2360cf 60%,#143c92);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 26px -14px rgba(35,96,207,.9)}
-.ico svg{width:50%;height:50%;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.alem{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,24px);margin-top:clamp(24px,4vw,40px)}
-.via{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(430px,46vw,540px);border-radius:28px;overflow:hidden;color:#fff;padding:26px;isolation:isolate;box-shadow:0 0 0 1px var(--linha),0 34px 60px -30px #000}
-.via img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;z-index:-2;transition:transform .8s var(--sobe)}
-.via.a img{height:158%;top:-59%;inset-inline:0;bottom:auto;object-position:50% 100%}
-.via:hover img{transform:scale(1.04)}
-.via::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,10,24,.05) 24%,rgba(4,10,24,.78) 58%,rgba(4,10,24,.97))}
-.via h3{font-size:clamp(34px,4.4vw,48px);line-height:1}
-.via p{color:#d5deee;font-size:16px;margin-top:10px;max-width:30ch}
-.pe{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;min-height:52px}
-.pe strong{font:400 30px/1 var(--titulo);white-space:nowrap}
-.pe span{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:99px;background:#fff;color:#0a1426;font-weight:700;font-size:16px;white-space:nowrap}
-.via.b .pe span{flex:1;background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+/* 2 · todos os modos parados, pra quem prefere escolher na lista */
+section.bloco{max-width:1120px;margin:0 auto;padding:clamp(40px,7vw,80px) 18px 0;scroll-margin-top:0}
+.bloco h2{font-size:clamp(38px,6.4vw,64px);line-height:1;text-align:center}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,20px);margin-top:clamp(24px,4vw,44px)}
+.grade .modo{position:relative;width:auto;margin:0;transition:transform .25s var(--sobe)}
+.grade .modo:hover{transform:translateY(-5px)}
+@media (min-width:720px){.grade{display:flex;flex-wrap:wrap;justify-content:center}.grade .modo{width:calc(25% - clamp(10px,1.6vw,20px))}}
+@media (max-width:719px){.grade{grid-template-columns:1fr 1fr}.grade .modo:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/10}.grade .modo b{font-size:22px}}
 
-/* 4 · fim: o mesmo botão */
+/* 3 · fim */
 .fim{display:flex;flex-direction:column;align-items:center;gap:28px;padding:clamp(56px,9vw,96px) 0 calc(34px + env(safe-area-inset-bottom))}
 .fim h2{padding:0 18px}
 .redes{display:flex;gap:12px;margin-top:20px}
@@ -120,10 +109,10 @@ section.bloco{max-width:1040px;margin:0 auto;padding:clamp(48px,8vw,88px) 18px 0
 
 .surge{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s var(--sobe)}
 .surge.ok{opacity:1;transform:none}
-@media (max-width:719px){.alem{grid-template-columns:1fr}.via{min-height:440px}.topo h1{font-size:clamp(38px,11.9vw,58px)}}
+@media (max-width:719px){.topo h1{font-size:clamp(38px,11.9vw,58px)}}
 @media (max-height:700px) and (max-width:719px){.topo{min-height:600px}.anel{min-height:240px}}
 @media (max-height:820px) and (min-width:720px){.topo h1{font-size:min(8.6vw,68px);margin-top:12px}.anel{min-height:290px}}
-@media (prefers-reduced-motion:reduce){.surge{opacity:1;transform:none;transition:none}.via img,.cta,.gratis a{transition:none}}
+@media (prefers-reduced-motion:reduce){.surge{opacity:1;transform:none;transition:none}.cta{transition:none}}
 </style>
 </head>
 <body>
@@ -132,33 +121,14 @@ section.bloco{max-width:1040px;margin:0 auto;padding:clamp(48px,8vw,88px) 18px 0
     <a class="entrar" href="membros.html" data-item="login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Entrar</a></div>
   <h1><span>Travou no inglês?</span> <em>Comece aqui, de graça.</em></h1>
   <div class="anel" id="anel"><div class="giro" id="giro"></div></div>
-  <a class="cta" data-porta="" data-item="comecar-topo" href="cadastro.html?u=gratis">Começar grátis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="cta" data-item="escolher-modo" href="#modos">Escolher meu modo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </header>
 <main>
-  <section class="bloco" id="voce-ganha">
-    <h2 class="surge">Você ganha <em>grátis</em></h2>
-    <div class="gratis surge">
-      <a data-porta="bussola" data-item="gratis-nivel" href="cadastro.html?u=gratis&ir=bussola"><i class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2 5.2-5.2 2 2-5.2z"/></svg></i>Teste de nível</a>
-      <a data-porta="jogos" data-item="gratis-jogos" href="cadastro.html?u=gratis&ir=jogos"><i class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="12" rx="6"/><path d="M8 10.300v4.400M5.8 12.500h4.400M15.5 13.800v.01M18 11.300v.01"/></svg></i>Jogos em inglês</a>
-      <a data-porta="lives" data-item="gratis-lives" href="cadastro.html?u=gratis&ir=lives"><i class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3v9l-6-3"/></svg></i>Lives abertas</a>
-    </div>
-  </section>
-  <section class="bloco" id="ir-alem">
-    <h2 class="surge">Quer ir <em>além?</em></h2>
-    <div class="alem">
-      <a class="via a surge" data-item="programa" href="https://pay.kiwify.com.br/CohRPDI">
-        <img src="img/card-aulas.webp" alt="Gediel dando aula ao vivo" loading="lazy">
-        <h3>Programa em Grupo</h3><p>Aula ao vivo toda semana e um cronograma pra cada dia.</p>
-        <div class="pe"><strong>6x R$ 297</strong><span>Quero entrar</span></div></a>
-      <a class="via b surge" data-item="mentoria-individual" href="https://formularioaulas.netlify.app/">
-        <img src="img/modo-jogos.webp" alt="Gediel sorrindo com uma caneca" loading="lazy">
-        <h3>Mentoria individual</h3><p>Aula particular comigo, focada no seu objetivo.</p>
-        <div class="pe"><span>Quero conversar</span></div></a>
-    </div>
+  <section class="bloco" id="modos">
+    <h2 class="surge">Escolha o seu <em>modo</em></h2>
+    <div class="grade" id="grade"></div>
   </section>
   <footer class="fim" id="fim">
-    <h2 class="surge">Bora <em>destravar?</em></h2>
-    <a class="cta" data-porta="" data-item="comecar-fim" href="cadastro.html?u=gratis">Começar grátis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <nav class="redes" aria-label="Redes">
       <a href="https://www.instagram.com/englishbygediel/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3"/></svg></a>
       <a href="https://www.youtube.com/@teachergediel" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg></a>
@@ -169,40 +139,19 @@ section.bloco{max-width:1040px;margin:0 auto;padding:clamp(48px,8vw,88px) 18px 0
 </main>
 <script src="config.js"></script>
 <script src="hub-capas-locais.js"></script>
-<script src="porta-gratis.js?v=1"></script>
+<script src="landing-modos.js?v=1"></script>
+<script src="numeros.js?v=1"></script>
 <script>
 (async () => {
   const CFG = window.EBG_CONFIG || {}, SB = (CFG.supabaseUrl || '').replace(/\/$/, ''), CH = { apikey: CFG.supabaseAnonKey, Authorization: `Bearer ${CFG.supabaseAnonKey}` };
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  /* porta do cadastro grátis: leva junto de onde a pessoa veio (?de=); quem já tem conta cai direto na área */
-  const portas = () => $$('[data-porta]').forEach(a => { a.href = window.EBG_PORTA.link(a.dataset.porta); });
-  portas();
+  const Q = new URLSearchParams(location.search), DE = (Q.get('de') || '').replace(/[^\w-]/g, '').slice(0, 30);
 
   /* o que aparece ao rolar */
   const olho = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('ok'); olho.unobserve(x.target); } }), { threshold: .12 }) : null;
   $$('.surge').forEach(e => olho ? olho.observe(e) : e.classList.add('ok'));
-
-  /* números: visita, cliques e seções vistas, nas mesmas tabelas do Hub (o painel já lê). No endereço de teste não grava nada. */
-  (() => {
-    if (!SB || !CFG.supabaseAnonKey || /^(localhost|127\.|deploy-preview-)/.test(location.hostname)) return;
-    const id = () => crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
-    let visitante = null, nova = false;
-    try { visitante = localStorage.getItem('ebg:visitante'); if (!visitante) { visitante = id(); nova = true; localStorage.setItem('ebg:visitante', visitante); } } catch (e) { visitante = id(); nova = true; }
-    const sessao = id(), corta = (v, n) => v == null ? null : String(v).slice(0, n);
-    const post = (t, l) => fetch(`${SB}/rest/v1/${t}`, { method: 'POST', keepalive: true, headers: { ...CH, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(l) }).catch(() => {});
-    const evento = (tipo, item, rotulo, secao, valor) => post('hub_eventos', [{ visitante, sessao, tipo, item: corta(item, 120), rotulo: corta(rotulo, 200), secao: corta(secao, 60), modo: null, valor: valor == null ? null : Math.round(valor) }]);
-    const q = new URLSearchParams(location.search), ua = navigator.userAgent || '';
-    post('hub_visitas', [{ visitante, sessao, nova, pagina: corta(location.pathname + location.search, 300), origem: corta(document.referrer || null, 500),
-      utm_source: corta(q.get('utm_source'), 120), utm_medium: corta(q.get('utm_medium'), 120), utm_campaign: corta(q.get('utm_campaign'), 160), utm_content: corta(q.get('utm_content'), 160),
-      de: corta(q.get('de'), 60), dispositivo: corta(ua, 400), tipo_aparelho: /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'celular' : 'computador',
-      tela: `${screen.width}x${screen.height}`, idioma: corta(navigator.language, 30), fuso: corta(Intl.DateTimeFormat().resolvedOptions().timeZone, 60) }]);
-    document.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.defaultPrevented) return; const s = a.closest('section,header,footer');
-      evento(a.dataset.item === 'login' ? 'login' : 'link', a.dataset.item || a.href, (a.getAttribute('aria-label') || a.innerText || '').replace(/\s+/g, ' ').trim(), s ? s.id : ''); });
-    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); evento('secao', x.target.id, '', x.target.id); } }), { threshold: .35 }); $$('section[id],footer[id]').forEach(s => io.observe(s)); }
-    addEventListener('pagehide', () => evento('tempo', 'pagina', null, null, performance.now() / 1000));
-  })();
 
   /* cards: os modos do painel do Hub que falam da vida da pessoa (os de teste, jogos, prompts e materiais ficam lá dentro) */
   const FORA = ['teste', 'jogos', 'prompts', 'materiais'];
@@ -219,11 +168,11 @@ section.bloco{max-width:1040px;margin:0 auto;padding:clamp(48px,8vw,88px) 18px 0
   modos = (modos || await buscar || []).filter(m => m && m.ativo !== false && !m.recorte && m.img && !FORA.includes(m.id));
   if (modos.length < 4) modos = PADRAO;
   const img = u => u.startsWith(PRE) && LOC[u.slice(PRE.length)] || u, capa = m => /capas/.test(m.img) && !/casal/i.test(m.nome);   // as capas do painel já têm o título escrito (menos a de casal)
-  $('#giro').innerHTML = modos.map(m => { const n = m.nome.replace(/^Modo /, ''); return `<a class="modo" draggable="false" data-porta="" data-item="card-${esc(m.id)}" href="#" aria-label="Começar grátis: ${esc(n)}"><img src="${esc(img(m.img))}" alt="" draggable="false">${capa(m) ? '' : `<b>${esc(n)}</b>`}</a>`; }).join('');
-  portas();
+  const cartao = m => { const n = m.nome.replace(/^Modo /, ''); return `<a class="modo" draggable="false" data-item="card-${esc(m.id)}" href="modo.html?m=${encodeURIComponent(LANDING.slug(m))}${DE ? '&de=' + DE : ''}" aria-label="Modo ${esc(n)}"><img src="${esc(img(m.img))}" alt="" draggable="false">${capa(m) ? '' : `<b>${esc(n)}</b>`}</a>`; };
+  $('#giro').innerHTML = $('#grade').innerHTML = modos.map(cartao).join('');
 
-  /* giro: sempre no mesmo sentido, na mesma velocidade. Arrastar gira na mão; tocar leva pro cadastro grátis. */
-  const cards = $$('.modo'), passo = 360 / cards.length, anel = $('#anel');
+  /* giro: sempre no mesmo sentido, na mesma velocidade. Arrastar gira na mão; tocar abre a landing do modo. */
+  const cards = $$('#giro .modo'), passo = 360 / cards.length, anel = $('#anel');
   const VOLTA = matchMedia('(prefers-reduced-motion: reduce)').matches ? 60 : 36;   // segundos por volta
   let ang = 0, puxa = null, embalo = 1, espera = 0, ultimo = 0, visivel = true, moveu = false;
   const antes = [];

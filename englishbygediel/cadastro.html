@@ -70,6 +70,8 @@ a.go{display:block;text-decoration:none;text-align:center;margin-top:20px;backgr
     +'<input id="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">'
     +'<div class="erro" id="er"></div><button id="b">Criar meu acesso</button>'
     +'<p class="ja">Já tem conta? <a href="'+esc(entrar)+'">Entrar</a></p>';
+  // quem já deixou nome e WhatsApp na landing não digita de novo
+  try{var pre=JSON.parse(sessionStorage.getItem('ebg:pre')||'null');if(pre){$('#n').value=pre.nome||'';$('#w').value=pre.whatsapp||'';}}catch(e){}
   $('#b').onclick=async function(){
     var b=this,er=$('#er');er.textContent='';
     var email=$('#e').value.trim(),senha=$('#s').value,zap=$('#w').value.replace(/\D/g,'');
