@@ -7,7 +7,7 @@ window.LANDING = {
   DADOS_ANTES: true,
   // titulo: 'branco|azul' · foto: topo da landing · cards: ids dos cards do Hub · foco: objetivo que vai pro painel
   modos: {
-    fe:          { titulo: 'Inglês com|a Bíblia',        foto: 'img/gediel-reading.webp', pos: '62% 30%', cards: ['eom', 'devocionais', 'biblia'], foco: 'fe',
+    fe:          { titulo: 'Inglês com|a Bíblia',        foto: 'img/gediel-reading.webp', pos: '62% 30%', cards: ['biblia', 'eom', 'devocionais'], foco: 'fe',
                    texto: 'Devocionais, versículos e o vocabulário da fé, do jeito que você vive.' },
     carreira:    { titulo: 'Fale na reunião,|em inglês', foto: 'img/perfil-trabalho.webp', pos: '50% 20%', cards: ['salas', 'cronograma', 'teste'], foco: 'trabalho' },
     viagem:      { titulo: 'Viaje|sem travar',           foto: 'img/card-viagem-ingles.webp', pos: '50% 70%', cards: ['inglesviagem', 'salas', 'toronto'], foco: 'viagem' },
@@ -20,6 +20,7 @@ window.LANDING = {
   },
   // cards do Hub sem foto própria
   fotos: { biblia: 'img/biblia-linear.png' },
+  nomes: { biblia: 'Bíblia bilíngue' },   // inclusa no Mission
   // nome curto que vai no endereço: Modo Filmes e Séries → filmes
   slug: m => { const s = String(m.nome || m.id).replace(/^Modo /, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return s.startsWith('filmes') ? 'filmes' : s.replace(/^do-/, ''); }
 };

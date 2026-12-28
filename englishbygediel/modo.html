@@ -178,7 +178,7 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
 <script src="content.js"></script>
 <script src="hub-dados.js"></script>
 <script src="hub-capas-locais.js"></script>
-<script src="landing-modos.js?v=1"></script>
+<script src="landing-modos.js?v=2"></script>
 <script>
 (async () => {
   const CFG = window.EBG_CONFIG || {}, SB = (CFG.supabaseUrl || '').replace(/\/$/, ''), L = window.LANDING, Q = new URLSearchParams(location.search);
@@ -206,7 +206,7 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
   const todos = (H.cards || []).filter(c => c.ativo !== false), serve = c => (c.modos || []).includes(M.id);
   const pecas = (X.cards ? X.cards.map(id => todos.find(c => c.id === id)) : todos.filter(c => serve(c) && /gratis|membros/.test(c.tipo))).filter(c => c && (c.img || L.fotos[c.id])).slice(0, 3);
   const curto = t => String(t).split(' · ').pop();
-  $('#pecas').innerHTML = pecas.map(c => { const solta = L.fotos[c.id]; return `<div class="peca${solta ? ' solta' : ''}"><img src="${esc(solta || img(c.img))}" alt="" loading="lazy">${c.tipo === 'gratis' ? '<i class="selo" style="font-style:normal">Grátis</i>' : c.preco ? `<i class="selo" style="font-style:normal">${esc(c.preco)}</i>` : ''}<h3>${esc(curto(c.titulo))}</h3></div>`; }).join('');
+  $('#pecas').innerHTML = pecas.map(c => { const solta = L.fotos[c.id]; return `<div class="peca${solta ? ' solta' : ''}"><img src="${esc(solta || img(c.img))}" alt="" loading="lazy">${c.tipo === 'gratis' ? '<i class="selo" style="font-style:normal">Grátis</i>' : c.preco ? `<i class="selo" style="font-style:normal">${esc(c.preco)}</i>` : ''}<h3>${esc((L.nomes || {})[c.id] || curto(c.titulo))}</h3></div>`; }).join('');
   $('#por-dentro').hidden = !pecas.length;
 
   /* alunos de verdade, com o vídeo deles: só os que o painel liga a este modo */
