@@ -68,7 +68,7 @@
 
   /* ───────── 3. moldura: menu, topo, barra do celular ───────── */
   var LADO = ['home', 'maratona', 'lives', 'modulos', 'jogos', 'feed', 'eom', 'viagens', 'culture', 'materiais', 'mentoria', 'admin', 'mais'], EXTRA = { materiais: 30, mentoria: 31, admin: 84, mais: 85 };   // 28/12: ordem que ele pediu; Materiais fica embaixo da linha, como extra
-  var MENU_IC = { home: 'home', maratona: 'check', lives: 'lives', modulos: 'modulos', jogos: 'jogos', materiais: 'materiais', feed: 'feed', eom: 'eom', culture: 'culture', viagens: 'viagens', mentoria: 'giz', admin: 'escudo', mais: 'mais', plano: 'calendario', devocionais: 'oracao', prompts: 'prompts', agendar: 'agendar', planos: 'planos', indicar: 'indicar', bussola: 'bussola', prisma: 'prisma', suporte: 'suporte', config: 'config', mt10: 'bandeira', maratonas: 'corrida', perfil: 'perfil', filmes: 'culture', diagnostico: 'alvo', relatorios: 'arquivo' };
+  var MENU_IC = { home: 'home', maratona: 'check', lives: 'lives', modulos: 'modulos', jogos: 'jogos', materiais: 'materiais', feed: 'feed', eom: 'eom', culture: 'culture', viagens: 'viagens', mentoria: 'giz', admin: 'escudo', mais: 'mais', plano: 'calendario', devocionais: 'oracao', prompts: 'prompts', agendar: 'agendar', planos: 'planos', indicar: 'indicar', bussola: 'bussola', prisma: 'prisma', suporte: 'suporte', config: 'config', mt10: 'bandeira', maratonas: 'corrida', perfil: 'perfil', filmes: 'culture', diagnostico: 'alvo', relatorios: 'arquivo', biblia: 'livro' };
   var JUNTO = ['devocionais', 'bussola', 'prisma'];   // moram dentro de English on Mission e de Diagnóstico
   var GUARDADO = ['plano', 'devocionais', 'prompts', 'agendar', 'planos', 'indicar', 'mt10', 'maratonas', 'bussola', 'prisma', 'suporte', 'config', 'filmes'];
   function chave(n) { var o = n.getAttribute('onclick') || '', m = o.match(/goTo\('([\w-]+)'/); return m ? m[1] : n.id === 'nav-suporte' ? 'suporte' : /openSettings/.test(o) ? 'config' : n.dataset.k || ''; }
@@ -102,6 +102,7 @@
     var p = $('pane-mais'); if (!p) return; var h = '', cel = celular();
     var it = function (k, t, trava) { h += '<button type="button" data-nvgo="' + k + '">' + ic(icDe(k) || 'brilho') + (trava ? '<i class="nv-sel">' + svg('cadeado', 1) + '</i>' : '') + '<span>' + E(t) + '</span></button>'; };
     it('perfil', 'Meu perfil');
+    it('biblia', 'Bíblia Linear', !!(window.NVR && NVR.biblia && !NVR.biblia()));
     var vis = [].filter.call(D.querySelectorAll('.sidebar .nav-pill'), function (n) { var k = chave(n); if (!k || k === 'mais' || JUNTO.indexOf(k) >= 0 || !visivel(n)) return false; return cel ? ['home', 'maratona', 'lives', 'modulos'].indexOf(k) < 0 : GUARDADO.indexOf(k) >= 0; });
     var ordem = function (n) { return n.dataset.nvo ? 100 + +n.dataset.nvo : chave(n) === 'mentoria' ? 39 : +n.style.order || 99; }; vis.sort(function (a, b) { return ordem(a) - ordem(b); });
     var feito = {}, novos = 0, junto = function () { if (novos) return; novos = 1; it('diagnostico', 'Diagnóstico'); it('relatorios', 'Relatórios e documentos'); };

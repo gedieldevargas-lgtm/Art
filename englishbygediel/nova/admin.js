@@ -175,7 +175,7 @@
   var Un = 'cards';
   T.universos = { t: 'Universos', m: function () { C.innerHTML = pilulas('un', [['cards', 'Cards'], ['boas', 'Boas-vindas'], ['tour', 'Tutorial']], Un); H.className = 'un-' + Un; painelAntigo('universos'); } };
   T.maratona = { t: 'Maratona', m: function () { C.innerHTML = ''; painelAntigo('mt10'); } };
-  T.links = { t: 'Links', m: function () { C.innerHTML = ''; painelAntigo('links'); } };
+  T.links = { t: 'Links', m: function () { C.innerHTML = '<div id="gz-c"></div>'; if (NV.grupos) NV.grupos($('gz-c')); painelAntigo('links'); } };
   T.numeros = { t: 'Números', m: function () { C.innerHTML = ''; painelAntigo('painel'); avisaCh(); } };
   T.planilha = { t: 'Planilha', d: function () { return '<button type="button" class="adn-v p" data-adn="csv" aria-label="Baixar a planilha">' + ic('baixar') + '</button>'; }, m: function () { C.innerHTML = ''; painelAntigo('planilha'); avisaCh(); } };
 

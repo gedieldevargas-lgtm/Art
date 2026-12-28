@@ -43,10 +43,12 @@
   }
   var icones = function (p) { return REDES.map(function (x) { var v = p.redes[x[0]]; return v ? '<a href="' + E(x[3](v)) + '" target="_blank" rel="noopener" aria-label="' + x[1] + ' de ' + E(p.nome) + '"><img src="' + x[2] + '" alt=""><span>' + (/^UC[\w-]{20,}$/.test(v) ? 'Canal' : '@' + E(v)) + '</span></a>' : ''; }).join(''); };
   /* host: os dados; redes: embaixo do nome. K: a (mentoria), contas (ids), admin, feitas, bola(p) */
+  var cvLink = W.EBG_CV;   // já existe um EBG_CV (links de divulgação): os dois convivem
   W.EBG_CV = async function (host, redes, K) {
     host.innerHTML = '<div class="prp-ld" role="status" aria-label="Carregando"><i></i><i></i></div>'; var ps = await junta(K); if (!host.isConnected) return; var so = ps.length < 2, tem = (K.a.emails || []).length;
     redes.innerHTML = so && ps[0] ? icones(ps[0]) : '';
     host.innerHTML = ps.length ? ps.map(function (p) { return (so ? '' : '<h3 class="cv-h">' + K.bola(p) + '<span>' + E(p.nome) + '</span></h3>' + (icones(p) ? '<div class="cv-r">' + icones(p) + '</div>' : '')) + pessoa(p, K, so); }).join('') :
       pessoa({ gostos: [], obj: [], travas: [], redes: {} }, K, true) + '<div class="cv-s">' + ic('link') + '<span><b>' + (tem ? 'Conta ainda não ligada' : 'Mentoria sem e-mail') + '</b><small>' + (tem ? 'O e-mail da mentoria não achou o login dele' : 'Com o e-mail do login, a foto e os dados aparecem sozinhos') + '</small></span></div>';
   };
+  if (cvLink) Object.assign(W.EBG_CV, cvLink);
 })();
