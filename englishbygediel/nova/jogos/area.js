@@ -4,6 +4,7 @@
   var K = window.EBG_KQ, S = window.EBG_SOM, D = document, H = D.documentElement, N = window.EBG_NVS, esc = K.esc, ic = K.ic; H.classList.add('kj');
   function nomeNv() { LV[ST.lvl] = { n: EBG_NV(), c: EBG_NV(), e: '' }; }
   function salvaNv(n) { ST.nv = N.escolhe(n) || undefined; ST.lvl = N.faixa[EBG_NV()]; ST.lvlManual = !!ST.nv; save(); nomeNv(); try { applyLevel(); } catch (e) {} }
+  window.EBG_NIVEL_MUDA = salvaNv;
   if (ST.lvl !== N.faixa[EBG_NV()]) { ST.lvl = N.faixa[EBG_NV()]; save(); } nomeNv();
 
   /* sons novos nos jogos antigos */

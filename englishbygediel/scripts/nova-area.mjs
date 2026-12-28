@@ -62,7 +62,7 @@ try {
   h = h.replace('</head>', () => `<script>window.NV_VOZ=${JSON.stringify(vozJ.map(v))}</script>\n</head>`);
   // só os ícones que os jogos usam (o convidado não baixa os 157 KB da lista inteira)
   const W0 = globalThis.window; globalThis.window = {}; Function(le('nova/icones.js') + '\n' + le('nova/marcas.js'))(); const NVI = window.NVI, MARCA = window.NVMARCA; globalThis.window = W0;
-  const usados = [...new Set(['vivo', 'convidado', 'pecas', 'tipos', 'area'].flatMap(f => { const t = le('nova/jogos/' + f + '.js'); return [...t.matchAll(/'([a-z0-9-]+)'/g), ...t.matchAll(/[^\x00-\x7f]([a-z][a-z0-9-]+)(?=[ '])/g)].map(m => m[1]); }).filter(n => NVI[n]))], falta = ['esq', 'som', 'mudo', 'check', 'x', 'fogo'].filter(n => !usados.includes(n));
+  const usados = [...new Set(['vivo', 'convidado', 'pecas', 'tipos', 'area', 'fontes'].flatMap(f => { const t = le('nova/jogos/' + f + '.js'); return [...t.matchAll(/'([a-z0-9-]+)'/g), ...t.matchAll(/[^\x00-\x7f]([a-z][a-z0-9-]+)(?=[ '])/g)].map(m => m[1]); }).filter(n => NVI[n]))], falta = ['esq', 'som', 'mudo', 'check', 'x', 'fogo'].filter(n => !usados.includes(n));
   if (falta.length) throw new Error('ícones dos jogos: ' + falta);
   fs.writeFileSync(path.join(raiz, 'nova/jogos/icones.js'), GER.replace(', em px normal', '') + 'window.NVI=' + JSON.stringify(Object.fromEntries(usados.map(n => [n, [NVI[n][0]]]))) + ';window.NVMARCA=' + JSON.stringify({ whatsapp: MARCA.whatsapp }) + ';\n');
   fs.writeFileSync(path.join(raiz, 'nova/jogos/ui-estilo.css'), GER + medidas() + NVT.tok(le('nova/jogos/ui.css')));
@@ -80,13 +80,14 @@ try {
   trocaJ(/const lvPlat=[^\n]*/, () => 'const lvPlat=()=>EBG_NV();', 'o nível da plataforma'); trocaJ(/const faixa=[^\n]*/, () => 'const faixa=()=>0;', 'a faixa'); trocaJ(/&&!ST\.lvlManual/g, () => '', 'o nível à mão');
   trocaJ(/LVN=\{A1:1,A2:1,B1:2,B2:2,C1:3\}/, () => 'LVN={A1:1,A2:1,B1:2,B2:2,C1:3,C2:3}', 'os níveis das palavras'); trocaJ(/w\.lv=LVN\[it\.lv\]\|\|1;/, m => m + 'w.nv=it.lv;', 'o nível de cada palavra');
   trocaJ(/\(?(ST\.lvl|lv)===1\?w\.lv===1:\1===2\?w\.lv<=2:w\.lv>=2\)?/g, m => (m[0] === '(' ? '(' : '') + 'nvOK(w)' + (m.endsWith(')') ? ')' : ''), 'as palavras do nível');
-  trocaJ(/<\/style>\s*(?=<\/body>)/, () => '</style>\n' + [...baseJ, js('nova/jogos/qr.js'), ...['banco-quiz', 'banco-conversa', 'banco', 'tipos', 'area', 'nivel-jogos', 'vivo'].filter(f => temJ(f + '.js')).map(f => js('nova/jogos/' + f + '.js'))].join('\n') + '\n' + cssJ + pele + '\n', 'o fim da página');
+  trocaJ(/<\/style>\s*(?=<\/body>)/, () => '</style>\n' + [...baseJ, js('nova/jogos/qr.js'), ...['banco-quiz', 'banco-conversa', 'banco', 'tipos', 'simula', 'area', 'nivel-jogos', 'fontes', 'vivo'].filter(f => temJ(f + '.js')).map(f => js('nova/jogos/' + f + '.js'))].join('\n') + '\n' + cssJ + pele + '\n', 'o fim da página');
+  trocaJ(/<div class="av big">\$\{s\.av\}<\/div>/, () => '${window.EBG_PESSOA?EBG_PESSOA(s,1):""}', 'a pessoa da simulação'); trocaJ(/<div class="av" id="av">\$\{s\.av\}<\/div>/, () => '${window.EBG_PESSOA?EBG_PESSOA(s):""}', 'quem pergunta'); trocaJ(/if\(av\)av\.textContent=good\?'🙂':'🤨';/u, () => 'EBG_REAGE(good);', 'a reação de quem pergunta');
   trocaJ(/fillStyle='#12121b'/g, () => "fillStyle='#0b1a45'", 'a cor da cobrinha');
   trocaJ(/<head>/, () => '<head>\n' + js('nova/jogos/nivel.js'), 'o começo da página');
   fs.writeFileSync(path.join(raiz, 'jogos-area.html'), jg.replace(/<!doctype html>/i, m => m + '\n<!-- GERADA por scripts/nova-area.mjs a partir da jogos.html. Não editar aqui: mexa na pasta nova/jogos/. -->'));
   troca(/data-src="jogos\.html"/, 'data-src="jogos-area.html"', 'a tela dos jogos'); troca(/<a href="jogos\.html" target="_blank"/, '<a href="jogos-area.html" target="_blank"', 'os jogos em tela cheia');
   // página de quem foi convidado pra uma partida: sem cadastro e sem nada do banco
-  fs.writeFileSync(path.join(raiz, 'jogar.html'), le('nova/jogos/jogar.modelo.html').replace('<!--CSS-->', () => cssJ).replace('<!--JS-->', () => [...baseJ, js('nova/jogos/convidado.js')].join('\n')));
+  fs.writeFileSync(path.join(raiz, 'jogar.html'), le('nova/jogos/jogar.modelo.html').replace('<!--CSS-->', () => cssJ).replace('<!--JS-->', () => [...baseJ, js('nova/jogos/tipos.js'), js('nova/jogos/convidado.js')].join('\n')));
   troca(/<div id="login-screen" class="boot">/, '<div id="nv-ab" aria-hidden="true"></div>\n<script>' + le('nova/abertura.js').replace(/^\/\*[\s\S]*?\*\/\s*/, '') + '</script>\n<div id="login-screen" class="boot">', 'a tela de entrada');   // abertura com a logo: dentro da página, sem mais um pedido
   troca(/&enablejsapi=1&origin=/, '&enablejsapi=1&playsinline=1&origin=', 'o vídeo da aula');   // no iPhone o vídeo toca na página, e assim consegue ir pro canto
   h = h.replace('<!doctype html>', '<!doctype html>\n<!-- GERADA por scripts/nova-area.mjs a partir da membros.html. Não editar aqui: mexa na pasta nova/. -->');

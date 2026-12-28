@@ -1279,7 +1279,7 @@ function evalAns(q,text){const t=' '+text.toLowerCase().replace(/[’‘]/g,"'")
  q.flags.forEach(([re,l])=>{if(re.test(t)){fl++;items.push(['flag',l])}});
  const lenOk=w>=q.min&&w<=q.max;let score=(lenOk?30:12)+70*(q.need.length?hits/q.need.length:1)-35*fl;return{score:Math.max(0,Math.min(100,Math.round(score))),items,flag:fl>0}}
 function simRun(s){let mode='treino';const rate=[.8,.92,1][ST.lvl-1];
- const intro=()=>{A().innerHTML=`${head(s)}<div class="simsc" style="--c1:${s.c[0]};--c2:${s.c[1]}"><div class="av big">${s.av}</div><div class="word" style="font-family:Fredoka">${esc(s.n)}</div><p style="opacity:.85;margin:0">${esc(s.d)}</p></div>
+ const intro=()=>{A().innerHTML=`${head(s)}<div class="simsc" style="--c1:${s.c[0]};--c2:${s.c[1]}">${window.EBG_PESSOA?EBG_PESSOA(s,1):""}<div class="word" style="font-family:Fredoka">${esc(s.n)}</div><p style="opacity:.85;margin:0">${esc(s.d)}</p></div>
   <div class="card" style="margin-top:12px"><div class="mono">o que avaliam</div>${s.tips.map(t=>`<div style="margin:6px 0">✅ ${esc(t)}</div>`).join('')}
   <div class="mono" style="margin-top:12px">modo</div><div class="chips"><button class="chip on" data-m="treino">🧑‍🏫 Treino (com dica e resposta modelo)</button><button class="chip" data-m="real">🎯 Real (sem ajuda)</button></div>
   <p class="mut sm">Você responde falando (🎤) ou digitando. ${s.qs.length} perguntas. Nível ${LV[ST.lvl].e} ${LV[ST.lvl].n}: ${ST.lvl===1?'o entrevistador fala devagar e a tradução aparece.':ST.lvl===2?'velocidade normal, tradução se você tocar.':'velocidade real; no modo Real a pergunta só é falada, sem texto.'}</p>
@@ -1287,7 +1287,7 @@ function simRun(s){let mode='treino';const rate=[.8,.92,1][ST.lvl-1];
   A().querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;A().querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b))});$('#go').onclick=()=>{i=0;res=[];ask()}};
  let i=0,res=[];
  const ask=()=>{const q=s.qs[i],hide=ST.lvl===3&&mode==='real';
-  A().innerHTML=`${head(s,`<span class="mono">${i+1}/${s.qs.length}</span>`)}<div class="simsc sm" style="--c1:${s.c[0]};--c2:${s.c[1]}"><div class="officer"><div class="av" id="av">${s.av}</div><div class="bub"><div class="mono" style="color:rgba(255,255,255,.6)">${esc(s.who)}</div><div id="qt" class="qt">${hide?'🎧 ouça a pergunta':''}</div>${ST.lvl===1?`<div class="ptx">${esc(q.pt)}</div>`:`<button class="lnk" id="spt">ver tradução</button>`}</div></div>
+  A().innerHTML=`${head(s,`<span class="mono">${i+1}/${s.qs.length}</span>`)}<div class="simsc sm" style="--c1:${s.c[0]};--c2:${s.c[1]}"><div class="officer">${window.EBG_PESSOA?EBG_PESSOA(s):""}<div class="bub"><div class="mono" style="color:rgba(255,255,255,.6)">${esc(s.who)}</div><div id="qt" class="qt">${hide?'🎧 ouça a pergunta':''}</div>${ST.lvl===1?`<div class="ptx">${esc(q.pt)}</div>`:`<button class="lnk" id="spt">ver tradução</button>`}</div></div>
   <div class="row" style="justify-content:center;margin-top:8px"><button class="btn sm" id="rp">🔊 Repetir</button><button class="btn sm" id="sl">🐢 Devagar</button>${hide?'<button class="btn sm" id="sh">👁 Mostrar texto</button>':''}</div></div>
   <div class="card ansbox"><textarea id="ans" rows="3" placeholder="Responda em inglês… fale no 🎤 ou digite"></textarea><div class="row sp" style="margin-top:8px"><button class="btn" id="mic">🎤 Falar</button><div class="row" style="gap:6px">${mode==='treino'?'<button class="btn sm" id="hn">💡 Dica</button><button class="btn sm" id="md">📝 Modelo</button>':''}<button class="btn pri" id="snd">Responder →</button></div></div><div id="hx"></div></div>`;
   const qt=$('#qt');if(!hide){let k=0;const tw=setInterval(()=>{if(!qt.isConnected)return clearInterval(tw);qt.textContent=q.q.slice(0,++k);if(k>=q.q.length)clearInterval(tw)},24)}
@@ -1297,7 +1297,7 @@ function simRun(s){let mode='treino';const rate=[.8,.92,1][ST.lvl-1];
   const hn=$('#hn');if(hn)hn.onclick=()=>{$('#hx').innerHTML=`<div class="ph">💡 ${esc(q.tip)}</div>`};
   const md=$('#md');if(md)md.onclick=()=>{$('#hx').innerHTML=`<div class="ph">📝 ${esc(q.model)} ${spk(q.model)}</div>`};
   $('#snd').onclick=()=>{if(REC)REC.stop();const a=ta.value.trim();const ev=evalAns(q,a);res.push({q,a,...ev});feedback(ev)}};
- const feedback=ev=>{const q=s.qs[i],good=ev.score>=70;sfx(good?'ok':'bad');const av=$('#av');if(av)av.textContent=good?'🙂':'🤨';
+ const feedback=ev=>{const q=s.qs[i],good=ev.score>=70;sfx(good?'ok':'bad');const av=$('#av');EBG_REAGE(good);
   const col=ev.score>=70?'var(--ok)':ev.score>=45?'var(--warn)':'var(--bad)';
   $('#hx').innerHTML=`<div class="fbk"><div class="sring" style="--p:${ev.score};--col:${col}"><b>${ev.score}</b></div><div style="flex:1">${ev.items.map(([k,l])=>`<div class="fi ${k}">${k==='ok'?'✅':k==='warn'?'⚠️':k==='flag'?'🚩':'❌'} ${esc(l)}</div>`).join('')}</div></div>
   <div class="ph"><div class="mono">resposta modelo</div>${esc(q.model)} ${spk(q.model)}<div class="mut sm" style="margin-top:6px">💡 ${esc(q.tip)}</div></div><button class="btn pri big" id="nx" style="width:100%;margin-top:10px">${i+1<s.qs.length?'Próxima pergunta →':'Ver resultado'}</button>`;
@@ -1439,16 +1439,18 @@ route();
 .top .lives,.top .hearts{white-space:nowrap;font-size:14px;letter-spacing:-2px}
 .chips .chip{white-space:normal;text-align:center;line-height:1.15}
 </style>
-<script src="nova/jogos/icones.js?v=1f298f76"></script>
+<script src="nova/jogos/icones.js?v=1dbb7a3b"></script>
 <script src="nova/jogos/som.js?v=8c4dbf6e"></script>
-<script src="nova/jogos/pecas.js?v=2c0d4aaa"></script>
-<script src="nova/jogos/sala.js?v=0b6811c5"></script>
+<script src="nova/jogos/pecas.js?v=1acda603"></script>
+<script src="nova/jogos/sala.js?v=f9ee55b3"></script>
 <script src="nova/jogos/qr.js?v=5ff4d77f"></script>
 <script src="nova/jogos/banco-quiz.js?v=3fa7b3da"></script>
 <script src="nova/jogos/banco-conversa.js?v=6774ead5"></script>
-<script src="nova/jogos/tipos.js?v=8edd9486"></script>
-<script src="nova/jogos/area.js?v=5eaba298"></script>
+<script src="nova/jogos/tipos.js?v=1177e92c"></script>
+<script src="nova/jogos/simula.js?v=dbbd841e"></script>
+<script src="nova/jogos/area.js?v=6f218de4"></script>
 <script src="nova/jogos/nivel-jogos.js?v=b32f5c88"></script>
-<script src="nova/jogos/vivo.js?v=fa5b55c5"></script>
-<link rel="stylesheet" href="nova/jogos/ui-estilo.css?v=3b4e8f9a"><link rel="stylesheet" href="nova/jogos/pele-estilo.css?v=7e61a0a3">
+<script src="nova/jogos/fontes.js?v=aff968d9"></script>
+<script src="nova/jogos/vivo.js?v=d25a8c4f"></script>
+<link rel="stylesheet" href="nova/jogos/ui-estilo.css?v=e345f89f"><link rel="stylesheet" href="nova/jogos/pele-estilo.css?v=c07e7416">
 </body></html>

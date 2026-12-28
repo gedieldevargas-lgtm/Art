@@ -56,7 +56,7 @@
       if (ev === 'oi') {
         if (!g) { if (G.length >= 60) return; g = { id: d.p, n: nome(d.n, d.p), c: (d.c | 0) % 8, pts: 0, seq: 0, on: 1, eu: false }; G.push(g); if (o.aoEntrar) o.aoEntrar(g); }
         g.on = 1; g.ts = Date.now(); solta(); if (o.aoMudar) o.aoMudar();
-      } else if (g) { g.ts = Date.now(); g.on = 1; if (ev === 'x') { g.on = 0; if (o.aoMudar) o.aoMudar(); } else if (ev === 'r' && o.aoResposta) o.aoResposta(g, d); }
+      } else if (g) { g.ts = Date.now(); g.on = 1; if (ev === 'x') { g.on = 0; if (o.aoMudar) o.aoMudar(); } else if (ev === 'r' && o.aoResposta) o.aoResposta(g, d); else if (o.aoEvento) o.aoEvento(g, ev, d); }
     }, function (v) { if (o.aoLigar) o.aoLigar(v && c.ok()); });
     function agora() { if (morto) return; var e = o.estado(); e.j = o.jogo; e.seq = ++seq; e.g = G.map(function (g) { return [g.id, g.n, g.c, g.pts, g.seq || 0, g.on]; }); c.manda('e', e); }
     function solta() { if (adia) return; adia = setTimeout(function () { adia = null; agora(); }, 120); }   // junta pedidos que chegam grudados
@@ -64,7 +64,7 @@
     function acordado() { try { if (navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(function (l) { lock = l; }, function () {}); } catch (e) {} }
     function visivel() { if (document.visibilityState === 'visible') { acordado(); solta(); } } acordado(); document.addEventListener('visibilitychange', visivel);
     function fecha() { if (morto) return; c.manda('fim', {}); morto = true; clearInterval(pulso); document.removeEventListener('visibilitychange', visivel); try { if (lock) lock.release(); } catch (e) {} setTimeout(function () { c.fecha(); h.fecha(); }, 400); if (o.aoFechar) o.aoFechar(); }
-    return { cod: cod, link: new URL('jogar.html', location.href).href.replace(/[?#].*$/, '') + '#' + cod, gente: G, solta: solta, agora: agora, fecha: fecha,
+    return { cod: cod, link: new URL('jogar.html', location.href).href.replace(/[?#].*$/, '') + '#' + cod, gente: G, manda: function (ev, d) { if (!morto) c.manda(ev, d); }, solta: solta, agora: agora, fecha: fecha,
       eu: function (n, c0) { var g = acha('dono'); if (!g) { g = { id: 'dono', n: nome(n, 'dono'), c: c0 || 0, pts: 0, seq: 0, on: 1, eu: true }; G.unshift(g); } return g; },
       tira: function (id) { fora[id] = 1; for (var i = 0; i < G.length; i++) if (G[i].id === id) G.splice(i, 1); c.manda('tira', { p: id }); solta(); }, ligada: function () { return c.ok() && h.ok(); } };
   }
@@ -78,7 +78,7 @@
     var j = escuta('jg-j-' + cod, function (ev, d) {
       if (fim) return;
       if (ev === 'fim') { s('fim'); return para(); } if (ev === 'tira') { if (d.p === id) { s('fora'); para(); } return; }
-      if (ev !== 'e') return; if (visto && d.seq <= n0 && Date.now() - visto < 30e3) return; n0 = d.seq; visto = Date.now();
+      if (ev !== 'e') { if (sit === 'dentro' && o.aoEvento) o.aoEvento(ev, d); return; } if (visto && d.seq <= n0 && Date.now() - visto < 30e3) return; n0 = d.seq; visto = Date.now();
       var eu = (d.g || []).filter(function (g) { return g[0] === id; })[0]; if (!eu) { if (sit !== 'entrando') s('entrando'); return; }
       if (!eu[5]) oi(); d.eu = { id: id, n: eu[1], c: eu[2], pts: eu[3], seq: eu[4] }; s('dentro'); o.aoEstado(d);
     }, function (v) { if (v) oi(); });
@@ -87,7 +87,7 @@
     function para() { fim = true; clearInterval(t); j.fecha(); }
     addEventListener('pagehide', function () { if (!fim && sit === 'dentro') try { fetch(REF + '/realtime/v1/api/broadcast', { method: 'POST', keepalive: true, headers: { apikey: AK, 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ topic: H, event: 'x', payload: { p: id }, private: false }] }) }); } catch (e) {} });
     addEventListener('pageshow', function (e) { if (e.persisted && !fim) oi(); });
-    return { id: id, responde: function (d) { d.p = id; return envia(H, 'r', d); }, sai: function () { envia(H, 'x', { p: id }).catch(function () {}); para(); } };
+    return { id: id, manda: function (ev, d) { d.p = id; return envia(H, ev, d); }, responde: function (d) { d.p = id; return envia(H, 'r', d); }, sai: function () { envia(H, 'x', { p: id }).catch(function () {}); para(); } };
   }
   window.EBG_SALA = { cria: cria, entra: entra, limpo: limpo, sorteia: sorteia };
 })();

@@ -27,6 +27,8 @@
     return '<div class="kpod n' + Math.min(3, R.length) + '">' + t.map(function (g, i) { return g ? '<div class="kpd p' + p[i] + (g.id === euId ? ' eu' : '') + '">' + bola(g, 'g') + '<b>' + esc(g.n) + '</b><small>' + g.pts + ' pts</small><div class="kdeg"><b>' + p[i] + '</b></div></div>' : ''; }).join('') + '</div>' +
       (R.length > 3 ? '<div class="kplac so">' + R.slice(3).map(function (g, i) { return '<div class="klin' + (g.id === euId ? ' eu' : '') + '" style="--i:' + i + '"><b class="kpos">' + (i + 4) + '</b>' + bola(g) + '<span class="knm">' + esc(g.n) + '</span><span class="kpts"><b>' + g.pts + '</b></span></div>'; }).join('') + '</div>' : '');
   }
+  /* "você prefere": quem mais combinou */
+  function par(m, G) { var f = function (id) { return G.filter(function (g) { return g.id === id; })[0]; }; if (!m || !f(m[0]) || !f(m[1])) return '<h1>Fim de jogo</h1>'; return '<h1>Mais parecidos</h1><div class="kpar">' + [0, 1].map(function (i) { return '<div>' + bola(f(m[i]), 'g') + '<b>' + esc(f(m[i]).n) + '</b></div>'; }).join('<strong>' + m[2] + '%</strong>') + '</div>'; }
   function conta(raiz) { [].forEach.call(raiz.querySelectorAll('[data-ate]'), function (e) { var a = +e.dataset.de, b = +e.dataset.ate, t0 = performance.now(); if (a === b) return; (function f(t) { var k = Math.min(1, Math.max(0, (t - t0 - 250) / 900)); e.textContent = Math.round(a + (b - a) * (1 - Math.pow(1 - k, 3))); if (k < 1 && e.isConnected) requestAnimationFrame(f); })(t0); }); }
   function festa() {
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; var c = document.createElement('canvas'); c.className = 'kfesta'; document.body.appendChild(c); var W = c.width = innerWidth, H = c.height = innerHeight, x = c.getContext('2d'), cor = ['#5b95ff', '#2fd3b0', '#ffc24b', '#ff7f9c', '#b9a5ff', '#fff'], P = [], i;
@@ -35,5 +37,5 @@
   }
   /* relógio: anel que esvazia sozinho (css) e o número no meio */
   function relogio(tot, resta) { return '<div class="krel" style="--t:' + tot + 'ms;--ja:' + (resta - tot) + 'ms"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><circle class="f" cx="32" cy="32" r="27" pathLength="100"/></svg><b>' + Math.ceil(resta / 1000) + '</b></div>'; }
-  window.EBG_KQ = { esc: esc, ic: ic, marca: marca, bot: bot, bola: bola, pessoa: pessoa, pergunta: pergunta, opcoes: opcoes, ordem: ordem, placar: placar, podio: podio, conta: conta, festa: festa, relogio: relogio };
+  window.EBG_KQ = { esc: esc, ic: ic, marca: marca, bot: bot, bola: bola, pessoa: pessoa, pergunta: pergunta, opcoes: opcoes, ordem: ordem, placar: placar, podio: podio, par: par, conta: conta, festa: festa, relogio: relogio };
 })();
