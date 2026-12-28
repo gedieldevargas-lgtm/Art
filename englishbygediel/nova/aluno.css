@@ -272,6 +272,6 @@ body.vf #pane-modulos:not(.active),body.vf #mod-view-lesson:not([style*="block"]
 .fo-bb .ou{display:flex;gap:18px;margin:12px 0 4px}.fo-bb .ou button{border:0;background:none;padding:10px 0;font:600 15.5px "Albert Sans",sans-serif;color:var(--accent);cursor:pointer}.fo-bb .pe{position:sticky;bottom:0;margin:0 -20px;padding:10px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--surface) 24%)}
 /* grupos do WhatsApp */
 .nova #pane-viagens{position:relative}.gz{position:absolute;right:0;top:0;width:50px;height:50px;border:0;border-radius:50%;background:var(--card);display:grid;place-items:center;cursor:pointer;--s:28px;transition:transform .2s}.gz:hover{transform:scale(1.06)}
-#gz-f{display:grid;gap:14px;margin:0 0 30px;max-width:640px}#gz-f h2{display:flex;align-items:center;gap:10px;margin:0;--s:28px}.nova #gz-f .nv-btn{height:54px}
+#gz-f{display:grid;gap:14px;margin:0 0 30px}#gz-f h2{display:flex;align-items:center;gap:10px;margin:0;--s:28px}.nova #gz-f .nv-btn{height:54px}
 .fo-bb .pt{font-size:19px;letter-spacing:2px;margin-right:-2px;color:var(--fg)}
 .nova #pane-viagens>[style*="font-size:21px"]{min-height:58px;padding-right:64px}@media(max-width:759px){.gz{width:46px;height:46px;top:-2px;--s:26px}.nova #pane-viagens>[style*="font-size:21px"]{min-height:54px}}
