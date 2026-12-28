@@ -70,6 +70,18 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
 .play{position:absolute;top:16px;right:16px;z-index:2;width:56px;height:56px;border-radius:50%;background:#fff;color:#0a1426;display:grid;place-items:center}
 .play svg{width:22px;height:22px;fill:currentColor;margin-left:3px}
 
+/* por dentro em lista, com cara de plano (modos com `lista` em landing-modos.js) */
+.lista{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:clamp(14px,2vw,22px);margin-top:clamp(24px,4vw,44px)}
+.quadro{border-radius:28px;padding:clamp(22px,3vw,38px);background:linear-gradient(165deg,rgba(63,127,240,.42),rgba(27,77,180,.3) 45%,rgba(10,26,62,.6));border:1px solid rgba(255,255,255,.2)}
+.quadro ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,28px) clamp(18px,3vw,40px)}
+.quadro li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:center;min-height:54px}
+.quadro .ico{width:54px;height:54px}
+.quadro strong{display:block;color:#fff;font-size:18px;font-weight:700;line-height:1.2}
+.quadro small{display:block;margin-top:3px;font-size:15px;line-height:1.3;color:#c6d2e8}
+.quadro .mais{margin-top:clamp(22px,3vw,34px);padding-top:clamp(20px,2.6vw,28px);border-top:1px solid rgba(255,255,255,.16);text-align:center;font:400 clamp(30px,3.6vw,42px)/1 var(--titulo);color:#fff}
+.apoio{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.apoio figure{position:relative;border-radius:22px;overflow:hidden;min-height:0;box-shadow:0 0 0 1px var(--linha)}
+.apoio img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* 3 · planos */
 .planos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,18px);margin-top:clamp(28px,4vw,48px);align-items:stretch}
 .plano{position:relative;display:flex;flex-direction:column;padding:26px 20px 20px;border-radius:26px;background:linear-gradient(165deg,rgba(38,84,170,.34),rgba(10,26,62,.55));border:1px solid var(--linha);color:#fff}
@@ -84,6 +96,7 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
 .plano ul{list-style:none;margin:20px 0 24px;display:grid;gap:9px;font-size:15px;line-height:1.35;color:#d5deee}
 .plano li{padding-left:24px;position:relative}
 .plano li::before{content:"";position:absolute;left:2px;top:5px;width:12px;height:6px;border:solid var(--azul);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.plano li.nao{color:#93a1ba}.plano li.nao::before{content:"×";border:0;transform:none;width:auto;height:auto;left:2px;top:0;font-size:19px;line-height:20px;color:#93a1ba}
 .plano.ind li{color:#fff}.plano.ind li::before{border-color:#fff}
 .plano a{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);font-weight:700;font-size:16px;text-align:center}
 .plano a:hover{background:rgba(255,255,255,.24)}
@@ -120,6 +133,8 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
   .capa h1{font-size:clamp(48px,15vw,72px)}
   .foto{order:-1;aspect-ratio:1;max-height:44vh}
   .capa p{margin:16px auto 24px}.capa .cta{margin:0 auto}
+  .lista{grid-template-columns:1fr}.quadro ul{grid-template-columns:1fr;gap:20px}.quadro{order:-1}
+  .apoio{grid-template-rows:none;grid-template-columns:repeat(3,1fr);gap:10px}.apoio figure{aspect-ratio:3/4;border-radius:16px}
   .tres,.alunos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:0 18px 6px;scrollbar-width:none;justify-content:flex-start}
   .tres::-webkit-scrollbar,.alunos::-webkit-scrollbar{display:none}
   .peca,.aluno{flex:0 0 72%;scroll-snap-align:center}
@@ -148,7 +163,7 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
   </div>
 </header>
 <main>
-  <section id="por-dentro"><h2>Por <em>dentro</em></h2><div class="tres" id="pecas"></div></section>
+  <section id="por-dentro"><h2>Por <em>dentro</em></h2><div class="tres" id="pecas"></div><div class="lista" id="lista" hidden></div></section>
   <section id="alunos" hidden><h2>Quem já <em>destravou</em></h2><div class="alunos" id="listaAlunos"></div></section>
   <section id="planos"><h2>Escolha o seu <em>plano</em></h2><div class="planos" id="listaPlanos"></div></section>
 </main>
@@ -178,7 +193,7 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
 <script src="content.js"></script>
 <script src="hub-dados.js"></script>
 <script src="hub-capas-locais.js"></script>
-<script src="landing-modos.js?v=2"></script>
+<script src="landing-modos.js?v=3"></script>
 <script>
 (async () => {
   const CFG = window.EBG_CONFIG || {}, SB = (CFG.supabaseUrl || '').replace(/\/$/, ''), L = window.LANDING, Q = new URLSearchParams(location.search);
@@ -207,7 +222,11 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
   const pecas = (X.cards ? X.cards.map(id => todos.find(c => c.id === id)) : todos.filter(c => serve(c) && /gratis|membros/.test(c.tipo))).filter(c => c && (c.img || L.fotos[c.id])).slice(0, 3);
   const curto = t => String(t).split(' · ').pop();
   $('#pecas').innerHTML = pecas.map(c => { const solta = L.fotos[c.id]; return `<div class="peca${solta ? ' solta' : ''}"><img src="${esc(solta || img(c.img))}" alt="" loading="lazy">${c.tipo === 'gratis' ? '<i class="selo" style="font-style:normal">Grátis</i>' : c.preco ? `<i class="selo" style="font-style:normal">${esc(c.preco)}</i>` : ''}<h3>${esc((L.nomes || {})[c.id] || curto(c.titulo))}</h3></div>`; }).join('');
-  $('#por-dentro').hidden = !pecas.length;
+  $('#por-dentro').hidden = !pecas.length && !X.lista;
+  if (X.lista) {
+    $('#pecas').hidden = true; $('#lista').hidden = false;
+    $('#lista').innerHTML = `<div class="quadro"><ul>${X.lista.map(([i, n, s]) => `<li><i class="ico"><svg viewBox="0 0 24 24">${L.icones[i]}</svg></i><div><strong>${esc(n)}</strong>${s ? `<small>${esc(s)}</small>` : ''}</div></li>`).join('')}</ul><p class="mais">E muito <em>mais</em></p></div><div class="apoio">${(X.apoio || []).map(([u, p]) => `<figure><img src="${esc(u)}" alt="" loading="lazy" style="object-position:${esc(p)}"></figure>`).join('')}</div>`;
+  }
 
   /* alunos de verdade, com o vídeo deles: só os que o painel liga a este modo */
   const cartaz = c => /^English On Mission|em v[ií]deo/i.test(c.sinopse || '') || c.titulo === (c.nome || '').split(' ')[0];
@@ -231,7 +250,7 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
   const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
   const link = p => p.acao === 'login' ? 'cadastro.html?u=gratis' + (de ? '&de=' + de : '') : p.acao === 'whatsapp' ? `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Oi Gediel! Vim pelo Modo ${nome} e quero o plano ${p.nome}.`)}` : /^https:\/\//.test(p.link || '') ? p.link : '#';
   $('#listaPlanos').innerHTML = pl.map(p => { const promo = p.promo && p.promoAte && p.promoAte >= hoje ? p.promo : '', gr = p.acao === 'login';
-    return `<div class="plano${p === ind ? ' ind' : ''}${gr ? ' zero' : ''}">${p === ind ? '<i class="dica" style="font-style:normal">Indicado pra você</i>' : ''}<i class="ico"><svg viewBox="0 0 24 24">${ICO[p.nome] || ICO['Inteligente']}</svg></i><h3>${esc(p.nome)}</h3><b>${esc(promo || p.preco)}</b><ul>${String(p.beneficios || '').split('\n').filter(Boolean).slice(0, 4).map(b => `<li>${esc(b)}</li>`).join('')}</ul><a href="${esc(link(p))}" data-plano="${esc(p.nome)}" data-item="plano-${esc(p.nome)}">${gr ? 'Começar grátis' : esc(p.botao || 'Quero este')}</a></div>`; }).join('');
+    return `<div class="plano${p === ind ? ' ind' : ''}${gr ? ' zero' : ''}">${p === ind ? '<i class="dica" style="font-style:normal">Indicado pra você</i>' : ''}<i class="ico"><svg viewBox="0 0 24 24">${ICO[p.nome] || ICO['Inteligente']}</svg></i><h3>${esc(p.nome)}</h3><b>${esc(promo || p.preco)}</b><ul>${String(p.beneficios || '').split('\n').filter(Boolean).slice(0, 4).map(b => `<li>${esc(b)}</li>`).join('')}${gr ? (X.naoGratis || []).map(b => `<li class="nao" aria-label="Não inclui: ${esc(b)}">${esc(b)}</li>`).join('') : ''}</ul><a href="${esc(link(p))}" data-plano="${esc(p.nome)}" data-item="plano-${esc(p.nome)}">${gr ? 'Começar grátis' : esc(p.botao || 'Quero este')}</a></div>`; }).join('');
 
   /* dados: nome e WhatsApp vão pro painel (tabela leads: /admin → Contatos e Pessoas), com o modo escolhido e de onde a pessoa veio.
      No endereço de teste nada é gravado. */
