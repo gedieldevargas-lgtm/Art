@@ -219,8 +219,8 @@ section.bloco{max-width:1040px;margin:0 auto;padding:clamp(48px,8vw,88px) 18px 0
   let modos = null; try { modos = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
   modos = (modos || await buscar || []).filter(m => m && m.ativo !== false && !m.recorte && m.img && !FORA.includes(m.id));
   if (modos.length < 4) modos = PADRAO;
-  const img = u => u.startsWith(PRE) && LOC[u.slice(PRE.length)] || u, capa = u => /capas/.test(u);   // as capas do painel já têm o título escrito
-  $('#giro').innerHTML = modos.map(m => { const n = m.nome.replace(/^Modo /, ''); return `<a class="modo" draggable="false" data-porta="" data-item="card-${esc(m.id)}" href="#" aria-label="Começar grátis: ${esc(n)}"><img src="${esc(img(m.img))}" alt="" draggable="false">${capa(m.img) ? '' : `<b>${esc(n)}</b>`}</a>`; }).join('');
+  const img = u => u.startsWith(PRE) && LOC[u.slice(PRE.length)] || u, capa = m => /capas/.test(m.img) && !/casal/i.test(m.nome);   // as capas do painel já têm o título escrito (menos a de casal)
+  $('#giro').innerHTML = modos.map(m => { const n = m.nome.replace(/^Modo /, ''); return `<a class="modo" draggable="false" data-porta="" data-item="card-${esc(m.id)}" href="#" aria-label="Começar grátis: ${esc(n)}"><img src="${esc(img(m.img))}" alt="" draggable="false">${capa(m) ? '' : `<b>${esc(n)}</b>`}</a>`; }).join('');
   portas();
 
   /* giro: sempre no mesmo sentido, na mesma velocidade. Arrastar gira na mão; tocar leva pro cadastro grátis. */
