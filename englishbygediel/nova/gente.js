@@ -50,7 +50,11 @@
   function podeConv(id) { return (P.col || []).some(function (x) { return x.u === id && x.st === 'colega'; }) || !!(P.regra && P.eu && (P.eu.id === P.regra || id === P.regra)); }
   function nm(id) { return ((P.nomes || {})[id] || {}).nome || (prof() ? 'Aluno' : 'Colega'); }
   function ini(n) { return String(n || '?').trim().split(/\s+/).map(function (x) { return x[0]; }).slice(0, 2).join('').toUpperCase(); }
-  function av(id, n, c) { var f = P.foto[id]; return '<span class="gp-av ' + (c || '') + '"' + (f === undefined ? ' data-gpa="' + E(id) + '"' : '') + (f ? ' style="background-image:url(\'' + E(f) + '\')"' : '') + '>' + (f ? '' : E(ini(n))) + '</span>'; }
+  /* moldura do plano em toda foto (28/12): a mesma da comunidade (EBG_MOLDURA, membros-perfil.js). Sem plano gravado, vai um anel neutro, sem emblema */
+  function mf(core, plano) { var M = W.EBG_MOLDURA; return M && plano && M.lista(plano).length ? M.cerca(core, plano) : '<span class="mf">' + core + '</span>'; }
+  NV.mf = mf; NV.meuPlano = function () { return W.EBG_MOLDURA && EBG_MOLDURA.meus ? EBG_MOLDURA.meus() : null; };
+  function planoDe(id) { return P.eu && id === P.eu.id ? NV.meuPlano() || ((P.nomes || {})[id] || {}).plano : ((P.nomes || {})[id] || {}).plano; }
+  function av(id, n, c) { var f = P.foto[id]; return mf('<span class="gp-av ' + (c || '') + '"' + (f === undefined ? ' data-gpa="' + E(id) + '"' : '') + (f ? ' style="background-image:url(\'' + E(f) + '\')"' : '') + '>' + (f ? '' : E(ini(n))) + '</span>', planoDe(id)); }
   var fila = {}, tf = 0, IO = 'IntersectionObserver' in W ? new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { IO.unobserve(x.target); pede(x.target); } }); }) : null;
   function pede(e) { fila[e.dataset.gpa] = 1; if (!tf) tf = setTimeout(traz, 60); }
   async function traz() {
@@ -160,17 +164,17 @@
   /* ───────── fale com o professor: jeito de WhatsApp, com respostas prontas divertidas (marcadas como automáticas) ───────── */
   var OLA = ['E aí, #! Bora destravar esse inglês ou só passou pra dar oi? 👀', 'Fala, #! Qual foi o perrengue da vez? 😅', 'Opa, #! Sumiu, hein? 😂 Conta aí o que tá pegando.', '#, chegou na hora certa! ☕ O que te travou hoje?'];
   var TEMA = [['🤯 Buguei na aula', 'Aula', 'Normal, todo mundo buga 🤣 Qual aula foi, e em que parte o cérebro travou?'], ['🗣️ Como fala isso?', 'Como se fala', 'Manda a palavra ou a frase que eu te salvo do mico 😎'], ['✍️ Confere minha frase', 'Correção', 'Cola a frase aí. Prometo não rir. Muito. 😂'], ['🛠️ Deu ruim no app', 'App', 'Vish 🫠 Me conta onde você tocou e o que aconteceu. Print ajuda demais.'], ['😴 Tô enrolando', '', 'Eu sabia 👀 Faz 10 minutinhos hoje e eu finjo que não vi. Fechado? 🤝', 'maratona', 'Fechado, bora'], ['💸 Papo de plano', 'Plano', 'Sem enrolação: quer saber o preço, o que libera ou como troca de plano? 💬', 'planos', 'Ver os planos']];
-  var tema = '', vez = 0, ME = '';
+  var tema = '', vez = 0, ME = '', PF = function () { return mf('<img src="nova/img/prof.webp" alt="">', 'professor'); };
   function poe(h) { var m = $('ai-msgs'); if (!m) return; m.insertAdjacentHTML('beforeend', h); m.scrollTop = m.scrollHeight; }
-  function pLinha(meu, corpo) { return '<div class="zp-l' + (meu ? ' me' : '') + '">' + (meu ? '' : '<img src="nova/img/prof.webp" alt="">') + corpo + (meu ? ME : '') + '</div>'; }
+  function pLinha(meu, corpo) { return '<div class="zp-l' + (meu ? ' me' : '') + '">' + (meu ? '' : PF()) + corpo + (meu ? ME : '') + '</div>'; }
   function digita(t, extra) {
-    var v = vez; return new Promise(function (ok) { poe('<div class="zp-l dg"><img src="nova/img/prof.webp" alt=""><div class="zp-b"><span class="zp-d" aria-label="digitando"><i></i><i></i><i></i></span></div></div>'); var s = $('ai-st'); if (s) s.textContent = 'digitando';
+    var v = vez; return new Promise(function (ok) { poe('<div class="zp-l dg">' + PF() + '<div class="zp-b"><span class="zp-d" aria-label="digitando"><i></i><i></i><i></i></span></div></div>'); var s = $('ai-st'); if (s) s.textContent = 'digitando';
       setTimeout(function () { var d = D.querySelector('#ai-msgs .dg'); if (d) d.remove(); if (s) s.textContent = 'professor'; if (v === vez) poe(pLinha(0, bolha({ t: t, h: quando(new Date()), auto: 1 })) + (extra || '')); ok(); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 50 : 700 + Math.min(1100, t.length * 14)); });
   }
   var temas = function () { return '<div class="zp-t">' + TEMA.map(function (x, i) { return '<button type="button" data-zpt="' + i + '">' + E(x[0]) + '</button>'; }).join('') + '</div>'; };
-  function cabeca() { var h = D.querySelector('#ai-panel .ai-head'); if (!h || h.dataset.gp) return; h.dataset.gp = 1; h.className = 'zp-h ai-head'; h.innerHTML = '<button type="button" onclick="aiToggle()" aria-label="Voltar">' + ic('esq') + '</button><span class="q"><img src="nova/img/prof.webp" alt=""><span><b>Gediel</b><small id="ai-st">professor</small></span></span>'; $('ai-txt').placeholder = 'Mensagem'; $('ai-msgs').classList.add('zp-m', 'nv-cru'); var s = D.querySelector('#ai-panel .ai-send'); if (s) { s.innerHTML = ic('seta-c'); s.setAttribute('aria-label', 'Enviar'); } }
+  function cabeca() { var h = D.querySelector('#ai-panel .ai-head'); if (!h || h.dataset.gp) return; h.dataset.gp = 1; h.className = 'zp-h ai-head'; h.innerHTML = '<button type="button" onclick="aiToggle()" aria-label="Voltar">' + ic('esq') + '</button><span class="q">' + PF() + '<span><b>Gediel</b><small id="ai-st">professor</small></span></span>'; $('ai-txt').placeholder = 'Mensagem'; $('ai-msgs').classList.add('zp-m', 'nv-cru'); var s = D.querySelector('#ai-panel .ai-send'); if (s) { s.innerHTML = ic('seta-c'); s.setAttribute('aria-label', 'Enviar'); } }
   W.duvLoad = async function () {
-    cabeca(); var m = $('ai-msgs'), v = ++vez; m.innerHTML = ''; tema = ''; await eu(); await nomes(); var id = P.eu && P.eu.id; if (id && P.foto[id] === undefined) { fila[id] = 1; await traz(); } ME = P.foto[id] ? '<img src="' + E(P.foto[id]) + '" alt="">' : '<span class="gp-av">' + E(ini(nm(id))) + '</span>';
+    cabeca(); var m = $('ai-msgs'), v = ++vez; m.innerHTML = ''; tema = ''; await eu(); await nomes(); var id = P.eu && P.eu.id; if (id && P.foto[id] === undefined) { fila[id] = 1; await traz(); } ME = mf(P.foto[id] ? '<img src="' + E(P.foto[id]) + '" alt="">' : '<span class="gp-av">' + E(ini(nm(id))) + '</span>', planoDe(id));
     var l = await q(_sb.from('mi_questions').select('*').eq('user_id', id).order('created_at', { ascending: false }).limit(30)); if (v !== vez) return;
     (l || []).reverse().forEach(function (x) { poe(pLinha(1, bolha({ meu: 1, html: duvHtml(String(x.body).replace(/^\[[^\]\[]{2,20}\] /, '')), h: quando(x.created_at), lida: x.answer }))); if (x.answer) poe(pLinha(0, bolha({ t: x.answer, h: quando(x.answered_at || x.created_at) }))); });
     var o = OLA[Math.floor(Math.random() * OLA.length)], a = apelido(); await digita(a ? o.replace('#', a) : o.replace(/,? ?#,? ?/, '').replace(/^./, function (c) { return c.toUpperCase(); }), ''); if (v === vez) await digita('Pode mandar sem vergonha. Errar aqui é de graça 😂', temas());

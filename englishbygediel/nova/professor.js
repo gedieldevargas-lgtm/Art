@@ -86,7 +86,7 @@
   function planoE(e) { var l = CP[low(e)], G = W.EBG_ALUNOS, k; if (!l || !G) return null; k = G.plano({ email: e }, l).k; if (k !== 'gratis') return k; k = G.plano({ email: e }, l.map(function (c) { return Object.assign({}, c, { created_at: null }); })).k; return k === 'gratis' ? null : ''; }   /* '' = o plano venceu */
   function planoU(u) { var k = EM[u] ? planoE(EM[u]) : null; return k === null ? maior(String(PP[u] || '').split(',')) : k; }
   function planoA(a) { return a.live_id ? '' : maior((a.emails || []).map(planoE).concat((CT[a.id] || []).map(planoU))); }   /* casal e turma: vale o maior */
-  var anel = function (k) { return k ? ' an a-' + k : ''; };
+  var anel = function (k) { return ' an a-' + (k || 'x'); };
   /* a foto é sempre a da conta do aluno. A cada volta só pergunta quem trocou, e baixa só essas (a imagem é pesada) */
   async function fotos() {
     var ids = {}; Object.keys(CT).forEach(function (k) { CT[k].forEach(function (i) { ids[i] = 1; }); }); X.duvidas.concat(X.comentarios).forEach(function (x) { if (x.user_id) ids[x.user_id] = 1; }); ids = Object.keys(ids);
@@ -113,11 +113,13 @@
   R.innerHTML = '<div class="prp-w"><header class="prp-h"><button type="button" class="prp-v" data-prp="volta" aria-label="Voltar">' + ic('esq') + '</button><h1></h1>' + NVT.botao() + '<button type="button" class="prp-eu" data-prp="eu" aria-label="Meu perfil de professor"></button></header><nav class="prp-n" aria-label="Modo professor">' + ABAS.map(function (x) { return '<button type="button" data-prp="aba" data-v="' + x[0] + '" aria-label="' + x[2] + '" title="' + x[2] + '">' + ic(x[1]) + '<span>' + x[2] + '</span><i class="pt" hidden></i></button>'; }).join('') + '</nav><div id="prp-c"></div></div><div id="prp-pe"></div>';
   P.appendChild(R); var C = $('prp-c'), T = { t: 'inicio', id: null }, pilha = [], vez = 0;
   function pontos() { var n = R.querySelector('[data-v="resp"] .pt'), i = R.querySelector('[data-v="inicio"] .pt'); n.hidden = !duvN().length; i.hidden = !pedidos().length; }
-  function bola(nome, foto, c) { return '<span class="prp-av ' + (c || '') + '"' + (foto ? ' style="background-image:url(\'' + E(foto) + '\')"' : '') + '>' + (foto ? '' : E(ini(nome))) + '</span>'; }
+  /* foto com a moldura do plano (' an a-genio' em c); ' an a-x' = plano que a gente não sabe: anel neutro */
+  function moldura(core, c) { var k = (c || '').match(/ an a-(\w+)/); return k && NV.mf ? NV.mf(core, k[1]) : core; }
+  function bola(nome, foto, c) { return moldura('<span class="prp-av ' + (c || '').replace(/ an a-\w+/, '') + '"' + (foto ? ' style="background-image:url(\'' + E(foto) + '\')"' : '') + '>' + (foto ? '' : E(ini(nome))) + '</span>', c); }
   /* sem conta ligada, vale a foto posta na mentoria; com conta e sem foto, as iniciais */
   function fotosA(a) { var c = CT[a.id] || []; return c.length ? c.map(function (i) { return FT[i]; }).filter(Boolean) : a.foto ? [a.foto] : []; }
   function fotoA(a) { return a.live_id ? 'nova/img/live.webp' : fotosA(a)[0] || ''; }
-  var av = function (a, c) { c = (c || '') + anel(planoA(a)); var f = a.live_id ? [] : fotosA(a); if (f.length > 1) return '<span class="prp-av dup ' + (c || '') + '"><i style="background-image:url(\'' + E(f[0]) + '\')"></i><i style="background-image:url(\'' + E(f[1]) + '\')"></i></span>'; return bola(a.nome, fotoA(a), c); };
+  var av = function (a, c) { c = (c || '') + (a.live_id ? '' : anel(planoA(a))); var f = a.live_id ? [] : fotosA(a); if (f.length > 1) return moldura('<span class="prp-av dup ' + c.replace(/ an a-\w+/, '') + '"><i style="background-image:url(\'' + E(f[0]) + '\')"></i><i style="background-image:url(\'' + E(f[1]) + '\')"></i></span>', c); return bola(a.nome, fotoA(a), c); };
   function vaiPra(t, id, y) { if (T.t === 'com' && t !== 'com') { Object.keys(novos).forEach(function (k) { if (VC && viu(+k)) delete novos[k]; }); aberto1 = 0; } T = { t: t, id: id || null }; pinta(); P.scrollTop = y || 0; }
   function abre(t, id) { pilha.push({ t: T.t, id: T.id, y: P.scrollTop }); vaiPra(t, id); }
   function volta() { var x = pilha.pop(); if (x) return vaiPra(x.t, x.id, x.y); if (T.t !== 'inicio') return vaiPra('inicio'); var b = P.querySelector('.hd [data-mm="inicio"]'); if (b) b.click(); }

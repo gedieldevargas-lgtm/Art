@@ -30,7 +30,7 @@
     U.l.forEach(function (u) {
       var m = u.user_metadata || {}, em = u.email.toLowerCase(), rows = (W._admCompras || {})[em] || [], p = U.pf[u.id] || {}, mi = m.mi || {};
       var t = [u.last_sign_in_at, mi.ultima, (mi.dias || []).slice(-1)[0]].filter(Boolean).map(function (x) { return +new Date(x); }).filter(Boolean), d = t.length ? Math.floor((Date.now() - Math.max.apply(null, t)) / DIA) : 9999;
-      u.n = { nome: m.full_name || m.name || em.split('@')[0], email: em, rows: rows, foto: p.status !== 'rejeitada' && p.foto || '', dias: d, sit: d < 7 ? 'ativo' : d < 30 ? 'parado' : 'inativo', p: W.EBG_ALUNOS ? EBG_ALUNOS.plano(u, rows) : { k: 'gratis' }, o: W.EBG_ORIGEM ? EBG_ORIGEM.de(u, rows) : null, conf: !!u.email_confirmed_at, ment: !!(W._admMentorandos || {})[em] };
+      u.n = { nome: m.full_name || m.name || em.split('@')[0], email: em, rows: rows, foto: p.status !== 'rejeitada' && p.foto || '', dias: d, sit: d < 7 ? 'ativo' : d < 30 ? 'parado' : 'inativo', p: W.EBG_ALUNOS ? EBG_ALUNOS.plano(u, rows) : { k: 'gratis' }, o: W.EBG_ORIGEM ? EBG_ORIGEM.de(u, rows) : null, conf: !!u.email_confirmed_at, ment: !!(W._admMentorandos || {})[em] }; u.n.mol = p.plano || u.n.p.k;
       var z = String(p.whatsapp || u.phone || m.whatsapp || m.phone || m.telefone || '').replace(/\D/g, ''); u.n.zap = z && z.length <= 11 ? '55' + z : z;
     });
     U.l.sort(function (a, b) { return a.n.nome.localeCompare(b.n.nome, 'pt-BR'); });
@@ -38,7 +38,9 @@
   }
   var PL = { inteligente: 'Inteligente', genio: 'Gênio', eom: 'Mission', gratis: 'Grátis' };
   var visto = function (d) { return d > 9000 ? 'nunca entrou' : d < 1 ? 'entrou hoje' : d === 1 ? 'entrou ontem' : 'há ' + d + ' dias'; };
-  function ava(n, f, c) { return '<span class="gp-av ' + (c || '') + '"' + (f ? ' style="background-image:url(\'' + E(f) + '\')"' : '') + '>' + (f ? '' : E((n || '?').trim().charAt(0).toUpperCase())) + '</span>'; }
+  function ava(n, f, c, pl) { var o = '<span class="gp-av ' + (c || '') + '"' + (f ? ' style="background-image:url(\'' + E(f) + '\')"' : '') + '>' + (f ? '' : E((n || '?').trim().charAt(0).toUpperCase())) + '</span>'; return pl !== undefined && NV.mf ? NV.mf(o, pl) : o; }
+  /* plano da mentoria: o do aluno, achado pelo e-mail. Live fixa não é aluno: sem moldura */
+  function plM(a) { if (a.live_id) return undefined; var l = (a.emails || []).map(function (e) { var u = U.l.filter(function (x) { return x.email.toLowerCase() === String(e).toLowerCase(); })[0]; return u ? u.n.mol : ''; }).join(','), M = W.EBG_MOLDURA; return M && M.lista(l)[0] || null; }
   var men = function () { return W.EBG_MENTORIA && EBG_MENTORIA.dados ? EBG_MENTORIA.dados() : { alunos: [], enc: [], pres: {} }; };
   async function pendencias() {
     var r = await Promise.all([q(_sb.from('mi_questions').select('id,answer')), q(_sb.from('mi_lesson_comments').select('id,lesson_id,is_admin,created_at').order('created_at', { ascending: false }).limit(300)), q(_sb.from('mi_perfis').select('user_id').eq('status', 'pendente')), alunos().catch(function () { return []; })]);
@@ -93,7 +95,7 @@
     var l = base.filter(function (u) { return passa(u); }), at = { conf: 'Sem confirmar o e-mail', ativo: 'Ativos', parado: 'Parados', inativo: 'Sumidos' }[F.sit];
     b.innerHTML = (at || F.or !== 'todas' || F.pg !== 'todos' ? '<button type="button" class="adn-lf" data-adn="limpa">' + E([at, F.pg !== 'todos' ? { pago: 'Pagos', lib: 'Liberados por você', gratis: 'Grátis' }[F.pg] : '', F.or !== 'todas' ? (EBG_ORIGEM.lista.filter(function (o) { return o.k === F.or; })[0] || {}).nome : ''].filter(Boolean).join(', ')) + ic('x') + '</button>' : '') +
       pilulas('pl', [['todos', 'Todos', base.length]].concat(['inteligente', 'genio', 'eom', 'gratis'].map(function (k) { return [k, PL[k], c[k] || 0]; })), F.pl) +
-      (l.length ? '<div class="adn-l">' + l.map(function (u) { var n = u.n; return '<button type="button" class="adn-li" data-adn="ficha" data-arg="' + u.id + '"><span class="adn-av">' + ava(n.nome, n.foto) + '<i class="s-' + n.sit + '"></i></span><span class="tx"><b>' + E(n.nome) + '</b><small>' + (n.conf ? visto(n.dias) : 'falta confirmar o e-mail') + '</small></span><em class="p-' + n.p.k + '">' + PL[n.p.k] + '</em></button>'; }).join('') + '</div>' : vazio('lupa', 'Ninguém com esse filtro'));
+      (l.length ? '<div class="adn-l">' + l.map(function (u) { var n = u.n; return '<button type="button" class="adn-li" data-adn="ficha" data-arg="' + u.id + '"><span class="adn-av">' + ava(n.nome, n.foto, '', n.mol) + '<i class="s-' + n.sit + '"></i></span><span class="tx"><b>' + E(n.nome) + '</b><small>' + (n.conf ? visto(n.dias) : 'falta confirmar o e-mail') + '</small></span><em class="p-' + n.p.k + '">' + PL[n.p.k] + '</em></button>'; }).join('') + '</div>' : vazio('lupa', 'Ninguém com esse filtro'));
   }
   function filtro() {
     var g = function (k, t, l) { return '<h3>' + t + '</h3><div class="adn-op">' + l.map(function (x) { return '<button type="button" class="' + (F[k] === x[0] ? 'on' : '') + '" data-adn="fil" data-k="' + k + '" data-v="' + x[0] + '">' + (x[2] ? '<i style="background:' + x[2] + '"></i>' : '') + E(x[1]) + '</button>'; }).join('') + '</div>'; };
@@ -110,7 +112,7 @@
   }, s: function () { var p = $('adm-alunos'); if (p) { p.classList.remove('adn-fi'); var f = p.querySelector('.al-h [data-al=""]'); if (f) f.click(); } } };
   function topoFicha(u) {
     var n = u.n, x = 'data-arg="' + u.id + '"';
-    C.innerHTML = '<div class="adn-fh">' + ava(n.nome, n.foto, 'g') + '<h2>' + E(n.nome) + '</h2><p>' + E(n.email) + '</p><div class="adn-ch"><em class="p-' + n.p.k + '">' + PL[n.p.k] + '</em><span><i class="s-' + n.sit + '"></i>' + visto(n.dias) + '</span></div></div>' +
+    C.innerHTML = '<div class="adn-fh">' + ava(n.nome, n.foto, 'g', n.mol) + '<h2>' + E(n.nome) + '</h2><p>' + E(n.email) + '</p><div class="adn-ch"><em class="p-' + n.p.k + '">' + PL[n.p.k] + '</em><span><i class="s-' + n.sit + '"></i>' + visto(n.dias) + '</span></div></div>' +
       (n.conf ? '' : '<button type="button" class="nv-btn adn-c1" data-adn="confirma" ' + x + '>' + ic('email') + 'Confirmar o e-mail dele</button>') +
       '<div class="adn-as">' + acao('zap', 'zap', 'WhatsApp', n.zap ? '' : 'ap', x) + acao('senha', 'chave', 'Nova senha', '', x) + acao('ment', 'conversa', n.ment ? 'Mentoria' : 'Pôr na mentoria', '', x) + acao('compras', 'carrinho', 'Compras', '', x) + acao('diag', 'prisma', 'Diagnóstico', '', x) + acao('apaga', 'lixo', 'Apagar', 'r', x) + '</div>';
   }
@@ -129,7 +131,7 @@
   /* 5. mentorias (junta Mentorias do professor, Central das Mentorias e Salas fixas) */
   T.mentorias = { t: 'Mentorias', d: function () { return '<button type="button" class="adn-v p" data-mt="novo" aria-label="Nova mentoria">' + ic('mais1') + '</button>'; }, m: function () {
     C.innerHTML = '<div class="adn-as t3">' + '<button type="button" class="adn-ac" data-mt="minha"><span>' + ic('camera') + '</span><b>Minha sala</b></button>' + acao('relat', 'jornal', 'Relatórios') + '<button type="button" class="adn-ac" data-mt="importar"><span>' + ic('baixar') + '</span><b>Importar</b></button></div><div id="adn-me">' + carregando + '</div>';
-    var v = vez; if (men().alunos.length) mentorias(); (W.EBG_MENTORIA ? EBG_MENTORIA.recarregar() : Promise.resolve()).then(function () { if (v === vez) mentorias(); });
+    var v = vez; if (men().alunos.length) mentorias(); (W.EBG_MENTORIA ? EBG_MENTORIA.recarregar() : Promise.resolve()).then(function () { if (v === vez) mentorias(); }); if (!U.ok) alunos().then(function () { if (v === vez) mentorias(); });
   } };
   var hhmm = function (d) { return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }, SEM = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function mentorias() {
@@ -140,7 +142,7 @@
       if (a.fim) { var p = String(a.fim).split('-'), k = Math.ceil((new Date(+p[0], +p[1], 0, 23, 59) - ag) / DIA); if (k <= 30) fim.push({ a: a, k: k }); }
     });
     prox.sort(function (x, y) { return x.d - y.d; });
-    var av = function (a) { return '<span class="adn-av">' + ava(a.nome, a.foto) + (G.on(a) ? '<i class="s-ativo"></i>' : '') + '</span>'; };
+    var av = function (a) { return '<span class="adn-av">' + ava(a.nome, a.foto, '', plM(a)) + (G.on(a) ? '<i class="s-ativo"></i>' : '') + '</span>'; };
     var item = function (a) { var f = (G.fixos(a, 1) || [])[0], ft = G.feitos(a), pd = ped.some(function (e) { return e.mentoria_id === a.id; }); return '<button type="button" class="adn-li' + (a.ativo === false ? ' off' : '') + '" data-adn="mentor" data-arg="' + a.id + '">' + av(a) + '<span class="tx"><b>' + E(a.nome) + '</b><small>' + (G.on(a) ? 'na sala agora' : f ? SEM[f.getDay()] + ', ' + hhmm(f) : 'sem horário fixo') + '</small></span>' + (pd ? '<em class="p-genio">Pedido</em>' : (a.emails || []).length || a.live_id ? (a.encontros_total ? '<em>' + ft + '/' + a.encontros_total + '</em>' : ic('dir')) : '<em class="p-r">Sem e-mail</em>') + '</button>'; };
     var gr = function (t, l) { return l.length ? '<h2>' + t + '</h2><div class="adn-l">' + l.map(item).join('') + '</div>' : ''; }, viva = M.alunos.filter(function (a) { return a.ativo !== false; });
     b.innerHTML = (ped.length ? '<h2>Pedidos</h2><div class="adn-l">' + ped.map(function (e) { var a = M.alunos.filter(function (x) { return x.id === e.mentoria_id; })[0] || { nome: e.email || 'Aluno' }, d = new Date(e.inicio); return '<div class="adn-pe" data-e="' + e.id + '"><div>' + av(a) + '<span class="tx"><b>' + E(a.nome) + '</b><small>' + SEM[d.getDay()] + ', ' + MES[d.getMonth()] + ' ' + d.getDate() + ', ' + hhmm(d) + '</small></span></div><div class="adn-2"><button type="button" class="nv-btn m2" data-mt="recusar">Recusar</button><button type="button" class="nv-btn" data-mt="confirmar">Confirmar</button></div></div>'; }).join('') + '</div>' : '') +
@@ -156,7 +158,7 @@
   } };
   function topoMentor(a) {
     var G = EBG_MENTORIA, f = (G.fixos(a, 1) || [])[0], x = 'data-id="' + a.id + '" ', mt = function (k, i, t, c) { return '<button type="button" class="adn-ac ' + (c || '') + '" data-mt="' + k + '" ' + x + '><span>' + ic(i) + '</span><b>' + t + '</b></button>'; };
-    C.innerHTML = '<div class="adn-fh">' + ava(a.nome, a.foto, 'g') + '<h2>' + E(a.nome) + '</h2><p>' + ({ particular: 'Individual', casal: 'Casal', turma: 'Turma' }[a.tipo] || '') + (f ? ', ' + SEM[f.getDay()] + ', ' + hhmm(f) : '') + '</p></div><button type="button" class="nv-btn adn-c1" data-mt="prof" ' + x + '>' + ic('camera') + 'Entrar na sala</button><div class="adn-as">' +
+    C.innerHTML = '<div class="adn-fh">' + ava(a.nome, a.foto, 'g', plM(a)) + '<h2>' + E(a.nome) + '</h2><p>' + ({ particular: 'Individual', casal: 'Casal', turma: 'Turma' }[a.tipo] || '') + (f ? ', ' + SEM[f.getDay()] + ', ' + hhmm(f) : '') + '</p></div><button type="button" class="nv-btn adn-c1" data-mt="prof" ' + x + '>' + ic('camera') + 'Entrar na sala</button><div class="adn-as">' +
       mt('edit-m', 'lapis', 'Editar') + (a.live_id ? '' : mt('copiar', 'link', 'Copiar link') + acao('mzap', 'zap', 'WhatsApp', a.whatsapp ? '' : 'ap', 'data-arg="' + a.id + '"') + acao('mrel', 'jornal', 'Relatórios', '', 'data-arg="' + a.id + '"')) + mt('status', a.ativo === false ? 'play' : 'pausa', a.ativo === false ? 'Reativar' : 'Pausar') + acao('mapaga', 'lixo', 'Apagar', 'r', 'data-arg="' + a.id + '"') + '</div>';
   }
 

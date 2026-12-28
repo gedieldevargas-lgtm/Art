@@ -252,3 +252,9 @@ body.vf #pane-modulos:not(.active),body.vf #mod-view-lesson:not([style*="block"]
 .zp,.nova .ai-panel.open{background:#0d1a2d}.zp-m{background-color:#0d1a2d}
 .zp-h,.zp-i,.nova .ai-input{background:#172b45!important}
 .zp-i input,.nova .ai-input #ai-txt{background:#203a5a!important}
+/* moldura do plano em toda foto (28/12): anel e emblema iguais aos da comunidade. Em lista o anel fica parado, pra não distrair nem pesar */
+.nova .mf{align-self:center;margin:4px;vertical-align:middle}.nova .mf>*{margin:0}.nova .mf .mf-s{margin:0}
+.gp-l .mf::after,.gp-cl .mf::after,.gp-ped .mf::after,.zp .mf::after,.nova #ai-panel .mf::after,.prp .mf::after,.fo-gp .gp-l .mf::after,#adn .mf::after,#prf .mf::after,.prp-g .mf::after,.prp-li .mf::after{animation:none;filter:none}
+.gp-l .mf::before,.gp-cl .mf::before,.zp .mf::before,.nova #ai-panel .mf::before,#adn .mf::before,#prf .mf::before{border-width:2px;opacity:.95}.gp-cl{padding:5px 16px 2px}.gp-cl .gp-av{width:54px;height:54px}.gp-cl .mf{margin:4px}
+.zp-l>.mf{flex:none;align-self:flex-end;margin:3px}.zp-l>.mf>img:first-child,.zp-l>.mf>.gp-av{width:30px;height:30px;border-radius:50%;object-fit:cover;font-size:11px}.zp-h .mf>img.mf-s{width:max(15px,36%);height:auto;border-radius:0;object-fit:contain}
+.adn-av .mf+i{bottom:auto;top:1px;z-index:3}
