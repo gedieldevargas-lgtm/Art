@@ -53,7 +53,7 @@
   var P = 'https://pay.kiwify.com.br/', N = '.netlify.app/';
   /* captador: 3 perguntas rápidas e a oferta. pagar: direto no pagamento, pra quem já decidiu. Conferidos em 25/12/2026 */
   var PROD = [
-    { k: 'programa', n: 'Programa Inteligente', v: '6x ' + rs(PROGRAMA), img: 'nova/img/live.webp', s: ['curso'], l: 'https://diagnosticogediel' + N, p: P + 'CohRPDI', m: 'esse teste rápido mostra por onde começar o seu inglês e como o programa pode te ajudar' },
+    { k: 'programa', n: 'Programa Inteligente', v: '6x ' + rs(PROGRAMA), img: 'nova/img/programa.webp', s: ['curso'], l: 'https://diagnosticogediel' + N, p: P + 'CohRPDI', m: 'esse teste rápido mostra por onde começar o seu inglês e como o programa pode te ajudar' },
     { k: 'mission', n: 'Plano Mission', v: 'R$ 25 por mês', img: 'nova/img/devocional.webp', s: ['curso', 'fe'], l: 'https://captadoreom' + N, p: P + 'oIjfTK8', m: 'aqui você aprende inglês com a Bíblia, em devocionais curtos' },
     { k: 'secreta', n: 'Aula Secreta', v: 'R$ 47', img: 'nova/img/m-idioms.webp', s: ['curso', 'fala'], l: 'https://aulasecreta' + N, p: P + 'jykOqZL', m: 'essa aula mostra o que destrava a fala antes de estudar mais' },
     { k: 'viagem', n: 'Passaporte do Inglês', v: 'R$ 27', img: 'img/capa-viagens.webp', s: ['viagem', 'livro'], l: 'https://ebookviagens' + N, p: P + 'KLUPohN', m: 'pra sua viagem: o que falar do aeroporto ao restaurante' },
