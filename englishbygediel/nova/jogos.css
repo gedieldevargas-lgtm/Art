@@ -46,3 +46,4 @@ html.nvj{color-scheme:light}html.nvj.esc{color-scheme:dark}
 .nvj .cv:hover .ce.nv3 img{box-shadow:0 22px 34px -12px rgba(0,0,0,.65)}
 @media(max-width:520px){.nvj .covers{gap:24px 10px!important}.nvj .cv .ce.nv3{width:104px;height:104px}.nvj .cv .ce.nv3 img{border-radius:24px}}
 @media(max-width:360px){.nvj .cv .ce.nv3{width:88px;height:88px}}
+@media(max-width:480px){.mask{letter-spacing:.16em!important}}
