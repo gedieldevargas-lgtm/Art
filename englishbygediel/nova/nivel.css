@@ -51,3 +51,4 @@
 .pd-r{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px 9px;max-width:none!important}.pd-x{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2}.pd-x s{font-size:15.5px;font-weight:500;color:rgba(255,255,255,.72)}
 @media(max-height:640px){.pd .fl-o{width:84px;height:84px;--s:38px}}
 .pf-g{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}#nv-fala .pt-g button[aria-pressed=true]{background:#fff;color:#1a2f8f}@media(min-width:760px){.pf-p{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fl-bb>:is(p,h1,h2){text-align:center}
