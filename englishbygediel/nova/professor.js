@@ -89,7 +89,7 @@
   var duvN = function () { return X.duvidas.filter(function (q) { return !q.answer; }); };
 
   /* ───────── moldura ───────── */
-  var ABAS = [['inicio', 'home', 'Início'], ['alunos', 'pessoas', 'Alunos'], ['orc', 'cartao', 'Orçamentos'], ['prod', 'carrinho', 'Produtos'], ['resp', 'pergunta', 'Respostas'], ['com', 'mensagem', 'Comentários']];
+  var ABAS = [['inicio', 'home', 'Início'], ['cal', 'calendario', 'Calendário'], ['alunos', 'pessoas', 'Alunos'], ['orc', 'cartao', 'Orçamentos'], ['prod', 'carrinho', 'Produtos'], ['resp', 'pergunta', 'Respostas'], ['com', 'mensagem', 'Comentários']];
   var R = D.createElement('div'); R.id = 'prf';
   R.innerHTML = '<div class="prp-w"><header class="prp-h"><button type="button" class="prp-v" data-prp="volta" aria-label="Voltar">' + ic('esq') + '</button><h1></h1><button type="button" class="prp-eu" data-prp="eu" aria-label="Meu perfil de professor"></button></header><nav class="prp-n" aria-label="Modo professor">' + ABAS.map(function (x) { return '<button type="button" data-prp="aba" data-v="' + x[0] + '" aria-label="' + x[2] + '" title="' + x[2] + '">' + ic(x[1]) + '<span>' + x[2] + '</span><i class="pt" hidden></i></button>'; }).join('') + '</nav><div id="prp-c"></div></div><div id="prp-pe"></div>';
   P.appendChild(R); var C = $('prp-c'), T = { t: 'inicio', id: null }, pilha = [], vez = 0;
@@ -104,8 +104,8 @@
   function volta() { var x = pilha.pop(); if (x) return vaiPra(x.t, x.id, x.y); if (T.t !== 'inicio') return vaiPra('inicio'); var b = P.querySelector('.hd [data-mm="inicio"]'); if (b) b.click(); }
   var nada = function (i, t) { return '<div class="prp-0">' + ic(i) + '<b>' + t + '</b></div>'; };
   function pinta() {
-    var K = { inicio: inicio, alunos: alunos, aluno: ficha, orc: lista, novo: novo, prod: prod, resp: resp, com: coment }, tit = { inicio: 'Olá, ' + E(n1(sTit(EU && EU.nome))), alunos: 'Alunos', aluno: '', orc: 'Orçamentos', novo: 'Novo orçamento', prod: 'Produtos', resp: 'Respostas', com: 'Comentários' };
-    R.dataset.t = T.t; R.querySelector('.prp-h h1').innerHTML = tit[T.t]; R.querySelector('.prp-eu').innerHTML = EU ? bola(sTit(EU.nome), EU.foto) : ''; $('prp-pe').innerHTML = '';
+    var K = { inicio: inicio, cal: calend, alunos: alunos, aluno: ficha, orc: lista, novo: novo, prod: prod, resp: resp, com: coment }, tit = { inicio: 'Olá, ' + E(n1(sTit(EU && EU.nome))), cal: 'Calendário', alunos: 'Alunos', aluno: '', orc: 'Orçamentos', novo: 'Novo orçamento', prod: 'Produtos', resp: 'Respostas', com: 'Comentários' };
+    if (T.t !== 'cal' && CAL) { CAL.sai(); CAL = null; } R.dataset.t = T.t; R.querySelector('.prp-h h1').innerHTML = tit[T.t]; R.querySelector('.prp-eu').innerHTML = EU ? bola(sTit(EU.nome), EU.foto) : ''; $('prp-pe').innerHTML = '';
     var on = { aluno: 'alunos', novo: 'orc' }[T.t] || T.t; [].forEach.call(R.querySelectorAll('.prp-n button'), function (b) { b.classList.toggle('on', b.dataset.v === on); if (b.dataset.v === on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     if (LE < 0) { C.innerHTML = '<div class="prp-0">' + ic('calendario') + '<b>Não consegui abrir suas aulas agora</b><button type="button" class="prp-bt" data-prp="denovo">Tentar de novo</button></div>'; return; }
     if (!EU || (!LE && !/^(prod|orc|novo)$/.test(T.t))) { C.innerHTML = '<div class="prp-ld" role="status" aria-label="Carregando"><i></i><i></i><i></i></div>'; return; } K[T.t]();
@@ -165,6 +165,22 @@
   var linkSala = function (a) { return a.k ? 'https://gedielcentral.netlify.app/sala.html?sala=' + encodeURIComponent(a.sala) + '&k=' + encodeURIComponent(a.k) : ''; };
   async function encontro(id, st) { var r = await _sb.from('mi_mentoria_encontros').update({ status: st }).eq('id', id).select('id'); if (r.error || !(r.data || []).length) return aviso('Não salvou. Tenta de novo.'); X.enc.forEach(function (e) { if (e.id === id) e.status = st; }); aviso(st === 'confirmado' ? 'Aula confirmada' : st === 'cancelado' ? 'Pedido recusado' : 'Salvo', 1); pontos(); pinta(); }
 
+  /* ───────── calendário (nova/calendario.js) ───────── */
+  var CAL = null, UID = null;
+  function calend() {
+    if (CAL) return CAL.pinta(); if (!W.EBG_CAL) return void (C.innerHTML = nada('calendario', 'Não consegui abrir o calendário'));
+    if (!UID) { C.innerHTML = '<div class="prp-ld" role="status" aria-label="Carregando"><i></i><i></i></div>'; _sb.auth.getSession().then(function (r) { UID = r.data.session.user.id; if (T.t === 'cal' && !CAL) calend(); }); return; }
+    C.innerHTML = (/^deploy-preview|^localhost/.test(location.hostname) ? '<p class="prp-av2">' + ic('raio') + 'Teste: marcar aula aqui já vale na área de hoje. Compromisso não.</p>' : '') + '<div></div>';
+    CAL = EBG_CAL({ host: C.lastElementChild, dono: { id: UID, eu: UID, nome: EU.nome }, fora: EU.admin ? 'central' : 'google', manda: EU.admin, alunos: function () { return X.alunos; }, enc: function () { return X.enc; }, av: av, novaAula: marcaAula,
+      toca: function (x, q, r) {
+        if (x.st === 'pedido') return verPedido(x.enc.id); var a = x.a;
+        NV.folha('<div class="prp-ph">' + av(a, 'g') + '<div><h2>' + E(a.nome) + '</h2><p>' + q + '<br>' + r + '</p></div></div><button type="button" class="nv-btn" data-prp="sala" data-id="' + a.id + '">Entrar na sala</button>' + (a.live_id ? '' : '<button type="button" class="prp-b2" data-prp="aluno" data-id="' + a.id + '">' + ic('pessoa') + '<span>Ver aluno</span></button>'), 'fo-prp', a.nome);
+      } });
+  }
+  async function marcaAula(id, q) {
+    var r = await _sb.from('mi_mentoria_encontros').insert({ mentoria_id: id, inicio: q.toISOString(), status: 'confirmado' }).select().single(); if (r.error) { aviso('Não marcou. Tenta de novo.'); return false; } X.enc.push(r.data); aviso('Aula marcada', 1); return true;
+  }
+
   /* ───────── alunos ───────── */
   var TP = { particular: 'Individual', casal: 'Casal', turma: 'Turma' }, filtroA = 'on';
   function alunos() {
@@ -184,7 +200,7 @@
     var f = e.target.closest('.prp-fm:not([id])'); if (f) { e.preventDefault(); var a = aluno(f.dataset.id), v = function (k) { return f.elements[k].value.trim(); }, b = f.querySelector('.prp-bt'); b.disabled = true;
       try { if (BANCO) await rpc('prof_salvar_aluno', { p_id: a.id, p_nivel: v('nivel'), p_objetivo: v('objetivo'), p_notas: v('notas'), p_resumo: v('resumo') }); else { var r = await _sb.from('mi_mentoria_notas').upsert({ mentoria_id: a.id, nivel: v('nivel') || null, objetivo: v('objetivo') || null, notas: v('notas') || null }); if (r.error) throw r.error; if (v('resumo') !== (a.resumo || '')) { r = await _sb.from('mi_mentorias').update({ resumo: v('resumo') || null, resumo_em: v('resumo') ? new Date().toISOString() : null }).eq('id', a.id); if (r.error) throw r.error; } }
         ['nivel', 'objetivo', 'notas', 'resumo'].forEach(function (k) { a[k] = v(k) || null; }); aviso('Salvo', 1); if (T.id === a.id) ficha(); } catch (x) { b.disabled = false; aviso('Não salvou. Tenta de novo.'); } return; }
-    f = e.target.closest('#prp-mc'); if (f) { e.preventDefault(); var i = f.elements.q.value; if (!i) return; var r2 = await _sb.from('mi_mentoria_encontros').insert({ mentoria_id: f.dataset.id, inicio: new Date(i).toISOString(), status: 'confirmado' }).select().single(); if (r2.error) return aviso('Não marcou. Tenta de novo.'); X.enc.push(r2.data); NV.fechaFolha(); aviso('Aula marcada', 1); pinta(); return; }
+    f = e.target.closest('#prp-mc'); if (f) { e.preventDefault(); var i = f.elements.q.value; if (!i) return; if (await marcaAula(f.dataset.id, new Date(i))) { NV.fechaFolha(); pinta(); } return; }
     f = e.target.closest('#prp-me'); if (f) { e.preventDefault(); var n = f.elements.n.value.replace(/\s+/g, ' ').trim(), w = f.elements.w.value.replace(/\D/g, ''); if (n.length < 2) return f.elements.n.focus(); if (w && w.length < 12) w = '55' + w; if (w && (w.length < 12 || w.length > 15)) return aviso('Confira o WhatsApp com DDD');
       try { if (BANCO) await rpc('prof_salvar_eu', { p_nome: n, p_whatsapp: w }); else sv('nv_prof_eu', { nome: n, whatsapp: w }); EU.nome = n; EU.whatsapp = w; NV.fechaFolha(); aviso('Salvo', 1); pinta(); } catch (x) { aviso('Não salvou. Tenta de novo.'); } }
   });
@@ -369,13 +385,31 @@
       '<form id="prp-np" class="prp-fm"><label><span>Novo professor</span><input name="n" maxlength="60" placeholder="Nome" required></label><input name="e" type="email" placeholder="E-mail do login" aria-label="E-mail do login" required><button type="submit" class="nv-btn">Adicionar</button></form>', 'fo-prp', 'Professores');
   }
   D.addEventListener('click', async function (e) {
-    var b = e.target.closest('[data-prpa]'); if (!b) return; var k = b.dataset.prpa, r; if (k === 'abre') return profs(); b.disabled = true;
+    var b = e.target.closest('[data-prpa]'); if (!b) return; var k = b.dataset.prpa, r; if (k === 'cals') return cals(); if (k === 'abre') return profs(); b.disabled = true;
     if (k === 'aluno') r = await _sb.from('mi_mentorias').update({ professor_id: b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.id }).eq('id', b.dataset.m); else r = await _sb.from('professores').update({ ativo: k === 'poe' }).eq('user_id', b.dataset.id);
     if (r.error) { b.disabled = false; return aviso('Não salvou. Tenta de novo.'); } profs();
   });
   D.addEventListener('submit', async function (e) { if (e.target.id !== 'prp-np') return; e.preventDefault(); var f = e.target.elements; try { await rpc('prof_criar', { p_email: f.e.value, p_nome: f.n.value }); aviso('Professor adicionado', 1); profs(); } catch (x) { aviso(/login/.test(x.message || '') ? 'Esse e-mail ainda não tem login' : 'Não salvou. Tenta de novo.'); } });
+  /* calendários de todos os professores: só o administrador abre, vê e põe compromisso no de outro. No endereço de teste entram dois professores de exemplo */
+  var EXS = [['ex-ana', 'Ana Souza', [['Beatriz', 'particular', [1, 3], '09:00'], ['Rafael e Lia', 'casal', [2], '19:00'], ['Pedro', 'particular', [2, 4], '14:00'], ['Turma A2', 'turma', [5], '18:30'], ['Sofia', 'particular', [1, 3], '16:30']], [{ id: 'x1', t: 'Reunião de equipe', d: ymd(new Date(Date.now() - 14 * 864e5)), wd: [1], s: '11:00', e: '12:00', por: 'Gediel' }]],
+    ['ex-lucas', 'Lucas Lima', [['Helena', 'particular', [2, 4], '08:00'], ['Turma Kids', 'turma', [6], '10:00'], ['Bruno', 'particular', [1, 5], '20:00'], ['Camila e Davi', 'casal', [3], '19:30']], []]];
+  var CO = null, CV = null;
+  async function cals() {
+    var teste = /^deploy-preview|^localhost/.test(location.hostname), l = [], eu = (await _sb.auth.getSession()).data.session.user.id, meus = M() ? M().dados() : { alunos: [], enc: [] }, de = {};
+    if (BANCO) { var r = await Promise.all([_sb.from('professores').select('user_id,nome,ativo').eq('ativo', true).order('nome'), _sb.from('mi_mentorias').select('id,professor_id')]); l = (r[0].data || []).filter(function (p) { return p.user_id !== eu; }); (r[1].data || []).forEach(function (x) { de[x.id] = x.professor_id; }); }
+    var ps = [{ id: eu, nome: EU.nome, foto: EU.foto, fora: 'central', f: function (a) { return !de[a.id] || de[a.id] === eu; } }].concat(l.map(function (p) { return { id: p.user_id, nome: p.nome, f: function (a) { return de[a.id] === p.user_id; } }; }), teste && !l.length ? EXS.map(function (x) { return { id: x[0], nome: x[1], exemplo: 1, comp: x[3], al: x[2].map(function (m, i) { return { id: x[0] + i, nome: m[0], tipo: m[1], dias: m[2], hora: m[3], ativo: true }; }) }; }) : []);
+    if (!CO) { CO = D.createElement('div'); CO.id = 'cal-ov'; D.body.appendChild(CO); CO.addEventListener('click', function (e) { var b = e.target.closest('[data-prpa]'); if (!b) return; if (b.dataset.prpa === 'cfecha') { fechaCals(); e.stopPropagation(); } else if (b.dataset.prpa === 'cde') { mostraDe(ps.filter(function (p) { return p.id === b.dataset.id; })[0], 1); e.stopPropagation(); } }); }
+    CO.innerHTML = '<div class="prp-w"><header class="prp-h"><button type="button" class="prp-v" data-prpa="cfecha" aria-label="Voltar">' + ic('esq') + '</button><h1>Calendários</h1></header><div class="cal-ps">' + ps.map(function (p) { return '<button type="button" data-prpa="cde" data-id="' + p.id + '">' + bola(sTit(p.nome), p.foto) + '<b>' + E(n1(sTit(p.nome))) + '</b></button>'; }).join('') + '</div><div id="cal-de"></div></div>'; D.body.classList.add('cal-on'); CO.scrollTop = 0;
+    var mostraDe = function (p) {
+      if (CV) CV.sai(); [].forEach.call(CO.querySelectorAll('.cal-ps button'), function (b) { b.setAttribute('aria-pressed', b.dataset.id === p.id); }); var h = $('cal-de'); h.innerHTML = '<div></div>';
+      var al = p.al || meus.alunos.filter(p.f), ids = {}; al.forEach(function (a) { ids[a.id] = 1; }); var en = p.exemplo ? [] : meus.enc.filter(function (e) { return ids[e.mentoria_id]; });
+      CV = EBG_CAL({ host: h.firstChild, dono: { id: p.id, eu: eu, nome: p.nome, exemplo: p.exemplo, comp: p.comp }, fora: p.fora, manda: true, alunos: function () { return al; }, enc: function () { return en; }, av: function (a) { return bola(a.nome, a.foto || ''); } });
+    };
+    mostraDe(ps[1] || ps[0]);
+  }
+  function fechaCals() { if (CV) { CV.sai(); CV = null; } D.body.classList.remove('cal-on'); }
   async function adm() {
-    try { await quem(); } catch (e) { return; } if (!BANCO) return; var c = $('adn-c'); if (!c) return; var f = function () { var m = c.querySelector('[data-adn="mentorias"].adn-t'); if (m && !c.querySelector('[data-prpa="abre"]')) m.insertAdjacentHTML('afterend', '<button type="button" class="adn-t" data-prpa="abre"><span>' + ic('formado') + '</span><b>Professores</b></button>'); }; new MutationObserver(f).observe(c, { childList: true }); f();
+    try { await quem(); } catch (e) { return; } var c = $('adn-c'); if (!c) return; var f = function () { var m = c.querySelector('[data-adn="mentorias"].adn-t'); if (m && !c.querySelector('[data-prpa="cals"]')) m.insertAdjacentHTML('afterend', (BANCO ? '<button type="button" class="adn-t" data-prpa="abre"><span>' + ic('formado') + '</span><b>Professores</b></button>' : '') + '<button type="button" class="adn-t" data-prpa="cals"><span>' + ic('calendario') + '</span><b>Calendários</b></button>'); }; new MutationObserver(f).observe(c, { childList: true }); f();
   }
   var t0 = setInterval(async function () { if (!A().pronto) return; clearInterval(t0); if (admin()) return adm(); try { await quem(); } catch (e) { return; } if (EU.professor) soProfessor(); meuProf(); }, 250);
   W.EBG_PROF = { abrir: abre, eu: quem };
