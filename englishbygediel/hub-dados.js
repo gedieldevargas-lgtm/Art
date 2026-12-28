@@ -52,7 +52,7 @@
     return {
       tema: { fundo: '#0a1426', card: '#13233f', destaque: '#4a5a35', destaqueClaro: '#8fa66a', texto: '#ffffff', suave: '#a7b3c6', gradiente: 'img/gradiente-azul.webp' },
       entrada: { marca: 'englishbygediel', rotulo: 'Escolha o seu caminho', titulo: 'Qual modo você quer', palavra: 'ligar', tituloFim: 'hoje?',
-        dica: 'Toque num card ou arraste pra girar.', foto: 'img/gediel-centro-2.webp', fundo: 'img/gradiente-azul.webp', botao: 'Ligar' },
+        foto: 'img/gediel-centro-2.webp', fundo: 'img/gradiente-azul.webp', botao: 'Ligar' },
       modos: (C.modos || []).map(m => ({ id: m.id, nome: m.nome, img: m.img, marca: m.marca || '', texto: (C.textoModo || {})[m.id] || '',
         recorte: !!m.recorte, tamanho: m.recorte || 100, verde: !!m.verde, ativo: true })),
       topo: { nome: 'Gediel Vargas', verificado: true, cargo: 'Professor · Mentor · Inglês Inteligente',

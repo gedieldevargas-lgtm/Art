@@ -147,7 +147,7 @@
 
   /* ---------- edição direto na página ---------- */
   const TEXTOS = {
-    '#eMarca': 'entrada.marca', '#eRotulo': 'entrada.rotulo', '#eDica': 'entrada.dica', '#tNome': 'topo.nome', '#tCargo': null,
+    '#eMarca': 'entrada.marca', '#eRotulo': 'entrada.rotulo', '#tNome': 'topo.nome', '#tCargo': null,
     '#dRotulo': 'destaque.rotulo', '#dTitulo': 'destaque.titulo', '#dTexto': 'destaque.texto', '#dBotao': 'destaque.botao',
     '#sGratis': 'secoes.gratis', '#sPagos': 'secoes.pagos', '#sBotaoPagos': 'secoes.botaoPagos', '#sMembros': 'secoes.membros', '#sMembrosSub': 'secoes.membrosSub',
     '#sExtras': 'secoes.extras', '#sAlunos': 'secoes.alunos', '#aRotulo': 'aplicacao.rotulo', '#aTexto': 'aplicacao.texto', '#rNome': 'rodape.nome', '#rLinha': 'rodape.linha'

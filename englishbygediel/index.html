@@ -210,12 +210,9 @@ a{text-decoration:none}
 .ent-topo b{color:var(--cobre2)}
 .ent-titulo{text-align:center;margin-top:3vh;padding:0 16px;position:relative;z-index:6}
 .ent-titulo small{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
-.ent-nome{font-size:clamp(20px,3.4vw,28px);line-height:1.1;color:var(--marfim);letter-spacing:-.01em}
-.ent-nome span{display:block;font-family:Inter,system-ui,sans-serif;font-size:13px;color:var(--dim);margin-top:4px;letter-spacing:0}
 #eRotulo{display:none}
 .ent-titulo #eTitulo{font-size:clamp(42px,9.5vw,96px);line-height:.98;margin-top:8px;letter-spacing:-.02em}
 .ent-titulo #eTitulo em{color:var(--cobre2)}
-.ent-titulo p{font-size:13px;margin-top:8px}
 .anel{position:relative;flex:1;width:100%;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none}
 .anel:active{cursor:grabbing}
 .gediel{position:absolute;left:50%;bottom:-125px;height:min(81.6vh,912px);max-width:none;transform:translateX(-50%);z-index:5;pointer-events:none;filter:drop-shadow(0 18px 34px rgba(0,0,0,.45))}
@@ -475,9 +472,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   <div class="ent-topo"><span id="eMarca">english<b>by</b>gediel</span><button class="entrar-btn" type="button" data-login><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="entrarTxt">Entrar</span></button></div>
   <div class="ent-titulo">
     <small id="eRotulo">Escolha o seu caminho</small>
-    <h1 class="ent-nome serif">Gediel Vargas<span>Professor e mentor de inglês · músico · artista</span></h1>
-    <h2 class="serif" id="eTitulo">Qual modo você quer <em>ligar</em> hoje?</h2>
-    <p id="eDica">Toque num card ou arraste pra girar.</p>
+    <h1 class="serif" id="eTitulo">Qual modo você quer <em>ligar</em> hoje?</h1>
   </div>
   <div class="anel" id="anel">
     <span class="aura"></span>
@@ -725,7 +720,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   const txt = (sel, v) => { const el = $(sel); if (el && v != null) el.textContent = v; };
   const src = (sel, v) => { const el = $(sel); if (el && v) el.src = v; };
   const E = H.entrada;
-  txt('#eMarca', E.marca); txt('#eRotulo', E.rotulo); txt('#eDica', E.dica); src('#eFoto', E.foto);
+  txt('#eMarca', E.marca); txt('#eRotulo', E.rotulo); src('#eFoto', E.foto);
   $('#eTitulo').innerHTML = `${esc(E.titulo)} <em>${esc(E.palavra)}</em> ${esc(E.tituloFim)}`;
   if (E.fundo) $('#entrada').style.setProperty('--grad', urlCss(E.fundo));
   const TP = H.topo;
@@ -844,6 +839,9 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     preco: MT.precoPor ? { separado: MT.precoDe, parcelas: MT.precoPor, nota: MT.nota } : '',
     cta: { rotulo: MT.botaoAplicar, acao: 'aplicar' }, cta2: https(MT.checkout) ? { rotulo: MT.botaoComprar, acao: 'link', href: MT.checkout } : null };
 
+  // card do Programa em Grupo com o mesmo preço da Kiwify (6x R$ 297); no painel ainda estava o antigo, R$ 1.182 (6x R$ 197)
+  Object.values(itens).forEach(m => { if (typeof m.preco === 'string' && /programa em grupo/i.test(m.titulo || '') && /1\.?182|\b197\b/.test(m.preco)) m.preco = '6x R$ 297'; });
+
   let filtro = 'Tudo', filtroPago = 'Tudo', modo = null;
   const doModo = k => { const ms = itens[k].modos || []; return !modo || modo.id === 'materiais' || !ms.length || ms.includes(modo.id); };
   const ordem = () => { const ks = Object.keys(itens); const f = ks.filter(doModo);
@@ -872,7 +870,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     // materiais à venda: todos sempre aparecem; os do modo primeiro
     const doMp = k => modo && (itens[k].modos || []).includes(modo.id) ? 0 : 1;
     // do mais barato pro mais caro (a escada de valor), com os do modo primeiro; abas por tipo (E-books, Guias, Programa…)
-    const valor = k => { const m = String(itens[k].preco || '').replace(/\s/g, ' ').match(/R\$\s?([\d.]+(?:,\d+)?)/); return m ? parseFloat(m[1].replace(/\./g, '').replace(',', '.')) : 1e9; };
+    const valor = k => { const m = String(itens[k].preco || '').replace(/\s/g, ' ').match(/(?:(\d+)\s?x (?:de )?)?R\$\s?([\d.]+(?:,\d+)?)/); return m ? (parseInt(m[1], 10) || 1) * parseFloat(m[2].replace(/\./g, '').replace(',', '.')) : 1e9; };
     const todosPg = Object.keys(itens).filter(k => itens[k].pago).sort((a, b) => doMp(a) - doMp(b) || valor(a) - valor(b));
     const tiposPg = [...new Set(todosPg.map(k => itens[k].cat).filter(Boolean))];
     if (filtroPago !== 'Tudo' && !tiposPg.includes(filtroPago)) filtroPago = 'Tudo';
@@ -1334,7 +1332,7 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   const chatIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { if (es[0].isIntersecting && passo < 0) { proxima(); chatIO.disconnect(); } }, { threshold: .3 }) : null;
   chatIO ? chatIO.observe($('.chat')) : proxima();
 
-  /* ENTRADA: os modos giram em volta do Gediel (como na landing). Arraste pra girar, toque pra escolher. */
+  /* ENTRADA: os cards giram sozinhos, sem parar, sempre no mesmo sentido e na mesma velocidade. Arrastar gira na mão, tocar escolhe. */
   const modos = (H.modos || []).filter(m => m.ativo !== false);
   const giro = $('#giro');
   giro.innerHTML = modos.map(m => `<button class="modo${m.verde ? ' verde' : ''}${m.recorte ? ' recorte' : ''}" type="button" data-modo="${esc(m.id)}" aria-pressed="false">
@@ -1344,54 +1342,57 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
   let ang = 0, alvo = 0, escolhido = null, arrasto = null;
   const raio = () => Math.min(innerWidth * .55, 460);
   const alturaGiro = () => Math.min(innerHeight * .1, 90);   // giro mais achatado: o card da frente fica no centro e os de trás um pouco acima
+  const antes = [];   // só mexe no estilo que mudou (deixa leve no celular)
   function posicionar() {
-    const r = raio();
+    const r = raio(), h = alturaGiro();
     cards.forEach((c, i) => {
       const a = (i * passoAng + ang) * Math.PI / 180;
-      const z = Math.cos(a);              // 1 = na frente, -1 = atrás da cabeça
-      c.style.transform = `perspective(1100px) translate3d(${Math.sin(a) * r}px, ${(z - 1) * alturaGiro()}px, ${z * r * .5}px) rotateY(${Math.sin(a) * -18}deg) scale(${.55 + (z + 1) * .3})`;
-      c.style.zIndex = z > .15 ? 6 + Math.round(z * 10) : 1;
-      c.style.opacity = (.35 + (z + 1) * .33).toFixed(2);
-      c.style.setProperty('--p', Math.sin(a).toFixed(3));
-      c.style.filter = z < 0 ? `brightness(${.55 + (z + 1) * .45})` : '';
+      const z = Math.cos(a), x = Math.sin(a);   // z: 1 = na frente, -1 = atrás
+      const v = antes[i] || (antes[i] = {});
+      const por = (k, val, f) => { if (v[k] !== val) { v[k] = val; f(val); } };
+      c.style.transform = `perspective(1100px) translate3d(${(x * r).toFixed(2)}px, ${((z - 1) * h).toFixed(2)}px, ${(z * r * .5).toFixed(2)}px) rotateY(${(x * -18).toFixed(2)}deg) scale(${(.55 + (z + 1) * .3).toFixed(4)})`;
+      por('z', String(z > .15 ? 6 + Math.round(z * 10) : 1), n => { c.style.zIndex = n; });
+      por('o', (.35 + (z + 1) * .33).toFixed(2), n => { c.style.opacity = n; });
+      por('p', x.toFixed(2), n => { c.style.setProperty('--p', n); });
+      por('f', z < 0 ? `brightness(${(.55 + (z + 1) * .45).toFixed(2)})` : '', n => { c.style.filter = n; });
     });
   }
-  function animar() {
-    ang += (alvo - ang) * .12;
-    posicionar();
-    if (Math.abs(alvo - ang) > .05) requestAnimationFrame(animar);
-  }
-  let parado = 0;
-  let mexeu = false;
+  const VOLTA = reduz ? 70 : 44;       // segundos pra dar a volta inteira (mais devagar pra quem pede menos movimento no aparelho)
+  const vel = -360 / VOLTA;            // graus por segundo
+  let pausaAte = 0;                    // depois do dedo, espera um pouco e volta a girar
+  let fixo = false;                    // tocou num card: o botão fica nele, mesmo com o giro andando
+  let indo = false, ultimo = 0, embalo = 0;
+  const editando = /[?&]editar\b/.test(location.search);   // no modo editor os cards ficam parados pra ele clicar
   function frente() { const n = modos.length; return ((Math.round(-ang / passoAng) % n) + n) % n; }
-  function marcar(m) { escolhido = m; cards.forEach(c => { const on = c.dataset.modo === m.id; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); }); $('#ligar').textContent = (E.botao || 'Ligar') + ' ' + m.nome; }
-  // gira sozinho de card em card: cada um para no centro da tela por uns segundos
-  let proximoPasso = Date.now() + 1500;
-  function sozinho() {
-    if (!arrasto && !reduz && !mexeu && Date.now() - parado > 1200 && Date.now() > proximoPasso) {
-      proximoPasso = Date.now() + 2800;
-      alvo = Math.round(ang / passoAng) * passoAng - passoAng;
-      requestAnimationFrame(animar);
-      const n = modos.length, f = modos[((Math.round(-alvo / passoAng) % n) + n) % n];
-      if (f !== escolhido) marcar(f);
+  function marcar(m) { if (!m || m === escolhido) return; escolhido = m; cards.forEach(c => { const on = c.dataset.modo === m.id; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); }); $('#ligar').textContent = (E.botao || 'Ligar') + ' ' + m.nome; }
+  function girar(t) {
+    const dt = Math.min((t - ultimo) / 1000 || 0, .05); ultimo = t;
+    if (!arrasto) {
+      if (indo) {                      // indo até o card tocado
+        ang += (alvo - ang) * Math.min(1, dt * 7);
+        if (Math.abs(alvo - ang) < .1) { ang = alvo; indo = false; }
+        embalo = 0; posicionar();
+      } else if (Date.now() > pausaAte && !editando) {
+        embalo += (1 - embalo) * Math.min(1, dt * 1.6);   // recomeça devagar, sem tranco
+        ang += vel * embalo * dt; posicionar();
+      }
+      if (!fixo && !indo) marcar(modos[frente()]);
     }
-    if (!$('#entrada').classList.contains('sai')) requestAnimationFrame(sozinho);
+    if (!$('#entrada').classList.contains('sai')) requestAnimationFrame(girar);
   }
   function escolher(id) {
-    escolhido = modos.find(m => m.id === id);
-    cards.forEach(c => { const on = c.dataset.modo === id; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
-    const i = modos.indexOf(escolhido);
-    let a = -i * passoAng; while (a - alvo > 180) a -= 360; while (alvo - a > 180) a += 360;
-    alvo = a; requestAnimationFrame(animar);
-    $('#ligar').textContent = (E.botao || 'Ligar') + ' ' + escolhido.nome;
+    marcar(modos.find(m => m.id === id));
+    let a = -modos.indexOf(escolhido) * passoAng; while (a - ang > 180) a -= 360; while (ang - a > 180) a += 360;
+    alvo = a; indo = true; fixo = true;
   }
   const anel = $('#anel');
-  anel.addEventListener('pointermove', e => { const c = e.target.closest('.modo.recorte'); if (!c) return; const r = c.getBoundingClientRect();
-    c.style.setProperty('--p', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3)); c.style.setProperty('--q', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3)); });
-  anel.addEventListener('pointerdown', e => { mexeu = true; parado = Date.now(); arrasto = { x: e.clientX, a: alvo, moveu: false }; });
-  addEventListener('pointermove', e => { if (!arrasto) return; const dx = e.clientX - arrasto.x; if (Math.abs(dx) > 6) arrasto.moveu = true; alvo = arrasto.a + dx * .35; ang = alvo; posicionar(); });
-  addEventListener('pointerup', () => { if (arrasto) { parado = Date.now(); setTimeout(() => { arrasto = null; }, 0); } });
-  anel.addEventListener('click', e => { const c = e.target.closest('.modo'); if (c && !(arrasto && arrasto.moveu)) { mexeu = true; parado = Date.now(); escolher(c.dataset.modo); } });
+  anel.addEventListener('pointermove', e => { const c = e.target.closest('.modo.recorte'); if (!c || arrasto) return; const r = c.getBoundingClientRect();
+    c.style.setProperty('--q', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3)); });
+  anel.addEventListener('pointerdown', e => { indo = false; embalo = 0; arrasto = { x: e.clientX, a: ang, moveu: false }; });
+  addEventListener('pointermove', e => { if (!arrasto) return; const dx = e.clientX - arrasto.x; if (Math.abs(dx) > 6) arrasto.moveu = true; if (arrasto.moveu) { ang = arrasto.a + dx * .35; posicionar(); } });
+  const solta = () => { if (!arrasto) return; if (arrasto.moveu) fixo = false; pausaAte = Date.now() + (arrasto.moveu ? 900 : 2500); setTimeout(() => { arrasto = null; }, 0); };
+  addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
+  anel.addEventListener('click', e => { const c = e.target.closest('.modo'); if (c && !(arrasto && arrasto.moveu)) { pausaAte = Date.now() + 2500; escolher(c.dataset.modo); } });
 
   function ligarModo(m) {
     document.body.classList.remove('entrando');
@@ -1418,14 +1419,14 @@ body.entrando .mara{display:none}   /* na abertura (escolher o modo) o cartão d
     scrollTo(0, 0); setTimeout(mover, 50);
   }
   $('#ligar').addEventListener('click', () => ligarModo(escolhido || modos[0]));
-  $('#trocar').addEventListener('click', () => { document.body.classList.add('entrando'); $('#entrarFixo').hidden = true; $('#planosFixo').hidden = true; $('#entrada').classList.remove('sai'); document.body.style.overflow = 'hidden'; requestAnimationFrame(sozinho); });
+  $('#trocar').addEventListener('click', () => { document.body.classList.add('entrando'); $('#entrarFixo').hidden = true; $('#planosFixo').hidden = true; $('#entrada').classList.remove('sai'); document.body.style.overflow = 'hidden'; indo = fixo = false; embalo = 0; ultimo = 0; requestAnimationFrame(girar); });
 
   let salvo = null; try { salvo = localStorage.getItem('ebg:hubmodo'); } catch (e) {}
-  escolher((modos.find(m => m.id === salvo) || modos[0]).id);
-  ang = alvo; posicionar();
+  marcar(modos.find(m => m.id === salvo) || modos[0]);
+  ang = -modos.indexOf(escolhido) * passoAng; posicionar();
   requestAnimationFrame(() => document.body.classList.remove('carregando'));
   document.body.style.overflow = 'hidden'; document.body.classList.add('entrando');
-  requestAnimationFrame(sozinho);
+  requestAnimationFrame(girar);
   addEventListener('resize', posicionar);
 
   desenhar();
