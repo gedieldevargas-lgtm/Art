@@ -20,8 +20,9 @@
   var SL = {
     /* encontros individuais: só fotos dele, no lugar em que ele dá aula hoje (pedido de 28/12, 17h24) */
     enc: function (e, p) {
-      var m = [[PI + 'gediel-dando-aula.webp', 'Gediel dando aula ao vivo', 'g'], ['img/vitrine-gediel.webp', 'Gediel no escritório', 'h'], ['img/etapa-certificado.webp', 'Gediel no escritório, sorrindo', 'l1']];
-      return topo(e, [['calendario', G.igual(p) ? e.f : G.pl(p.ec, 'encontro', 'encontros') + ' em ' + G.pl(p.me, 'mês', 'meses')], ['relogio', G.hm(p.du) + ' cada']]) + '<div class="mt">' + m.map(function (x) { return '<figure class="' + x[2] + '">' + foto(x[0], x[1]) + '</figure>'; }).join('') + '</div>';
+      var m = [[PI + 'gediel-dando-aula.webp', 'Gediel dando aula ao vivo', 'g'], ['img/vitrine-gediel.webp', 'Gediel no escritório', 'h'], ['img/etapa-certificado.webp', 'Gediel no escritório, sorrindo', 'l1']], F = p.t === 'ind' && p.fo.length > 2 ? p.fo.slice(0, 3).map(function (f) { return SB + '/storage/v1/object/public/propostas-fotos/' + f + '.webp'; }) : null;
+      if (F) m = [m[0], [F[0], 'Aula individual ao vivo', 'a1'], [F[1], 'Aluno na aula individual', 'a2'], [F[2], 'Aluna na aula individual', 'a3'], [m[2][0], m[2][1], 'a4']];
+      return topo(e, [['calendario', G.igual(p) ? e.f : G.pl(p.ec, 'encontro', 'encontros') + ' em ' + G.pl(p.me, 'mês', 'meses')], ['relogio', G.hm(p.du) + ' cada']]) + '<div class="mt' + (F ? ' al' : '') + '">' + m.map(function (x) { return '<figure class="' + x[2] + '">' + foto(x[0], x[1]) + '</figure>'; }).join('') + '</div>';
     },
     /* níveis: a linha sobe e a flecha para no nível de hoje. Sem nível preenchido, para no B1, só pra dar a noção */
     diag: function (e, p) {
@@ -51,7 +52,12 @@
     return h.map(function (x) { return [n++ ? 'c-ent' + n : 'c-ent', x[3], slide(n > 1 ? 'c-ent' + n : 'c-ent', x[1] + (x[0].length < 2 && x[1] === 'duo' ? ' um' : ''), x[2], x[0])]; });
   }
 
-  function monta(p) {
+  /* o cliente monta o pacote: escolhe o 1º mês e os outros, e vê os encontros caindo em cada mês */
+  function montar(p, ate, bt) {
+    var g = function (k, q) { var i = k === 'a' ? 0 : 1; return '<fieldset class="esc"><legend>' + E(q) + '</legend><div style="--n:' + (p.mo[k].length > 3 ? 2 : p.mo[k].length) + '">' + p.mo[k].map(function (o) { var r = G.MOT[k][o[0]], on = p.ms[i] === o[0]; return '<label' + (on ? ' class="on"' : '') + '><input type="radio" name="mo' + k + '" value="' + o[0] + '"' + (on ? ' checked' : '') + '><b>' + r[0] + '</b><span>' + r[1] + '<small>' + G.rs(o[1]) + (k === 'b' && p.me > 2 ? ' por mês' : '') + '</small></span></label>'; }).join('') + '</div></fieldset>'; };
+    return '<div class="e1"><h2>Monte o seu pacote</h2>' + g('a', 'Quantos encontros ' + G.quando(p, 0, 1) + '?') + (p.me > 1 ? g('b', 'E depois, ' + G.quando(p, 1, p.me) + '?') : '') + '</div><div class="dis' + (p.me > 12 ? ' mm' : p.me > 6 ? ' m' : '') + '">' + p.ms.map(function (n, i) { var h = ''; for (var k = 0; k < 12; k++) h += '<i></i>'; return '<div><small>' + E(G.cap(G.mes(p, i))) + '</small><div class="pts" aria-hidden="true">' + h + '</div><b data-dn></b><span data-dv></span></div>'; }).join('') + '<p>Cada ponto é um encontro. Datas a combinar.</p></div><div class="e2"><p class="va"><b data-va aria-live="polite"></b><span>no total</span></p><p class="li" data-li></p><a class="ini" target="_blank" rel="noopener" data-zap href="#">' + bt + '<span>Aceitar a proposta</span></a><p class="no">Abre o WhatsApp do Gediel com a sua escolha. Vale até ' + ate + '.</p></div>';
+  }
+  function corpo(p) {
     var S = G.semana(p), K = G.caminho(p), fim = G.vence(p), venceu = !p.ex && Date.now() > fim, h = '', L = [];
     var FT = '<div class="ft"><img src="img/card-particular.webp" alt="Gediel Vargas"></div>';
     D.title = (p.n ? p.n + ', seu' : 'Seu') + ' plano de inglês';
@@ -66,11 +72,29 @@
     if (p.en.length) { h += '<section class="papel sl" id="c-tab"><h2>Tudo que está incluso</h2><p class="d">' + E((G.tem(p, 'enc') ? G.pl(p.ec, 'encontro', 'encontros') + ' em ' : '') + (p.f === 'int' ? '30 dias' : G.pl(p.me, 'mês', 'meses'))) + '. Datas e horários a combinar.</p><table><thead><tr><th>O que é</th><th>Quando</th><th>Quanto</th></tr></thead><tbody>' + p.en.map(function (e) { return '<tr><th scope="row">' + E(e.t) + '</th><td>' + E(e.f) + '</td><td>' + E(e.q) + '</td></tr>'; }).join('') + '</tbody></table></section>'; L.push(['c-tab', 'Tudo que está incluso']); }
     /* valor */
     var ate = fim.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }), op = [{ n: G.plano(p), d: '', v: p.v, vt: p.vt, vs: p.vs, pa: p.pa, me: p.me }].concat(p.op), bt = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + NVMARCA.whatsapp[0] + '"/></svg>';
-    h += '<section class="inv" id="c-val">' + FT.replace('alt="Gediel Vargas"', 'alt="" loading="lazy"') + '<div class="tx"><h2>' + (venceu ? 'Esta proposta venceu' : 'Seu investimento') + '</h2>' + (venceu ? '<p class="pl">Ela valia até ' + ate + '. O plano continua o mesmo, é só pedir o valor de hoje.</p>' : p.v ? '<p class="pl" data-pl></p><p class="va"><b data-va></b><span data-ao></span></p><ul class="fx" data-fx></ul><p class="li" data-li></p>' + (op.length > 1 ? '<fieldset class="ops"><legend>Escolha o plano</legend>' + op.map(function (o, i) { var z = G.valor(o, o.me, p); return '<label><input type="radio" name="op" value="' + i + '"' + (i ? '' : ' checked') + '><span><b>' + E(o.n) + '</b>' + (o.d ? '<small>' + E(o.d) + '</small>' : '') + '</span><span>' + z.g + (o.vt === 'mes' ? ' por mês' : '') + '</span></label>'; }).join('') + '</fieldset>' : '') : '<p class="pl">O valor deste plano é combinado direto com o Gediel.</p>') + '<a class="ini" target="_blank" rel="noopener" data-zap href="#">' + bt + '<span>' + (venceu ? 'Pedir o valor de hoje' : 'Aceitar a proposta') + '</span></a><p class="no">Abre o WhatsApp do Gediel.' + (venceu || !p.v ? '' : ' Vale até ' + ate + '.') + '</p></div></section>'; L.push(['c-val', 'Seu investimento']);
+    if (p.mo && !venceu) { h += '<section class="inv mon" id="c-val">' + FT.replace('alt="Gediel Vargas"', 'alt="" loading="lazy"') + montar(p, ate, bt) + '</section>'; L.push(['c-val', 'Monte o seu pacote']); }
+    else { h += '<section class="inv" id="c-val">' + FT.replace('alt="Gediel Vargas"', 'alt="" loading="lazy"') + '<div class="tx"><h2>' + (venceu ? 'Esta proposta venceu' : 'Seu investimento') + '</h2>' + (venceu ? '<p class="pl">Ela valia até ' + ate + '. O plano continua o mesmo, é só pedir o valor de hoje.</p>' : p.v ? '<p class="pl" data-pl></p><p class="va"><b data-va></b><span data-ao></span></p><ul class="fx" data-fx></ul><p class="li" data-li></p>' + (op.length > 1 ? '<fieldset class="ops"><legend>Escolha o plano</legend>' + op.map(function (o, i) { var z = G.valor(o, o.me, p); return '<label><input type="radio" name="op" value="' + i + '"' + (i ? '' : ' checked') + '><span><b>' + E(o.n) + '</b>' + (o.d ? '<small>' + E(o.d) + '</small>' : '') + '</span><span>' + z.g + (o.vt === 'mes' ? ' por mês' : '') + '</span></label>'; }).join('') + '</fieldset>' : '') : '<p class="pl">O valor deste plano é combinado direto com o Gediel.</p>') + '<a class="ini" target="_blank" rel="noopener" data-zap href="#">' + bt + '<span>' + (venceu ? 'Pedir o valor de hoje' : 'Aceitar a proposta') + '</span></a><p class="no">Abre o WhatsApp do Gediel.' + (venceu || !p.v ? '' : ' Vale até ' + ate + '.') + '</p></div></section>'; L.push(['c-val', 'Seu investimento']); }
+    return { h: h, L: L, S: S, op: op, venceu: venceu };
+  }
+  function monta(p, cru) {
+    var c = corpo(p), h = c.h, L = c.L, S = c.S, op = c.op, venceu = c.venceu;
     m.innerHTML = '<nav class="tm" aria-label="Partes da proposta"><ol>' + L.map(function (x) { return '<li><button type="button" data-ir="' + x[0] + '" aria-label="' + E(x[1]) + '" title="' + E(x[1]) + '"><i></i></button></li>'; }).join('') + '</ol>' + (p.ex ? '<span class="ex">Exemplo</span>' : '') + '<button type="button" class="pp" data-a="play" aria-label="Continuar" hidden>' + ic('play') + '</button></nav><main>' + h + '</main><button type="button" class="px" data-a="prox" aria-label="Próxima parte">' + ic('baixo') + '</button>';
     function escolhe(i) {
       var o = op[i], z = G.valor(o, o.me, p), q = function (s) { return m.querySelector(s); }; if (q('[data-va]')) { q('[data-pl]').textContent = z.fx && z.fx.length ? o.n.split(':')[0] : o.n; q('[data-va]').textContent = z.g; q('[data-va]').style.setProperty('--l', z.g.length); q('[data-ao]').textContent = z.ao; q('[data-li]').textContent = [z.l, p.pg].filter(Boolean).join('. '); q('[data-fx]').innerHTML = (z.fx || []).map(function (y) { return '<li><span>' + E(y[0]) + '</span><b>' + E(y[1]) + '</b></li>'; }).join(''); }
       var t = venceu ? 'Oi, Gediel! Minha proposta venceu. Pode me passar o valor de hoje? ' + o.n + '.' : 'Oi, Gediel! Vi a proposta e quero seguir: ' + o.n + (o.v ? ', ' + z.g.replace(/\u00a0/g, ' ') + ' ' + z.ao + (z.z ? ' (' + z.z.replace(/\u00a0/g, ' ') + ')' : '') : '') + '.'; q('[data-zap]').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(t + (p.n ? ' ' + p.n : ''));
+    }
+    /* mudou a escolha: refaz as contas e troca só os textos que dependem dela, sem mexer na rolagem */
+    function pacote() {
+      m.querySelectorAll('.dis>div').forEach(function (x, i) { var n = p.ms[i], z = x.querySelectorAll('.pts i'), w, k; for (w = 0; w < 4; w++) for (k = 0; k < 3; k++) z[w * 3 + k].className = k < Math.ceil((w + 1) * n / 4) - Math.ceil(w * n / 4) ? 'on' : ''; x.querySelector('[data-dn]').textContent = n; x.querySelector('[data-dv]').textContent = G.rs(p.vs[i]); });
+      var a = p.ms[0], b = p.ms[1], z = G.valor(p, p.me, p), r = function (k, n) { return G.MOT[k][n].join(' '); }, q = function (s) { return m.querySelector(s); };
+      q('[data-va]').textContent = z.g; q('[data-va]').style.setProperty('--l', z.g.length); q('[data-li]').textContent = [G.pl(p.ec, 'encontro', 'encontros') + ' em ' + G.pl(p.me, 'mês', 'meses'), p.pg].filter(Boolean).join('. ');
+      q('[data-zap]').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent('Oi, Gediel! Montei o meu pacote: ' + r('a', a) + ' ' + G.quando(p, 0, 1) + (p.me > 1 ? ' e ' + r('b', b) + ' ' + G.quando(p, 1, p.me) : '') + '. ' + G.pl(p.ec, 'encontro', 'encontros') + ', ' + z.g.replace(/\u00a0/g, ' ') + ' no total.' + (p.n ? ' ' + p.n : ''));
+    }
+    if (p.mo && !venceu) {
+      pacote(); m.querySelectorAll('.esc input').forEach(function (r) { r.onchange = function () {
+        var v = function (k) { var e = m.querySelector('[name=mo' + k + ']:checked'); return e ? +e.value : 0; }, a = v('a'), b = v('b'); p = G.confere(Object.assign({}, cru, { ms: [a].concat(G.rep(b, p.me - 1)) })); m.querySelectorAll('.esc label').forEach(function (l) { l.classList.toggle('on', l.firstChild.checked); }); pacote();
+        var c2 = corpo(p), T = D.createElement('div'); T.innerHTML = c2.h; ['#c-ent .fc', '#c-cam ol', '#c-tab .d', '#c-tab tbody', '.ps .se'].forEach(function (s) { var x = m.querySelector(s), y = T.querySelector(s); if (x && y) x.innerHTML = y.innerHTML; }); anda.nova(p, c2.S);
+      }; }); return anda(p, L, S);
     }
     escolhe(0); m.querySelectorAll('[name=op]').forEach(function (r) { r.onchange = function () { escolhe(+r.value); }; });
     anda(p, L, S);
@@ -98,8 +122,8 @@
     /* a flecha acompanha a rolagem (pedido dele, 28/12 17h44): desce a página, ela sobe do A1 até o nível; volta a página, ela volta. O gráfico fica parado na tela enquanto isso */
     var gr = $('.gr'), su = gr && $('.su', gr), nos = gr ? $$('.no', gr) : [], kn = nos.map(function (n) { return n.classList.contains('aq'); }).indexOf(true), sd = gr && gr.closest('.sl'), voo = 0, ka = -1, kq = 0;
     function nivel(k) {
-      if (k === ka) return; ka = k;
-      var c = su.getTotalLength(), a = su.getPointAtLength(c * k), z = su.getPointAtLength(Math.max(0, c * k - 5)), b = su.getPointAtLength(Math.min(c, c * k + 5));
+      if (k === ka) return;
+      var c = su.getTotalLength(); if (!(c > 0) || !isFinite(k)) return; ka = k; var a = su.getPointAtLength(c * k), z = su.getPointAtLength(Math.max(0, c * k - 5)), b = su.getPointAtLength(Math.min(c, c * k + 5));
       gr.classList.toggle('fim', k >= 1); gr.classList.toggle('sobe', k < 1); su.style.strokeDashoffset = 1 - k; $('.pt', gr).setAttribute('transform', 'translate(' + a.x + ' ' + a.y + ') rotate(' + (Math.atan2(b.y - z.y, b.x - z.x) * 180 / Math.PI).toFixed(1) + ')');
       nos.forEach(function (n, i) { n.classList.toggle('ja', i < kn && +n.querySelector('circle').getAttribute('cx') <= a.x + 2); n.classList.toggle('aq', i === kn && k >= 1); });
     }
@@ -128,12 +152,13 @@
     function imprime() { para(); calmo = true; imp = 1; B.classList.add('calmo'); $$('img').forEach(function (i) { i.loading = 'eager'; }); passo = -2; rola(); }
     var larg = innerWidth, ev = [[window, 'scroll', pede], [window, 'resize', function () { if (innerWidth === larg && B.clientWidth < 761) return pede(); var y0 = scrollY, q = sec.filter(function (s) { return s.offsetTop <= y0 + 2; }).pop() || sec[0], r = (y0 - q.offsetTop) / Math.max(1, q.offsetHeight); larg = innerWidth; requestAnimationFrame(function () { modo(); scrollTo(0, q.offsetTop + r * q.offsetHeight); }); }], [window, 'wheel', mexe], [D, 'visibilitychange', some], [window, 'mousedown', function (e) { if (e.target === D.documentElement) para(); }], [window, 'touchstart', function (e) { if (!e.target.closest('[data-a]')) para(); }], [D, 'keydown', tecla], [m, 'click', clica], [window, 'beforeprint', imprime], [window, 'afterprint', modo], [RM, 'change', modo]]; ev.forEach(function (x) { x[0].addEventListener(x[1], x[2], /scroll|wheel|touch/.test(x[1]) ? { passive: true } : false); });
     solta = function () { para(); ev.forEach(function (x) { x[0].removeEventListener(x[1], x[2]); }); }; if (su) nivel(0); modo(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(modo);
+    anda.nova = function (np, ns) { p = np; S = ns; pe = S.l.filter(function (x) { return x.k === 'enc'; })[0]; if (pe) horas = pe.n; $$('[data-h]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.h === horas); }); semana(passo, 1); };
     anda.vai = function (id) { var s = D.getElementById(id); if (s) scrollTo(0, s.offsetTop); };
     anda.tiro = function (i) { var s = $$('[data-en]').filter(function (x) { return x.dataset.en.split(' ').indexOf(String(i)) >= 0; })[0] || $('#c-tab'); if (s) scrollTo(0, s.offsetTop + (s === sd ? s.offsetHeight - innerHeight : 0)); };
   }
 
   function vazio() { m.innerHTML = '<div class="nada"><h1>Este link não abriu</h1><p>Peça o link de novo pro Gediel.</p></div>'; }
-  function desenha(x) { var p = G.confere(x); if (!p) return vazio(); monta(p); }
+  function desenha(x) { var p = G.confere(x); if (!p) return vazio(); monta(p, x); }
   if (PREVIA) { D.documentElement.classList.add('previa'); addEventListener('message', function (e) { if (e.origin !== location.origin || !e.data || !e.data.prop) return; var y = scrollY, mesma = !e.data.ir || e.data.ir + e.data.tiro === PREVIA; if (e.data.ir) PREVIA = e.data.ir + e.data.tiro; B.classList.toggle('quieto', mesma); setTimeout(function () { B.classList.remove('quieto'); }, 90); desenha(e.data.prop); scrollTo(0, y); if (e.data.tiro != null) anda.tiro(e.data.tiro); else if (e.data.ir) anda.vai(e.data.ir); }); parent.postMessage({ previa: 1 }, location.origin); return; }
   var id = new URLSearchParams(location.search), hs = (location.hash.match(/^#p=([\w-]+)$/) || [])[1];
   if (hs) { var x = G.decodifica(hs); if (x) x.ex = 0; desenha(x); }
