@@ -1,6 +1,6 @@
 /* Tutorial por tipo de acesso. Cada pessoa vê só o que o plano dela tem, e quando o plano muda (upgrade ou assinatura),
-   aparece o "o que mudou". Pacotes: gratis · eom · programa · tudo (Gênio/Instituição). O que já foi visto fica no cadastro da pessoa
-   (user_metadata.tour) e no aparelho. Reabrir: EBG_TUT.abrir(). Testar (admin): membros.html?tutorial=gratis|eom|programa|tudo */
+   aparece o "o que mudou". Pacotes: gratis (culture = grátis que veio pelo culture.html) · eom · programa · tudo (Gênio/Instituição). O que já foi visto fica no cadastro da pessoa
+   (user_metadata.tour) e no aparelho. Reabrir: EBG_TUT.abrir(). Testar (admin): membros.html?tutorial=gratis|culture|eom|programa|tudo */
 (function(){
   var AS=function(){return (window.EBG_ACESSO||{}).estado||{};};
   var I=function(n){return '<img src="img/icons/'+n+'" alt="" draggable="false">';};
@@ -17,6 +17,11 @@
       {ic:'eom.webp',t:'Bem-vindo(a) ao English on Mission',x:'Inglês com a Bíblia, junto com a turma. Esta é a sua área: tudo gira em volta dela.'},
       {ic:'lives.webp',t:'Lives e conteúdo',x:L(['<b>Devocional ao vivo</b> todo sábado, 9h, só dentro das Lives','<b>Pregação da semana</b> e devocionais gravados','<b>Inglês bíblico na prática</b>, Spotify e filmes cristãos pra praticar'])},
       {ic:'check.webp',t:'Mural da turma',x:'Publique testemunhos, pedidos de oração e recados, e comente nos da turma. Seu nome ganha o <b>selo dourado</b> de assinante. Fotos passam por aprovação e não aceitamos palavrão nem ofensa.'}
+    ],
+    culture:[
+      {ic:'culture.webp',t:'Bem-vindo(a) ao Culture English',x:'Inglês com séries, filmes e música. Seu acesso é grátis, e esta é a sua área.'},
+      {ic:'lives.webp',t:'O encontro fica em Lives',x:'Todo mês, na <b>2ª terça-feira, às 19h</b>. Toque no ícone da TV, no menu. Na hora, o botão pra entrar na sala aparece ali.'},
+      {ic:'jogos.webp',t:'Enquanto isso, pratique',x:L(['<b>Filmes por nível:</b> escolha o que assistir, do A1 ao C1','<b>Jogos</b> de vocabulário e frases','<b>Materiais gratuitos</b>']),btn:['lives','Ver o próximo encontro']}
     ],
     mudou_eom:[
       {ic:'eom.webp',t:'Assinatura ativada! 🎉',x:'O English on Mission acabou de abrir pra você. Veja o que mudou na sua plataforma:'+L(['<b>Mural da turma:</b> publique e comente, com selo dourado','<b>Devocionais gravados</b> e <b>pregação da semana</b>','<b>Inglês bíblico na prática</b> e materiais do EOM','Grupo do WhatsApp da turma'])}
@@ -65,11 +70,11 @@
     var v=p.join(',');LS.s('mi_tour_'+(user&&user.id||''),v);
     try{await window._sb.auth.updateUser({data:{tour:v}});}catch(e){}
   }
-  function slidesPara(visto,atual){
+  function slidesPara(visto,atual,origem){
     var novos=atual.filter(function(x){return visto.indexOf(x)<0;});
     if(!visto.length){            // primeiro acesso
       if(atual.indexOf('programa')>=0)return {s:[],tema:''};   // aluno do Programa: já tem o fluxo de boas-vindas do método
-      return atual.indexOf('eom')>=0?{s:SL.eom,tema:'eom'}:{s:SL.gratis,tema:''};
+      return atual.indexOf('eom')>=0?{s:SL.eom,tema:'eom'}:{s:origem==='culture'?SL.culture:SL.gratis,tema:''};
     }
     var s=[];novos.forEach(function(n){if(n==='tudo')s=s.concat(SL.mudou_tudo);else if(n==='programa')s=s.concat(SL.mudou_programa);else if(n==='eom')s=s.concat(SL.mudou_eom);});
     if(novos.indexOf('tudo')>=0)s=SL.mudou_tudo;   // Gênio já inclui os outros: um slide só
@@ -81,13 +86,13 @@
       var S=AS();if(S.admin||window._isAdmin){var q=new URLSearchParams(location.search).get('tutorial');
         if(q&&SL[q]){mostrar(SL[q],q==='eom'?'eom':'',function(){});}return depois&&depois();}
       var atual=pacotes(),m=(user&&user.user_metadata)||{},vs=m.tour!=null?m.tour:LS.g('mi_tour_'+(user&&user.id||''));
-      var visto=vs?String(vs).split(',').filter(Boolean):[],r=slidesPara(visto,atual);
+      var visto=vs?String(vs).split(',').filter(Boolean):[],r=slidesPara(visto,atual,String(m.origem||''));
       if(visto.join(',')!==atual.join(','))gravar(user,atual);
       if(r.s.length){var feito=false;mostrar(r.s,r.tema,function(){if(!feito){feito=true;depois&&depois();}});return;}
     }catch(e){}
     depois&&depois();
   }
-  function abrir(){var p=pacotes(),k=p.indexOf('tudo')>=0?'mudou_tudo':p.indexOf('programa')>=0?'mudou_programa':p.indexOf('eom')>=0?'eom':'gratis';mostrar(SL[k],k==='eom'?'eom':'',function(){});}
+  function abrir(){var p=pacotes(),k=p.indexOf('tudo')>=0?'mudou_tudo':p.indexOf('programa')>=0?'mudou_programa':p.indexOf('eom')>=0?'eom':(window.EBG_MODO&&EBG_MODO.modo()==='culture')?'culture':'gratis';mostrar(SL[k],k==='eom'?'eom':'',function(){});}
 
   /* ---------- Maratona: como participar (inscrição) e boas-vindas de quem foi escolhido ---------- */
   function maratona(modo,fim){

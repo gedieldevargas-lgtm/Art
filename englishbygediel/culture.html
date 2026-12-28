@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Culture English · Inglês com séries, filmes e música</title>
+<meta name="description" content="Encontro ao vivo e grátis com o Gediel, toda 2ª terça-feira do mês, às 19h. Crie seu acesso em 1 minuto.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Culture English: inglês com séries, filmes e música">
+<meta property="og:description" content="Encontro ao vivo e grátis com o Gediel, toda 2ª terça-feira do mês, às 19h. Crie seu acesso em 1 minuto.">
+<meta property="og:image" content="https://englishbygediel.netlify.app/img/og-culture.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="img/icons/culture.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+@font-face{font-family:Advercase;src:url(fonts/advercase-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{color-scheme:dark;--noite:#0a1130;--azul:#16308f;--luz:#2f6bff;--verm:#e3263a;--txt:#eef2ff;--sub:#bcc7ee}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:500 17px/1.5 'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;color:var(--txt);background:var(--noite);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2{font-family:Advercase,Georgia,serif;font-weight:700;line-height:1.04;text-wrap:balance}
+.w{width:100%;max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+
+/* topo: ele na ponte, o título e a próxima data */
+.topo{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#0a1130 30%,#16308f)}
+.foto{position:absolute;inset:0 0 0 auto;width:54%;z-index:-1;background:url(img/gediel-brooklyn.webp) 50% 22%/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 42%);mask:linear-gradient(90deg,transparent,#000 42%)}
+.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,48,143,.18),rgba(10,17,48,.62))}
+.topo .w{padding-top:64px;padding-bottom:64px}
+.topo .in{max-width:560px}
+h1{font-size:clamp(50px,8.4vw,92px)}
+.que{font-size:clamp(20px,2.6vw,25px);font-weight:700;line-height:1.3;margin-top:16px;text-wrap:balance}
+.data{display:inline-flex;align-items:stretch;margin-top:26px;background:#fff;color:#0f1a48;border-radius:18px;overflow:hidden}
+.data b{display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--verm);color:#fff;padding:10px 18px;font-size:32px;line-height:1;font-weight:800;min-width:84px}
+.data b small{font-size:14px;font-weight:700;margin-top:4px}
+.data span{padding:12px 20px 12px 16px;font-size:16px;font-weight:600;line-height:1.35}
+.data strong{display:block;font-size:18px;font-weight:800}
+.bt{display:flex;align-items:center;justify-content:center;min-height:60px;border:0;border-radius:18px;background:var(--verm);color:#fff;font:inherit;font-size:19px;font-weight:800;padding:0 28px;text-decoration:none;cursor:pointer;box-shadow:0 12px 30px rgba(227,38,58,.35)}
+.topo .bt{display:inline-flex;margin-top:24px}
+.bt:hover{filter:brightness(1.08)}.bt:disabled{opacity:.6}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* o que tem dentro: os mesmos ícones que a pessoa vai ver na plataforma */
+.tem{padding:56px 0 8px}
+h2{font-size:clamp(32px,4.6vw,46px)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.tres img{width:92px;height:92px}
+.tres h3{font-size:20px;font-weight:800;line-height:1.25;margin-top:12px}
+.tres p{color:var(--sub);margin-top:4px}
+
+/* passo a passo + cadastro */
+.entra{padding:56px 0 72px}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:start}
+ol{list-style:none;padding:0;margin-top:26px;counter-reset:p}
+li{position:relative;counter-increment:p;padding:0 0 26px 62px}
+li:before{content:counter(p);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:14px;background:var(--luz);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+li:not(:last-child):after{content:"";position:absolute;left:20px;top:48px;bottom:6px;width:2px;background:rgba(47,107,255,.45)}
+li strong{display:block;font-size:19px;font-weight:800;line-height:1.3}
+li p{color:var(--sub)}
+li img{display:inline-block;width:26px;height:26px;vertical-align:-7px;margin:0 2px}
+.form{background:#fff;color:#0f1a48;border-radius:26px;padding:26px 24px 24px;scroll-margin-top:16px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.form h2{font-size:32px;color:#0f1a48}
+.form .s{margin-top:6px;color:#4a5684}
+label{display:block;font-size:16px;font-weight:800;margin:16px 0 6px}
+input{width:100%;height:56px;border:2px solid #c6cfec;border-radius:14px;padding:0 16px;font:inherit;font-size:18px;font-weight:600;color:#0f1a48;background:#fff;outline:none}
+input:focus{border-color:var(--luz);box-shadow:0 0 0 4px rgba(47,107,255,.18)}
+input::placeholder{color:#8a94bb;font-weight:500}
+.sen{position:relative}.sen input{padding-right:104px}
+.ver{position:absolute;right:7px;top:7px;height:42px;min-width:88px;border:0;border-radius:10px;background:#e8edff;color:#16308f;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.dica{font-size:15px;color:#4a5684;margin-top:8px}
+.erro{color:#b3172a;font-weight:800;font-size:16px;margin-top:12px}.erro:empty{display:none}
+.form .bt{width:100%;margin-top:18px}
+.ja{text-align:center;margin-top:16px;font-weight:600}.ja a{color:#16308f;font-weight:800}
+.sug{background:#eef2ff;border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:600}
+.sug button{display:block;width:100%;min-height:46px;margin-top:8px;border:0;border-radius:12px;background:#16308f;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.sug button+button{background:#dbe3ff;color:#16308f}
+.hp{position:absolute;left:-9999px;width:1px}
+.fim{text-align:center;padding:22px 0}.fim img{width:96px;height:96px;margin:0 auto 14px}.fim p{margin-top:8px;color:#4a5684}
+footer{border-top:1px solid rgba(255,255,255,.14);padding:22px 0 calc(26px + env(safe-area-inset-bottom));color:var(--sub);font-size:15px}
+footer a{color:#fff;font-weight:700}
+
+@media(max-width:820px){
+  .foto{position:relative;inset:auto;width:100%;height:min(74vw,46vh);background-position:50% 16%;-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent)}
+  .topo{background:linear-gradient(180deg,#16308f,#0a1130 70%)}
+  .topo .w{padding-top:0;padding-bottom:36px;margin-top:-52px}
+  .topo .bt{display:flex}
+  .data{display:flex}
+  .tem{padding-top:36px}
+  .tres{grid-template-columns:1fr;gap:20px}
+  .tres div{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:16px;align-items:center}
+  .tres img{width:76px;height:76px;grid-row:1/3}
+  .tres h3{margin:0;align-self:end}.tres p{margin:0;align-self:start}
+  .entra{padding:44px 0 52px}
+  .duas{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="foto" role="img" aria-label="Gediel na ponte do Brooklyn, em Nova York"></div>
+  <div class="w"><div class="in">
+    <h1>Culture English</h1>
+    <p class="que">Inglês com séries, filmes e música, ao vivo com o Gediel. É grátis e serve pra qualquer nível.</p>
+    <div class="data"><b id="dia">19h<small>ao vivo</small></b><span><strong id="quando">Toda 2ª terça-feira do mês</strong>às 19h, horário de Brasília</span></div>
+    <br><a class="bt" href="#cadastro">Criar meu acesso grátis</a>
+  </div></div>
+</header>
+
+<main>
+  <section class="tem"><div class="w">
+    <h2>O que você tem de graça</h2>
+    <div class="tres">
+      <div><img src="img/icons/lives.webp" alt=""><h3>Encontro ao vivo</h3><p>1 hora por mês com o Gediel, usando cenas e músicas.</p></div>
+      <div><img src="img/icons/culture.webp" alt=""><h3>Filmes por nível</h3><p>Uma lista do A1 ao C1 pra você saber o que assistir.</p></div>
+      <div><img src="img/icons/jogos.webp" alt=""><h3>Jogos</h3><p>Pra treinar vocabulário e frases no celular.</p></div>
+    </div>
+  </div></section>
+
+  <section class="entra"><div class="w duas">
+    <div>
+      <h2>Como participar</h2>
+      <ol>
+        <li><strong>Crie o seu acesso</strong><p>Nome, e-mail, WhatsApp e uma senha. Você entra na hora.</p></li>
+        <li><strong>Toque em <img src="img/icons/lives.webp" alt=""> Lives</strong><p>Fica no menu da plataforma. Ali dá pra pôr o encontro na sua agenda.</p></li>
+        <li><strong>Volte no dia do encontro</strong><p>O botão pra entrar na sala aparece ali mesmo, às 19h.</p></li>
+      </ol>
+    </div>
+    <div class="form" id="cadastro"></div>
+  </div></section>
+</main>
+
+<footer><div class="w">Já tem acesso? <a href="membros.html">Entrar na plataforma</a></div></footer>
+
+<script src="sb-fallback.js?v=1"></script>
+<script src="origem-via.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s);};
+  /* próxima 2ª terça-feira, às 19h de Brasília, a partir de 12/01/2027 (a mesma regra do menu Lives) */
+  (function(){
+    var MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    var agora=Date.now(),ini=Date.UTC(2027,0,12,22),b=new Date(agora-3*36e5),a=b.getUTCFullYear(),m=b.getUTCMonth();
+    for(var k=0;k<15;k++){
+      var d1=new Date(Date.UTC(a,m+k,1)),dia=1+((2-d1.getUTCDay()+7)%7)+7,t=Date.UTC(a,m+k,dia,22);
+      if(t>=ini&&t+36e5>agora){
+        var mes=MES[d1.getUTCMonth()];
+        $('#dia').innerHTML=dia+'<small>'+mes.slice(0,3)+'</small>';
+        $('#quando').textContent='Próximo: terça, '+dia+' de '+mes;return;
+      }
+    }
+  })();
+
+  var box=$('#cadastro'),SB=null,visto=false;
+  try{SB=supabase.createClient('https://jzdxcefnlwjgimymgsux.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp6ZHhjZWZubHdqZ2lteW1nc3V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMTgzNjMsImV4cCI6MjEwOTc5NDM2M30.Ehq4MCc_0LhgF757ngpimBGzyh0O2o9xSb4Qkr4zybI',{global:{fetch:window.EBG_SB_FETCH}});}catch(e){}
+  var api=function(b){return fetch('/.netlify/functions/universo-cadastro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();}).catch(function(){return {erro:'Sem conexão com a internet. Confira e tente de novo.'};});};
+  /* erros de digitação comuns no e-mail (os mesmos do devocional.html) */
+  var DOM={'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gmail.con':'gmail.com','gmail.co':'gmail.com','gmail.com.br':'gmail.com','gnail.com':'gmail.com','hotmail.con':'hotmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','outlook.con':'outlook.com','yahoo.con':'yahoo.com','yaho.com':'yahoo.com','icloud.con':'icloud.com'};
+  function corrige(e){var p=e.split('@');return p.length===2&&DOM[p[1]]?p[0]+'@'+DOM[p[1]]:'';}
+
+  box.innerHTML='<h2>Crie seu acesso</h2><p class="s">Leva 1 minuto e não custa nada.</p>'
+    +'<label for="n">Seu nome</label><input id="n" autocomplete="name" placeholder="Nome e sobrenome">'
+    +'<label for="e">Seu e-mail</label><input id="e" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="voce@gmail.com">'
+    +'<div class="sug" id="sug" hidden><span></span><button type="button" id="sim">Sim, corrigir</button><button type="button" id="nao">Não, está certo</button></div>'
+    +'<label for="w">WhatsApp com DDD</label><input id="w" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999">'
+    +'<label for="s">Crie uma senha</label><div class="sen"><input id="s" type="password" autocomplete="new-password" placeholder="6 letras ou números"><button type="button" class="ver" id="ver">Mostrar</button></div>'
+    +'<p class="dica">Anote: você vai usar o mesmo e-mail e senha pra voltar.</p>'
+    +'<input class="hp" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">'
+    +'<p class="erro" id="er" role="alert"></p><button class="bt" id="b" type="button">Criar meu acesso grátis</button>'
+    +'<p class="ja">Já tem acesso? <a href="membros.html">Entrar</a></p>';
+  $('#ver').onclick=function(){var s=$('#s'),m=s.type==='password';s.type=m?'text':'password';this.textContent=m?'Ocultar':'Mostrar';};
+  $('#b').onclick=criar;
+  ['n','e','w','s'].forEach(function(id){$('#'+id).addEventListener('keydown',function(ev){if(ev.key==='Enter')criar();});});
+
+  async function criar(){
+    var b=$('#b'),er=$('#er'),falta=function(t,c){er.textContent=t;$(c).focus();};er.textContent='';
+    var nome=$('#n').value.trim(),email=$('#e').value.trim().toLowerCase(),zap=$('#w').value.replace(/\D/g,''),senha=$('#s').value,fix=corrige(email);
+    if(nome.length<2)return falta('Escreva o seu nome.','#n');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return falta('Confira o e-mail. Precisa ter @ e um final, como .com','#e');
+    if(fix&&!visto){
+      var g=$('#sug');g.hidden=false;g.firstChild.textContent='Você quis escrever '+fix+'?';
+      $('#sim').onclick=function(){$('#e').value=fix;g.hidden=true;criar();};
+      $('#nao').onclick=function(){visto=true;g.hidden=true;criar();};
+      g.scrollIntoView({block:'center'});return;
+    }
+    if(zap.length<10)return falta('Confira o WhatsApp com DDD.','#w');
+    if(senha.length<6)return falta('A senha precisa ter pelo menos 6 letras ou números.','#s');
+    b.disabled=true;b.textContent='Criando…';
+    var r=await api({u:'culture',nome:nome,email:email,senha:senha,whatsapp:zap,site:$('#site').value,via:window.EBG_VIA?EBG_VIA():null});
+    if(!r.ok){er.textContent=r.erro||'Não deu certo. Tente de novo.';b.disabled=false;b.textContent='Criar meu acesso grátis';return;}
+    fim('Pronto, seu acesso está criado','Abrindo a plataforma pra você…');
+    try{localStorage.setItem('mi_adm_ok','0');localStorage.setItem('mi_lang','pt');localStorage.removeItem('mi_modo_adm');sessionStorage.removeItem('mm_ok');}catch(e){}
+    var ok=false;try{ok=!(await SB.auth.signInWithPassword({email:email,password:senha})).error;}catch(e){}
+    if(ok){setTimeout(function(){location.href='membros.html';},900);return;}
+    if(r.existia)fim('Esse e-mail já tem acesso','Entre com a senha que você já usa.',1);
+    else fim('Seu acesso está criado','Entre com o e-mail e a senha que você acabou de criar.',1);
+  }
+  function fim(t,p,bt){
+    box.innerHTML='<div class="fim"><img src="img/icons/culture.webp" alt=""><h2>'+t+'</h2><p>'+p+'</p>'+(bt?'<a class="bt" href="membros.html">Entrar na plataforma</a>':'')+'</div>';
+    box.scrollIntoView({block:'center'});
+  }
+})();
+</script>
+</body>
+</html>
