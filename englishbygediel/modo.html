@@ -189,7 +189,7 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
   const PRE = SB + '/storage/v1/object/public/capas/', LOC = window.HUB_CAPAS_LOCAIS || {}, img = u => (u || '').startsWith(PRE) && LOC[u.slice(PRE.length)] || u || '';
 
   const H = await window.HUB_DADOS.carregar(window.EBG, CFG);
-  const M = (H.modos || []).find(m => m.ativo !== false && (L.slug(m) === quer || m.id === quer)) || (L.modos[quer] ? { id: quer, nome: quer, img: L.modos[quer].foto, texto: '' } : null);
+  const M = (H.modos || []).find(m => m.ativo !== false && (L.slug(m) === quer || m.id === quer)) || (L.modos[quer] ? { id: quer, nome: 'Modo ' + ({ fe: 'Fé', intercambio: 'Intercâmbio', filmes: 'Filmes e Séries' }[quer] || quer[0].toUpperCase() + quer.slice(1)), img: L.modos[quer].foto, texto: '' } : null);
   if (!M) { location.replace(volta); return; }
   const slug = L.modos[quer] ? quer : L.slug(M), nome = String(M.nome).replace(/^Modo /, ''), X = L.modos[slug] || {};
   const COD = /^modo\w{6,}/.test(M.id) ? M.nome : M.id;   // o que aparece no painel: modos criados por lá têm um código no lugar do nome

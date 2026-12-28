@@ -21,5 +21,5 @@ window.LANDING = {
   // cards do Hub sem foto própria
   fotos: { biblia: 'img/biblia-linear.png' },
   // nome curto que vai no endereço: Modo Filmes e Séries → filmes
-  slug: m => { const s = String(m.nome || m.id).replace(/^Modo /, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return s.startsWith('filmes') ? 'filmes' : s; }
+  slug: m => { const s = String(m.nome || m.id).replace(/^Modo /, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return s.startsWith('filmes') ? 'filmes' : s.replace(/^do-/, ''); }
 };
