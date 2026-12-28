@@ -66,11 +66,11 @@
   }
   async function editar() {
     var u = await dados(), m = (u && u.user_metadata) || {}; if (!u) return; var c = function (id, r, v, x) { return '<label class="cf-c"><span>' + r + '</span><input id="' + id + '" value="' + E(v || '') + '" ' + x + '></label>'; };
-    NV.folha('<h2>Meus dados</h2><form id="cf-f">' + c('cf-n', 'Nome completo', m.full_name || m.name, 'maxlength="80" autocomplete="name" required') + c('cf-a', 'Apelido', m.apelido === '-' ? '' : m.apelido, 'maxlength="18" autocomplete="nickname"') + c('cf-w', 'WhatsApp', m.whatsapp, 'maxlength="25" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"') + c('cf-ci', 'Cidade', m.cidade, 'maxlength="60" autocomplete="address-level2"') + c('cf-e', 'E-mail', u.email, 'readonly') + '<button type="submit" class="nv-btn">Salvar</button></form>', 'fo-cf', 'Meus dados');
+    NV.folha('<h2>Meus dados</h2><form id="cf-f">' + c('cf-n', 'Nome completo', m.full_name || m.name, 'maxlength="80" autocomplete="name" required') + c('cf-a', 'Apelido', m.apelido === '-' ? '' : m.apelido, 'maxlength="18" autocomplete="nickname"') + c('cf-w', 'WhatsApp', m.whatsapp, 'maxlength="25" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"') + c('cf-e', 'E-mail', u.email, 'readonly') + '<button type="submit" class="nv-btn">Salvar</button></form>', 'fo-cf', 'Meus dados');
   }
   D.addEventListener('submit', async function (e) {
     if (e.target.id !== 'cf-f') return; e.preventDefault(); var v = function (i) { return $(i).value.replace(/\s+/g, ' ').trim(); }, n = v('cf-n'), b = e.target.querySelector('.nv-btn'); if (n.length < 2) return; b.disabled = true;
-    var r = await _sb.auth.updateUser({ data: { full_name: n, name: n, apelido: v('cf-a') || '-', whatsapp: v('cf-w'), cidade: v('cf-ci') } }); if (r.error) { b.disabled = false; return toast('Não consegui salvar. Tenta de novo.', '#ef4444'); }
+    var r = await _sb.auth.updateUser({ data: { full_name: n, name: n, apelido: v('cf-a') || '-', whatsapp: v('cf-w') } }); if (r.error) { b.disabled = false; return toast('Não consegui salvar. Tenta de novo.', '#ef4444'); }
     try { await _sb.from('mi_perfis').update({ nome: n }).eq('user_id', r.data.user.id); } catch (x) {} if (W.profile) profile.name = n; var s = $('sidebar-name'); if (s) s.textContent = n; if (NV.apelido) NV.apelido(v('cf-a')); toast('Dados salvos', '#10b981'); config();
   });
   D.addEventListener('click', function (e) {
