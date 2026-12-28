@@ -132,7 +132,7 @@
 
   /* ───────── início: a próxima aula primeiro ───────── */
   function inicio() {
-    var ag = agenda(7), p = ag[0], h = /^deploy-preview|^localhost/.test(location.hostname) ? '<p class="prp-av2">' + ic('raio') + 'Teste: responder, marcar e salvar aluno aqui já vale na área de hoje. Orçamento não.</p>' : '';
+    var ag = agenda(7), p = ag[0], h = '';
     if (p) { var ja = p.t < Date.now(); h += '<div class="prp-px"><div class="qx">' + av(p.a, 'g') + '<span><small>' + (ja ? 'Agora' : 'Próxima aula') + '</small><b>' + E(p.a.nome) + '</b><em>' + E(dt(new Date(p.t))) + '</em></span></div><button type="button" class="prp-bt" data-prp="sala" data-id="' + p.a.id + '">' + ic('camera') + 'Entrar na sala</button></div>'; }
     else h += '<div class="prp-px z"><div class="qx">' + ic('calendario') + '<span><b>Semana livre</b><em>Nenhuma aula nos próximos 7 dias</em></span></div></div>';
     h += particular();
@@ -207,7 +207,7 @@
   function calend() {
     if (CAL) return CAL.pinta(); if (!W.EBG_CAL) return void (C.innerHTML = nada('calendario', 'Não consegui abrir o calendário'));
     if (!UID) { C.innerHTML = '<div class="prp-ld" role="status" aria-label="Carregando"><i></i><i></i></div>'; _sb.auth.getSession().then(function (r) { UID = r.data.session.user.id; if (T.t === 'cal' && !CAL) calend(); }); return; }
-    C.innerHTML = (/^deploy-preview|^localhost/.test(location.hostname) ? '<p class="prp-av2">' + ic('raio') + 'Teste: marcar aula aqui já vale na área de hoje. Compromisso não.</p>' : '') + '<div></div>';
+    C.innerHTML = '<div></div>';
     CAL = EBG_CAL({ host: C.lastElementChild, dono: { id: UID, eu: UID, nome: EU.nome }, fora: EU.admin ? 'central' : 'google', manda: EU.admin, alunos: function () { return X.alunos; }, enc: function () { return X.enc; }, av: av, novaAula: marcaAula,
       toca: function (x, q, r) {
         if (x.st === 'pedido') return verPedido(x.enc.id); var a = x.a;

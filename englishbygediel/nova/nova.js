@@ -67,7 +67,7 @@
   }
 
   /* ───────── 3. moldura: menu, topo, barra do celular ───────── */
-  var LADO = ['home', 'maratona', 'lives', 'modulos', 'jogos', 'materiais', 'feed', '|', 'eom', 'culture', 'viagens', '+', '|', 'mentoria', 'admin', 'mais'];
+  var LADO = ['home', 'maratona', 'lives', 'modulos', 'jogos', 'feed', 'eom', 'viagens', 'culture', 'materiais', 'mentoria', 'admin', 'mais'], EXTRA = { materiais: 30, mentoria: 31, admin: 84, mais: 85 };   // 28/12: ordem que ele pediu; Materiais fica embaixo da linha, como extra
   var MENU_IC = { home: 'home', maratona: 'check', lives: 'lives', modulos: 'modulos', jogos: 'jogos', materiais: 'materiais', feed: 'feed', eom: 'eom', culture: 'culture', viagens: 'viagens', mentoria: 'giz', admin: 'escudo', mais: 'mais', plano: 'calendario', devocionais: 'oracao', prompts: 'prompts', agendar: 'agendar', planos: 'planos', indicar: 'indicar', bussola: 'bussola', prisma: 'prisma', suporte: 'suporte', config: 'config', mt10: 'bandeira', maratonas: 'corrida', perfil: 'perfil', filmes: 'culture', diagnostico: 'alvo', relatorios: 'arquivo' };
   var JUNTO = ['devocionais', 'bussola', 'prisma'];   // moram dentro de English on Mission e de Diagnóstico
   var GUARDADO = ['plano', 'devocionais', 'prompts', 'agendar', 'planos', 'indicar', 'mt10', 'maratonas', 'bussola', 'prisma', 'suporte', 'config', 'filmes'];
@@ -81,17 +81,18 @@
     if (!pill('mais')) {
       var m = D.createElement('div'); m.className = 'nav-pill'; m.setAttribute('onclick', "goTo('mais',this)"); m.innerHTML = '<span class="nav-icon" data-ic3d="1"></span><span>Mais</span>'; nav.appendChild(m);
       var a = D.createElement('div'); a.className = 'pane'; a.id = 'pane-mais'; $('pane-home').parentNode.appendChild(a);
-      ['a', 'b'].forEach(function (x, i) { var h = D.createElement('hr'); h.className = 'nv-hr'; h.style.order = i ? 60 : 20; nav.appendChild(h); });
+      var h = D.createElement('hr'); h.className = 'nv-hr'; h.style.order = 20; nav.appendChild(h);
     }
     [].forEach.call(D.querySelectorAll('.sidebar .nav-pill'), function (n) {
-      var k = chave(n), s = n.querySelector('.nav-icon'), ico = icDe(k), OM = MEXE().nvOrdem; if (OM && OM.length && FIXO.indexOf(k) < 0 && k !== 'mais') { var iO = k === 'admin' ? 95 : OM.indexOf(k); n.dataset.nvo = iO < 0 ? 90 : iO; } else delete n.dataset.nvo; if (n.closest('.sidebar-footer') || n.id === 'mi-meuperfil') { n.classList.add('nv-fora'); return; }
+      var k = chave(n), s = n.querySelector('.nav-icon'), ico = icDe(k), OM = MEXE().nvOrdemV === 2 ? MEXE().nvOrdem : null; if (OM && OM.length && FIXO.indexOf(k) < 0 && k !== 'mais') { var iO = k === 'admin' ? 95 : OM.indexOf(k); n.dataset.nvo = iO < 0 ? 90 : iO; } else delete n.dataset.nvo; if (n.closest('.sidebar-footer') || n.id === 'mi-meuperfil') { n.classList.add('nv-fora'); return; }
       if (s && (!s.querySelector('.r') || (ico && s.dataset.ico !== ico))) { s.dataset.ic3d = '1'; s.dataset.ico = ico || ''; s.innerHTML = ico ? '<i class="r">' + svg(ico) + '</i><i class="f">' + svg(ico, 1) + '</i>' : (s.innerHTML || ''); if (!ico) { var i = s.querySelector('svg'); s.innerHTML = '<i class="r f2">' + (i ? i.outerHTML : svg('brilho')) + '</i>'; } }
       if (k === 'feed' && s && s.querySelector('img')) s.innerHTML = '<i class="r">' + svg(ico) + '</i><i class="f">' + svg(ico, 1) + '</i>';
       n.classList.toggle('nv-fora', GUARDADO.indexOf(k) >= 0);
-      var p = LADO.indexOf(k); var o = p < 0 ? 40 : p < 7 ? p : p < 11 ? 30 + p : 70 + p;
-      if (OM && OM.length && k !== 'admin' && k !== 'mais' && FIXO.indexOf(k) < 0) { if (p >= 0) { var r0 = OM.filter(function (x) { return LADO.indexOf(x) >= 0 && FIXO.indexOf(x) < 0; }).indexOf(k); if (r0 < 0) r0 = 20; o = r0 < 3 ? 4 + r0 : 30 + r0; } else o = 100 + +n.dataset.nvo; }
+      var p = LADO.indexOf(k); var o = p < 0 ? 40 : EXTRA[k] || p;
+      if (OM && OM.length && !EXTRA[k] && k !== 'admin' && k !== 'mais' && FIXO.indexOf(k) < 0) { if (p >= 0) { var r0 = OM.filter(function (x) { return LADO.indexOf(x) >= 0 && !EXTRA[x] && FIXO.indexOf(x) < 0; }).indexOf(k); o = r0 < 0 ? 15 : 4 + r0; } else o = 100 + +n.dataset.nvo; }
       n.style.order = o;
       var l = n.querySelectorAll(':scope>span')[1]; if (l && CURTO[k] && !l.dataset.nvok && /Checklist de hoje|English On Mission/i.test(l.textContent)) { l.dataset.nvok = 1; l.textContent = CURTO[k]; }
+      if (k === 'home' && l) { var hm = window.NVR && NVR.gratis() ? 'Início' : 'Home'; if (l.textContent !== hm) l.textContent = hm; }
       var t = window.NVR && NVR.trancado(k) || (n.classList.contains('trancado') && k !== 'modulos'), cd = n.querySelector('.nv-cad');
       if (t && !cd) n.insertAdjacentHTML('beforeend', ic('cadeado', 1, 'nv-cad')); else if (!t && cd) cd.remove();
     });
@@ -125,7 +126,7 @@
     /* quem já minimizava na área antiga continua minimizado aqui */
     [['menu', 'mi-mini'], ['coluna', 'rail-off']].forEach(function (x) { if (D.body.classList.contains(x[1])) { D.body.classList.remove(x[1]); if (lerLado(x[0]) === null) D.body.classList.add(LADOS[x[0]][0]); } });
     [['menu', '.sidebar-logo'], ['coluna', '.main']].forEach(function (x) {
-      var p = D.querySelector(x[1]); if (p && !$('nv-lat-' + x[0])) { var b = D.createElement('button'); b.type = 'button'; b.id = 'nv-lat-' + x[0]; b.className = 'nv-lat'; b.innerHTML = ic(x[0] === 'menu' ? 'lateral' : 'dir'); b.addEventListener('click', function (e) { e.stopPropagation(); var on = D.body.classList.toggle(LADOS[x[0]][0]); try { localStorage.setItem('nv_lat_' + x[0], on ? '1' : '0'); } catch (z) {} rotulo(x[0]); setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 260); }); p.appendChild(b); }
+      var p = D.querySelector(x[1]); if (p && !$('nv-lat-' + x[0])) { var b = D.createElement('button'); b.type = 'button'; b.id = 'nv-lat-' + x[0]; b.className = 'nv-lat'; b.innerHTML = ic('lateral'); b.addEventListener('click', function (e) { e.stopPropagation(); var on = D.body.classList.toggle(LADOS[x[0]][0]); try { localStorage.setItem('nv_lat_' + x[0], on ? '1' : '0'); } catch (z) {} rotulo(x[0]); setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 260); }); p.appendChild(b); }
       rotulo(x[0]);
     });
   }

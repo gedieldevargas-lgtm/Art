@@ -202,7 +202,7 @@
   });
   function solta(ok) {
     if (!g) return; var x = g, l = [].filter.call(x.it.parentNode.children, function (y) { return y.matches(x.c); }), pra = l.indexOf(x.it); g = null; x.it.classList.remove('adn-arr'); if (!ok || pra === x.de) return;
-    if (x.it.matches('.adn-li')) return salvaNova({ nvOrdem: l.map(function (y) { return y.dataset.k; }) }, 'Ordem do menu salva');
+    if (x.it.matches('.adn-li')) return salvaNova({ nvOrdem: l.map(function (y) { return y.dataset.k; }), nvOrdemV: 2 }, 'Ordem do menu salva');
     if (x.it.dataset.kind) return reorderSave(x.it.dataset.kind, x.it.dataset.mod || null, x.de, pra);
     var alvo = x.l[pra], ev = function (t, el, y) { var v = new Event(t, { bubbles: true, cancelable: true }); v.clientY = y; el.dispatchEvent(v); }, b = alvo.getBoundingClientRect(); ev('dragstart', x.it, 0); ev('drop', alvo, pra > x.de ? b.bottom - 1 : b.top + 1);
   }

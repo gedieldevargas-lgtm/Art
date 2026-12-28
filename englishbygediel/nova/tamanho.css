@@ -1,0 +1,6 @@
+/* ÁREA NOVA · flechinhas, letra mais leve e tamanho da tela (28/12). Vem depois dos outros estilos. */
+.nv-flx{position:absolute;z-index:6;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(44,66,98,.82);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 16px -6px rgba(0,0,0,.6);opacity:.86;cursor:pointer;--s:18px;transition:opacity .15s,background .15s}
+.nv-flx[hidden]{display:none!important}.nv-flx:hover,.nv-flx:focus-visible{opacity:1;background:rgba(58,86,126,.96)}.nv-flx .nvi{--s:18px}
+/* o botão da coluna da direita ficava no caminho da flechinha e parecia uma */
+@media(min-width:1181px){.nova body[data-pg="home"] #nv-lat-coluna{top:18px;margin-top:0;width:44px;height:44px;background:none;box-shadow:none;--s:22px}.nova body[data-pg="home"] #nv-lat-coluna .nvi{transform:scaleX(-1)}.nova body.nv-semcol[data-pg="home"] #nv-lat-coluna{right:196px}}
+.nova .nv-ars{display:none}
