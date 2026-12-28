@@ -1,5 +1,5 @@
--- RODAR 27 · propostas premium do Gediel (28/12/2026). SÓ RODAR COM O SIM DELE.
--- Só acrescenta: uma tabela e uma função. Não mexe em nada que já existe.
+-- RODAR 27 · propostas premium do Gediel (28/12/2026). JÁ RODADO em 28/12/2026 às 13h26, com o sim dele. Rodar de novo para sem mudar nada.
+-- Só acrescenta: uma tabela e uma função. Não mexe em nada que já existe. Os meses livres (quantas aulas em cada mês) já cabem no campo dados.
 -- Ganho: link curto, a proposta vale em qualquer aparelho e aparece "Abriu" quando o cliente entra.
 -- Quem vê: a tabela, só o administrador. Quem não tem login só consegue abrir UMA proposta, sabendo o código de 20 letras dela;
 -- não existe jeito de listar as outras. Professor que não é administrador não lê, não cria e não apaga.
@@ -12,7 +12,7 @@ end $$;
 
 create table public.propostas (
   id text primary key default substr(replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''), 17, 20) check (id ~ '^[0-9a-f]{20}$'),
-  dados jsonb not null check (jsonb_typeof(dados) = 'object' and octet_length(dados::text) <= 12000),
+  dados jsonb not null check (jsonb_typeof(dados) = 'object' and octet_length(dados::text) <= 16000),
   criado_em timestamptz not null default now(),
   visto_em timestamptz
 );
