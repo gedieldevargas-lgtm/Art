@@ -15,6 +15,6 @@ await writeFile(join(raiz, 'previa.html'), isola(troca(await ler('membros.html')
 await writeFile(join(raiz, 'previa-app.js'), troca(await ler('membros-app.js')));
 for (const f of ['jogos', 'bussola', 'prisma']) await writeFile(join(raiz, `previa-${f}.html`), isola(await ler(f + '.html'), f + '.html'));
 const c = await readFile(join(raiz, 'cadastro.html'), 'utf8');
-const botao = `<a href="previa.html" style="position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;background:#fff;color:#0a1426;font-weight:800;font-size:15px;padding:15px 22px;border-radius:99px;text-decoration:none;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.45)">Pular e ver por dentro</a><style>body{padding-bottom:96px!important}</style>`;
+const botao = `<a href="previa.html" style="position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9;background:#fff;color:#0a1426;font-weight:800;font-size:15px;padding:15px 22px;border-radius:99px;text-decoration:none;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.45)">Pular e ver por dentro</a><style>body{padding-top:84px!important}</style>`;
 await writeFile(join(raiz, 'cadastro.html'), c.replace('</body>', botao + '\n</body>'));
 console.log('previa: previa.html criada');

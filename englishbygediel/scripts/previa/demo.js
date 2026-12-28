@@ -47,7 +47,7 @@
 
   if (window.top === window) addEventListener('DOMContentLoaded', function () {
     var a = document.createElement('a'); a.href = './'; a.textContent = 'Prévia · voltar';
-    a.style.cssText = 'position:fixed;left:' + (innerWidth > 900 ? '50%' : '12px') + ';bottom:' + (innerWidth > 900 ? '18px' : 'calc(92px + env(safe-area-inset-bottom))') + ';z-index:2147483000;background:#0a1426;color:#fff;font:600 13px/1 -apple-system,system-ui,sans-serif;padding:10px 14px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-decoration:none;opacity:.92';
+    a.style.cssText = 'position:fixed;left:' + (innerWidth > 900 ? '50%' : '12px') + ';bottom:' + (innerWidth > 900 ? '74px' : 'calc(92px + env(safe-area-inset-bottom))') + ';z-index:2147483000;background:#0a1426;color:#fff;font:600 13px/1 -apple-system,system-ui,sans-serif;padding:10px 14px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-decoration:none;opacity:.92';
     document.body.appendChild(a);
   });
 })();
