@@ -98,6 +98,8 @@ try {
   troca(/&enablejsapi=1&origin=/, '&enablejsapi=1&playsinline=1&origin=', 'o vídeo da aula');   // no iPhone o vídeo toca na página, e assim consegue ir pro canto
   h = h.replace('<!doctype html>', '<!doctype html>\n<!-- GERADA por scripts/nova-area.mjs a partir da membros.html. Não editar aqui: mexa na pasta nova/. -->');
   fs.writeFileSync(path.join(raiz, 'area.html'), h);
+  // proposta premium: cada arquivo leva a versão no endereço, pra página nunca juntar desenho novo com script antigo guardado no aparelho
+  fs.writeFileSync(path.join(raiz, 'proposta.html'), le('proposta.html').replace(/((?:src|href)=")(nova\/[\w-]+\.(?:js|css))(?:\?v=\w+)?"/g, (_, x, f) => x + v(f) + '"'));
   // lista de versões: com ela o sw.js abre do próprio aparelho tudo que não mudou desde a última visita, sem perguntar arquivo por arquivo
   const mapa = {}, anda = d => fs.readdirSync(path.join(raiz, d), { withFileTypes: true }).forEach(f => { const p = d ? d + '/' + f.name : f.name; if (f.isDirectory()) { if (!/^(nova\/voz|livro\/(img|midia|gerar|aulas)|netlify|scripts|supabase|admin|node_modules|\..*)$/.test(p)) anda(p); } else if (/\.(js|css|webp|svg|png|jpe?g|woff2|json)$/.test(p) && !/^(sw\.js|nova\/versoes\.json|package.*)$/.test(p)) (mapa[d] = mapa[d] || {})[f.name] = crypto.createHash('md5').update(fs.readFileSync(path.join(raiz, p))).digest('base64url').replace(/\W/g, '').slice(0, 5); });
   anda(''); fs.writeFileSync(path.join(raiz, 'nova/versoes.json'), JSON.stringify(mapa));
