@@ -5,7 +5,7 @@
   function mist(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function le(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
   /* primeiro o que a pessoa ainda não viu neste jogo */
-  function novos(id, L, n, txt) { var V = le('jogos:vistas'), v = V[id] || [], a = mist(L.filter(function (x) { return v.indexOf(txt(x)) < 0; })), b = mist(L.filter(function (x) { return v.indexOf(txt(x)) >= 0; })), r = a.concat(b).slice(0, n); V[id] = (a.length <= n ? [] : v).concat(r.map(txt)).slice(-120); try { localStorage.setItem('jogos:vistas', JSON.stringify(V)); } catch (e) {} while (r.length && r.length < n) r = r.concat(mist(L)).slice(0, n); return r; }
+  function novos(id, L, n, txt) { n = Math.min(n, L.length); var V = le('jogos:vistas'), v = V[id] || [], a = mist(L.filter(function (x) { return v.indexOf(txt(x)) < 0; })), b = mist(L.filter(function (x) { return v.indexOf(txt(x)) >= 0; })), r = a.concat(b).slice(0, n); V[id] = (a.length <= n ? [] : v).concat(r.map(txt)).slice(-120); try { localStorage.setItem('jogos:vistas', JSON.stringify(V)); } catch (e) {} while (r.length && r.length < n) r = r.concat(mist(L)).slice(0, n); return r; }
   function esc(q, ops, x, som) { var o = mist(ops); return { d: { q: q, ops: o }, c: o.indexOf(ops[0]), certa: ops[0], x: x, som: som }; }
   function doBanco(q) { var s = /_{2,}/.test(q.q) ? q.q.replace(/_{2,}/g, q.o[0]).replace(/^[AB]:\s*/, '') : q.o[0]; return esc(q.q, q.o, q.x, s); }
   function banco(nv, n) { return novos('gq' + nv, window.EBG_JB.quiz[nv], n, function (q) { return q.q; }).map(doBanco); }
