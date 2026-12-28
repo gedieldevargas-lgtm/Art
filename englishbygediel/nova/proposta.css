@@ -40,7 +40,8 @@ button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline
 .mt figure,.app figure{border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(2,6,16,.55);opacity:0;transform:translateY(calc(var(--y,0px) + 40px));transition:opacity .7s var(--v)}.on .mt figure,.on .app figure{opacity:1;transform:translateY(var(--y,0px))}
 .mt img{width:100%;height:100%;object-fit:cover}.mt .g{grid-area:1/1/11/7}.mt .g img{object-position:40% 80%}.mt .h{grid-area:1/7/7/13;margin:0 0 6px 12px}.mt .h img{object-position:50% 32%}.mt .l1{grid-area:7/7/11/13;margin:6px 0 0 12px}.mt .l1 img{object-position:50% 30%}
 .on .mt figure:nth-child(2),.on .app figure:nth-child(2){transition-delay:.15s}.on .mt figure:nth-child(3),.on .app figure:nth-child(3){transition-delay:.3s}.on .mt figure:nth-child(n+4){transition-delay:.45s}
-/* níveis */
+/* níveis: a parte é mais alta que a tela, e o gráfico fica parado enquanto a flecha sobe com a rolagem */
+.sl.s-diag{display:block;align-content:start;height:190svh;padding:0}.s-diag>.pin{position:sticky;top:0;height:100svh;padding:76px var(--m) 60px;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,5vw,88px);align-items:center}
 .gr svg{width:100%;height:auto;max-height:74svh;overflow:visible;display:block}.gr path{fill:none}.gl{stroke:rgba(244,246,250,.08)}.rs{stroke:rgba(244,246,250,.3);stroke-width:2;stroke-dasharray:3 8;stroke-linecap:round}.gr .su{stroke-width:5;stroke-linecap:round;stroke-dasharray:1}.gr .pt{fill:var(--latao);opacity:0;transition:opacity .3s}.sobe .pt{opacity:1}
 .gr .ar{opacity:0;transition:opacity .7s}.gr.fim .ar{opacity:1}.no circle,.no text{transition:fill .3s}.gr text{text-anchor:middle;fill:rgba(244,246,250,.62);font:400 21px var(--ad)}.gr text.p{font:400 14px "Albert Sans",sans-serif;fill:var(--nevoa)}.no circle{fill:var(--noite);stroke:rgba(244,246,250,.5);stroke-width:2}.no.ja circle{fill:#8fa9e6;stroke:none}.no.aq circle{fill:var(--latao);stroke:rgba(220,183,104,.3);stroke-width:14}.no.aq text,.no.aq text.p{fill:var(--latao)}
 .bal{opacity:0;transition:opacity .4s}.fim .bal{opacity:1}.bal rect{fill:var(--latao)}.bal path{stroke:var(--latao);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.gr .bal text{fill:var(--tinta);font:600 17px "Albert Sans",sans-serif}
@@ -82,7 +83,7 @@ button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline
 .nada{min-height:100svh;display:grid;place-content:center;gap:14px;padding:30px;text-align:center}.nada p{color:var(--claro)}
 @media(max-width:760px){
 .tm .ex,.px{display:none}
-.sl{grid-template-columns:minmax(0,1fr);align-content:center;gap:28px;padding:64px var(--m) 76px;min-height:92svh}.s-cam,.papel{gap:0}
+.sl{grid-template-columns:minmax(0,1fr);align-content:center;gap:28px;padding:64px var(--m) 76px;min-height:92svh}.s-cam,.papel{gap:0}.s-diag>.pin{grid-template-columns:minmax(0,1fr);align-content:center;gap:28px;padding:64px var(--m) 76px}
 .ft{width:100%;height:70svh;-webkit-mask-image:linear-gradient(#000 48%,transparent 98%);mask-image:linear-gradient(#000 48%,transparent 98%)}.ft img{object-position:47% 0}.ft::after{background:rgba(7,13,28,.12)}
 .capa{align-items:flex-end;padding-bottom:max(44px,7svh)}.capa .tx{width:100%}.capa h1{font-size:clamp(38px,11.4vw,54px)}.capa p{margin-top:10px}.ini{margin-top:22px}
 .mt{height:auto;aspect-ratio:1/1.02}.gr svg{max-height:none}.gr text{font-size:30px}.gr text.p{display:none}.no.aq text.p{display:block;font-size:22px}.gr .bal text{font-size:22px}.bal rect{width:200px;x:-100px;height:46px;y:-104px}.gr{margin:20px -6px 0}
@@ -96,6 +97,7 @@ button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline
 .inv{align-content:end;padding-top:46svh}.inv .ft{height:56svh}.inv .tx{width:100%}.inv .va b{font-size:min(17vw,calc(150vw/var(--l,8)))}.inv .ini{width:100%;padding:0 16px}.ops label{grid-template-columns:24px minmax(0,1fr)}.ops label>:last-child{grid-column:2}}
 /* janela baixa no notebook */
 @media(min-width:761px) and (max-height:760px){.sl{padding-top:58px;padding-bottom:40px}.s-cam ol{margin-top:22px}.s-cam li{padding-bottom:20px}.papel table{margin-top:14px}.papel th,.papel td{padding-top:8px;padding-bottom:8px}.inv{padding-top:60px;padding-bottom:30px}.inv .va{margin-top:12px}.fx{margin-top:10px}.fx li{padding:6px 0}.inv .ini{margin-top:16px}.vz{height:44svh}}
+@media(max-height:480px){.s-diag>.pin{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);padding-top:44px;padding-bottom:24px}.gr{margin:0}.gr svg{max-height:70svh}}
 /* parado: reduzir movimento ou impressão */
 .calmo *,.quieto *{transition:none!important;animation:none!important}.calmo .ps{opacity:1}.calmo .tm .pp{display:none}
-@media print{.tm,.ini,.px{display:none!important}body{background:var(--noite);-webkit-print-color-adjust:exact;print-color-adjust:exact}.sl,.capa,.inv{min-height:0;height:auto;break-inside:avoid}.qd{position:static;height:auto}.pas{padding:40px 0}.ps{min-height:0;margin-bottom:18px}}
+@media print{.tm,.ini,.px{display:none!important}body{background:var(--noite);-webkit-print-color-adjust:exact;print-color-adjust:exact}.sl,.capa,.inv{min-height:0;height:auto;break-inside:avoid}.sl.s-diag{height:auto}.s-diag>.pin{position:static;height:auto}.qd{position:static;height:auto}.pas{padding:40px 0}.ps{min-height:0;margin-bottom:18px}}

@@ -27,10 +27,10 @@
     diag: function (e, p) {
       var N = [['A1', 'Primeiras frases'], ['A2', 'Dia a dia'], ['B1', 'Conversa'], ['B2', 'Trabalho'], ['C1', 'Fluência'], ['C2', 'Domínio']], X = [60, 176, 292, 408, 524, 640], Y = [306, 272, 226, 172, 112, 50], k = Math.max(0, N.map(function (n) { return n[0]; }).indexOf(p.ni || 'B1'));
       var cam = function (a, b) { var d = 'M' + X[a] + ' ' + Y[a]; for (var i = a + 1; i <= b; i++) { var dx = (X[i] - X[i - 1]) * .45; d += ' C' + (X[i - 1] + dx) + ' ' + (Y[i - 1] - (i > 1 ? 15 : 8)) + ' ' + (X[i] - dx) + ' ' + (Y[i] + 18) + ' ' + X[i] + ' ' + Y[i]; } return d; };
-      return topo(e) + '<div class="gr"><svg viewBox="0 0 700 400" role="img" aria-label="Níveis do A1 ao C2. ' + (p.ni ? 'Seu nível hoje: ' + p.ni : 'Exemplo parando no B1') + '."><defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcb768" stop-opacity=".34"/><stop offset="1" stop-color="#dcb768" stop-opacity="0"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d8fd8"/><stop offset="1" stop-color="#dcb768"/></linearGradient></defs>' +
+      return '<div class="pin">' + topo(e) + '<div class="gr"><svg viewBox="0 0 700 400" role="img" aria-label="Níveis do A1 ao C2. ' + (p.ni ? 'Seu nível hoje: ' + p.ni : 'Exemplo parando no B1') + '."><defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcb768" stop-opacity=".34"/><stop offset="1" stop-color="#dcb768" stop-opacity="0"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d8fd8"/><stop offset="1" stop-color="#dcb768"/></linearGradient></defs>' +
         [90, 162, 234, 306].map(function (y) { return '<path class="gl" d="M40 ' + y + 'H670"/>'; }).join('') + '<path class="rs" d="' + cam(0, 5) + '"/>' + (k ? '<path class="ar" d="' + cam(0, k) + ' V340 H60 Z" fill="url(#gA)"/><path class="su" pathLength="1" d="' + cam(0, k) + '" stroke="url(#gB)"/>' : '') +
         N.map(function (n, i) { return '<g class="no' + (i < k ? ' ja' : i === k ? ' aq' : '') + '"><circle cx="' + X[i] + '" cy="' + Y[i] + '" r="' + (i === k ? 10 : 5) + '"/><text x="' + X[i] + '" y="362">' + n[0] + '</text><text class="p" x="' + X[i] + '" y="386">' + n[1] + '</text></g>'; }).join('') +
-        '<path class="pt" d="M-17 -13L9 0L-17 13L-11 0Z"/><g class="bal" transform="translate(' + X[k] + ' ' + Y[k] + ')"><path d="M0 -24v-34M-8 -34L0 -23L8 -34" /><rect x="-78" y="-98" width="156" height="40" rx="20"/><text y="-72">' + (p.ni ? 'Você, hoje' : 'Exemplo: B1') + '</text></g></svg></div>';
+        '<path class="pt" d="M-17 -13L9 0L-17 13L-11 0Z"/><g class="bal" transform="translate(' + X[k] + ' ' + Y[k] + ')"><path d="M0 -24v-34M-8 -34L0 -23L8 -34" /><rect x="-78" y="-98" width="156" height="40" rx="20"/><text y="-72">' + (p.ni ? 'Você, hoje' : 'Exemplo: B1') + '</text></g></svg></div></div>';
     },
     plat: function (e) { return topo(e) + '<div class="app"><figure class="d">' + foto(PI + 'app-modulos.webp', 'Módulos de aulas da plataforma') + '</figure><figure class="a">' + foto(PI + 'app-checklist.webp', 'Checklist do dia no celular') + '</figure><figure class="b">' + foto(PI + 'app-jogos.webp', 'Jogos no celular') + '</figure></div>'; },
     /* a proporção de cada print vai no estilo: a montagem fecha certinha em qualquer largura. Os nomes foram apagados dos prints */
@@ -95,28 +95,27 @@
       nav.forEach(function (b, i) { var a = sec[i].offsetTop, f = i + 1 < sec.length ? sec[i + 1].offsetTop : m.scrollHeight - vh + 1; b.style.setProperty('--p', Math.max(0, Math.min(1, (y - a + (i ? vh * .4 : 0)) / Math.max(1, f - a))).toFixed(3)); });
       if (papel) { q = papel.getBoundingClientRect(); B.classList.toggle('no-papel', q.top < 30 && q.bottom > 30); B.classList.toggle('pe-papel', q.top < vh - 50 && q.bottom > vh - 50); } flecha(); px.classList.toggle('fim', y < vh * .3 || y + vh > D.documentElement.scrollHeight - vh * .5);
     }
-    /* a flecha sobe do A1 até o nível quando o gráfico está mesmo na tela, e recomeça se a pessoa voltar. É um desenho pequeno e lento: vale também com "reduzir movimento" */
-    var gr = $('.gr'), su = gr && $('.su', gr), nos = gr ? $$('.no', gr) : [], kn = nos.map(function (n) { return n.classList.contains('aq'); }).indexOf(true), voo = 0;
+    /* a flecha acompanha a rolagem (pedido dele, 28/12 17h44): desce a página, ela sobe do A1 até o nível; volta a página, ela volta. O gráfico fica parado na tela enquanto isso */
+    var gr = $('.gr'), su = gr && $('.su', gr), nos = gr ? $$('.no', gr) : [], kn = nos.map(function (n) { return n.classList.contains('aq'); }).indexOf(true), sd = gr && gr.closest('.sl'), voo = 0, ka = -1, kq = 0;
     function nivel(k) {
+      if (k === ka) return; ka = k;
       var c = su.getTotalLength(), a = su.getPointAtLength(c * k), z = su.getPointAtLength(Math.max(0, c * k - 5)), b = su.getPointAtLength(Math.min(c, c * k + 5));
       gr.classList.toggle('fim', k >= 1); gr.classList.toggle('sobe', k < 1); su.style.strokeDashoffset = 1 - k; $('.pt', gr).setAttribute('transform', 'translate(' + a.x + ' ' + a.y + ') rotate(' + (Math.atan2(b.y - z.y, b.x - z.x) * 180 / Math.PI).toFixed(1) + ')');
       nos.forEach(function (n, i) { n.classList.toggle('ja', i < kn && +n.querySelector('circle').getAttribute('cx') <= a.x + 2); n.classList.toggle('aq', i === kn && k >= 1); });
     }
     function flecha() {
-      if (!su) return; var r = gr.getBoundingClientRect(), v = Math.min(vh, r.bottom) - Math.max(0, r.top);
-      if (imp || B.classList.contains('quieto')) { cancelAnimationFrame(voo); gr._v = 1; return nivel(1); }
-      if (v <= 0) { if (gr._v) { cancelAnimationFrame(voo); gr._v = 0; nivel(0); } return; }
-      if (gr._v || v < Math.min(r.height, vh) * .72) return; gr._v = 1; var t0 = 0;
-      voo = requestAnimationFrame(function sobe(t) { t0 = t0 || t + 350; var k = Math.max(0, Math.min(1, (t - t0) / 2800)); nivel(k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); if (k < 1) voo = requestAnimationFrame(sobe); });
+      if (!su) return; var a = sd.offsetHeight - vh; kq = imp ? 1 : Math.max(0, Math.min(1, (vh * .3 - sd.getBoundingClientRect().top) / (vh * .3 + a * .86)));
+      if (calmo || imp) { cancelAnimationFrame(voo); voo = 0; return nivel(kq); } if (!voo && kq !== ka) voo = requestAnimationFrame(segueFlecha);
     }
+    function segueFlecha() { var d = kq - ka; nivel(Math.abs(d) < .004 ? kq : ka + d * .2); voo = kq === ka ? 0 : requestAnimationFrame(segueFlecha); }
     function pede() { if (!tq) tq = requestAnimationFrame(rola); }
     /* pontos de parada: onde, e quanto tempo pra ler */
-    function pontos() { var l = []; sec.forEach(function (s) { if (s === rot) ps.forEach(function (x) { l.push([innerWidth > 760 ? alvo(x) : topoDe(x) - vh * .66, 2600]); }); else { var t = s.offsetTop, h = s.offsetHeight; l.push([t, s.id === 'c-capa' ? 1600 : 3800]); if (h > vh * 1.25) l.push([t + h - vh, 3200]); } }); return l; }
-    function vai(y, f) { cancelAnimationFrame(raf); var a = scrollY, t0 = 0, dur = Math.min(1300, 600 + Math.abs(y - a) * .5); if (calmo) { scrollTo(0, y); return f && f(); } raf = requestAnimationFrame(function p1(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; scrollTo(0, a + (y - a) * e); if (k < 1) raf = requestAnimationFrame(p1); else if (f) f(); }); }
-    function prox() { var y = scrollY, l = pontos().filter(function (x) { return x[0] > y + 24; }); if (l.length) vai(l[0][0]); }
+    function pontos() { var l = []; sec.forEach(function (s) { if (s === rot) ps.forEach(function (x) { l.push([innerWidth > 760 ? alvo(x) : topoDe(x) - vh * .66, 2600]); }); else { var t = s.offsetTop, h = s.offsetHeight; l.push([t, s === sd ? 700 : s.id === 'c-capa' ? 1600 : 3800]); if (h > vh * 1.25) l.push([t + h - vh, 3200, s === sd ? 2600 : 0]); } }); return l; }
+    function vai(y, f, tp) { cancelAnimationFrame(raf); var a = scrollY, t0 = 0, dur = tp || Math.min(1300, 600 + Math.abs(y - a) * .5); if (calmo) { scrollTo(0, y); return f && f(); } raf = requestAnimationFrame(function p1(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; scrollTo(0, a + (y - a) * e); if (k < 1) raf = requestAnimationFrame(p1); else if (f) f(); }); }
+    function prox() { var y = scrollY, l = pontos().filter(function (x) { return x[0] > y + 24; }); if (l.length) vai(l[0][0], 0, l[0][2] && 1500); }
     function estado(x) { toca = x; pp.innerHTML = ic(x ? 'pausa' : 'play'); pp.hidden = false; pp.setAttribute('aria-label', x ? 'Pausar' : 'Continuar'); }
     function para() { if (!toca) return; estado(0); clearTimeout(esp); cancelAnimationFrame(raf); }
-    function segue() { if (!toca) return; var y = scrollY, l = pontos().filter(function (x) { return x[0] > y + 24; }); if (!l.length) return para(); vai(l[0][0], function () { if (l.length === 1) return para(); esp = setTimeout(segue, l[0][1]); }); }
+    function segue() { if (!toca) return; var y = scrollY, l = pontos().filter(function (x) { return x[0] > y + 24; }); if (!l.length) return para(); vai(l[0][0], function () { if (l.length === 1) return para(); esp = setTimeout(segue, l[0][1]); }, l[0][2]); }
     function comeca() { if (calmo) return prox(); if (toca) return para(); if (scrollY + vh > D.documentElement.scrollHeight - 30) scrollTo(0, 0); estado(Date.now()); segue(); }
     function clica(e) { var h = e.target.closest('[data-h]'), a = e.target.closest('[data-a],[data-ir]'); if (h) { para(); horas = +h.dataset.h; $$('[data-h]').forEach(function (b) { b.setAttribute('aria-pressed', b === h); }); return semana(S.l.length - 1, 1); } if (!a) return; if (a.dataset.a === 'play') return comeca(); para(); if (a.dataset.a) return prox(); scrollTo(0, D.getElementById(a.dataset.ir).offsetTop); }
     function tecla(e) { if (e.target.closest && e.target.closest('input')) return; var k = e.key; if (k === ' ' && !(e.target.closest && e.target.closest('button,a'))) { e.preventDefault(); return comeca(); } if (k === 'ArrowRight') { para(); prox(); } else if (k === 'ArrowLeft') { para(); var x = pontos().filter(function (z) { return z[0] < scrollY - 24; }).pop(); vai(x ? x[0] : 0); } else if (/Arrow|Page|Home|End/.test(k)) para(); }
@@ -130,7 +129,7 @@
     var larg = innerWidth, ev = [[window, 'scroll', pede], [window, 'resize', function () { if (innerWidth === larg && B.clientWidth < 761) return pede(); var y0 = scrollY, q = sec.filter(function (s) { return s.offsetTop <= y0 + 2; }).pop() || sec[0], r = (y0 - q.offsetTop) / Math.max(1, q.offsetHeight); larg = innerWidth; requestAnimationFrame(function () { modo(); scrollTo(0, q.offsetTop + r * q.offsetHeight); }); }], [window, 'wheel', mexe], [D, 'visibilitychange', some], [window, 'mousedown', function (e) { if (e.target === D.documentElement) para(); }], [window, 'touchstart', function (e) { if (!e.target.closest('[data-a]')) para(); }], [D, 'keydown', tecla], [m, 'click', clica], [window, 'beforeprint', imprime], [window, 'afterprint', modo], [RM, 'change', modo]]; ev.forEach(function (x) { x[0].addEventListener(x[1], x[2], /scroll|wheel|touch/.test(x[1]) ? { passive: true } : false); });
     solta = function () { para(); ev.forEach(function (x) { x[0].removeEventListener(x[1], x[2]); }); }; if (su) nivel(0); modo(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(modo);
     anda.vai = function (id) { var s = D.getElementById(id); if (s) scrollTo(0, s.offsetTop); };
-    anda.tiro = function (i) { var s = $$('[data-en]').filter(function (x) { return x.dataset.en.split(' ').indexOf(String(i)) >= 0; })[0] || $('#c-tab'); if (s) scrollTo(0, s.offsetTop); };
+    anda.tiro = function (i) { var s = $$('[data-en]').filter(function (x) { return x.dataset.en.split(' ').indexOf(String(i)) >= 0; })[0] || $('#c-tab'); if (s) scrollTo(0, s.offsetTop + (s === sd ? s.offsetHeight - innerHeight : 0)); };
   }
 
   function vazio() { m.innerHTML = '<div class="nada"><h1>Este link não abriu</h1><p>Peça o link de novo pro Gediel.</p></div>'; }
