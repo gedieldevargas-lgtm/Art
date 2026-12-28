@@ -6,23 +6,13 @@
   'use strict';
   var D = document, R = D.documentElement, W = window;
   function le(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  /* ── sons da abertura, feitos aqui mesmo. A que toca é a SOM ── */
-  var SOM = 'acorde', T = 1420, FIM = 2240, tocando = null;   // T: quando o nome entra (ms), é onde cada som fecha. FIM: quando a logo se abre
+  /* ── som da abertura, feito aqui mesmo ── */
+  var T = 1420, FIM = 2240, tocando = null;   // T: quando o nome entra (ms). FIM: quando a logo se abre
   function nota(c, s, t, f0, f1, g, d, tipo, ataque, corte) { var o = c.createOscillator(), h = c.createGain(), l = c.createBiquadFilter(); o.type = tipo || 'sine'; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + .07); l.type = 'lowpass'; l.frequency.value = corte || 600; l.Q.value = .3; h.gain.setValueAtTime(.0001, t); h.gain.exponentialRampToValueAtTime(g, t + (ataque || .006)); h.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(l); l.connect(h); h.connect(s); o.start(t); o.stop(t + d + .03); }
-  /* nota que sustenta: sobe, segura e só depois solta. Duas vozes quase iguais, pra soar cheia */
-  function corda(c, s, t, f, g, sobe, segura, solta, c0, c1) { [-2.5, 2.5].forEach(function (cent, i) { var o = c.createOscillator(), l = c.createBiquadFilter(), h = c.createGain(), v = g * .55, fim = t + sobe + segura + solta; o.type = i ? 'triangle' : 'sawtooth'; if (!i) v *= .55; o.frequency.value = f; o.detune.value = cent; l.type = 'lowpass'; l.Q.value = .2; l.frequency.setValueAtTime(c0, t); l.frequency.linearRampToValueAtTime(c1 || c0, t + sobe + .12); l.frequency.linearRampToValueAtTime(c0, fim); h.gain.setValueAtTime(0, t); h.gain.linearRampToValueAtTime(v, t + sobe); h.gain.linearRampToValueAtTime(v * .86, t + sobe + segura); h.gain.setTargetAtTime(0, t + sobe + segura, solta / 4); o.connect(l); l.connect(h); h.connect(s); o.start(t); o.stop(fim + .1); }); }
-  function sobeNotas(c, s, t, f, g) { [[0, 98], [.42, 146.83], [.86, 196]].forEach(function (q) { corda(c, s, t + q[0], q[1], g, .28, f - q[0] - .22, .5, 420); }); }
-  var SONS = {   // acorde quente e grave que se monta com a logo e se completa com o nome (a opção 2, escolhida em 28/12) e três parentes com o fim mais cheio
-    acorde: function (c, s, t, f) { [[0, 98], [.42, 146.83], [.86, 196]].forEach(function (q) { nota(c, s, t + q[0], q[1], q[1], .13, 1.9 - q[0] * .5, 'triangle', .3, 520); }); [[73.42, .26], [146.83, .2], [220, .11], [277.18, .07]].forEach(function (q) { nota(c, s, t + f, q[0], q[0], q[1], .95, 'triangle', .03, 620); }); },
-    /* 2A: o mesmo caminho, com o acorde final completo e segurado */
-    cheio: function (c, s, t, f) { sobeNotas(c, s, t, f, .1); [[73.42, .2], [110, .17], [146.83, .2], [220, .14], [293.66, .07]].forEach(function (q) { corda(c, s, t + f, q[0], q[1], .045, .75, .9, 620, 900); }); },
-    /* 2B: fecha com um toque macio e grave por baixo, decidido, e o acorde segura */
-    firme: function (c, s, t, f) { sobeNotas(c, s, t, f, .09); nota(c, s, t + f, 165, 98, .34, .32, 'triangle', .006, 520); [[73.42, .2], [146.83, .24], [220, .17], [293.66, .06]].forEach(function (q) { corda(c, s, t + f, q[0], q[1], .012, .62, .8, 640, 1000); }); },
-    /* 2C: cresce sem parar até o nome e fica mais tempo no ar */
-    cresce: function (c, s, t, f) { [[0, 98, .07], [.36, 146.83, .09], [.72, 196, .1], [1.02, 246.94, .07]].forEach(function (q) { corda(c, s, t + q[0], q[1], q[2], f - q[0] - .02, .05, .3, 380, 640); }); [[73.42, .2], [110, .13], [146.83, .22], [184.99, .1], [220, .15], [293.66, .07]].forEach(function (q) { corda(c, s, t + f, q[0], q[1], .09, 1, 1, 640, 860); }); }
-  };
+  /* o som escolhido em 28/12: três notas graves e quentes, uma por parte do 9. Depois delas entra direto o som de abrir (abre), sem nota de fecho. A terceira segura mais, pra emendar */
+  function tres(c, s, t) { [[0, 98, 1.9], [.42, 146.83, 1.8], [.86, 196, 3.3]].forEach(function (q) { nota(c, s, t + q[0], q[1], q[1], .13, q[2], 'triangle', .3, 520); }); }
   /* o som de quando a logo se abre: ar grave e o mesmo acorde por baixo, crescendo até a tela aparecer. AVISO = quanto o som sai antes do movimento */
-  var AVISO = 500, ABRE = 620;
+  var AVISO = 760, ABRE = 620;
   function abre(c, s, t) {
     var pico = t + (AVISO + ABRE * .74) / 1e3, n = c.sampleRate * 2.4 | 0, b = c.createBuffer(1, n, c.sampleRate), x = b.getChannelData(0), u = 0, i, k = 40, sobe = new Float32Array(k); for (i = 0; i < n; i++) { u = .965 * u + .035 * (Math.random() * 2 - 1); x[i] = u * 7; } for (i = 0; i < k; i++) sobe[i] = Math.pow(i / (k - 1), 1.7);
     function sai1(no, g, c0, c1) { var l = c.createBiquadFilter(), h = c.createGain(); l.type = 'lowpass'; l.Q.value = .2; l.frequency.setValueAtTime(c0, t); l.frequency.exponentialRampToValueAtTime(c1, pico); l.frequency.exponentialRampToValueAtTime(c0, pico + .5); h.gain.setValueAtTime(0, t); h.gain.setValueCurveAtTime(sobe.map(function (v) { return v * g; }), t, pico - t); h.gain.setTargetAtTime(0, pico + .01, .19); no.connect(l); l.connect(h); h.connect(s); no.start(t); no.stop(pico + 1.1); }
@@ -30,13 +20,13 @@
     [[73.42, .15], [110, .14], [146.83, .15], [220, .09]].forEach(function (q) { var o = c.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(q[0] * .94, t); o.frequency.exponentialRampToValueAtTime(q[0], pico); sai1(o, q[1], 240, 700); });
   }
   function cala() { var x = tocando; tocando = null; if (!x) return; try { x.s.gain.setTargetAtTime(.0001, x.c.currentTime, .03); } catch (e) {} setTimeout(function () { try { x.c.close(); } catch (e) {} }, 160); }
-  function sopro(qual, tudo) {   // sem nome: toca o som escolhido; tudo: com o som de abrir junto (Configurações)
+  function sopro(tudo) {   // tudo: com o som de abrir junto (Configurações)
     var C = W.AudioContext || W.webkitAudioContext; if (!C) return; var c; try { c = new C(); } catch (e) { return; } cala();
     var ini = Date.now(), s = c.createGain(); s.connect(c.destination);
-    function vai() { tocando = { c: c, s: s }; var t = c.currentTime + .02 - Math.min(.02, (Date.now() - ini) / 1e3); SONS[SONS[qual] ? qual : SOM](c, s, t, T / 1e3); if (tudo) abre(c, s, t + (FIM - AVISO) / 1e3); setTimeout(function () { if (tocando && tocando.c === c) cala(); }, 6500); }
+    function vai() { tocando = { c: c, s: s }; var t = c.currentTime + .02 - Math.min(.02, (Date.now() - ini) / 1e3); tres(c, s, t); if (tudo) abre(c, s, t + (FIM - AVISO) / 1e3); setTimeout(function () { if (tocando && tocando.c === c) cala(); }, 6500); }
     if (c.state === 'running') vai(); else setTimeout(function () { if (c.state === 'running') vai(); else c.close(); }, 50);   // bloqueado até o primeiro toque: fica sem som
   }
-  W.NVAB = { sopro: function () { sopro('', 1); }, sons: SONS, abre: abre, som: function (v) { if (v !== undefined) try { localStorage.setItem('nv_som_ab', v); } catch (e) {} return le('nv_som_ab') === '0' ? '0' : '1'; } };
+  W.NVAB = { sopro: function () { sopro(1); }, tres: tres, abre: abre, som: function (v) { if (v !== undefined) try { localStorage.setItem('nv_som_ab', v); } catch (e) {} return le('nv_som_ab') === '0' ? '0' : '1'; } };
   var a = D.getElementById('nv-ab'), ja = 1; try { ja = sessionStorage.getItem('nv_ab'); sessionStorage.setItem('nv_ab', '1'); } catch (e) {}
   if (!a) return; if (ja) return a.remove();
 
