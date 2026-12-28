@@ -7,7 +7,7 @@
 @font-face{font-family:Advercase;src:url(../fonts/advercase.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:"Albert Sans";src:url(../fonts/albert-sans.woff2) format('woff2');font-weight:300 700;font-display:swap}
 :root{--noite:#070d1c;--noite2:#101a33;--luz:#f4f6fa;--nevoa:#a9b4c9;--latao:#dcb768;--papel:#f5f7fa;--tinta:#0d1529;--fio:rgba(244,246,250,.16);--m:clamp(22px,6vw,104px);--ad:Advercase,"Bodoni 72",Georgia,serif;--v:cubic-bezier(.2,.7,.2,1)}
-*{box-sizing:border-box}html{background:var(--noite);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}html{scrollbar-color:#3a4766 #070d1c;background:var(--noite);-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--luz);font:400 18px/1.45 "Albert Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--ad);font-weight:400;line-height:1.16;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word}
 h2{font-size:clamp(42px,min(6.2vw,12svh),92px)}h3{font-size:clamp(38px,min(5vw,10.5svh),76px)}
@@ -89,6 +89,7 @@ button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline
 .ops{border:0;margin:clamp(24px,4svh,40px) 0 0;padding:0;border-top:1px solid var(--fio);max-width:640px}.ops legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ops label{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--fio);cursor:pointer}.ops input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:2px solid rgba(244,246,250,.5);border-radius:50%}.ops input:checked{border:8px solid var(--latao)}.ops b{font-weight:500}.ops small{display:block;font-size:17px;color:var(--nevoa)}
 .inv .ini{margin-top:clamp(20px,4svh,34px);height:64px;border-radius:32px;font-size:20px;padding:0 34px 0 26px;--s:24px}.inv .no{margin-top:16px;color:var(--nevoa)}
 .ass{margin-top:clamp(20px,4svh,60px);padding-top:20px;border-top:1px solid var(--fio);max-width:460px}.ass b{display:block;font:400 28px/1.2 var(--ad)}.ass span{color:var(--nevoa)}
+.previa{scrollbar-width:none}.previa::-webkit-scrollbar{display:none}
 .nada{min-height:100svh;display:grid;place-content:center;gap:16px;padding:30px;text-align:center}.nada p{color:#d5dcea}
 @media(max-width:760px){
 .cena{--passo:58svh}.tm .ex{display:none}
