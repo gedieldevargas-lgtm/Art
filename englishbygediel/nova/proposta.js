@@ -18,10 +18,10 @@
 
   /* ───────── um slide pra cada entregável ───────── */
   var SL = {
-    /* aulas ao vivo: fotos e prints de verdade, os mesmos que já estão no site */
+    /* encontros individuais: só fotos dele, no lugar em que ele dá aula hoje (pedido de 28/12, 17h24) */
     enc: function (e, p) {
-      var m = p.t === 'pres' ? [[PI + 'gediel-dando-aula.webp', 'Gediel dando aula', 'g'], ['img/card-aulas.webp', 'Gediel no estúdio', 'h'], [PI + 'gediel-aula-2.webp', 'Gediel Vargas', 'l1']] : [[PI + 'gediel-dando-aula.webp', 'Gediel dando aula', 'g'], ['img/aula-dupla.webp', 'Aluno numa aula individual ao vivo', 'l1 es'], ['img/aula-jogo.webp', 'Jogo durante a aula ao vivo', 'l2'], [PI + 'gediel-aula-1.webp', 'Gediel numa aula ao vivo', 'l3'], ['img/aula-notebook.webp', 'Aula aberta no notebook', 'h'], ['img/aula-grupo.webp', 'Aula ao vivo com quatro pessoas', 'l4']];
-      return topo(e, [['calendario', G.igual(p) ? e.f : G.pl(p.ec, 'encontro', 'encontros') + ' em ' + G.pl(p.me, 'mês', 'meses')], ['relogio', G.hm(p.du) + ' cada']]) + '<div class="mt' + (p.t === 'pres' ? ' pq' : '') + '">' + m.map(function (x) { return '<figure class="' + x[2] + '">' + foto(x[0], x[1]) + '</figure>'; }).join('') + '</div>';
+      var m = [[PI + 'gediel-dando-aula.webp', 'Gediel dando aula ao vivo', 'g'], ['img/vitrine-gediel.webp', 'Gediel no escritório', 'h'], ['img/etapa-certificado.webp', 'Gediel no escritório, sorrindo', 'l1']];
+      return topo(e, [['calendario', G.igual(p) ? e.f : G.pl(p.ec, 'encontro', 'encontros') + ' em ' + G.pl(p.me, 'mês', 'meses')], ['relogio', G.hm(p.du) + ' cada']]) + '<div class="mt">' + m.map(function (x) { return '<figure class="' + x[2] + '">' + foto(x[0], x[1]) + '</figure>'; }).join('') + '</div>';
     },
     /* níveis: a linha sobe e a flecha para no nível de hoje. Sem nível preenchido, para no B1, só pra dar a noção */
     diag: function (e, p) {
@@ -30,14 +30,14 @@
       return topo(e) + '<div class="gr"><svg viewBox="0 0 700 400" role="img" aria-label="Níveis do A1 ao C2. ' + (p.ni ? 'Seu nível hoje: ' + p.ni : 'Exemplo parando no B1') + '."><defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcb768" stop-opacity=".34"/><stop offset="1" stop-color="#dcb768" stop-opacity="0"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d8fd8"/><stop offset="1" stop-color="#dcb768"/></linearGradient></defs>' +
         [90, 162, 234, 306].map(function (y) { return '<path class="gl" d="M40 ' + y + 'H670"/>'; }).join('') + '<path class="rs" d="' + cam(0, 5) + '"/>' + (k ? '<path class="ar" d="' + cam(0, k) + ' V340 H60 Z" fill="url(#gA)"/><path class="su" pathLength="1" d="' + cam(0, k) + '" stroke="url(#gB)"/>' : '') +
         N.map(function (n, i) { return '<g class="no' + (i < k ? ' ja' : i === k ? ' aq' : '') + '"><circle cx="' + X[i] + '" cy="' + Y[i] + '" r="' + (i === k ? 10 : 5) + '"/><text x="' + X[i] + '" y="362">' + n[0] + '</text><text class="p" x="' + X[i] + '" y="386">' + n[1] + '</text></g>'; }).join('') +
-        '<g class="bal" transform="translate(' + X[k] + ' ' + Y[k] + ')"><path d="M0 -24v-34M-8 -34L0 -23L8 -34" /><rect x="-78" y="-98" width="156" height="40" rx="20"/><text y="-72">' + (p.ni ? 'Você, hoje' : 'Exemplo: B1') + '</text></g></svg></div>';
+        '<path class="pt" d="M-17 -13L9 0L-17 13L-11 0Z"/><g class="bal" transform="translate(' + X[k] + ' ' + Y[k] + ')"><path d="M0 -24v-34M-8 -34L0 -23L8 -34" /><rect x="-78" y="-98" width="156" height="40" rx="20"/><text y="-72">' + (p.ni ? 'Você, hoje' : 'Exemplo: B1') + '</text></g></svg></div>';
     },
     plat: function (e) { return topo(e) + '<div class="app"><figure class="d">' + foto(PI + 'app-modulos.webp', 'Módulos de aulas da plataforma') + '</figure><figure class="a">' + foto(PI + 'app-checklist.webp', 'Checklist do dia no celular') + '</figure><figure class="b">' + foto(PI + 'app-jogos.webp', 'Jogos no celular') + '</figure></div>'; },
-    viv: function (e) { return topo(e) + '<div class="gp"><figure>' + foto('img/card-eom-lives.webp', 'Conversação em grupo ao vivo com o Gediel') + '</figure></div>'; },
-    /* o relatório é o da plataforma, com pessoa e notas inventadas */
-    rel: function (e, p) {
-      var an = function (v, c, t) { return '<div class="an"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="27"/><circle class="x" pathLength="10" cx="34" cy="34" r="27" stroke="' + c + '" stroke-dasharray="' + v + ' 10"/></svg><b>' + String(v).replace('.', ',') + '</b><span>' + t + '</span></div>'; };
-      return topo(e, [['calendario', e.f]]) + '<div class="rl"><figure class="me"><div class="eu"><i>' + E((p.n || 'Você').slice(0, 1).toUpperCase()) + '</i><span>' + E((p.n || 'Você').split(' ')[0]) + '</span></div><div class="el">' + foto(PI + 'gediel-aula-2.webp', 'Gediel numa aula ao vivo') + '<span>Gediel Vargas</span></div></figure><div class="pa"><header><span>Relatório de exemplo</span><b>Reunião de trabalho</b></header><div class="ns">' + an(9, '#2f6fe0', 'Conversação') + an(6.5, '#6a4ce2', 'Pronúncia') + '</div><p><b class="ok">Melhorou</b>' + ['deadline', 'meeting', 'on track'].map(function (w) { return '<i lang="en">' + w + '</i>'; }).join('') + '</p><p><b class="aj">Ajustar</b>' + ['schedule', 'budget', 'think'].map(function (w) { return '<i lang="en">' + w + '</i>'; }).join('') + '</p><p><b>Próximo passo</b>Contar uma reunião inteira no passado</p></div></div>';
+    /* a proporção de cada print vai no estilo: a montagem fecha certinha em qualquer largura. Os nomes foram apagados dos prints */
+    viv: function (e) { return topo(e) + '<div class="gp">' + [[[1, 2.163], [4, 1]], [[5, 1.751], [7, 1.153], [6, .669]], [[2, 3.247], [3, 3.261]]].map(function (l) { return '<div>' + l.map(function (x) { return '<figure class="g' + x[0] + '" style="--r:' + x[1] + '">' + foto(PI + 'grupo-' + x[0] + '.webp', 'Turma numa conversa ao vivo') + '</figure>'; }).join('') + '</div>'; }).join('') + '</div>'; },
+    /* o print é a página de relatório que a plataforma já gera depois da mentoria, com pessoa e notas inventadas */
+    rel: function (e) {
+      return topo(e, [['calendario', e.f]]) + '<div class="rl"><figure class="me"><div class="eu"><i>' + ic('pessoa') + '</i><span>Você</span></div><div class="el">' + foto('img/card-aulas.webp', 'Gediel numa aula ao vivo') + '<span>Gediel Vargas</span></div></figure><figure class="pa">' + foto(PI + 'relatorio.webp', 'Relatório de exemplo: notas de conversação e pronúncia, palavras novas, habilidades e evolução') + '<figcaption>Exemplo com dados inventados</figcaption></figure></div>';
     }
   };
   var CARD = {
@@ -56,7 +56,6 @@
     var FT = '<div class="ft"><img src="img/card-particular.webp" alt="Gediel Vargas"></div>';
     D.title = (p.n ? p.n + ', seu' : 'Seu') + ' plano de inglês';
     h += '<header class="capa" id="c-capa">' + FT + '<div class="tx"><h1>' + (p.n ? E(p.n) + ', este é o seu plano.' : 'Este é o seu plano.') + '</h1>' + (p.g ? '<p>' + E(p.g) + '</p>' : '') + '<button type="button" class="ini" data-a="play"><span>Ver meu plano</span></button></div></header>'; L.push(['c-capa', 'Começo']);
-    if (p.ne.length) { h += slide('c-nec', 's-nec', '<h2>O que você precisa</h2><ul>' + p.ne.map(function (x, k) { return '<li style="--k:' + k + '"><b>' + E(x[0]) + '</b>' + (x[1] ? '<i></i><span>' + E(x[1]) + '</span>' : '') + '</li>'; }).join('') + '</ul>'); L.push(['c-nec', 'O que você precisa']); }
     entregas(p).forEach(function (x) { h += x[2]; L.push([x[0], x[1]]); });
     /* a semana: o gráfico fica à vista e cresce a cada passo que sobe */
     if (S.l.length) {
@@ -80,7 +79,7 @@
   /* ───────── a rolagem: slides que descem. Cada um aparece quando chega; só a semana guarda o gráfico à vista ───────── */
   var solta = null;
   function anda(p, L, S) {
-    if (solta) solta(); var RM = matchMedia('(prefers-reduced-motion:reduce)'), calmo = false, tq = 0, toca = 0, raf = 0, esp = 0, roda = 0, rodaT = 0, vh = innerHeight, passo = -2, horas = 0;
+    if (solta) solta(); var RM = matchMedia('(prefers-reduced-motion:reduce)'), calmo = false, tq = 0, toca = 0, raf = 0, esp = 0, imp = 0, roda = 0, rodaT = 0, vh = innerHeight, passo = -2, horas = 0;
     var $ = function (s, r) { return (r || m).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || m).querySelectorAll(s)); };
     var sec = L.map(function (x) { return D.getElementById(x[0]); }), nav = $$('.tm li i'), pp = $('.pp'), px = $('.px'), papel = $('.papel'), rot = $('.rot'), ps = $$('.ps'), bs = $$('[data-b]'), tot = $('[data-tot]'), fl = $$('.mt figure,.app figure');
     var pe = S.l.filter(function (x) { return x.k === 'enc'; })[0]; if (pe) horas = pe.n;
@@ -94,7 +93,21 @@
       if (rot) { q = -1; var lim = innerWidth > 760 ? vh * .66 : vh * .86; ps.forEach(function (x, k) { if (x.getBoundingClientRect().top < lim) q = k; }); semana(calmo ? ps.length - 1 : q); }
       if (!calmo) fl.forEach(function (f, i) { var r = f.parentNode.getBoundingClientRect(); if (r.bottom < -80 || r.top > vh + 80) return; f.style.setProperty('--y', ((r.top + r.height / 2 - vh / 2) * [.05, -.04, .09, -.07, .03, -.1][i % 6]).toFixed(1) + 'px'); });
       nav.forEach(function (b, i) { var a = sec[i].offsetTop, f = i + 1 < sec.length ? sec[i + 1].offsetTop : m.scrollHeight - vh + 1; b.style.setProperty('--p', Math.max(0, Math.min(1, (y - a + (i ? vh * .4 : 0)) / Math.max(1, f - a))).toFixed(3)); });
-      if (papel) { q = papel.getBoundingClientRect(); B.classList.toggle('no-papel', q.top < 30 && q.bottom > 30); B.classList.toggle('pe-papel', q.top < vh - 50 && q.bottom > vh - 50); } px.classList.toggle('fim', y < vh * .3 || y + vh > D.documentElement.scrollHeight - vh * .5);
+      if (papel) { q = papel.getBoundingClientRect(); B.classList.toggle('no-papel', q.top < 30 && q.bottom > 30); B.classList.toggle('pe-papel', q.top < vh - 50 && q.bottom > vh - 50); } flecha(); px.classList.toggle('fim', y < vh * .3 || y + vh > D.documentElement.scrollHeight - vh * .5);
+    }
+    /* a flecha sobe do A1 até o nível quando o gráfico está mesmo na tela, e recomeça se a pessoa voltar. É um desenho pequeno e lento: vale também com "reduzir movimento" */
+    var gr = $('.gr'), su = gr && $('.su', gr), nos = gr ? $$('.no', gr) : [], kn = nos.map(function (n) { return n.classList.contains('aq'); }).indexOf(true), voo = 0;
+    function nivel(k) {
+      var c = su.getTotalLength(), a = su.getPointAtLength(c * k), z = su.getPointAtLength(Math.max(0, c * k - 5)), b = su.getPointAtLength(Math.min(c, c * k + 5));
+      gr.classList.toggle('fim', k >= 1); gr.classList.toggle('sobe', k < 1); su.style.strokeDashoffset = 1 - k; $('.pt', gr).setAttribute('transform', 'translate(' + a.x + ' ' + a.y + ') rotate(' + (Math.atan2(b.y - z.y, b.x - z.x) * 180 / Math.PI).toFixed(1) + ')');
+      nos.forEach(function (n, i) { n.classList.toggle('ja', i < kn && +n.querySelector('circle').getAttribute('cx') <= a.x + 2); n.classList.toggle('aq', i === kn && k >= 1); });
+    }
+    function flecha() {
+      if (!su) return; var r = gr.getBoundingClientRect(), v = Math.min(vh, r.bottom) - Math.max(0, r.top);
+      if (imp || B.classList.contains('quieto')) { cancelAnimationFrame(voo); gr._v = 1; return nivel(1); }
+      if (v <= 0) { if (gr._v) { cancelAnimationFrame(voo); gr._v = 0; nivel(0); } return; }
+      if (gr._v || v < Math.min(r.height, vh) * .72) return; gr._v = 1; var t0 = 0;
+      voo = requestAnimationFrame(function sobe(t) { t0 = t0 || t + 350; var k = Math.max(0, Math.min(1, (t - t0) / 2800)); nivel(k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); if (k < 1) voo = requestAnimationFrame(sobe); });
     }
     function pede() { if (!tq) tq = requestAnimationFrame(rola); }
     /* pontos de parada: onde, e quanto tempo pra ler */
@@ -107,15 +120,15 @@
     function comeca() { if (calmo) return prox(); if (toca) return para(); if (scrollY + vh > D.documentElement.scrollHeight - 30) scrollTo(0, 0); estado(Date.now()); segue(); }
     function clica(e) { var h = e.target.closest('[data-h]'), a = e.target.closest('[data-a],[data-ir]'); if (h) { para(); horas = +h.dataset.h; $$('[data-h]').forEach(function (b) { b.setAttribute('aria-pressed', b === h); }); return semana(S.l.length - 1, 1); } if (!a) return; if (a.dataset.a === 'play') return comeca(); para(); if (a.dataset.a) return prox(); scrollTo(0, D.getElementById(a.dataset.ir).offsetTop); }
     function tecla(e) { if (e.target.closest && e.target.closest('input')) return; var k = e.key; if (k === ' ' && !(e.target.closest && e.target.closest('button,a'))) { e.preventDefault(); return comeca(); } if (k === 'ArrowRight') { para(); prox(); } else if (k === 'ArrowLeft') { para(); var x = pontos().filter(function (z) { return z[0] < scrollY - 24; }).pop(); vai(x ? x[0] : 0); } else if (/Arrow|Page|Home|End/.test(k)) para(); }
-    function modo() { vh = innerHeight; calmo = RM.matches; B.classList.toggle('calmo', calmo); titulo(); if (calmo) para(); passo = -2; rola(); }
+    function modo() { vh = innerHeight; calmo = RM.matches; imp = 0; B.classList.toggle('calmo', calmo); titulo(); if (calmo) para(); passo = -2; rola(); }
     /* nome comprido: o título da capa diminui até caber, sem partir palavra */
     function titulo() { var t = $('.capa h1'), f; t.style.fontSize = ''; t.style.overflowWrap = 'normal'; f = parseFloat(getComputedStyle(t).fontSize); while (f > 26 && (t.scrollWidth > t.clientWidth + 1 || t.offsetHeight > innerHeight * .42)) t.style.fontSize = (f -= 2) + 'px'; t.style.overflowWrap = ''; }
     /* o resto do embalo do trackpad e o dedo encostado no mouse não pausam; rolar de verdade, sim */
     function mexe(e) { if (!toca) return; var t = Date.now(); if (t - rodaT > 260) roda = 0; rodaT = t; roda += Math.abs(e.deltaY); if (t - toca > 700 && roda > 90) para(); }
     function some() { if (!toca) return; clearTimeout(esp); if (D.hidden) cancelAnimationFrame(raf); else esp = setTimeout(segue, 600); }
-    function imprime() { para(); calmo = true; B.classList.add('calmo'); $$('img').forEach(function (i) { i.loading = 'eager'; }); passo = -2; rola(); }
+    function imprime() { para(); calmo = true; imp = 1; B.classList.add('calmo'); $$('img').forEach(function (i) { i.loading = 'eager'; }); passo = -2; rola(); }
     var larg = innerWidth, ev = [[window, 'scroll', pede], [window, 'resize', function () { if (innerWidth === larg && B.clientWidth < 761) return pede(); var y0 = scrollY, q = sec.filter(function (s) { return s.offsetTop <= y0 + 2; }).pop() || sec[0], r = (y0 - q.offsetTop) / Math.max(1, q.offsetHeight); larg = innerWidth; requestAnimationFrame(function () { modo(); scrollTo(0, q.offsetTop + r * q.offsetHeight); }); }], [window, 'wheel', mexe], [D, 'visibilitychange', some], [window, 'mousedown', function (e) { if (e.target === D.documentElement) para(); }], [window, 'touchstart', function (e) { if (!e.target.closest('[data-a]')) para(); }], [D, 'keydown', tecla], [m, 'click', clica], [window, 'beforeprint', imprime], [window, 'afterprint', modo], [RM, 'change', modo]]; ev.forEach(function (x) { x[0].addEventListener(x[1], x[2], /scroll|wheel|touch/.test(x[1]) ? { passive: true } : false); });
-    solta = function () { para(); ev.forEach(function (x) { x[0].removeEventListener(x[1], x[2]); }); }; modo(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(modo);
+    solta = function () { para(); ev.forEach(function (x) { x[0].removeEventListener(x[1], x[2]); }); }; if (su) nivel(0); modo(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(modo);
     anda.vai = function (id) { var s = D.getElementById(id); if (s) scrollTo(0, s.offsetTop); };
     anda.tiro = function (i) { var s = $$('[data-en]').filter(function (x) { return x.dataset.en.split(' ').indexOf(String(i)) >= 0; })[0] || $('#c-tab'); if (s) scrollTo(0, s.offsetTop); };
   }
