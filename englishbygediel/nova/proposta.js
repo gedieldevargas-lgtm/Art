@@ -90,7 +90,7 @@
     var alvo = function (e) { var r = e.getBoundingClientRect(); return r.top + scrollY - Math.max(0, (vh - r.height) / 2); };
     function rola() {
       tq = 0; vh = innerHeight; var y = scrollY, q;
-      sec.forEach(function (s) { if (calmo || s.getBoundingClientRect().top < vh * .72) s.classList.add('on'); });
+      sec.forEach(function (s) { if (calmo || s.getBoundingClientRect().top < vh * .9) s.classList.add('on'); });
       if (rot) { q = -1; var lim = innerWidth > 760 ? vh * .66 : vh * .86; ps.forEach(function (x, k) { if (x.getBoundingClientRect().top < lim) q = k; }); semana(calmo ? ps.length - 1 : q); }
       if (!calmo) fl.forEach(function (f, i) { var r = f.parentNode.getBoundingClientRect(); if (r.bottom < -80 || r.top > vh + 80) return; f.style.setProperty('--y', ((r.top + r.height / 2 - vh / 2) * [.05, -.04, .09, -.07, .03, -.1][i % 6]).toFixed(1) + 'px'); });
       nav.forEach(function (b, i) { var a = sec[i].offsetTop, f = i + 1 < sec.length ? sec[i + 1].offsetTop : m.scrollHeight - vh + 1; b.style.setProperty('--p', Math.max(0, Math.min(1, (y - a + (i ? vh * .4 : 0)) / Math.max(1, f - a))).toFixed(3)); });
