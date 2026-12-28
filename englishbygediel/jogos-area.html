@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- GERADA por scripts/nova-area.mjs a partir da jogos.html. Não editar aqui: mexa na pasta nova/jogos/. --><html lang="pt-BR"><head><meta charset="utf-8"><script src="porta-gratis.js?v=1" data-ir="jogos"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07070f"><title>Jogos de Inglês · English by Gediel</title>
+<!-- GERADA por scripts/nova-area.mjs a partir da jogos.html. Não editar aqui: mexa na pasta nova/jogos/. --><html lang="pt-BR"><head>
+<script src="nova/jogos/nivel.js?v=142bc126"></script><meta charset="utf-8"><script src="porta-gratis.js?v=1" data-ir="jogos"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07070f"><title>Jogos de Inglês · English by Gediel</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
 :root{--bg:#07070f;--tx:#f5f5f7;--tx2:#a1a1b3;--tx3:#8d8da6;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.11);--bd:rgba(255,255,255,.13);--ac:#c9a7ff;--ac2:#7cc4ff;--ok:#7ee0a8;--warn:#ffd36e;--bad:#ff8a9b;--r:18px}
@@ -252,8 +253,7 @@ body.fh-on{overflow:hidden}
 @media(max-width:520px){.covers{grid-template-columns:repeat(3,1fr)!important;gap:9px!important}.cv .tt b{font-size:12px!important}.cv .tt small{display:-webkit-box!important;font-size:9.5px!important;line-height:1.2!important}}
 .cv .tt small{display:-webkit-box!important;text-align:center;font-size:10.5px;line-height:1.25;opacity:.95!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}.cv .tt{padding-top:34px!important}
 .ce .ic3d{width:1.15em;height:1.15em;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
-</style><link rel="stylesheet" href="nova/jogos/ui-estilo.css?v=3b4e8f9a">
-</head><body><script src="voz.js?v=2"></script>
+</style></head><body><script src="voz.js?v=2"></script>
 <script id="nvz" src="nova/voz-aulas.js?v=64d4d3ee"></script>
 <script src="nova/voz-jogos.js?v=1187466d"></script>
 <script src="nova/voz.js?v=51ffd06e"></script>
@@ -374,7 +374,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 let TM=null;function stopT(){if(TM){clearInterval(TM);TM=null}}
 function countdown(sec,onTick,onEnd){stopT();let left=sec;onTick(left);TM=setInterval(()=>{left--;onTick(left);if(left<=0){stopT();beep();onEnd()}},1000)}
 function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.value=.15;o.start();o.stop(c.currentTime+.35)}catch(e){}if(navigator.vibrate)navigator.vibrate(200)}
-const head=(g,extra='')=>`<div class="top"><button class="btn sm" onclick="location.hash=''">← Jogos</button><div class="mono">${window.lvPill?lvPill():''}${g.e} ${esc(g.n)}</div>${extra||'<span></span>'}</div>`;
+let head=(g,extra='')=>`<div class="top"><button class="btn sm" onclick="location.hash=''">← Jogos</button><div class="mono">${window.lvPill?lvPill():''}${g.e} ${esc(g.n)}</div>${extra||'<span></span>'}</div>`;
 const gById=id=>G.find(g=>g.id===id);
 function endScreen(g,score,unit,msg,missed){stopT();played(g.id);addXP(Math.max(5,score));const rec=best(g.id,score);
  A().innerHTML=`${head(g)}<div class="stage card"><div class="mono">fim de jogo</div><div class="word huge">${score}</div><div class="mut">${esc(unit)}${rec?' · <b style="color:var(--warn)">novo recorde! 🏆</b>':' · recorde: '+(ST.best[g.id]||0)}</div><p>${msg||''}</p>
@@ -705,7 +705,7 @@ function snake(g){const N=13;let words=shuf(VOC.filter(w=>/^[a-z]{3,6}$/.test(w[
   w[0].toUpperCase().split('').forEach((ch,k)=>items.push({ch,k,p:[0,0]}));items.forEach(it=>{it.p=[-9,-9]});items.forEach(it=>it.p=free());
   for(let d=0;d<2;d++){const ch='ABCDEFGHIJKLMNOPRSTUVWY'[Math.floor(Math.random()*23)];const it={ch,k:-1,p:[-9,-9]};items.push(it);it.p=free()}hud()};
  const hud=()=>{$('#sh').textContent='soletre · '+word[1];$('#sw').innerHTML=word[0].toUpperCase().split('').map((c,k)=>`<span class="${k<need?'got':''}">${k<need?c:'_'}</span>`).join('');$('#sl').textContent='❤️'.repeat(lives)+' · '+score+' pts'};
- const draw=()=>{x.fillStyle='#12121b';x.fillRect(0,0,sz,sz);x.strokeStyle='rgba(255,255,255,.04)';for(let i=0;i<=N;i++){x.beginPath();x.moveTo(i*cs,0);x.lineTo(i*cs,sz);x.stroke();x.beginPath();x.moveTo(0,i*cs);x.lineTo(sz,i*cs);x.stroke()}
+ const draw=()=>{x.fillStyle='#0b1a45';x.fillRect(0,0,sz,sz);x.strokeStyle='rgba(255,255,255,.04)';for(let i=0;i<=N;i++){x.beginPath();x.moveTo(i*cs,0);x.lineTo(i*cs,sz);x.stroke();x.beginPath();x.moveTo(0,i*cs);x.lineTo(sz,i*cs);x.stroke()}
   items.forEach(it=>{if(it.k>=0&&it.k<need)return;const nx=it.k===need;x.fillStyle=nx?'#ffd36e':'rgba(255,255,255,.14)';x.beginPath();x.roundRect(it.p[0]*cs+3,it.p[1]*cs+3,cs-6,cs-6,7);x.fill();x.fillStyle=nx?'#111':'#f5f5f7';x.font=`700 ${cs*.55}px Fredoka,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(it.ch,it.p[0]*cs+cs/2,it.p[1]*cs+cs/2+1)});
   S.forEach((s,i)=>{const t=i/S.length;x.fillStyle=`hsl(${140-t*40} 70% ${58-t*18}%)`;x.beginPath();x.roundRect(s[0]*cs+2,s[1]*cs+2,cs-4,cs-4,i===0?9:6);x.fill()});
   const h=S[0];x.fillStyle='#111';x.beginPath();x.arc(h[0]*cs+cs/2+dir[0]*cs*.18-dir[1]*cs*.16,h[1]*cs+cs/2+dir[1]*cs*.18+dir[0]*cs*.16,cs*.08,0,7);x.arc(h[0]*cs+cs/2+dir[0]*cs*.18+dir[1]*cs*.16,h[1]*cs+cs/2+dir[1]*cs*.18-dir[0]*cs*.16,cs*.08,0,7);x.fill()};
@@ -1328,22 +1328,22 @@ RUN.wyr=g=>wyrG(g);
 <script src="vocab/banco-b2.js?v=1"></script>
 <script src="vocab/banco-c1.js?v=1"></script>
 <script src="vocab/aulas.js?v=1"></script>
-<script src="vocab/motor.js?v=1"></script>
+<script src="nova/jogos/motor.js?v=aef81f0e"></script>
 <script id="v6">
 /* ===== v6: banco de 5.000+ palavras, sincronizado com a plataforma (nível + aulas assistidas) e Flashcards que lembram o que o aluno já sabe ===== */
 const VB=window.EBG_VOCAB;
 function vmark(en,ok){try{VB&&VB.marcar(en,ok)}catch(e){}}
 const CEFR2LV={A1:1,A2:1,B1:2,B2:2,C1:3,C2:3};
 const vctx=()=>{try{return VB?VB.contexto():{}}catch(e){return{}}};
-const lvPlat=()=>{const n=vctx().nivel;return CEFR2LV[n]?n:null};
+const lvPlat=()=>EBG_NV();
 /* 0 = usa o nível exato da plataforma; 1, 2 ou 3 = faixa escolhida à mão nos jogos */
-const faixa=()=>lvPlat()&&!ST.lvlManual?0:ST.lvl;
-if(lvPlat()&&!ST.lvlManual&&ST.lvl!==CEFR2LV[lvPlat()]){ST.lvl=CEFR2LV[lvPlat()];save()}
+const faixa=()=>0;
+if(lvPlat()&&ST.lvl!==CEFR2LV[lvPlat()]){ST.lvl=CEFR2LV[lvPlat()];save()}
 
 if(VB){
  /* o banco entra nos quizzes (Torre, Duelo, Quiz por Nível) e nos temas do Caça-Palavras e das Cruzadas */
- const LVN={A1:1,A2:1,B1:2,B2:2,C1:3},tem=new Set(VOC_ALL.map(w=>w[0].toLowerCase()));
- VB.todas().forEach(it=>{if(it.soAula||it.en.split(' ').length>2||tem.has(it.k))return;const w=[it.en,it.pt,it.t.toLowerCase()];w.lv=LVN[it.lv]||1;VOC_ALL.push(w);tem.add(it.k);THEMES[w[2]]=it.t});
+ const LVN={A1:1,A2:1,B1:2,B2:2,C1:3,C2:3},tem=new Set(VOC_ALL.map(w=>w[0].toLowerCase()));
+ VB.todas().forEach(it=>{if(it.soAula||it.en.split(' ').length>2||tem.has(it.k))return;const w=[it.en,it.pt,it.t.toLowerCase()];w.lv=LVN[it.lv]||1;w.nv=it.lv;VOC_ALL.push(w);tem.add(it.k);THEMES[w[2]]=it.t});
  vq=function(lv){const pool=VOC_ALL.filter(w=>w.lv===lv),w=pick(pool),same=pool.filter(x=>x[2]===w[2]&&x[1]!==w[1]);
   const others=shuf(same.length>=3?same:pool.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1]);return{lv,q:`What does “${w[0]}” mean?`,o:[w[1],...others],x:`${w[0]} = ${w[1]}`}};
  /* cada vez que um jogo abre, as palavras são sorteadas de novo: nível do aluno, aulas assistidas e revisão, sem as que ele já domina */
@@ -1351,23 +1351,23 @@ if(VB){
  applyLevel=function(){_apply6();try{const am=VB.amostra(180,faixa());if(am.length>=40)VOC.splice(0,VOC.length,...am.map(it=>{const w=[it.en,it.pt,it.soAula?'das suas aulas':it.t.toLowerCase()];w.lv=ST.lvl;return w}))}catch(e){}};
  const _tw6=themeWords;
  themeWords=function(th,min,max){if(th==='mix')return _tw6(th,min,max);const ok=w=>/^[a-z]+$/.test(w[0])&&w[0].length>=min&&w[0].length<=max;
-  const lv=ST.lvl,p=VOC_ALL.filter(w=>w[2]===th&&ok(w)&&(lv===1?w.lv===1:lv===2?w.lv<=2:w.lv>=2));return p.length>=6?shuf(p):_tw6(th,min,max)};
+  const lv=ST.lvl,p=VOC_ALL.filter(w=>w[2]===th&&ok(w)&&(nvOK(w)));return p.length>=6?shuf(p):_tw6(th,min,max)};
  const _tp6=themePick;
  themePick=function(g,onGo,extra){_tp6(g,onGo,extra);const row=A().querySelector('.chips');if(!row)return;const lv=ST.lvl,cnt={};
-  VOC_ALL.forEach(w=>{if(/^[a-z]+$/.test(w[0])&&(lv===1?w.lv===1:lv===2?w.lv<=2:w.lv>=2))cnt[w[2]]=(cnt[w[2]]||0)+1});
+  VOC_ALL.forEach(w=>{if(/^[a-z]+$/.test(w[0])&&(nvOK(w)))cnt[w[2]]=(cnt[w[2]]||0)+1});
   const ths=Object.keys(cnt).filter(t=>cnt[t]>=10&&THEMES[t]).sort((a,b)=>a.localeCompare(b));
   row.outerHTML=`<select id="thsel" class="fsel"><option value="mix">🎲 Misturado (do seu nível e das suas aulas)</option>${ths.map(t=>`<option value="${esc(t)}">${esc(THEMES[t].replace(/^[^\wÀ-ú]+/,''))} (${cnt[t]})</option>`).join('')}</select>`;
   const go=$('#go');go.onclick=()=>onGo($('#thsel').value)};
  applyLevel();
- RUN.faith=g=>quiz(g,VOC_ALL.filter(w=>/^fé|sentimentos|mente e emoções/.test(w[2])&&(ST.lvl===1?w.lv===1:ST.lvl===2?w.lv<=2:w.lv>=2)));
+ RUN.faith=g=>quiz(g,VOC_ALL.filter(w=>/^fé|sentimentos|mente e emoções/.test(w[2])&&(nvOK(w))));
  const _open6=openG;openG=function(id){try{applyLevel()}catch(e){}return _open6(id)};
 }
 
-lvPill=function(){const np=lvPlat()&&!ST.lvlManual?lvPlat():null;return `<span class="lvp">${LV[ST.lvl].e} ${np||LV[ST.lvl].c}</span> `};
+lvPill=function(){const np=lvPlat()?lvPlat():null;return `<span class="lvp">${LV[ST.lvl].e} ${np||LV[ST.lvl].c}</span> `};
 /* ---------- FLASHCARDS ---------- */
 function flash(g){if(!VB){A().innerHTML=`${head(g)}<div class="stage card">Não consegui carregar o banco de palavras. Atualize a página.</div>`;return}
  let modo='mix',tema='';const N=20,fx=faixa(),num=n=>n.toLocaleString('pt-BR');
- const lobby=()=>{stopT();const r=VB.resumo(fx),c=vctx(),np=lvPlat()&&!ST.lvlManual?lvPlat():null,temas=VB.temas(fx);
+ const lobby=()=>{stopT();const r=VB.resumo(fx),c=vctx(),np=lvPlat()?lvPlat():null,temas=VB.temas(fx);
   A().innerHTML=`${head(g)}<div class="stage"><div class="card"><div class="ce-big">🃏</div><div class="word" style="font-family:Fredoka">Flashcards</div>
   <p class="mut" style="margin-top:0">${num(r.total)} palavras e expressões. O que você já sabe aparece cada vez menos; o que errou volta logo.</p>
   <div class="fstats"><div><b>${num(r.domina)}</b><span>✅ já sei</span></div><div><b>${num(r.aprendendo)}</b><span>🔁 aprendendo</span></div><div><b>${num(r.revisar)}</b><span>⏰ pra revisar hoje</span></div><div><b>${num(r.novasNivel+r.aulasNovas)}</b><span>🆕 novas pra você</span></div></div>
@@ -1437,11 +1437,16 @@ route();
 .top .lives,.top .hearts{white-space:nowrap;font-size:14px;letter-spacing:-2px}
 .chips .chip{white-space:normal;text-align:center;line-height:1.15}
 </style>
-<script src="nova/jogos/icones.js?v=e7a5b999"></script>
+<script src="nova/jogos/icones.js?v=1f298f76"></script>
 <script src="nova/jogos/som.js?v=8c4dbf6e"></script>
 <script src="nova/jogos/pecas.js?v=2c0d4aaa"></script>
 <script src="nova/jogos/sala.js?v=0b6811c5"></script>
 <script src="nova/jogos/qr.js?v=5ff4d77f"></script>
 <script src="nova/jogos/banco-quiz.js?v=3fa7b3da"></script>
+<script src="nova/jogos/banco-conversa.js?v=6774ead5"></script>
+<script src="nova/jogos/tipos.js?v=8edd9486"></script>
+<script src="nova/jogos/area.js?v=5eaba298"></script>
+<script src="nova/jogos/nivel-jogos.js?v=b32f5c88"></script>
 <script src="nova/jogos/vivo.js?v=fa5b55c5"></script>
+<link rel="stylesheet" href="nova/jogos/ui-estilo.css?v=3b4e8f9a"><link rel="stylesheet" href="nova/jogos/pele-estilo.css?v=7e61a0a3">
 </body></html>
