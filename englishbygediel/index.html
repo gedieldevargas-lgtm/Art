@@ -65,8 +65,8 @@ h1,h2,h3{font-family:var(--titulo);font-weight:400;color:var(--claro);letter-spa
 h1 em,h2 em{font-style:italic;color:var(--azul)}
 a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 
-/* 1 · topo: uma frase, os cards girando e o botão */
-.topo{position:relative;min-height:min(100svh,1080px);display:flex;flex-direction:column;align-items:center;overflow:hidden;
+/* 1 · topo: uma frase e os cards girando. Com as redes embaixo, a entrada inteira cabe numa tela */
+.topo{position:relative;min-height:calc(100svh - 96px - env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;overflow:hidden;
   background:#040a18 url(img/horizonte-azul.webp) center/100% 100% no-repeat}
 .topo::after{content:"";position:absolute;inset:auto 0 0;height:15%;background:linear-gradient(transparent,var(--bg) 96%);pointer-events:none}
 .barra{width:100%;max-width:1120px;display:flex;justify-content:space-between;align-items:center;padding:18px 18px 0;color:#fff;font-weight:700;letter-spacing:-.3px;z-index:3}
@@ -76,7 +76,7 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 .topo h1{font-size:clamp(46px,8.6vw,92px);line-height:.98;text-align:center;padding:0 18px;margin-top:clamp(18px,3.6vh,40px);position:relative;z-index:3;text-shadow:0 2px 26px rgba(4,10,24,.8)}
 .topo h1 span{white-space:nowrap}
 .topo h1 em{display:block}
-.anel{position:relative;flex:1;width:100%;min-height:300px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .7s}
+.anel{position:relative;z-index:2;flex:1;width:100%;min-height:300px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .7s}
 .anel.ok{opacity:1}
 .anel:active{cursor:grabbing}
 .giro{position:absolute;left:50%;top:var(--c,54%);width:0;height:0}
@@ -85,35 +85,22 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 /* um tico mais perto: algumas artes do painel trazem um filete branco na borda */
 .modo img{width:100%;height:100%;object-fit:cover;transform:scale(1.012);transform-origin:50% 100%;-webkit-user-drag:none}
 .modo b{position:absolute;inset:auto 0 0;padding:46px 16px 16px;font:400 26px/1.1 var(--titulo);color:#fff;background:linear-gradient(transparent,rgba(5,12,28,.85))}
-.cta{display:flex;align-items:center;justify-content:center;gap:12px;width:min(420px,calc(100% - 32px));min-height:64px;border-radius:99px;background:#fff;color:#0a1426;font-size:19px;font-weight:700;letter-spacing:-.2px;box-shadow:0 18px 44px -14px rgba(4,12,34,.7);transition:transform .25s var(--sobe),box-shadow .25s}
-.cta:hover{transform:translateY(-2px);box-shadow:0 24px 54px -14px rgba(4,12,34,.85)}
-.cta:active{transform:scale(.98)}
-.cta svg{width:20px;height:20px}
-.topo .cta{position:relative;z-index:3;margin-bottom:clamp(40px,8vh,84px)}
+/* setas: só pra quem pediu menos movimento no aparelho (aí os cards não giram sozinhos) */
+.setas{display:flex;gap:14px;position:relative;z-index:3;margin-bottom:10px}
+.setas[hidden]{display:none}
+.setas button{width:52px;height:52px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+.setas svg{width:22px;height:22px}
 
-/* 2 · todos os modos parados, pra quem prefere escolher na lista */
-section.bloco{max-width:1120px;margin:0 auto;padding:clamp(40px,7vw,80px) 18px 0;scroll-margin-top:0}
-.bloco h2{font-size:clamp(38px,6.4vw,64px);line-height:1;text-align:center}
-.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,20px);margin-top:clamp(24px,4vw,44px)}
-.grade .modo{position:relative;width:auto;margin:0;transition:transform .25s var(--sobe)}
-.grade .modo:hover{transform:translateY(-5px)}
-@media (min-width:720px){.grade{display:flex;flex-wrap:wrap;justify-content:center}.grade .modo{width:calc(25% - clamp(10px,1.6vw,20px))}}
-@media (max-width:719px){.grade{grid-template-columns:1fr 1fr}.grade .modo:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/10}.grade .modo b{font-size:22px}}
-
-/* 3 · fim */
-.fim{display:flex;flex-direction:column;align-items:center;gap:28px;padding:clamp(56px,9vw,96px) 0 calc(34px + env(safe-area-inset-bottom))}
-.fim h2{padding:0 18px}
-.redes{display:flex;gap:12px;margin-top:20px}
+/* 2 · fim */
+.fim{display:flex;flex-direction:column;align-items:center;padding:18px 0 calc(30px + env(safe-area-inset-bottom))}
+.redes{display:flex;gap:12px}
 .redes a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--linha)}
 .redes a:hover{background:rgba(255,255,255,.18)}
 .redes svg{width:20px;height:20px;fill:#fff;color:#fff}
 
-.surge{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s var(--sobe)}
-.surge.ok{opacity:1;transform:none}
 @media (max-width:719px){.topo h1{font-size:clamp(38px,11.9vw,58px)}}
-@media (max-height:700px) and (max-width:719px){.topo{min-height:600px}.anel{min-height:240px}}
+@media (max-height:700px) and (max-width:719px){.anel{min-height:240px}}
 @media (max-height:820px) and (min-width:720px){.topo h1{font-size:min(8.6vw,68px);margin-top:12px}.anel{min-height:290px}}
-@media (prefers-reduced-motion:reduce){.surge{opacity:1;transform:none;transition:none}.cta{transition:none}}
 </style>
 </head>
 <body>
@@ -122,13 +109,12 @@ section.bloco{max-width:1120px;margin:0 auto;padding:clamp(40px,7vw,80px) 18px 0
     <a class="entrar" href="membros.html" data-item="login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Entrar</a></div>
   <h1><span>Travou no inglês?</span> <em>Comece aqui, de graça.</em></h1>
   <div class="anel" id="anel"><div class="giro" id="giro"></div></div>
-  <a class="cta" data-item="escolher-modo" href="#modos">Escolher meu modo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="setas" id="setas" hidden>
+    <button type="button" data-vira="-1" aria-label="Modo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" data-vira="1" aria-label="Próximo modo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
 </header>
 <main>
-  <section class="bloco" id="modos">
-    <h2 class="surge">Escolha o seu <em>modo</em></h2>
-    <div class="grade" id="grade"></div>
-  </section>
   <footer class="fim" id="fim">
     <nav class="redes" aria-label="Redes">
       <a href="https://www.instagram.com/englishbygediel/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3"/></svg></a>
@@ -140,7 +126,7 @@ section.bloco{max-width:1120px;margin:0 auto;padding:clamp(40px,7vw,80px) 18px 0
 </main>
 <script src="config.js"></script>
 <script src="hub-capas-locais.js"></script>
-<script src="landing-modos.js?v=3"></script>
+<script src="landing-modos.js?v=4"></script>
 <script src="numeros.js?v=1"></script>
 <script>
 (async () => {
@@ -150,13 +136,9 @@ section.bloco{max-width:1120px;margin:0 auto;padding:clamp(40px,7vw,80px) 18px 0
 
   const Q = new URLSearchParams(location.search), DE = (Q.get('de') || '').replace(/[^\w-]/g, '').slice(0, 30);
 
-  /* o que aparece ao rolar */
-  const olho = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('ok'); olho.unobserve(x.target); } }), { threshold: .12 }) : null;
-  $$('.surge').forEach(e => olho ? olho.observe(e) : e.classList.add('ok'));
-
   /* cards: os modos do painel do Hub que falam da vida da pessoa (os de teste, jogos, prompts e materiais ficam lá dentro) */
   const FORA = ['teste', 'jogos', 'prompts', 'materiais'];
-  const PADRAO = [['carreira', 'Carreira', 'perfil-trabalho'], ['viagem', 'Viagem', 'perfil-viagem'], ['fe', 'Fé', 'gediel-reading'], ['zero', 'Do zero', 'perfil-zero'], ['intercambio', 'Intercâmbio', 'modo-toronto'], ['filmes', 'Filmes e séries', 'card-filmes'], ['casal', 'Casal', 'maratona-casal']]
+  const PADRAO = [['carreira', 'Carreira', 'landing/topo-carreira'], ['viagem', 'Viagem', 'perfil-viagem'], ['fe', 'Fé', 'gediel-reading'], ['zero', 'Do zero', 'perfil-zero'], ['intercambio', 'Intercâmbio', 'modo-toronto'], ['filmes', 'Filmes e séries', 'card-filmes'], ['casal', 'Casal', 'maratona-casal']]
     .map(([id, nome, f]) => ({ id, nome, img: `img/${f}.webp` }));
   const K = 'ebg:landing-modos', PRE = SB + '/storage/v1/object/public/capas/', LOC = window.HUB_CAPAS_LOCAIS || {};
   const buscar = (async () => { try {
@@ -170,17 +152,17 @@ section.bloco{max-width:1120px;margin:0 auto;padding:clamp(40px,7vw,80px) 18px 0
   if (modos.length < 4) modos = PADRAO;
   const img = u => u.startsWith(PRE) && LOC[u.slice(PRE.length)] || u, capa = m => /capas/.test(m.img) && !/casal/i.test(m.nome);   // as capas do painel já têm o título escrito (menos a de casal)
   const cartao = m => { const n = m.nome.replace(/^Modo /, ''); return `<a class="modo" draggable="false" data-item="card-${esc(m.id)}" href="modo.html?m=${encodeURIComponent(LANDING.slug(m))}${DE ? '&de=' + DE : ''}" aria-label="Modo ${esc(n)}"><img src="${esc(img(m.img))}" alt="" draggable="false">${capa(m) ? '' : `<b>${esc(n)}</b>`}</a>`; };
-  $('#giro').innerHTML = $('#grade').innerHTML = modos.map(cartao).join('');
+  $('#giro').innerHTML = modos.map(cartao).join('');
 
   /* giro: sempre no mesmo sentido, na mesma velocidade. Arrastar gira na mão; tocar abre a landing do modo. */
   const cards = $$('#giro .modo'), passo = 360 / cards.length, anel = $('#anel');
-  const VOLTA = matchMedia('(prefers-reduced-motion: reduce)').matches ? 60 : 36;   // segundos por volta
-  let ang = 0, puxa = null, embalo = 1, espera = 0, ultimo = 0, visivel = true, moveu = false;
+  const VOLTA = 36, CALMO = matchMedia('(prefers-reduced-motion: reduce)');   // segundos por volta · quem pede menos movimento vira os cards pelas setas
+  let ang = 0, alvo = null, puxa = null, embalo = 1, espera = 0, ultimo = 0, visivel = true, moveu = false;
   const antes = [];
-  /* tamanho: os cards ocupam a altura que sobra entre a frase e o botão, quase encostados um no outro */
+  /* tamanho: os cards ocupam a altura que sobra entre a frase e as redes, quase encostados um no outro */
   let r = 0, h = 0;
   function medir() {
-    const H = anel.clientHeight, w = Math.round(Math.min(innerWidth < 720 ? innerWidth * .56 : 300, H * .62));
+    const H = anel.clientHeight, w = Math.round(Math.min(innerWidth < 720 ? innerWidth * .74 : Math.min(400, innerWidth * .5), H * .64));
     r = w * (innerWidth < 720 ? 1.2 : 1.26); h = Math.min(H * .12, 58);
     anel.style.setProperty('--w', w + 'px'); anel.style.setProperty('--c', (H / 2 + h - w * .1667).toFixed(1) + 'px');
     posicionar();
@@ -196,10 +178,23 @@ section.bloco{max-width:1120px;margin:0 auto;padding:clamp(40px,7vw,80px) 18px 0
   }
   function girar(t) {
     const dt = Math.min((t - ultimo) / 1000 || 0, .05); ultimo = t;
-    if (!puxa && visivel && t > espera) { embalo += (1 - embalo) * Math.min(1, dt * 1.6); ang -= 360 / VOLTA * embalo * dt; posicionar(); }
+    if (alvo != null) { const d = alvo - ang; if (CALMO.matches || Math.abs(d) < .2) { ang = alvo; alvo = null; } else ang += d * Math.min(1, dt * 7); posicionar(); }
+    else if (!puxa && visivel && !foco && !CALMO.matches && t > espera) { embalo += (1 - embalo) * Math.min(1, dt * 1.6); ang -= 360 / VOLTA * embalo * dt; posicionar(); }
     requestAnimationFrame(girar);
   }
-  anel.addEventListener('pointerdown', e => { moveu = false; puxa = { x: e.clientX, a: ang }; });
+  /* teclado: Tab ou setas trazem o card pra frente e o giro para enquanto ele está escolhido */
+  let foco = false;
+  const praFrente = i => { let d = ((-i * passo - ang) % 360 + 540) % 360 - 180; if (d < -180) d += 360; alvo = ang + d; };
+  const daFrente = () => ((Math.round(-(alvo ?? ang) / passo) % cards.length) + cards.length) % cards.length, vizinho = (i, n) => (i + n + cards.length) % cards.length;
+  cards.forEach((c, i) => {
+    c.addEventListener('focus', () => { if (!c.matches(':focus-visible')) return; foco = true; praFrente(i); });
+    c.addEventListener('blur', () => { foco = false; });
+    c.addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); cards[vizinho(i, n)].focus(); } });
+  });
+  const setas = $('#setas'), mostraSetas = () => { setas.hidden = !CALMO.matches; medir(); };
+  setas.addEventListener('click', e => { const b = e.target.closest('[data-vira]'); if (b) praFrente(vizinho(daFrente(), +b.dataset.vira)); });
+  CALMO.addEventListener && CALMO.addEventListener('change', mostraSetas);
+  anel.addEventListener('pointerdown', e => { alvo = null; moveu = false; puxa = { x: e.clientX, a: ang }; });
   addEventListener('pointermove', e => { if (!puxa) return; const dx = e.clientX - puxa.x; if (Math.abs(dx) > 7) moveu = true; if (moveu) { ang = puxa.a + dx * .35; posicionar(); } });
   const solta = () => { if (!puxa) return; puxa = null; embalo = 0; espera = performance.now() + 700; };
   addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
@@ -207,7 +202,7 @@ section.bloco{max-width:1120px;margin:0 auto;padding:clamp(40px,7vw,80px) 18px 0
   anel.addEventListener('click', e => { if (moveu) { e.preventDefault(); e.stopPropagation(); } }, true);
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { visivel = es[0].isIntersecting; }).observe(anel);   // fora da tela, descansa
   addEventListener('resize', medir); if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
-  medir(); anel.classList.add('ok'); requestAnimationFrame(girar);
+  mostraSetas(); anel.classList.add('ok'); requestAnimationFrame(girar);
 })();
 </script>
 </body>

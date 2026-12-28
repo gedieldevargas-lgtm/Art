@@ -193,7 +193,7 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
 <script src="content.js"></script>
 <script src="hub-dados.js"></script>
 <script src="hub-capas-locais.js"></script>
-<script src="landing-modos.js?v=3"></script>
+<script src="landing-modos.js?v=4"></script>
 <script>
 (async () => {
   const CFG = window.EBG_CONFIG || {}, SB = (CFG.supabaseUrl || '').replace(/\/$/, ''), L = window.LANDING, Q = new URLSearchParams(location.search);
@@ -250,7 +250,7 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
   const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
   const link = p => p.acao === 'login' ? 'cadastro.html?u=gratis' + (de ? '&de=' + de : '') : p.acao === 'whatsapp' ? `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Oi Gediel! Vim pelo Modo ${nome} e quero o plano ${p.nome}.`)}` : /^https:\/\//.test(p.link || '') ? p.link : '#';
   $('#listaPlanos').innerHTML = pl.map(p => { const promo = p.promo && p.promoAte && p.promoAte >= hoje ? p.promo : '', gr = p.acao === 'login';
-    return `<div class="plano${p === ind ? ' ind' : ''}${gr ? ' zero' : ''}">${p === ind ? '<i class="dica" style="font-style:normal">Indicado pra você</i>' : ''}<i class="ico"><svg viewBox="0 0 24 24">${ICO[p.nome] || ICO['Inteligente']}</svg></i><h3>${esc(p.nome)}</h3><b>${esc(promo || p.preco)}</b><ul>${String(p.beneficios || '').split('\n').filter(Boolean).slice(0, 4).map(b => `<li>${esc(b)}</li>`).join('')}${gr ? (X.naoGratis || []).map(b => `<li class="nao" aria-label="Não inclui: ${esc(b)}">${esc(b)}</li>`).join('') : ''}</ul><a href="${esc(link(p))}" data-plano="${esc(p.nome)}" data-item="plano-${esc(p.nome)}">${gr ? 'Começar grátis' : esc(p.botao || 'Quero este')}</a></div>`; }).join('');
+    return `<div class="plano${p === ind ? ' ind' : ''}${gr ? ' zero' : ''}">${p === ind ? '<i class="dica" style="font-style:normal">Indicado pra você</i>' : ''}<i class="ico"><svg viewBox="0 0 24 24">${ICO[p.nome] || ICO['Inteligente']}</svg></i><h3>${esc(p.nome)}</h3><b>${esc(promo || p.preco)}</b><ul>${String(p.beneficios || '').split('\n').filter(Boolean).slice(0, 5).map(b => /aula particular/i.test(b) ? 'Mentoria individual, paga à parte' : b).map(b => `<li>${esc(b)}</li>`).join('')}${gr ? (X.naoGratis || []).map(b => `<li class="nao" aria-label="Não inclui: ${esc(b)}">${esc(b)}</li>`).join('') : ''}</ul><a href="${esc(link(p))}" data-plano="${esc(p.nome)}" data-item="plano-${esc(p.nome)}">${gr ? 'Começar grátis' : esc(p.botao || 'Quero este')}</a></div>`; }).join('');
 
   /* dados: nome e WhatsApp vão pro painel (tabela leads: /admin → Contatos e Pessoas), com o modo escolhido e de onde a pessoa veio.
      No endereço de teste nada é gravado. */

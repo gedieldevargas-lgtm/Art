@@ -1,6 +1,12 @@
 /* LANDING DE CADA MODO (modo.html?m=fe, ?m=carreira…): o que cada uma mostra.
    Textos dos modos, fotos, alunos, planos e preços vêm do painel do Hub (hub-dados.js e o que você salva em /admin → Hub).
    Aqui fica só a frase grande, a foto do topo e quais cards aparecem. Modo novo criado no painel ganha uma landing sozinho. */
+/* itens que se repetem: [ícone, nome, uma linha]. Só entra o que já foi criado e o aluno já consegue abrir. */
+const NIVEL = ['nivel', 'Teste de nível', 'Saiba de onde você parte'], CHECK = ['check', 'Checklist diário', 'O que praticar hoje'],
+  SALAS = ['grupo', 'Encontros de conversação', 'Em grupo, ao vivo'], VIDEO = ['video', 'Videoaulas', 'Pronúncia, do som ao ritmo'],
+  OUVIR = ['som', 'Listening', 'Áudios do A1 ao C2'], MENTORIA = ['pessoa', 'Mentoria individual', 'À parte, a partir do Inteligente'],
+  PROGRAMA = ['Aulas do Programa', 'Checklist diário', 'Encontros de conversação'],
+  CRONO = ['img/landing/cronograma.webp', '50% 20%'], TURMA = ['img/landing/salas.webp', '50% 30%'], TESTE = ['img/landing/nivel.webp', '50% 24%'];
 window.LANDING = {
   /* true: a pessoa deixa nome e WhatsApp ANTES de ver a landing do modo.
      false: ela vê a landing primeiro e deixa os dados quando escolhe um plano. Pra inverter, troque só esta palavra. */
@@ -8,35 +14,112 @@ window.LANDING = {
   // titulo: 'branco|azul' · foto: topo da landing · cards: ids dos cards do Hub · foco: objetivo que vai pro painel
   modos: {
     fe:          { titulo: 'Inglês com|a Bíblia',        foto: 'img/gediel-reading.webp', pos: '62% 30%', cards: ['biblia', 'eom', 'devocionais'], foco: 'fe',
-                   texto: 'Devocionais, versículos e o vocabulário da fé, do jeito que você vive.' },
-    carreira:    { titulo: 'Fale na reunião,|em inglês', foto: 'img/perfil-trabalho.webp', pos: '50% 20%', cards: ['salas', 'cronograma', 'teste'], foco: 'trabalho',
-                   // "Por dentro" em lista: [ícone, nome, uma linha]. Só entra o que existe na plataforma.
+                   texto: 'Devocionais, versículos e o vocabulário da fé, do jeito que você vive.',
+                   lista: [
+                     ['livro',    'Bíblia bilíngue',          'Português e inglês juntos'],
+                     ['video',    'Devocionais gravados',     'Pra ver e rever'],
+                     ['alvo',     'Inglês bíblico',           'Cinco aulas com versículos'],
+                     ['aovivo',   'Devocional ao vivo',       'Aos sábados, de graça'],
+                     ['jogo',     'Jogos da fé',              'Versículo Montado e Quiz da Fé'],
+                     ['pessoa',   'Quem sou eu?',             'Adivinhe personagens bíblicos'],
+                     ['fala',     'Prompts',                  'Converse sobre a Bíblia em inglês'],
+                     ['som',      'Playlist no Spotify',      'Louvores pra treinar o ouvido'],
+                     ['grupo',    'Comunidade',               'English on Mission no WhatsApp'],
+                     ['calenda',  'Plano de 360 dias',        'Do zero ao inglês, grátis'],
+                     NIVEL, MENTORIA
+                   ],
+                   apoio: [['img/landing/devocionais.webp', '50% 45%'], ['img/landing/aovivo.webp', '50% 20%'], ['img/landing/aulas.webp', '50% 60%']], naoGratis: ['Bíblia bilíngue', 'Devocionais gravados', 'Inglês bíblico na prática'] },
+    carreira:    { titulo: 'Fale na reunião,|em inglês', foto: 'img/landing/topo-carreira.webp', pos: '50% 22%', cards: ['salas', 'cronograma', 'teste'], foco: 'trabalho',
                    lista: [
                      ['alvo',     'Simulações',               'Entrevista e vaga remota'],
-                     ['jogo',     'Jogos',                    'Seu pitch em 45 segundos'],
-                     ['maleta',   'Business English',         'Reunião e e-mail · abre em julho'],
-                     ['video',    'Videoaulas',               'Aulas novas toda semana'],
-                     ['texto',    'Gramática',                'Do A1 ao B1'],
-                     ['check',    'Checklist diário',         'O que praticar hoje'],
-                     ['grupo',    'Encontros de conversação', 'Em grupo, ao vivo'],
-                     ['calenda',  'Cronograma',               'Pra reunião, e-mail ou entrevista'],
+                     ['jogo',     'Elevator Pitch',           'Convença em 45 segundos'],
                      ['fala',     'Prompts de trabalho',      'Reunião, ligação e networking'],
+                     ['calenda',  'Cronograma',               'Pra reunião, e-mail ou entrevista'],
+                     CHECK, SALAS, VIDEO, OUVIR,
+                     ['texto',    'Quiz de gramática',        'No seu nível, com explicação'],
                      ['livro',    'E-books das aulas',        'Um por aula, pra ler e revisar'],
-                     ['nivel',    'Teste de nível',           'Saiba de onde você parte'],
-                     ['pessoa',   'Mentoria individual',      'À parte, a partir do Inteligente']
+                     NIVEL, MENTORIA
                    ],
-                   apoio: [['img/landing/cronograma.webp', '50% 20%'], ['img/landing/salas.webp', '50% 30%'], ['img/landing/nivel.webp', '50% 24%']],
-                   naoGratis: ['Aulas do Programa', 'Checklist diário', 'Encontros de conversação'] },
-    viagem:      { titulo: 'Viaje|sem travar',           foto: 'img/card-viagem-ingles.webp', pos: '50% 70%', cards: ['inglesviagem', 'salas', 'toronto'], foco: 'viagem' },
-    zero:        { titulo: 'O começo|certo',             foto: 'img/perfil-zero.webp', pos: '50% 25%', cards: ['teste', 'aulas', 'cronograma'], foco: 'zero' },
-    intercambio: { titulo: 'Chegue lá|preparado',        foto: 'img/card-europa.webp', pos: '50% 60%', cards: ['toronto', 'viagens', 'inglesviagem'], foco: 'viagem' },
+                   apoio: [CRONO, TURMA, TESTE], naoGratis: PROGRAMA },
+    viagem:      { titulo: 'Viaje|sem travar',           foto: 'img/card-viagem-ingles.webp', pos: '50% 70%', cards: ['inglesviagem', 'salas', 'toronto'], foco: 'viagem',
+                   lista: [
+                     ['alvo',     'Simulações',               'Imigração, hotel e visto'],
+                     ['fala',     'Prompts de viagem',        'Aeroporto, restaurante, imprevisto'],
+                     ['som',      'Listening',                'Dicas e histórias de viagem'],
+                     ['calenda',  'Cronograma',               'Pra se virar na viagem'],
+                     ['video',    'Vlogs',                    'Londres, Paris e Bruxelas'],
+                     ['mala',     'Ajuda pra planejar',       'Me conte o destino e a data'],
+                     VIDEO, CHECK, SALAS,
+                     ['jogo',     'Flashcards',               'Mais de 5.000 palavras'],
+                     NIVEL, MENTORIA
+                   ],
+                   apoio: [['img/landing/toronto.webp', '50% 45%'], ['img/landing/infly-viagens.webp', '50% 30%'], TURMA], naoGratis: PROGRAMA },
+    zero:        { titulo: 'O começo|certo',             foto: 'img/perfil-zero.webp', pos: '50% 25%', cards: ['teste', 'aulas', 'cronograma'], foco: 'zero',
+                   lista: [
+                     NIVEL,
+                     ['alvo',     'Prisma',                   'Descubra como você aprende'],
+                     ['livro',    'Plano de 360 dias',        'Do zero ao inglês, grátis'],
+                     VIDEO,
+                     ['som',      'Listening A1',             'Comece pelos áudios fáceis'],
+                     ['texto',    'Flashcards',               'Mais de 5.000 palavras'],
+                     ['jogo',     'Jogos',                    'Forca, memória e Monta a Frase'],
+                     CHECK,
+                     ['calenda',  'Cronograma',               'Do A1 pro A2'],
+                     ['grupo',    'Encontros de conversação', 'Turma A1 e A2, ao vivo'],
+                     ['fala',     'Prompts',                  'Cinco minutos por dia'],
+                     MENTORIA
+                   ],
+                   apoio: [CRONO, TESTE, TURMA], naoGratis: PROGRAMA },
+    intercambio: { titulo: 'Chegue lá|preparado',        foto: 'img/card-europa.webp', pos: '50% 60%', cards: ['toronto', 'viagens', 'inglesviagem'], foco: 'viagem',
+                   lista: [
+                     ['alvo',     'Simulações',               'Visto de estudante e imigração'],
+                     ['fala',     'Prompts',                  'Entrevista de intercâmbio e visto'],
+                     ['calenda',  'Cronograma',               'Pra intercâmbio, visto ou prova'],
+                     ['som',      'Listening',                'Estudar e viver em outro país'],
+                     ['mala',     'Toronto 2027',             'Inscrições abertas, à parte'],
+                     ['aviao',    'Infly Viagens',            'Viagens em grupo, à parte'],
+                     ['video',    'Vlogs',                    'Londres, Paris e Bruxelas'],
+                     VIDEO, CHECK, SALAS, NIVEL, MENTORIA
+                   ],
+                   apoio: [['img/landing/infly-viagens.webp', '50% 30%'], ['img/landing/toronto.webp', '50% 45%'], TESTE], naoGratis: PROGRAMA },
     filmes:      { titulo: 'Aprenda com o que|você já assiste', foto: 'img/card-filmes.webp', pos: '50% 45%', cards: ['seriesingles', 'filmes', 'musica'], foco: 'fala',
-                   texto: 'Séries, filmes e músicas virando aula: expressões, sotaques e o inglês que não está no livro.' },
+                   texto: 'Séries, filmes e músicas virando aula: expressões, sotaques e o inglês que não está no livro.',
+                   lista: [
+                     ['aovivo',   'Culture English ao vivo',  'Séries e filmes, todo mês'],
+                     ['livro',    'E-book Inglês com Séries', 'Um episódio de cada vez'],
+                     ['texto',    'Caderno de Séries',        'Pra imprimir e anotar'],
+                     ['tela',     'E-book Culture English',   'Edição visual'],
+                     ['grupo',    'Comunidade Culture',       'Dicas no WhatsApp'],
+                     ['fala',     'Prompts',                  'Filme, série e música como aula'],
+                     ['calenda',  'Cronograma',               'Pra largar a legenda'],
+                     ['video',    'Videoaulas',               'Como o nativo conecta as palavras'],
+                     OUVIR,
+                     ['jogo',     'Quem sou eu?',             'Famosos, heróis e desenhos'],
+                     CHECK, MENTORIA
+                   ],
+                   apoio: [['img/landing/series.webp', '50% 30%'], ['img/landing/musica.webp', '50% 50%'], TURMA], naoGratis: ['Aulas do Programa', 'Checklist diário', 'E-books de séries'] },
     casal:       { titulo: 'Inglês|a dois',              foto: 'img/maratona-casal.webp', pos: '50% 25%', cards: ['particular', 'aulas', 'cronograma'], foco: 'fala',
-                   texto: 'Pra viajar juntos, criar os filhos num lar bilíngue e aproveitar as oportunidades que aparecerem.' }
+                   texto: 'Pra viajar juntos, criar os filhos num lar bilíngue e aproveitar as oportunidades que aparecerem.',
+                   lista: [
+                     ['coracao',  'Casal em inglês',          'Perguntas pra conversar a dois'],
+                     ['fala',     'Perguntas Profundas',      'Do leve ao profundo'],
+                     ['alvo',     'Would you rather?',        'Escolham e expliquem o porquê'],
+                     ['jogo',     'Duelo Cara a Cara',        'Um de cada lado do celular'],
+                     ['livro',    'Templates de Casais',      '15 meses, pra imprimir'],
+                     ['calenda',  'Cronograma',               'Inglês em casa com os filhos'],
+                     VIDEO, OUVIR, CHECK, SALAS, NIVEL,
+                     ['pessoa',   'Mentoria a dois',          'À parte, a partir do Inteligente']
+                   ],
+                   apoio: [['img/landing/aulas.webp', '50% 60%'], CRONO, TURMA], naoGratis: PROGRAMA }
   },
   // ícones de linha da lista (24x24)
   icones: {
+    som: '<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4.500" height="7" rx="2"/><rect x="16.500" y="13" width="4.500" height="7" rx="2"/>',
+    aovivo: '<circle cx="12" cy="12" r="2.200"/><path d="M7.800 16.200a6 6 0 0 1 0-8.400M16.200 7.800a6 6 0 0 1 0 8.400M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/>',
+    mala: '<rect x="5" y="7" width="14" height="13" rx="2.500"/><path d="M9 7V4.500h6V7M9 11v5M15 11v5"/>',
+    aviao: '<path d="M20.500 3.500 3.500 10.500l6 3 3 6z"/><path d="m9.500 13.500 4-4"/>',
+    tela: '<rect x="3" y="4.500" width="18" height="12" rx="2.500"/><path d="M8.500 20h7M12 16.500V20"/>',
+    coracao: '<path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/>',
     alvo: '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".8"/>',
     jogo: '<rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M8 10.500v4M6 12.500h4M15.500 11.500h.01M18 13.500h.01"/>',
     maleta: '<rect x="3" y="7.500" width="18" height="12" rx="2.500"/><path d="M8.500 7.500V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.500M3 12.500h18"/>',
