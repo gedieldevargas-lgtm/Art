@@ -1,5 +1,5 @@
 /* ÁREA NOVA · atalhos (28/12): a Bíblia Linear bem à vista, com o passo a passo pra virar app, e o WhatsApp que abre direto o grupo.
-   Os convites dos grupos ficam só no banco (acesso.cfg.nvGrupos), que o Gediel preenche em Administrador > Links. Sem convite, o botão faz o de sempre: chama o Gediel. */
+   Os convites dos grupos ficam só no banco (tabela acesso, linha 'grupos', lida só com login), que o Gediel preenche em Administrador > Links. Sem convite, o botão faz o de sempre: chama o Gediel. */
 (function () {
   'use strict';
   var W = window, D = document, NV = W.NV, ic = NV.ic, $ = function (i) { return D.getElementById(i); };
@@ -58,7 +58,9 @@
 
   /* ───────── WhatsApp direto no grupo ───────── */
   var CONV = /^https:\/\/chat\.whatsapp\.com\/[\w-]{10,}(\?[\w=&-]*)?$/, GR = [['eom', 'English on Mission'], ['culture', 'Culture English'], ['toronto', 'Toronto']];
-  var convite = function (k) { var u = String(((S().cfg || {}).nvGrupos || {})[k] || '').trim(); return CONV.test(u) ? u : ''; };
+  var G = null, lendo = false;
+  async function leGrupos() { if (G || lendo || !S().pronto || !W._sb) return; lendo = true; try { var r = await W._sb.from('acesso').select('dados').eq('id', 'grupos').maybeSingle(); if (!r.error) G = (r.data && r.data.dados) || {}; } catch (e) {} lendo = false; }
+  var convite = function (k) { var u = String((G || {})[k] || '').trim(); return CONV.test(u) ? u : ''; };
   var titulo = function (c) { return ((c.querySelector('.tt') || c).textContent || '').trim(); };
   function qual(t) {   // de que grupo é este botão
     var b = t.closest('#eom-fab [data-fab="wa"],[data-dv="grupo"],[data-th="grupo"],[data-cu="zap"],[data-gz]'); if (b) return b.dataset.gz || (b.dataset.cu ? 'culture' : b.closest('#pane-culture') ? 'culture' : 'eom');
@@ -78,8 +80,8 @@
   }
 
   /* onde o Gediel cola os convites: Administrador > Links */
-  NV.grupos = function (el) {
-    if (!el || el.querySelector('#gz-f')) return; var g = (S().cfg || {}).nvGrupos || {};
+  NV.grupos = async function (el) {
+    if (!el) return; G = null; await leGrupos(); if (!G) return toast('Não consegui ler os links dos grupos', '#ef4444'); if (!el.isConnected || el.querySelector('#gz-f')) return; var g = G;
     el.insertAdjacentHTML('afterbegin', '<form id="gz-f"><h2>' + NV.marca('whatsapp') + 'Grupos do WhatsApp</h2>' + GR.map(function (x) { return '<label class="cf-c"><span>' + x[1] + '</span><input name="' + x[0] + '" type="url" inputmode="url" autocomplete="off" placeholder="https://chat.whatsapp.com/" value="' + E(g[x[0]] || '') + '"></label>'; }).join('') + '<button type="submit" class="nv-btn">Salvar os links</button></form>');
   };
   D.addEventListener('submit', async function (e) {
@@ -87,8 +89,8 @@
     GR.forEach(function (x) { var v = f.elements[x[0]].value.trim(); if (v && !CONV.test(v)) ruim = ruim || x[1]; n[x[0]] = v; });
     if (ruim) return toast('O link de ' + ruim + ' não é um convite do WhatsApp', '#ef4444');
     var b = f.querySelector('button'); b.disabled = true;
-    try { await EBG_ED.salvar({ nvGrupos: n }); if (S().cfg) S().cfg.nvGrupos = n; toast('Links salvos', '#10b981'); } catch (x) { toast('Não salvou: ' + (x.message || x), '#ef4444'); } b.disabled = false;
+    try { var r = await W._sb.from('acesso').upsert({ id: 'grupos', dados: n }); if (r.error) throw r.error; G = n; toast('Links salvos', '#10b981'); } catch (x) { toast('Não salvou: ' + (x.message || x), '#ef4444'); } b.disabled = false;
   });
 
-  setInterval(function () { var k = W.currentPage; if (k === 'eom') cartao(); else if (k === 'viagens') viagens(); }, 350);
+  setInterval(function () { leGrupos(); var k = W.currentPage; if (k === 'eom') cartao(); else if (k === 'viagens') viagens(); }, 350);
 })();
