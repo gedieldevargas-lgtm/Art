@@ -136,7 +136,7 @@
     h += '<p class="tf-q">' + E(g.f || limpa(t.sub) || 'Siga os passos abaixo.') + '</p>';
     if (!g.f || k === 'idioma') h += '<ol class="tf-ol">' + ((inf && inf.steps) || []).filter(function (s) { return !/ = /.test(s) || !x.length; }).slice(0, 5).map(function (s) { return '<li>' + String(s).replace(/<(?!\/?(b|strong|i|em)\b)[^>]*>/g, '') + '</li>'; }).join('') + '</ol>';
     if (g.x || (!g.f && x.length)) h += cartoes(x);
-    var princ = /^jogo/.test(k) || k === 'aula' || k === 'fala', rk = /^jogo/.test(k) ? 'jogo' : /^pod/.test(k) ? 'pod' : k, antes = /^(pod|noticia|video4)$/.test(rk), meio = g.b ? g.b(t, x, d) : ''; if (!antes) h += meio;
+    var princ = /^jogo/.test(k) || k === 'aula' || k === 'fala' || !!g.go, rk = /^jogo/.test(k) ? 'jogo' : /^pod/.test(k) ? 'pod' : k, antes = /^(pod|noticia|video4)$/.test(rk), meio = g.b ? g.b(t, x, d) : ''; if (!antes) h += meio;
     ls.forEach(function (l, n) { var u = l.u, r = n === 0 && ROT[rk] || limpa(l.t).replace(/^Abrir:\s*/, ''), yt = /youtube|youtu\.be/.test(u), sp = /spotify/.test(u); if (sp && /embed\/playlist/.test(h)) return;
       h += u.charAt(0) === '#' ? '<button type="button" class="tf-b' + (princ && !n ? ' go' : '') + '" data-tfl="' + E(u) + '">' + ic(k === 'fala' ? 'microfone' : 'play', 1) + '<span>' + E(r) + '</span></button>' : '<a class="tf-b" href="' + E(u) + '" target="_blank" rel="noopener">' + (yt ? marca('youtube') : sp ? marca('spotify') : ic('som')) + '<span>' + E(r) + '</span></a>'; });
     if (antes) h += meio;

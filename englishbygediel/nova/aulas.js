@@ -48,7 +48,7 @@
     var n = 0, tm = setInterval(function () {
       if (!lv.isConnected || ++n > 40) { clearInterval(tm); if (lv.isConnected && !lv.querySelector('.lv-sec')) { b.classList.add('so'); lv.remove(); } return; }
       if (!lv.querySelector('.lv-sec')) return; clearInterval(tm); var e = lv.querySelector('.lv-baixar'), a = b.querySelector('[data-au=ebook]'); if (e) { a.href = e.getAttribute('href'); if (e.hasAttribute('download')) a.setAttribute('download', ''); a.hidden = false; }
-      b.querySelector('[data-au=praticar]').disabled = false; if (aberta === l.id) praticar(1);
+      b.querySelector('[data-au=praticar]').disabled = false; if (aberta === l.id || (!l.youtube_url && W.EBG_OUVIR && EBG_OUVIR.abre(l))) praticar(1);
     }, 150);
   }
   /* Falar: treina em voz alta o que esta aula ensina (nova/fala.js) */

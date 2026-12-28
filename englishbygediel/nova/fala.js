@@ -120,18 +120,19 @@
   /* ───── tela ───── */
   var o = null, R = null, atual = null;
   function tela(h) { if (!o) { o = D.createElement('div'); o.id = 'nv-fala'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Treinar falando'); D.body.appendChild(o); } o.innerHTML = h; o.classList.add('on'); D.documentElement.style.overflow = 'hidden'; }
-  function fechar() { calar(); if (o) { o.classList.remove('on'); o.innerHTML = ''; } D.documentElement.style.overflow = ''; R = null; }
+  var X = null;   // tela de nova/pratica.js que está aberta: {volta}
+  function fechar() { X = null; calar(); try { NVN.parar(); } catch (e) {} if (o) { o.classList.remove('on'); o.innerHTML = ''; } D.documentElement.style.overflow = ''; R = null; }
   /* sons: os mesmos dos jogos; o botão no alto desliga e o aparelho lembra */
   var SOM = W.EBG_SOM || { toca: function () {}, mudo: function () {} }, som = function (k, a) { try { SOM.toca(k, a); } catch (e) {} }; try { if (localStorage.getItem('nv_som_fala') === '0') SOM.mudo(true); } catch (e) {}
   var topo = function (p) { return '<div class="fl-t"><button type="button" class="fl-v" data-fl="sair">' + ic('esq') + 'Voltar</button>' + (p == null ? '<span class="fl-x"></span>' : '<span class="fl-b"><i style="width:' + p + '%"></i></span>') + '<button type="button" class="fl-s" data-fl="mudo" aria-pressed="' + !SOM.mudo() + '" aria-label="Sons">' + ic(SOM.mudo() ? 'mudo' : 'som') + '</button></div>'; };
   var B = null;   // biblioteca aberta: {lv, aba, g}
   function inicio() {
-    B = null; tela(topo() + '<div class="fl-m"><p class="nv-day">Abrindo suas frases…</p></div>');
+    B = X = null; tela(topo() + '<div class="fl-m"><p class="nv-day">Abrindo suas frases…</p></div>');
     Promise.all([carregar(), aulasDados()]).then(function () {
-      if (!o || !o.classList.contains('on') || R || B) return; var l = minhas(), df = l.filter(dificil).length, bem = l.filter(function (x) { return x.b >= 1 && !dificil(x); }).length, na = idsVistas().length;
+      if (!o || !o.classList.contains('on') || R || B || X) return; var l = minhas(), df = l.filter(dificil).length, bem = l.filter(function (x) { return x.b >= 1 && !dificil(x); }).length, na = idsVistas().length;
       tela(topo() + '<div class="fl-m">' + ic('falar', 0, 'fl-g') + '<h1>Treinar falando</h1><p>' + (na ? 'Suas aulas e o nível ' + nivel() : 'Nível ' + nivel()) + '</p>'
         + '<div class="fl-n"><span><b>' + (l.length || doNivel(nivel()).length) + '</b>' + (l.length ? 'frases suas' : 'frases do nível') + '</span><span><b>' + bem + '</b>já saem bem</span><span><b>' + df + '</b>pra melhorar</span></div>'
-        + '<button type="button" class="nv-btn fl-c" data-fl="comecar">' + ic('microfone', 1) + 'Começar</button><div class="fl-2"><button type="button" data-fl="bib">' + ic('livros') + 'Biblioteca</button>' + (df ? '<button type="button" data-fl="dificil">' + ic('alvo') + 'Só as difíceis</button>' : '') + '</div></div>');
+        + '<button type="button" class="nv-btn fl-c" data-fl="comecar">' + ic('microfone', 1) + 'Começar</button><div class="fl-2"><button type="button" data-fl="bib">' + ic('livros') + 'Biblioteca</button>' + (df ? '<button type="button" data-fl="dificil">' + ic('alvo') + 'Só as difíceis</button>' : '') + '</div>' + (W.EBG_PRATICA ? EBG_PRATICA.cartoes() : '') + '</div>');
     });
   }
 
@@ -166,7 +167,7 @@
   function tipos(l) { var c = ['ouca', 'leia', 'como'], g = Math.floor(Math.random() * 3); return l.map(function (x, i) { var t = c[(i + g) % 3]; if (t === 'como' && (!x.pt || x.b < 0 && x.de !== 'aula' && x.de !== 'check')) t = i % 2 ? 'leia' : 'ouca'; return { x: x, t: t }; }); }
   function montar(l) { if (!l.length) return inicio(); alvoBib = B; B = null; R = { fila: tipos(l), i: 0, tot: l.length, notas: [], pal: {}, seq: 0, voz: Math.random() < .5 ? 'f' : 'm' }; mostrar(); }
   var alvoBib = null;
-  function comecar(so) { alvoBib = null; montar(rodada(so)); }
+  function comecar(so) { alvoBib = X = null; montar(rodada(so)); }
   function mostrar() {
     var q = R.fila[R.i]; if (!q) return final(); atual = q; q.fase = ''; if (W.EBG_GRAVADA) EBG_GRAVADA.voz(R.i % 2 ? (R.voz === 'f' ? 'm' : 'f') : R.voz);
     var x = q.x, h = q.t === 'como' ? '<h2>' + E(x.pt) + '</h2>' : q.t === 'leia' ? '<h2 lang="en">' + E(x.en) + '</h2>' : '<button type="button" class="fl-o" data-fl="ouvir" aria-label="Ouvir">' + ic('som', 1) + '</button>' + (x.pt ? '<p class="pt">' + E(x.pt) + '</p>' : '');
@@ -210,7 +211,7 @@
     var b = e.target.closest('[data-fl]'); if (!b) return; var a = b.dataset.fl;
     if (!/^(mic|ouvir|lento|w|eu)$/.test(a)) som(a === 'proxima' ? 'passa' : 'toque');
     if (a === 'mudo') { var m = !SOM.mudo(); SOM.mudo(m); try { localStorage.setItem('nv_som_fala', m ? '0' : '1'); } catch (x) {} b.innerHTML = ic(m ? 'mudo' : 'som'); b.setAttribute('aria-pressed', !m); return som('toque'); }
-    if (a === 'sair') { if (R && !R.fim) { R = null; calar(); return alvoBib ? bib(alvoBib.lv, alvoBib.aba, alvoBib.g) : inicio(); } if (B) return B.g >= 0 && B.aba !== 'expr' ? bib(B.lv, B.aba) : inicio(); return fechar(); }
+    if (a === 'sair') { if (X) { R = null; calar(); try { NVN.parar(); } catch (x) {} return X.volta(); } if (R && !R.fim) { R = null; calar(); return alvoBib ? bib(alvoBib.lv, alvoBib.aba, alvoBib.g) : inicio(); } if (B) return B.g >= 0 && B.aba !== 'expr' ? bib(B.lv, B.aba) : inicio(); return fechar(); }
     if (a === 'bib') return bib(); if (a === 'treina') return treinar(B.gs[B.g].l); var p = a.split(':'); if (p[0] === 'aba') return bib(B.lv, p[1]); if (p[0] === 'lv') return bib(p[1], B.aba); if (p[0] === 'grupo') return bib(B.lv, B.aba, +p[1]); if (a === 'aulas') { fechar(); return NV.go('modulos'); }
     if (a === 'comecar' || a === 'dificil') { if (W.EBG_GRAVADA) EBG_GRAVADA.para(); return comecar(a); } if (a === 'mic') return falar(); if (a === 'ouvir') return dizer(atual.x.en); if (a === 'lento') return dizer(atual.x.en, 1); if (a === 'w') return dizer(b.dataset.w);
     if (a === 'denovo') { atual.r = null; return mostrar(); } if (a === 'proxima') return proxima(); if (a === 'eu') { calar(); return void new Audio(minhaVoz).play().catch(function () {}); }
@@ -219,12 +220,15 @@
   D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o && o.classList.contains('on')) fechar(); });
   D.addEventListener('visibilitychange', function () { if (D.hidden && R) calar(); });
 
-  function abrir(chave) { doCheck = null; alvo = chave || ''; R = null; alvoBib = null; inicio(); }
+  /* peças que nova/pratica.js usa: a mesma tela, os mesmos sons e a mesma memória. O que não é frase fica em M com chave _nome (as frases nunca têm _) */
+  function le(k) { var e = M['_' + k]; return e ? e[0] : null; } function guarda(k, v) { M['_' + k] = [v, 0, Math.floor(Date.now() / 1000)]; gravar(); }
+  function marcaTarefa(ct) { try { MI_APP.marcarDia(); } catch (e) {} if (!ct || ((W._ctxChecked || {})[ct.key] || [])[ct.i]) return; W._curTask = ct; try { taskDone(); } catch (e) {} }
+  function abrir(chave) { X = null; doCheck = null; alvo = chave || ''; R = null; alvoBib = null; inicio(); }
   /* treina só as frases de uma tarefa; no fim marca essa tarefa */
   function com(l, ct) { alvo = ''; doCheck = ct || null; alvoBib = null; if (W.EBG_GRAVADA) EBG_GRAVADA.para(); carregar(); B = null; montar(l.slice(0, POR).map(dados)); }
   /* treina o que uma aula ensina (botão dentro da aula) */
-  function aula(id) { alvo = ''; doCheck = null; alvoBib = null; return Promise.all([carregar(), aulasDados()]).then(function () { var l = daAula(id); if (l.length) treinar(l); return l.length; }); }
-  W.EBG_TREINO = { aula: aula, temAula: function (id) { return aulasDados().then(function () { return daAula(id).length; }); }, biblioteca: function (lv, aba) { doCheck = null; alvo = ''; bib(lv, aba); }, com: com, abrir: abrir, fechar: fechar, minhas: minhas, nota: nota, aprender: aprender, daTarefa: daTarefa };
+  function aula(id) { X = null; alvo = ''; doCheck = null; alvoBib = null; return Promise.all([carregar(), aulasDados()]).then(function () { var l = daAula(id); if (l.length) treinar(l); return l.length; }); }
+  W.EBG_TREINO = { aula: aula, temAula: function (id) { return aulasDados().then(function () { return daAula(id).length; }); }, biblioteca: function (lv, aba) { doCheck = null; alvo = ''; bib(lv, aba); }, com: com, abrir: abrir, fechar: fechar, minhas: minhas, nota: nota, pals: pals, base: { E: E, K: K, tela: tela, topo: topo, som: som, le: le, guarda: guarda, carregar: function () { return Promise.all([carregar(), aulasDados()]); }, inicio: inicio, treina: function (l) { B = null; alvoBib = null; doCheck = null; alvo = ''; montar(l.slice(0, POR).map(dados)); }, dizer: dizer, mistura: mistura, doNivel: doNivel, idsVistas: idsVistas, daAula: daAula, grau: grau, admin: admin, ORD: ORD, SR: SR, gravarVoz: gravarVoz, calar: calar, voz: function () { return minhaVoz; }, rec: function (r) { rec = r; }, marcaTarefa: marcaTarefa, modo: function (x) { X = x; if (x) { R = null; B = null; } }, corpo: function () { return o; } }, aprender: aprender, daTarefa: daTarefa };
 
   /* ───── checklist: aprende com o que foi marcado e ganha a tarefa de fala ───── */
   aulasDados(); var tinha = 0;

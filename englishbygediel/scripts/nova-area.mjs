@@ -12,7 +12,10 @@ try {
   // material das aulas (Get By): cópia do livro/livro.js que limpa o texto antes de falar (o original não muda)
   const le = f => fs.readFileSync(path.join(raiz, f), 'utf8'), GER = '/* GERADO por scripts/nova-area.mjs. Não editar aqui: mexa no arquivo de origem, em px normal. */\n', medidas = () => le('nova/medidas.css') + '\n';
   const livro = fs.readFileSync(path.join(raiz, 'livro/livro.js'), 'utf8').replace(/return s \? s\.replace\([^\n]*;/, "return 'livro/';")
-    .replace(/function falar\(txt, devagar\) \{/, m => m + ' if (window.EBG_FALA) txt = EBG_FALA(txt); if (window.EBG_GRAVADA && EBG_GRAVADA.toca(txt, devagar, function () { vozNavegador(txt, devagar); })) return;');
+    .replace(/function falar\(txt, devagar\) \{/, m => m + ' if (window.EBG_FALA) txt = EBG_FALA(txt); if (window.EBG_GRAVADA && EBG_GRAVADA.toca(txt, devagar, function () { vozNavegador(txt, devagar); })) return;')
+    .replace("    if (MP) {\n      var temVideoNaPagina", "    if (MP && MP._ov) h += '<div class=\"lv-escuta\">' + EBG_OUVIR.html(MP._ov) + '</div>'; else if (MP) {\n      var temVideoNaPagina")
+    .replace("s.onload = function () { cb(AULAS[id] || null); };", "s.onload = function () { if (window.EBG_OUVIR) EBG_OUVIR.junta(id, AULAS[id] || null, cb); else cb(AULAS[id] || null); };");
+  if (!livro.includes('EBG_OUVIR.html') || !livro.includes('EBG_OUVIR.junta')) throw new Error('livro/livro.js mudou de forma (conversa)');
   if (!livro.includes("return 'livro/';") || !livro.includes('EBG_FALA(txt)')) throw new Error('livro/livro.js mudou de forma');
   fs.writeFileSync(path.join(raiz, 'nova/livro.js'), '/* GERADO por scripts/nova-area.mjs a partir de livro/livro.js. Não editar aqui. */\n' + livro);
   // desenho do relatório da mentoria (a pessoa vê o mesmo que o professor): sai do membros-mentoria-dash.js
@@ -31,7 +34,10 @@ try {
   troca(/(?=<script src="membros-idioma\.js)/, js('nova/ingles.js') + '\n', 'membros-idioma.js');
   if (!h.includes('membros-meu-perfil.js')) troca(/(?=<script src="membros-idioma\.js)/, js('membros-meu-perfil.js') + '\n', 'membros-idioma.js');   // perfil do aluno (na área atual ele entra por outro ramo)
   troca(/livro\/livro\.js\?v=\d+/, v('nova/livro.js'), 'o material das aulas');
-  troca(/<\/body>/, [js('nova/icones.js'), js('nova/marcas.js'), js('nova/capas.js'), js('nova/capas-aulas.js'), js('nova/aulas.js'), js('nova/nova.js'), js('nova/paginas.js'), js('nova/nivel-frases.js'), js('nova/nivel-midia.js'), js('nova/nivel.js'), js('nova/jogos/som.js'), js('nova/fala.js'), js('nova/aluno.js'), js('nova/prompts.js'), js('nova/telas.js'), js('nova/mundos.js'), js('nova/gente.js'), js('nova/ajustes.js'), js('nova/admin.js'), js('nova/flutua.js'), js('nova/ofertas.js'), js('nova/calendario.js'), js('nova/curriculo.js'), js('nova/professor.js'), js('nova/setas.js')].join('\n') + '\n</body>', 'o fim da página');
+  // aula de Listening com conversa nossa abre sem vídeo quando a data de liberação chega (sem data marcada, continua fechada)
+  troca(/&&ytId\(l\.youtube_url\)&&!relFuture\(l\)\);\}/, '&&(ytId(l.youtube_url)||(window.EBG_OUVIR&&EBG_OUVIR.abre(l)))&&!relFuture(l));}', 'isOpen');
+  troca(/'<div class="player-wrap" style="display:grid[\s\S]*?Aula de listening[\s\S]*?<\/div><\/div><\/div>';/, `'<div class="player-wrap ov-cp"><img src="'+esc(lessonCover(l)||'img/capas/base-azul.webp')+'" alt=""></div>';`, 'a aula sem vídeo');
+  troca(/<\/body>/, [js('nova/icones.js'), js('nova/marcas.js'), js('nova/capas.js'), js('nova/capas-aulas.js'), js('nova/aulas.js'), js('nova/nova.js'), js('nova/paginas.js'), js('nova/nivel-frases.js'), js('nova/nivel-midia.js'), js('nova/nivel.js'), js('nova/conversas.js'), js('nova/ouvir.js'), js('nova/jogos/som.js'), js('nova/fala.js'), js('nova/pratica.js'), js('nova/aluno.js'), js('nova/prompts.js'), js('nova/telas.js'), js('nova/mundos.js'), js('nova/gente.js'), js('nova/ajustes.js'), js('nova/admin.js'), js('nova/flutua.js'), js('nova/ofertas.js'), js('nova/calendario.js'), js('nova/curriculo.js'), js('nova/professor.js'), js('nova/setas.js')].join('\n') + '\n</body>', 'o fim da página');
   /* leveza (nova/leve.css e nova/leve.js) */
   // cópia do membros-app.js em que os ícones 3D antigos só baixam se aparecerem na tela (a área nova troca quase todos pelos de linha)
   const app = fs.readFileSync(path.join(raiz, 'membros-app.js'), 'utf8'), app2 = app.replace("return '<img class=\"ic3d'", "return '<img loading=\"lazy\" class=\"ic3d'").replace("<img class=\"bgi\" src", "<img loading=\"lazy\" class=\"bgi\" src").replace("<img class=\"fg a-'", "<img loading=\"lazy\" class=\"fg a-'");

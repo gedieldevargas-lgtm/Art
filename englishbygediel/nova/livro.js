@@ -325,7 +325,7 @@
       '<div class="lv-prog"><div class="lv-bar"><i style="width:' + Math.round(ok / tot * 100) + '%"></i></div><span>' + ok + '/' + tot + ' acertos</span></div>';
 
     var MP = a.midiaPrincipal;
-    if (MP) {
+    if (MP && MP._ov) h += '<div class="lv-escuta">' + EBG_OUVIR.html(MP._ov) + '</div>'; else if (MP) {
       var temVideoNaPagina = !!document.querySelector('.player-wrap iframe');
       h += '<div class="lv-escuta">' +
         (MP.youtube && !temVideoNaPagina ? '<div class="lv-yt"><iframe src="' + esc(MP.youtube) + '?rel=0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>' : '') +
@@ -599,7 +599,7 @@
     if (AULAS[id]) return cb(AULAS[id]);
     var s = document.createElement('script');
     s.src = BASE + 'aulas/' + encodeURIComponent(id) + '.js';
-    s.onload = function () { cb(AULAS[id] || null); };
+    s.onload = function () { if (window.EBG_OUVIR) EBG_OUVIR.junta(id, AULAS[id] || null, cb); else cb(AULAS[id] || null); };
     s.onerror = function () { cb(null); };
     document.head.appendChild(s);
   }

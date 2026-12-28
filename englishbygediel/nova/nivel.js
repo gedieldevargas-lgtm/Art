@@ -36,8 +36,9 @@
       return '<button type="button" class="nm-o' + (i ? '' : ' on') + '" data-nmv="' + E(JSON.stringify(m)) + '"><span class="c" style="background-image:url(https://i.ytimg.com/vi/' + m[1] + '/mqdefault.jpg)"><em>' + (m[3] || 3) + ' min</em></span><b lang="en">' + E(m[2]) + '</b></button>'; }).join('') + '</div></div>' + campos(CAM[L]);
   }
   function corpoAudio(l, L) {
-    return '<div class="nm" data-nm="' + E(l[0][1]) + '"><div class="nm-l au">' + l.map(function (m, i) {
-      return '<div class="nm-a' + (i ? '' : ' on') + '" data-nma="' + E(m[1]) + '"><button type="button" class="nm-pl" data-nmp aria-label="Tocar">' + ic('play', 1) + '</button><div class="i"><b lang="en">' + E(m[2]) + '</b><span class="br"><input type="range" min="0" max="1000" value="0" step="1" aria-label="Posição"><small>' + (m[3] || 3) + ':00</small></span></div><button type="button" class="nm-ve" data-nmr aria-label="Velocidade">1x</button></div>'; }).join('') + '</div></div>' + campos(CAM[L]);
+    setTimeout(function () { var x = D.querySelector('#task-modal-body .ov'); if (x) EBG_OUVIR.podcast(x); }, 60);
+    return '<div class="nm ov" data-nm="' + E(l[0][1]) + '" data-ovp="-"><div class="nm-l au">' + l.map(function (m, i) {
+      return '<div class="nm-a' + (i ? '' : ' on') + '" data-nma="' + E(m[1]) + '"><button type="button" class="nm-pl" data-nmp aria-label="Tocar">' + ic('play', 1) + '</button><div class="i"><b lang="en">' + E(m[2]) + '</b><span class="br"><input type="range" min="0" max="1000" value="0" step="1" aria-label="Posição"><small>' + (m[3] || 3) + ':00</small></span></div><button type="button" class="nm-ve" data-nmr aria-label="Velocidade">1x</button></div>'; }).join('') + '</div>' + EBG_OUVIR.botoes(0).replace('class="ov-b"', 'class="ov-b" hidden') + '<div class="ov-t" hidden></div></div>' + campos(CAM[L]);
   }
 
   /* ───── textos do nível ───── */
@@ -60,6 +61,10 @@
     } else if (o._fam === 'pod') {
       l = escolhe('p', L, 0, Math.max(3, Math.ceil(o._mn / 3))); if (!l.length) return o; sem(o); o.title = 'Ouvir ' + (o._mn <= 5 ? '1 conversa' : Math.round(o._mn / 4) + ' conversas') + ' em inglês'; o.sub = 'Nível ' + L;
       o._g = { t: 'Podcast do seu nível', f: OUV[L], tempo: 0, semLink: 1, b: function () { return corpoAudio(l, L); } };
+    } else if (id === 'historia') {
+      var P = W.EBG_PRATICA, ep = P ? P.proximo(L) : 1; o.title = 'Ouvir a história: episódio ' + ep; o.sub = P ? P.HT[ep - 1] : ''; o._g = { t: 'História do seu nível', f: 'Ouça o episódio ' + ep + ', responda 3 perguntas e fale algumas frases.', go: 1 };
+    } else if (id === 'debate') {
+      x = W.EBG_PRATICA && EBG_PRATICA.debate(L); if (x) { o.title = 'Debate: ' + x[0]; o.sub = x[1] || 'Escolha o seu lado e defenda falando'; } o._g = { t: 'Debate do seu nível', f: 'Ouça os dois lados, escolha o seu e defenda falando.', go: 1 };
     } else if (id === 'expr') {
       l = ex(L, 3); passos(l, o); o.title = '3 expressões do nível ' + L; o.sub = l.map(function (y) { return y.en; }).join(' · '); o._g = { t: '3 expressões do seu nível', f: 'Ouça, repita e use 1 delas ainda hoje.', x: 1 };
     } else if (id === 'cognatos' || id === 'noticia') {
@@ -83,12 +88,17 @@
 
   /* ───── o que combina com o jeito da pessoa ───── */
   var JT = {
-    musical: 'musica cantar shadow pod ouvir30', linguistica: 'cognatos noticia expr diario diario5 frase1esc comentar emailTrab', logica: 'jogoComplete jogoMonta jogoFlash cognatos expr noticia', corporal: 'narrar shadow nomear objetos6 cantar story',
-    visual: 'video4 serie jogoImagem objetos6 nomear story', interpessoal: 'chatgpt5 grupo perguntaFam ensinar comentar storyFam', intrapessoal: 'diario diario5 frase1esc orar frase1 pod', naturalista: 'narrar nomear objetos6 video4 pod', existencial: 'versiculo orar diario noticia pod video4'
+    musical: 'historia musica cantar shadow pod ouvir30', linguistica: 'historia cognatos noticia expr diario diario5 frase1esc comentar emailTrab', logica: 'debate jogoComplete jogoMonta jogoFlash cognatos expr noticia', corporal: 'narrar shadow nomear objetos6 cantar story',
+    visual: 'video4 serie jogoImagem objetos6 nomear story', interpessoal: 'debate chatgpt5 grupo perguntaFam ensinar comentar storyFam', intrapessoal: 'diario diario5 frase1esc orar frase1 pod', naturalista: 'narrar nomear objetos6 video4 pod', existencial: 'debate historia versiculo orar diario noticia pod video4'
   };
   T.CATALOGO.push({ id: 'expr', kind: 'expr', mn: 2, need: {}, not: ['Na igreja'], b: function () { return { icon: '💬', title: '3 expressões do seu nível', sub: '', info: { why: 'Expressão pronta é o que faz a fala soar natural.', steps: [] } }; } });
+  /* práticas do nível (nova/pratica.js): a tarefa abre a tela da prática, que marca sozinha quando a pessoa termina */
+  function pratica(id, icon, title, sub, why, bt) { return { icon: icon, title: title, sub: sub, info: { why: why, steps: [], links: [{ t: bt, u: '#pratica:' + id }] } }; }
+  T.CATALOGO.push({ id: 'historia', kind: 'ouvir', mn: 3, need: { e: 1, s: 1 }, not: ['No Trabalho', 'Na igreja'], b: function () { return pratica('historia', '📖', 'Ouvir a história', '', 'História faz você querer ouvir o próximo capítulo em inglês.', 'Ouvir o episódio'); } });
+  T.CATALOGO.push({ id: 'debate', kind: 'falar', mn: 4, need: { v: 2, s: 1 }, not: ['Na igreja', 'No Trabalho'], b: function () { return pratica('debate', '💬', 'Fazer 1 debate', '', 'Defender uma ideia tira a frase pronta do caminho.', 'Entrar no debate'); } });
   var CAT = {}, g0 = T.gerar, a0 = T.alternativas; T.CATALOGO.forEach(function (t) { CAT[t.id] = t; });
   var FACIL = 'nomear objetos6 jogoImagem jogoOuvir ouvir30 cognatos0'.split(' ');
+  var PRAT = ['historia', 'debate'];   // uma por dia na frente
   function candidatas(place, tier, X, excl) {
     var L = nivel(), T0 = T.TIER[place === 'Só 5 minutos' ? Math.min(tier, 5) : tier] || T.TIER[10], j = jeitos(), n = ORD.indexOf(L);
     // o tempo de cada tarefa é o do vídeo ou episódio de verdade
@@ -97,8 +107,8 @@
     return a0.call(T, place, tier, X, []).map(function (o) {
       var sc = o._sc || 0; j.slice(0, 3).forEach(function (k, i) { if ((' ' + (JT[k] || '') + ' ').indexOf(' ' + (o._fam === 'pod' ? 'pod' : o._id) + ' ') >= 0) sc += [5, 2.5, 1.5][i]; });
       if (n >= 3 && FACIL.indexOf(o._id) >= 0) sc -= 6; if (o._id === 'expr') sc += 4;
-      if (o._id === 'video4') sc += vez === 0 ? 7 : 3; if (o._fam === 'pod') sc += vez === 1 ? 7 : 3; if (o._id === 'serie') sc += vez === 2 ? 7 : 3;
-      o = adapta(o, place, L, T0.max); if (o._igual) return null; o._sc = sc; return o;
+      if (o._id === 'video4') sc += vez === 0 ? 7 : 3; if (o._fam === 'pod') sc += vez === 1 ? 7 : 3; if (o._id === 'serie') sc += vez === 2 ? 7 : 3; if (PRAT.indexOf(o._id) >= 0) sc += (W.EBG_PRONTO || [])[dia() % W.EBG_PRONTO.length] === o._id ? 8 : 1;
+      o = adapta(o, place, L, T0.max); if (o._igual || (PRAT.indexOf(o._id) >= 0 && (W.EBG_PRONTO || []).indexOf(o._id) < 0)) return null; o._sc = sc; return o;
     }).filter(function (o) { return o && o._mn <= T0.max && ex0.indexOf(o.title) < 0; }).sort(function (a, b) { return b._sc - a._sc; });
   }
   T.gerar = function (place, tier, X) {
@@ -131,12 +141,14 @@
     if (AT === a && AU && !AU.paused) return parar(); try { W.EBG_GRAVADA && EBG_GRAVADA.para(); } catch (e) {}
     if (AT !== a) {
       parar(); AT = a; AU = AU || new Audio(); AU.src = a.dataset.nma; AU.playbackRate = AU.defaultPlaybackRate = parseFloat(a.querySelector('.nm-ve').textContent) || 1; var r = a.querySelector('input'), s = a.querySelector('small');
-      AU.ontimeupdate = function () { if (AT !== a) return; if (!r._m && AU.duration) r.value = AU.currentTime / AU.duration * 1000; r.style.setProperty('--p', r.value / 10 + '%'); if (AU.duration) s.textContent = tempo(AU.duration - AU.currentTime); };
+      AU.ontimeupdate = function () { if (AT !== a) return; a.dispatchEvent(new CustomEvent('nm-t', { bubbles: true, detail: AU.currentTime })); if (!r._m && AU.duration) r.value = AU.currentTime / AU.duration * 1000; r.style.setProperty('--p', r.value / 10 + '%'); if (AU.duration) s.textContent = tempo(AU.duration - AU.currentTime); };
       AU.onended = function () { parar(); a.classList.add('ok'); }; AU.onerror = function () { s.textContent = 'sem internet'; parar(); };
       [].forEach.call(a.parentNode.children, function (x) { x.classList.toggle('on', x === a); }); a.closest('.nm').dataset.nm = a.dataset.nma;
     }
     var p = AU.play(); if (p && p.catch) p.catch(function () {}); a.querySelector('.nm-pl').innerHTML = ic('pausa', 1);
   }
+  /* toca a partir de um ponto (nova/ouvir.js) */
+  function tocaEm(a, t) { if (!a) return; var ja = AT === a && AU; if (!ja || AU.paused) tocar(a); if (AU.readyState > 0) AU.currentTime = t; else AU.addEventListener('loadedmetadata', function f() { AU.removeEventListener('loadedmetadata', f); AU.currentTime = t; }); }
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-nmn]'); if (b) { LS.set('nv_prof_nivel', b.dataset.nmn); return refaz(); }
     if ((b = e.target.closest('[data-nmi=troca]'))) { var ls = D.querySelector('#nv-nivel .nv-ls'); ls.hidden = !ls.hidden; b.setAttribute('aria-expanded', !ls.hidden); return; }
@@ -152,5 +164,5 @@
   var fc = W.closeTaskModal; if (fc) W.closeTaskModal = function () { parar(); AT = null; var b = D.getElementById('task-modal-body'), f = b && b.querySelectorAll('.nm-v iframe'); if (f) [].forEach.call(f, function (x) { x.remove(); }); return fc.apply(this, arguments); };
   var td = W.taskDone; if (td) W.taskDone = function () { try { var n = D.querySelector('#task-modal-body .nm'); if (n && D.getElementById('task-modal').classList.contains('open')) { var v = LS.get('nv_midia', {}); v[n.dataset.nm] = dia(); LS.set('nv_midia', v); } } catch (e) {} return td.apply(this, arguments); };
 
-  W.NVN = { nivel: nivel, jeitos: jeitos, pares: pares, escolhe: escolhe, ORD: ORD, frases: function (L) { var o = [], v = {}; function p(l) { l.forEach(function (x) { if (!v[x.en]) { v[x.en] = 1; o.push(x); } }); } if (L === 'A1') Object.keys(T.PACOTES).forEach(function (k) { p(T.PACOTES[k].f.map(function (x) { return { en: x[0], pt: x[1] }; })); }); else Object.keys(F.FR).forEach(function (k) { p(pares(F.FR[k][L])); }); return o; }, expressoes: function (L) { return pares(F.EX[L]); } };
+  W.NVN = { tocaEm: tocaEm, parar: parar, nivel: nivel, jeitos: jeitos, pares: pares, escolhe: escolhe, ORD: ORD, frases: function (L) { var o = [], v = {}; function p(l) { l.forEach(function (x) { if (!v[x.en]) { v[x.en] = 1; o.push(x); } }); } if (L === 'A1') Object.keys(T.PACOTES).forEach(function (k) { p(T.PACOTES[k].f.map(function (x) { return { en: x[0], pt: x[1] }; })); }); else Object.keys(F.FR).forEach(function (k) { p(pares(F.FR[k][L])); }); return o; }, expressoes: function (L) { return pares(F.EX[L]); } };
 })();

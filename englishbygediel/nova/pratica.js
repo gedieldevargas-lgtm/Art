@@ -1,0 +1,111 @@
+/* ÁREA NOVA · práticas do nível (28/12: "É por nível também, mas pode fazer tudo, um de cada vez").
+   Moram dentro do Treinar falando (nova/fala.js), com a mesma tela, os mesmos sons e a mesma memória, e entram no checklist como tarefa.
+   Debates: duas pessoas defendem lados diferentes, o aluno escolhe o seu e fala (nova/conteudo/debates.txt). Sem IA: conta o tempo, as palavras e as expressões do nível que ele usou.
+   História em episódios: a mesma história em seis níveis (nova/conteudo/historia.txt). O próximo episódio abre quando a pessoa termina o de agora. */
+(function () {
+  'use strict';
+  var W = window, D = document, ic = W.NV && NV.ic, T = W.EBG_TREINO, F = T && T.base, OUV = W.EBG_OUVIR; if (!F || !OUV || !W.NVN) return;
+  var E = F.E, som = F.som, ORD = F.ORD, CT = null;   // CT: tarefa do checklist que trouxe a pessoa
+  var pagina = function (t, h, p) { F.tela(F.topo(p) + '<div class="fl-bb">' + (t ? '<h1>' + t + '</h1>' : '') + h + '</div>'); var o = F.corpo(); if (o) o.scrollTop = 0; };
+  var niveis = function (k, L) { return '<div class="fl-nv" role="group" aria-label="Nível">' + ORD.map(function (n) { return '<button type="button" aria-pressed="' + (n === L) + '" data-pt="' + k + ':' + n + '">' + n + '</button>'; }).join('') + '</div>'; };
+  function fez() { if (CT) { var c = CT; CT = null; F.marcaTarefa(c); } else F.marcaTarefa(null); }
+  /* perguntas depois de ouvir: uma de cada vez, com som e a certa sempre à mostra */
+  function perguntas(el, q, fim) {
+    var i = 0, ac = 0; (function uma() {
+      var x = q[i], o = OUV.ops(x); el.innerHTML = '<h2 class="fl-bt"' + (/[?].*[ãõçáéíóú]|^(Qu|O que|De |Por que|Há |On|Co)/.test(x[0]) ? '' : ' lang="en"') + '>' + E(x[0]) + '</h2><div class="fl-li">' + o.ops.map(function (t, n) { return '<button type="button" class="fl-i pt-o" data-n="' + n + '"><span><b>' + E(t) + '</b></span></button>'; }).join('') + '</div><small class="pt-c">' + (i + 1) + ' de ' + q.length + '</small>';
+      el.onclick = function (e) {
+        var b = e.target.closest('.pt-o'); if (!b || el._t) return; var ok = +b.dataset.n === o.c; if (ok) ac++; som(ok ? 'certo' : 'errado'); b.classList.add(ok ? 'ok' : 'no'); el.querySelectorAll('.pt-o')[o.c].classList.add('ok');
+        el._t = setTimeout(function () { el._t = 0; if (!el.isConnected) return; if (++i < q.length) return uma(); el.onclick = null; fim(ac); }, ok ? 800 : 1700);
+      };
+    })();
+  }
+
+  /* ───── história em episódios ───── */
+  var HT = ['The Wrong Backpack', 'The Café', 'The Key', 'Mr. Webb', 'The Storm', 'Ten Past Four'], H = null;
+  var hv = function (L) { return ((F.le('hist') || {})[L]) || 0; };   // quantos episódios a pessoa terminou nesse nível
+  function historia(L) {
+    H = { L: L || (H && H.L) || NVN.nivel(), n: 0 }; L = H.L; F.modo({ volta: sai }); var n = hv(L), livre = F.admin();
+    pagina('Ten Past Four', '<p>Leo chega de mochila trocada numa cidade em que o relógio parou.</p>' + niveis('hist', L) + '<div class="fl-li">' + HT.map(function (t, i) { var ab = livre || i <= n; return '<button type="button" class="fl-i" data-pt="ep:' + (i + 1) + '"' + (ab ? '' : ' disabled') + '><em class="pt-n">' + (i < n ? ic('check') : i + 1) + '</em><span><b lang="en">' + t + '</b></span>' + ic(ab ? 'play' : 'cadeado', ab) + '</button>'; }).join('') + '</div>');
+  }
+  function episodio(n) {
+    var L = H.L; H.n = n; F.modo({ volta: function () { historia(L); } }); pagina('', '<p>Abrindo o episódio…</p>');
+    OUV.carrega('historia-' + L.toLowerCase() + '-' + n).then(function (d) {
+      if (!H || H.n !== n || H.L !== L) return; if (!d) return pagina('', '<div class="fl-vz"><p>Sem internet agora. Tente de novo.</p></div>');
+      pagina('', '<span class="fl-k">Episódio ' + n + ' · ' + L + '</span><h1 lang="en">' + HT[n - 1] + '</h1>' + OUV.html(d) + '<div class="pt-q"><button type="button" class="nv-btn fl-c" data-pt="perg">Já ouvi</button></div>'); H.d = d;
+      if (L < 'B2') { var b = F.corpo().querySelector('[data-ov=ler]'); if (b) b.click(); }
+    });
+  }
+  function fimEp(ac) {
+    var L = H.L, n = H.n, m = F.le('hist') || {}; if ((m[L] || 0) < n) { m[L] = n; F.guarda('hist', m); } som(ac === 3 ? 'vitoria' : 'sobe'); fez(); var q = F.corpo().querySelector('.pt-q');
+    q.innerHTML = '<h2 class="fl-bt">' + (ac === 3 ? 'Entendeu tudo!' : ac + ' de 3') + '</h2><button type="button" class="nv-btn fl-c" data-pt="falaep">' + ic('microfone', 1) + 'Falar frases do episódio</button><div class="fl-2">' + (n < 6 ? '<button type="button" data-pt="ep:' + (n + 1) + '">' + ic('play', 1) + 'Próximo episódio</button>' : '') + '<button type="button" data-pt="ouvede">' + ic('repetir') + 'Ouvir de novo</button></div>'; q.scrollIntoView({ block: 'center' });
+  }
+  /* frases curtas do episódio, primeiro o que as pessoas dizem */
+  function falaEp() { var n = H.n, l = []; H.d.f.forEach(function (x) { x[1].match(/[^.!?]+[.!?]+/g).forEach(function (s) { s = s.trim(); var c = s.split(/\s+/).length; if (c >= 3 && c <= (H.L < 'B' ? 8 : 13)) l.push([x[0] === 'N' ? 1 : 0, { en: s, pt: '', de: 'hist' }]); }); }); l = F.mistura(l).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 6).map(function (x) { return x[1]; }); F.modo({ volta: function () { episodio(n); } }); F.treina(l); }
+
+  /* ───── debates: ouve os dois lados, escolhe o seu, defende falando e responde a uma provocação ───── */
+  var DB = W.EBG_DEBATES || {}, G = null, ALVO = { A1: 10, A2: 20, B1: 30, B2: 45, C1: 60, C2: 90 }, INI = {
+    A1: 'I like … because …=Eu gosto de … porque …|For me, … is better.=Pra mim, … é melhor.|I don\'t like …=Eu não gosto de …|It is good because …=É bom porque …',
+    A2: 'I prefer … because …=Eu prefiro … porque …|I think …=Eu acho …|I don\'t agree.=Eu não concordo.|The best thing is …=A melhor coisa é …',
+    B1: 'In my opinion, …=Na minha opinião, …|For example, …=Por exemplo, …|I agree that …, but …=Concordo que …, mas …|If I had to choose, …=Se eu tivesse que escolher, …',
+    B2: 'As far as I\'m concerned, …=No que me diz respeito, …|What worries me is …=O que me preocupa é …|That\'s a fair point, but …=É um bom ponto, mas …|On the other hand, …=Por outro lado, …',
+    C1: 'I\'d argue that …=Eu diria que …|What it comes down to is …=No fim, a questão é …|I see where you\'re coming from, but …=Entendo o seu lado, mas …|That may well be true, yet …=Pode até ser verdade, mas …',
+    C2: 'I\'d go so far as to say …=Eu chegaria a dizer …|Granted, …=Admito, …|That rather misses the point.=Isso foge um pouco da questão.|Let me put it another way.=Deixa eu dizer de outro jeito.' };
+  var feitos = function () { return F.le('deb') || {}; }, chaveD = function (L, n) { return L + n; };
+  function debates(L) {
+    G = { L: L || (G && G.L) || NVN.nivel() }; L = G.L; F.modo({ volta: sai }); var f = feitos();
+    pagina('Debates', '<p>Escolha uma pergunta e defenda o seu lado falando.</p>' + niveis('deb', L) + '<div class="fl-li">' + (DB[L] || []).map(function (x, i) { return '<button type="button" class="fl-i" data-pt="dn:' + (i + 1) + '"><i class="fl-d ' + (f[chaveD(L, i + 1)] ? 'ok' : '') + '"></i><span><b lang="en">' + E(x[0]) + '</b>' + (x[1] ? '<small>' + E(x[1]) + '</small>' : '') + '</span>' + ic('dir') + '</button>'; }).join('') + '</div>');
+  }
+  function debate(n) {
+    var L = G.L, x = DB[L][n - 1]; G = { L: L, n: n, tot: 0, pal: 0, usou: {} }; F.modo({ volta: function () { debates(L); } }); pagina('', '<p>Abrindo o debate…</p>');
+    OUV.carrega('debate-' + L.toLowerCase() + '-' + n).then(function (d) {
+      if (!G || G.n !== n || G.L !== L) return; if (!d) return pagina('', '<div class="fl-vz"><p>Sem internet agora. Tente de novo.</p></div>'); G.d = d;
+      pagina('', '<span class="fl-k">Debate · ' + L + '</span><h1 lang="en">' + E(x[0]) + '</h1>' + (x[1] ? '<p>' + E(x[1]) + '</p>' : '') + OUV.html(d) + '<h2 class="fl-bt">Qual é o seu lado?</h2><div class="pt-l">' + ['F', 'M'].map(function (k, i) { return '<button type="button" lang="en" data-pt="lado:' + (i + 1) + '">' + E(d.n[k]) + '</button>'; }).join('') + '</div>');
+      if (L < 'B2') { var b = F.corpo().querySelector('[data-ov=ler]'); if (b) b.click(); }
+    });
+  }
+  function nucleo(s) { return T.pals(s.replace(/…/g, ' ')).join(' '); }
+  function achou(ini, dito) { var a = String(ini).split('…').map(nucleo).filter(function (x) { return x; })[0] || '', t = ' ' + T.pals(dito).join(' ') + ' '; return !!a && t.indexOf(' ' + a + ' ') >= 0; }
+  function fala(v) {   // v 1: defende o lado; v 2: responde à provocação
+    var L = G.L, d = G.d, lado = G.lado, l = NVN.pares(INI[L]).slice(v === 1 ? 0 : 1), r = d.r[lado - 1]; G.v = v; F.modo({ volta: function () { debate(G.n); } });
+    pagina('', '<span class="fl-k" lang="en">' + E(d.n[lado === 1 ? 'F' : 'M']) + '</span>' + (v === 1 ? '<h2 lang="en">' + E(d.t) + '</h2><p>Defenda o seu lado em inglês.</p>' : '<h2 lang="en">' + E(r[0]) + '</h2>' + (r[1] ? '<p>' + E(r[1]) + '</p>' : '') + '<div class="fl-2"><button type="button" data-pt="prov">' + ic('som', 1) + 'Ouvir</button></div>')
+      + '<div class="pt-i">' + l.map(function (x) { return '<button type="button" data-pt="ini" data-t="' + E(x.en) + '"><b lang="en">' + E(x.en) + '</b>' + (L < 'B2' ? '<small>' + E(x.pt) + '</small>' : '') + '</button>'; }).join('') + '</div><div class="pt-m"><button type="button" class="fl-mic" data-pt="mic" aria-label="Falar">' + ic('microfone', 1) + '</button><small>Toque e fale por ' + ALVO[L] + ' segundos</small></div><div class="pt-r" aria-live="polite"></div>', v === 1 ? 33 : 66); if (v === 2) tocaProv();
+  }
+  function tocaProv() { try { G.a = G.a || new Audio(); G.a.src = G.d.r[G.lado - 1][2]; G.a.play().catch(function () {}); } catch (e) {} }
+  var RG = null;   // gravação em andamento
+  function mic() {
+    if (RG) return RG.fim(); var o = F.corpo(), b = o.querySelector('.pt-m .fl-mic'), s = o.querySelector('.pt-m small'), al = ALVO[G.L], t0 = Date.now(), dito = '', parc = '', r = null, me = {}, SR = F.SR; if (G.a) G.a.pause(); som('escolhe');
+    var tm = setInterval(function () { if (!b.isConnected) return me.fim(1); var n = Math.floor((Date.now() - t0) / 1000); s.textContent = n >= al ? n + ' s. Toque pra terminar' : n + ' de ' + al + ' s'; b.style.setProperty('--p', Math.min(100, n / al * 100) + '%'); marca(dito + ' ' + parc); if (n >= al * 2.5) me.fim(); }, 250);
+    function marca(x) { [].forEach.call(o.querySelectorAll('.pt-i button'), function (y) { if (achou(y.dataset.t, x)) { if (!y.classList.contains('ok')) som('conta'); y.classList.add('ok'); G.usou[y.dataset.t] = 1; } }); }
+    me.fim = function (fora) { if (RG !== me) return; RG = null; clearInterval(tm); b.classList.remove('on'); if (r) { r.onend = null; try { r.stop(); } catch (e) {} } if (me.gr) return me.gr.stop(); if (fora) return; if (SR) setTimeout(function () { pronto((dito + ' ' + parc).trim(), (Date.now() - t0) / 1000); }, 350); };
+    RG = me; b.classList.add('on');
+    function grava() { if (!navigator.mediaDevices || !W.MediaRecorder) return negou(); navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) { if (RG !== me) return st.getTracks().forEach(function (x) { x.stop(); }); var p = [], m = me.gr = new MediaRecorder(st); t0 = Date.now(); m.ondataavailable = function (e) { if (e.data.size) p.push(e.data); }; m.onstop = function () { st.getTracks().forEach(function (x) { x.stop(); }); pronto(null, (Date.now() - t0) / 1000, URL.createObjectURL(new Blob(p, { type: m.mimeType || 'audio/mp4' }))); }; m.start(); }, negou); }
+    function negou() { RG = null; clearInterval(tm); b.classList.remove('on'); s.textContent = 'Libere o microfone deste site e toque de novo.'; }
+    if (!SR) return grava();
+    (function ouve() { r = new SR(); r.lang = 'en-US'; r.continuous = true; r.interimResults = true; r.onresult = function (ev) { parc = ''; for (var i = ev.resultIndex || 0; i < ev.results.length; i++) { var x = ev.results[i]; if (x.isFinal) dito += ' ' + x[0].transcript; else parc += ' ' + x[0].transcript; } marca(dito + ' ' + parc); };
+      r.onerror = function (ev) { if (/not-allowed/.test(ev.error)) { r.onend = null; negou(); } else if (/service|language|network/.test(ev.error)) { r.onend = null; SR = null; grava(); } }; r.onend = function () { if (RG === me) setTimeout(function () { if (RG === me) ouve(); }, 120); }; try { r.start(); } catch (e) { SR = null; grava(); } })();
+  }
+  function pronto(dito, seg, url) {
+    if (!G || !F.corpo() || !F.corpo().querySelector('.pt-r')) return; var n = dito ? dito.split(/\s+/).filter(Boolean).length : 0, r = F.corpo().querySelector('.pt-r'), s = F.corpo().querySelector('.pt-m small'); seg = Math.round(seg);
+    if (dito != null && n < 2) { s.textContent = 'Não ouvi nada. Toque e fale mais perto.'; return; } G.tot += seg; G.pal += n; var ok = seg >= ALVO[G.L] * .8; som(ok ? 'certo' : 'conta'); s.textContent = 'Toque pra falar de novo';
+    r.innerHTML = '<div class="fl-n"><span><b>' + seg + ' s</b>falando</span>' + (dito != null ? '<span><b>' + n + '</b>palavras</span>' : '') + '<span><b>' + F.corpo().querySelectorAll('.pt-i .ok').length + ' de ' + F.corpo().querySelectorAll('.pt-i button').length + '</b>expressões</span></div>' + (dito ? '<p class="pt-d" lang="en">' + E(dito) + '</p>' : '') + (url ? '<audio controls src="' + url + '"></audio>' : '') + '<button type="button" class="nv-btn fl-c" data-pt="' + (G.v === 1 ? 'fala2' : 'fimdeb') + '">' + (G.v === 1 ? 'Responder a provocação' : 'Terminar') + '</button>'; r.scrollIntoView({ block: 'end' });
+  }
+  function fimDeb() {
+    var f = feitos(), L = G.L, n = G.n, us = Object.keys(G.usou).length; f[chaveD(L, n)] = 1; F.guarda('deb', f); som('vitoria'); fez(); F.modo({ volta: function () { debates(L); } });
+    F.tela(F.topo(100) + '<div class="fl-m">' + ic('palmas', 0, 'fl-g') + '<h1>Bom debate!</h1><div class="fl-n"><span><b>' + G.tot + ' s</b>falando</span>' + (G.pal ? '<span><b>' + G.pal + '</b>palavras</span>' : '') + '<span><b>' + us + '</b>' + (us === 1 ? 'expressão usada' : 'expressões usadas') + '</span></div><button type="button" class="nv-btn fl-c" data-pt="deb:' + L + '">Outro debate</button><div class="fl-2"><button type="button" data-pt="lado:' + (3 - G.lado) + '">' + ic('trocar') + 'Defender o outro lado</button></div></div>');
+  }
+
+  function sai() { H = G = null; CT = null; F.modo(null); F.inicio(); }
+  var AB = { historia: historia, debate: debates };
+  function abre(k, ct) { CT = ct || null; F.modo({ volta: sai }); pagina('', '<p>Abrindo…</p>'); F.carregar().then(function () { AB[k](); }); }
+  D.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pt]'); if (!b) return; var p = b.dataset.pt.split(':'), k = p[0]; if (k !== 'mic' && k !== 'ini') som('toque'); if (k !== 'perg' && k !== 'mic') try { NVN.parar(); } catch (x) {}
+    if (k === 'abre') return abre(p[1]); if (k === 'hist') return historia(p[1]); if (k === 'ep') return episodio(+p[1]); if (k === 'falaep') return falaEp(); if (k === 'ouvede') return episodio(H.n);
+    if (k === 'deb') return debates(p[1]); if (k === 'dn') return debate(+p[1]); if (k === 'lado') { G.lado = +p[1]; G.tot = G.pal = 0; G.usou = {}; return fala(1); } if (k === 'mic') return mic(); if (k === 'prov') return tocaProv(); if (k === 'ini') return F.dizer(b.dataset.t.replace(/…/g, ' ').trim()); if (k === 'fala2') return fala(2); if (k === 'fimdeb') return fimDeb();
+    if (k === 'perg') { NVN.parar(); var q = b.closest('.pt-q'); perguntas(q, H.d.q, fimEp); q.scrollIntoView({ block: 'center' }); }
+  });
+  var CARD = [['historia', 'livro', 'História'], ['debate', 'conversa', 'Debates']];
+  W.EBG_PRATICA = { abre: abre, cartoes: function () { return '<div class="pt-g">' + CARD.filter(function (c) { return (W.EBG_PRONTO || []).indexOf(c[0]) >= 0; }).map(function (c) { return '<button type="button" data-pt="abre:' + c[0] + '">' + ic(c[1]) + '<b>' + c[2] + '</b></button>'; }).join('') + '</div>'; }, proximo: function (L) { return Math.min(6, hv(L) + 1); }, HT: HT, debate: function (L) { var f = feitos(), l = DB[L] || [], i = 0; while (i < l.length && f[chaveD(L, i + 1)]) i++; return l[i] || l[0]; } };
+
+  /* ───── no checklist ───── */
+  var ml = W.miLink; W.miLink = function (u) { var m = /^#pratica:(\w+)/.exec(u); if (m) return abre(m[1], W._curTask && { key: W._curTask.key, i: W._curTask.i }); return ml && ml.apply(this, arguments); };
+})();

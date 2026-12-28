@@ -1,0 +1,514 @@
+# História em episódios: "Ten Past Four". A mesma história em seis níveis, seis capítulos cada. @nível|capítulo|título
+# N = narração, M = Leo, F = Maya, W = senhor Webb (inglês = português, do A1 ao B1). ? é a pergunta, com a resposta certa primeiro.
+@A1|1|The Wrong Backpack
+N: Leo is on a train. He is from Brazil. Today is his first day in Port Ellis. = Leo está num trem. Ele é do Brasil. Hoje é o primeiro dia dele em Port Ellis.
+N: Port Ellis is a small town near the sea. = Port Ellis é uma cidade pequena perto do mar.
+N: The train stops. Leo takes his black backpack and walks to the hotel. = O trem para. Leo pega a mochila preta e anda até o hotel.
+N: In his room, he opens the backpack. = No quarto, ele abre a mochila.
+M: Oh no. This is not my backpack! = Ah, não. Esta não é a minha mochila!
+N: There are no clothes. There is an old key, a map and a small paper. = Não tem roupas. Tem uma chave velha, um mapa e um papel pequeno.
+N: Leo reads the paper. = Leo lê o papel.
+M: Don't trust the clock. What clock? = Não confie no relógio. Que relógio?
+N: Leo looks out of the window. There is a big clock in the square. It is ten past four. = Leo olha pela janela. Tem um relógio grande na praça. São quatro e dez.
+N: He looks at his phone. It is eight in the evening. = Ele olha o celular. São oito da noite.
+? De onde é o Leo?|Do Brasil|De Port Ellis|Do Canadá
+? O que tem na mochila?|Uma chave, um mapa e um papel|Roupas e um livro|Um celular
+? Que horas o relógio da praça mostra?|Quatro e dez|Oito horas|Dez para as quatro
+@A1|2|The Café
+N: The next morning, Leo is hungry. He goes to a café in the square. = Na manhã seguinte, Leo está com fome. Ele vai a um café na praça.
+F: Good morning! I'm Maya. This is my café. = Bom dia! Eu sou a Maya. Este é o meu café.
+M: Hi, Maya. I'm Leo. One coffee, please. And one question. = Oi, Maya. Eu sou o Leo. Um café, por favor. E uma pergunta.
+F: Yes? = Sim?
+M: Is the big clock broken? = O relógio grande está quebrado?
+F: Yes. It is always ten past four. For thirty years! = Sim. São sempre quatro e dez. Há trinta anos!
+N: Leo puts the small paper on the table. Maya reads it. Her face is white. = Leo põe o papel pequeno na mesa. Maya lê. O rosto dela fica branco.
+F: Where is this from? = De onde é isto?
+M: It's from a backpack. Why? = É de uma mochila. Por quê?
+F: I know this writing. It is my grandfather's. = Eu conheço esta letra. É do meu avô.
+? De quem é o café?|Da Maya|Do Leo|Do avô
+? Há quanto tempo o relógio está parado?|Trinta anos|Quatro anos|Dez dias
+? De quem é a letra do papel?|Do avô da Maya|Do Leo|Da mãe da Maya
+@A1|3|The Key
+N: It is night. Leo and Maya are in the square. The clock tower is old and dark. = É noite. Leo e Maya estão na praça. A torre do relógio é velha e escura.
+F: There is a small door. Do you have the key? = Tem uma porta pequena. Você tem a chave?
+M: Yes. Here it is. = Sim. Aqui está.
+N: The key opens the door. They go up, up, up. = A chave abre a porta. Eles sobem, sobem, sobem.
+N: At the top there is a room. There is a table, a chair, a lamp and an old radio. = No topo tem um quarto. Tem uma mesa, uma cadeira, uma lâmpada e um rádio velho.
+F: Look! This is my grandfather's hat. = Olha! Este é o chapéu do meu avô.
+M: Maya, listen. = Maya, escuta.
+N: There is a noise. Someone is on the stairs. = Tem um barulho. Alguém está na escada.
+F: Who is there? = Quem está aí?
+? Onde eles estão?|Na torre do relógio|No hotel|No trem
+? O que a Maya encontra?|O chapéu do avô|Uma foto|Dinheiro
+? O que acontece no final?|Alguém sobe a escada|A luz acende|O relógio anda
+@A1|4|Mr. Webb
+N: An old man is at the door. He has a black backpack. = Um homem velho está na porta. Ele tem uma mochila preta.
+W: Good evening. This is your backpack, young man. And you have mine. = Boa noite. Esta é a sua mochila, rapaz. E você está com a minha.
+M: You are the man from the train! = O senhor é o homem do trem!
+W: Yes. My name is Webb. Maya, your grandfather is my best friend. = Sim. Meu nome é Webb. Maya, seu avô é o meu melhor amigo.
+F: My grandfather is not here. We don't know where he is. = Meu avô não está aqui. A gente não sabe onde ele está.
+W: I know. He is old now, and he lives far away. This paper is from him. = Eu sei. Ele está velho agora e mora longe. Este papel é dele.
+F: Why is the clock at ten past four? = Por que o relógio está em quatro e dez?
+W: That is a long story. But listen to the wind. A big storm is near. = É uma longa história. Mas escuta o vento. Uma tempestade grande está perto.
+? O que o senhor Webb traz?|A mochila do Leo|Um relógio|Café
+? Quem é o senhor Webb?|O melhor amigo do avô|O pai do Leo|O dono do hotel
+? O que está chegando?|Uma tempestade|Um trem|A polícia
+@A1|5|The Storm
+N: It is raining a lot. Then the town is dark. There are no lights. = Está chovendo muito. Aí a cidade fica escura. Não tem luz.
+F: Look at the sea! There is a boat! = Olha o mar! Tem um barco!
+W: There are six people on that boat. They can't see the town. = Tem seis pessoas naquele barco. Elas não conseguem ver a cidade.
+M: What can we do? = O que a gente pode fazer?
+W: The clock has a big bell. The key is for the bell too. = O relógio tem um sino grande. A chave é do sino também.
+N: Leo puts the key in the old machine. It is very hard. = Leo põe a chave na máquina velha. É muito difícil.
+F: One, two, three! = Um, dois, três!
+N: The bell rings. It is very loud. It rings again and again. = O sino toca. É muito alto. Ele toca de novo e de novo.
+W: They can hear it! The boat is coming! = Eles conseguem ouvir! O barco está vindo!
+? Quantas pessoas estão no barco?|Seis|Três|Dez
+? Por que o barco não vê a cidade?|Não tem luz|Está longe demais|É de dia
+? O que ajuda o barco?|O som do sino|O rádio|Uma lâmpada
+@A1|6|Ten Past Four
+N: It is morning. The sun is out. Six people are in Maya's café. They are safe. = É de manhã. O sol saiu. Seis pessoas estão no café da Maya. Elas estão a salvo.
+F: Mr. Webb, tell me the story, please. = Senhor Webb, me conta a história, por favor.
+W: Thirty years ago there was a storm too. Your grandfather rang the bell for my boat. = Trinta anos atrás também teve uma tempestade. Seu avô tocou o sino pro meu barco.
+W: I came home at ten past four. He stopped the clock, to remember. = Eu cheguei em casa às quatro e dez. Ele parou o relógio, pra lembrar.
+M: So don't trust the clock means, trust the bell! = Então não confie no relógio quer dizer: confie no sino!
+N: Maya's phone rings. It is her grandfather. = O telefone da Maya toca. É o avô dela.
+F: Hello, Grandpa. Come home. The clock is waiting for you. = Alô, vovô. Volta pra casa. O relógio está te esperando.
+N: Leo looks at the train ticket in his hand. Then he looks at the sea. = Leo olha a passagem de trem na mão. Depois ele olha o mar.
+M: One more coffee, please. I have time. = Mais um café, por favor. Eu tenho tempo.
+? Quem tocou o sino trinta anos atrás?|O avô da Maya|O senhor Webb|O Leo
+? Por que o relógio parou?|Pra lembrar daquela noite|Porque era velho|Por causa da chuva
+? O que o Leo decide?|Ficar mais um pouco|Pegar o trem|Dormir
+@A2|1|The Wrong Backpack
+N: Leo was tired. He had two planes and a long train ride behind him, and he was finally in Port Ellis. = Leo estava cansado. Tinha feito dois voos e uma longa viagem de trem, e finalmente estava em Port Ellis.
+N: It was a small town by the sea, with narrow streets and a tall clock tower. = Era uma cidade pequena à beira-mar, com ruas estreitas e uma torre de relógio alta.
+N: He took his black backpack from the train and walked to the hotel in the rain. = Ele pegou a mochila preta no trem e andou até o hotel na chuva.
+N: In his room, he wanted dry clothes. He opened the bag and stopped. = No quarto, ele queria roupas secas. Abriu a mochila e parou.
+M: These aren't my things. This isn't my backpack! = Estas não são as minhas coisas. Esta não é a minha mochila!
+N: Inside, there was an old iron key, a map of the town and a piece of paper with four words on it. = Dentro, tinha uma chave velha de ferro, um mapa da cidade e um pedaço de papel com quatro palavras.
+M: Don't trust the clock. That's strange. = Não confie no relógio. Que estranho.
+N: He looked out of the window. The clock in the square said ten past four, but his phone said eight. = Ele olhou pela janela. O relógio da praça marcava quatro e dez, mas o celular dele marcava oito.
+N: On the map, someone had drawn a red circle around the clock tower. = No mapa, alguém tinha desenhado um círculo vermelho em volta da torre do relógio.
+? Como o Leo chegou à cidade?|De avião e trem|De carro|De barco
+? O que tinha no papel?|Quatro palavras|Um telefone|Um endereço
+? O que estava marcado em vermelho no mapa?|A torre do relógio|O hotel|A estação
+@A2|2|The Café
+N: The next morning, Leo went to the station first, but nobody had his backpack. = Na manhã seguinte, Leo foi primeiro à estação, mas ninguém tinha a mochila dele.
+N: So he sat down in a little café in the square and ordered some eggs. = Então ele se sentou num pequeno café na praça e pediu ovos.
+F: You're new here, aren't you? I'm Maya. Welcome to Port Ellis. = Você é novo aqui, não é? Eu sou a Maya. Bem-vindo a Port Ellis.
+M: Thanks, I'm Leo. Can I ask you something? Why is the big clock wrong? = Obrigado, eu sou o Leo. Posso perguntar uma coisa? Por que o relógio grande está errado?
+F: It stopped before I was born. It's been ten past four for thirty years. = Ele parou antes de eu nascer. São quatro e dez há trinta anos.
+M: Didn't anyone try to fix it? = Ninguém tentou consertar?
+F: The door is locked, and nobody can find the key. = A porta está trancada, e ninguém acha a chave.
+N: Leo put his hand in his pocket. Slowly, he put the key and the paper on the table. = Leo pôs a mão no bolso. Devagar, colocou a chave e o papel na mesa.
+N: Maya picked up the paper, and she stopped smiling. = Maya pegou o papel e parou de sorrir.
+F: This is my grandfather's handwriting. He left this town when I was six, and he never came back. = Esta é a letra do meu avô. Ele foi embora desta cidade quando eu tinha seis anos e nunca voltou.
+? Por que o Leo foi à estação?|Pra procurar a mochila|Pra comprar passagem|Pra encontrar a Maya
+? Por que ninguém conserta o relógio?|A porta está trancada|É muito caro|Ninguém quer
+? Quando o avô foi embora?|Quando a Maya tinha seis anos|Antes de ela nascer|Ontem
+@A2|3|The Key
+N: They waited until the café was closed and the square was empty. = Eles esperaram até o café fechar e a praça ficar vazia.
+N: The door of the tower was small and very old. Leo turned the key twice, and it opened. = A porta da torre era pequena e muito antiga. Leo girou a chave duas vezes, e ela abriu.
+F: Be careful. The stairs are wet. = Cuidado. A escada está molhada.
+N: They climbed for a long time. At the top, behind the clock, there was a little room. = Eles subiram por um bom tempo. No topo, atrás do relógio, tinha um quartinho.
+M: Someone lived here! There's a bed, a radio and a lot of books. = Alguém morava aqui! Tem uma cama, um rádio e muitos livros.
+F: These are his. This is his hat. And look, there are letters, hundreds of them. = São dele. Este é o chapéu dele. E olha, tem cartas, centenas delas.
+N: Maya opened one. It started with the words, dear Maya, happy eighth birthday. = Maya abriu uma. Começava com as palavras: querida Maya, feliz aniversário de oito anos.
+F: He wrote to me every year. Why didn't he send them? = Ele me escreveu todo ano. Por que ele não mandou?
+N: Then they heard it. Someone was coming up the stairs, one slow step at a time. = Aí eles ouviram. Alguém estava subindo a escada, um passo lento de cada vez.
+M: Turn off the light! = Apaga a luz!
+? O que tinha atrás do relógio?|Um quartinho|Outra escada|Um sino quebrado
+? O que o avô escreveu?|Cartas pra Maya|Um livro|Um mapa
+? Por que o Leo quer apagar a luz?|Alguém está subindo|Ele está com sono|A bateria acabou
+@A2|4|Mr. Webb
+N: The door opened, and an old man walked in. He was carrying Leo's backpack. = A porta se abriu, e um homem velho entrou. Ele estava carregando a mochila do Leo.
+W: I believe this is yours. Nice shirts, by the way. = Acho que isto é seu. Belas camisas, aliás.
+M: You sat next to me on the train! = O senhor sentou do meu lado no trem!
+W: I did. I'm Arthur Webb. And you must be Maya. You have his eyes. = Sentei, sim. Eu sou Arthur Webb. E você deve ser a Maya. Você tem os olhos dele.
+F: You know my grandfather? Is he alive? = O senhor conhece meu avô? Ele está vivo?
+W: He's alive, and he's as stubborn as ever. He asked me to come here and burn those letters. = Está vivo, e teimoso como sempre. Ele me pediu pra vir aqui e queimar essas cartas.
+F: Burn them? Why? = Queimar? Por quê?
+W: Because he thinks you hate him. He left without saying goodbye. = Porque ele acha que você odeia ele. Ele foi embora sem se despedir.
+N: Outside, the wind was getting louder. The windows began to shake. = Lá fora, o vento ficava mais forte. As janelas começaram a tremer.
+W: I don't like that sound. The last time I heard it, I almost died. = Não gosto desse som. Da última vez que ouvi, eu quase morri.
+? O que o senhor Webb devia fazer com as cartas?|Queimar|Entregar|Ler em voz alta
+? O que o avô acha da Maya?|Que ela odeia ele|Que ela esqueceu ele|Que ela mora longe
+? O que o som do vento lembra ao senhor Webb?|Um dia em que quase morreu|A infância|Uma música
+@A2|5|The Storm
+N: The storm hit the town at midnight. One by one, all the lights went out. = A tempestade atingiu a cidade à meia-noite. Uma a uma, todas as luzes se apagaram.
+F: Look over there! There's a boat, and it's too close to the rocks! = Olha lá! Tem um barco, e está perto demais das pedras!
+M: They can't see anything. The whole coast is dark. = Eles não conseguem ver nada. A costa inteira está escura.
+W: Then they have to hear us. Give me the key, son. = Então eles têm que nos ouvir. Me dá a chave, filho.
+N: Mr. Webb opened a metal box behind the clock. Inside, there was a big wheel. = O senhor Webb abriu uma caixa de metal atrás do relógio. Dentro, tinha uma roda grande.
+W: This moves the bell. Nobody has used it for thirty years. = Isto move o sino. Ninguém usa há trinta anos.
+N: Leo and Maya pulled the wheel together. It didn't move. They pulled again. = Leo e Maya puxaram a roda juntos. Não se mexeu. Puxaram de novo.
+F: Come on! Please! = Vai! Por favor!
+N: And then the bell rang, so loud that the floor moved under their feet. = E então o sino tocou, tão alto que o chão se mexeu embaixo dos pés deles.
+N: They rang it for two hours. Slowly, the boat turned towards the town. = Eles tocaram por duas horas. Devagar, o barco virou na direção da cidade.
+? Por que o barco estava em perigo?|Estava perto das pedras|Não tinha gasolina|Tinha gente demais
+? O que tinha na caixa de metal?|Uma roda|Dinheiro|Cartas
+? Por quanto tempo eles tocaram o sino?|Duas horas|Dois minutos|A noite toda
+@A2|6|Ten Past Four
+N: In the morning, the sea was quiet. Six fishermen were asleep on the floor of Maya's café. = De manhã, o mar estava calmo. Seis pescadores dormiam no chão do café da Maya.
+F: You have to tell me now. What happened thirty years ago? = O senhor tem que me contar agora. O que aconteceu trinta anos atrás?
+W: I was on a boat like that one. Your grandfather rang the bell all night. I touched land at ten past four. = Eu estava num barco como aquele. Seu avô tocou o sino a noite toda. Pisei em terra às quatro e dez.
+W: But there was a second boat, and it never came home. Your grandmother was on it. = Mas tinha um segundo barco, e ele nunca voltou. Sua avó estava nele.
+N: For a moment, nobody spoke. = Por um momento, ninguém falou.
+W: He stopped the clock that morning. He couldn't look at the sea anymore, so he left. = Ele parou o relógio naquela manhã. Não conseguia mais olhar pro mar, então foi embora.
+F: Give me his number, please. = Me dá o número dele, por favor.
+N: She called. It rang four times. Then an old voice said hello. = Ela ligou. Tocou quatro vezes. Aí uma voz velha disse alô.
+F: Grandpa? We rang the bell last night. They all came home. = Vovô? A gente tocou o sino ontem à noite. Todos voltaram pra casa.
+N: A week later, the clock in Port Ellis started again. Leo was the one who turned the key. = Uma semana depois, o relógio de Port Ellis voltou a andar. Foi o Leo quem girou a chave.
+? Quem estava no segundo barco?|A avó da Maya|O Leo|O senhor Webb
+? Por que o avô foi embora?|Não conseguia olhar pro mar|Queria viajar|Brigou com a Maya
+? O que acontece uma semana depois?|O relógio volta a andar|O Leo vai embora|O café fecha
+@B1|1|The Wrong Backpack
+N: By the time the train reached Port Ellis, Leo had been traveling for twenty-six hours and had stopped caring about anything except a bed. = Quando o trem chegou a Port Ellis, Leo já viajava havia vinte e seis horas e não ligava pra mais nada, a não ser uma cama.
+N: He grabbed his black backpack, ran through the rain and checked into the only hotel that was still open. = Pegou a mochila preta, correu na chuva e se hospedou no único hotel que ainda estava aberto.
+N: He was starting a new job on Monday. All he needed was a dry shirt and some sleep. = Ele começava num emprego novo na segunda. Só precisava de uma camisa seca e de sono.
+M: Wait a second. Where are my clothes? = Espera aí. Cadê as minhas roupas?
+N: The backpack was the same size and the same color, but it wasn't his. = A mochila era do mesmo tamanho e da mesma cor, mas não era dele.
+N: Inside, he found a heavy iron key, a hand-drawn map of the town and a note that someone had folded many times. = Dentro, achou uma chave pesada de ferro, um mapa da cidade desenhado à mão e um bilhete que alguém tinha dobrado muitas vezes.
+M: Don't trust the clock. Well, that's not creepy at all. = Não confie no relógio. Bem, nada assustador.
+N: He went to the window. Across the square, the tower clock said ten past four, although it was already dark. = Foi até a janela. Do outro lado da praça, o relógio da torre marcava quatro e dez, embora já estivesse escuro.
+N: While he was watching, a small light went on behind the clock face. Then it went out. = Enquanto ele olhava, uma luzinha se acendeu atrás do mostrador. Depois se apagou.
+? Why was Leo in Port Ellis?|To start a new job|To visit family|To fix the clock
+? What was wrong with the backpack?|It belonged to someone else|It was broken|It was wet
+? What did he see behind the clock?|A small light|A person waving|A bird
+@B1|2|The Café
+N: Leo spent the morning at the station, but the woman at the desk had never seen anyone so sad about shirts. = Leo passou a manhã na estação, mas a mulher do balcão nunca tinha visto ninguém tão triste por causa de camisas.
+N: He ended up in a café on the square, where the owner put a plate in front of him before he had ordered. = Acabou num café na praça, onde a dona colocou um prato na frente dele antes de ele pedir.
+F: You look like you need it. I'm Maya. You came on the late train, didn't you? = Você está com cara de quem precisa. Eu sou a Maya. Você veio no trem da noite, não foi?
+M: Is it that obvious? I'm Leo. Listen, does anyone live in the clock tower? = É tão óbvio assim? Eu sou o Leo. Escuta, alguém mora na torre do relógio?
+F: Nobody has been in there for thirty years. The clock stopped one morning, and the key disappeared. = Ninguém entra lá há trinta anos. O relógio parou uma manhã, e a chave sumiu.
+M: That's funny, because I saw a light last night. And I think I have the key. = Que engraçado, porque eu vi uma luz ontem à noite. E acho que estou com a chave.
+N: He put it on the counter, together with the note. Maya read it once, then again, and sat down. = Ele colocou a chave no balcão, junto com o bilhete. Maya leu uma vez, depois outra, e se sentou.
+F: This is my grandfather's handwriting. He used to take care of that clock. = Esta é a letra do meu avô. Era ele quem cuidava daquele relógio.
+M: Used to? What happened to him? = Era? O que aconteceu com ele?
+F: That's what I've been trying to find out since I was six. = É o que eu tento descobrir desde os seis anos.
+? What did Maya do before Leo ordered?|She served him food|She asked for his name|She closed the café
+? What does Leo tell her about the tower?|He saw a light there|He wants to buy it|He heard music
+? Who took care of the clock in the past?|Maya's grandfather|The hotel owner|The station manager
+@B1|3|The Key
+N: They agreed to meet at eleven, when the last customers had gone and the square belonged to the cats. = Combinaram de se encontrar às onze, quando os últimos clientes já tinham ido e a praça era dos gatos.
+F: If this doesn't work, we never talk about it again. = Se isto não funcionar, a gente nunca mais fala disso.
+N: It worked. The lock turned as easily as if someone had oiled it that week. = Funcionou. A fechadura girou tão fácil que parecia que alguém tinha posto óleo naquela semana.
+M: Someone has been here, Maya. Look at the dust. There are footprints. = Alguém esteve aqui, Maya. Olha a poeira. Tem pegadas.
+N: A hundred and twelve steps later, they were standing in a small room behind the clock face. There was a narrow bed, an old radio and a coat on a hook. = Cento e doze degraus depois, estavam num quartinho atrás do mostrador. Tinha uma cama estreita, um rádio velho e um casaco num gancho.
+F: That's his coat. I used to hide inside it when I was little. = É o casaco dele. Eu me escondia dentro dele quando era pequena.
+N: Under the bed was a box full of letters. Every envelope had her name on it, and none of them had a stamp. = Embaixo da cama tinha uma caixa cheia de cartas. Todos os envelopes tinham o nome dela, e nenhum tinha selo.
+F: He wrote to me every single birthday. Why would you write a letter and never send it? = Ele me escreveu em todos os aniversários. Por que alguém escreveria uma carta e nunca mandaria?
+N: Before Leo could answer, a door closed far below them. = Antes que o Leo pudesse responder, uma porta se fechou lá embaixo.
+M: Tell me you left that door open. = Me diz que você deixou aquela porta aberta.
+F: I did. = Eu deixei.
+? What suggests that someone has been there?|Footprints in the dust|A warm coffee|An open window
+? What was strange about the letters?|They were never sent|They were in another language|They were empty
+? Why are they scared at the end?|Someone closed the door|The stairs broke|The clock moved
+@B1|4|Mr. Webb
+N: The steps on the stairs were slow, and whoever it was had to rest twice. = Os passos na escada eram lentos, e quem quer que fosse teve que descansar duas vezes.
+W: I'm eighty-one years old. You might have chosen the ground floor. = Eu tenho oitenta e um anos. Vocês podiam ter escolhido o térreo.
+N: The old man in the doorway was holding a black backpack. He threw it to Leo. = O velho na porta segurava uma mochila preta. Jogou pro Leo.
+M: You're the man who was sleeping next to me on the train! = O senhor é o homem que estava dormindo do meu lado no trem!
+W: Arthur Webb. I took the wrong bag, and by the time I noticed, you'd already opened mine. = Arthur Webb. Peguei a mochila errada e, quando percebi, você já tinha aberto a minha.
+F: The note is from my grandfather. How did you get it? = O bilhete é do meu avô. Como o senhor conseguiu?
+W: He gave it to me last week. He asked me to come up here, find those letters and burn them. I couldn't do it. = Ele me deu na semana passada. Pediu pra eu subir aqui, achar essas cartas e queimar. Não consegui.
+F: Last week? You mean he's alive? = Semana passada? Quer dizer que ele está vivo?
+W: Alive, stubborn, and convinced that you've never forgiven him for leaving. = Vivo, teimoso e convencido de que você nunca perdoou ele por ter ido embora.
+N: A sudden wind hit the tower, and the glass of the clock began to shake. Webb turned pale. = Um vento repentino bateu na torre, e o vidro do relógio começou a tremer. Webb ficou pálido.
+W: I've heard that wind before. If there's anyone out at sea tonight, God help them. = Eu já ouvi esse vento. Se tiver alguém no mar esta noite, que Deus ajude.
+? How did Leo get the wrong backpack?|The old man took his by mistake|He bought it|Someone hid it
+? What was Mr. Webb asked to do?|Destroy the letters|Repair the clock|Bring Maya home
+? What does the grandfather believe?|That Maya hasn't forgiven him|That Maya is dead|That the clock works
+@B1|5|The Storm
+N: The power failed a few minutes after midnight. From the tower, they watched the town disappear, street by street. = A energia caiu alguns minutos depois da meia-noite. Da torre, viram a cidade sumir, rua por rua.
+M: What's that? Out there, near the rocks. = O que é aquilo? Lá, perto das pedras.
+F: It's a fishing boat. They're looking for the harbor, and there's nothing to see! = É um barco de pesca. Estão procurando o porto, e não tem nada pra ver!
+W: Then we'll give them something to hear. Leo, bring me that key. = Então vamos dar a eles algo pra ouvir. Leo, me traz essa chave.
+N: It didn't only open the door. It also fitted a metal box on the wall, and inside there was a wheel that moved the great bell. = Ela não abria só a porta. Também servia numa caixa de metal na parede, e dentro tinha uma roda que movia o grande sino.
+W: It hasn't been touched for thirty years. It might not work. = Ninguém toca nisso há trinta anos. Pode ser que não funcione.
+N: They pulled until their hands hurt. Nothing happened. Maya closed her eyes and pulled again. = Puxaram até as mãos doerem. Nada aconteceu. Maya fechou os olhos e puxou de novo.
+F: Move, you stupid thing! = Anda, coisa teimosa!
+N: The first note was so loud that Leo felt it in his teeth. Then came another, and another. = A primeira badalada foi tão alta que o Leo sentiu nos dentes. Depois veio outra, e outra.
+N: Out in the dark, the little boat stopped, as if it were listening. Then it began to turn. = Lá no escuro, o barquinho parou, como se estivesse ouvindo. Então começou a virar.
+? Why couldn't the boat find the harbor?|The town had no electricity|The map was wrong|It was foggy
+? What else did the key open?|A box with a wheel|A second door|The box of letters
+? What did the boat do after the bell?|It changed direction|It sank|It left
+@B1|6|Ten Past Four
+N: At sunrise, Maya's café was full of wet boots. Six fishermen were eating everything she had. = Ao nascer do sol, o café da Maya estava cheio de botas molhadas. Seis pescadores comiam tudo o que ela tinha.
+F: Mr. Webb, you said you'd heard that wind before. I need to know. = Senhor Webb, o senhor disse que já tinha ouvido aquele vento. Eu preciso saber.
+W: Thirty years ago there were two boats out there. Your grandfather rang that bell until his hands bled, and it brought me home. I stepped onto the beach at ten past four. = Trinta anos atrás havia dois barcos lá. Seu avô tocou aquele sino até as mãos sangrarem, e ele me trouxe pra casa. Pisei na praia às quatro e dez.
+F: And the other boat? = E o outro barco?
+W: Your grandmother was on it. He waited all day. Then he stopped the clock. = Sua avó estava nele. Ele esperou o dia todo. Depois parou o relógio.
+N: Leo unfolded the note once more. On the back, in tiny letters, there was a second line. = Leo desdobrou o bilhete mais uma vez. Atrás, em letras minúsculas, tinha uma segunda linha.
+M: Don't trust the clock. It says that time has stopped. It hasn't. = Não confie no relógio. Ele diz que o tempo parou. Não parou.
+N: Maya took out her phone. Her hands were shaking when an old man finally answered. = Maya pegou o telefone. As mãos dela tremiam quando um velho finalmente atendeu.
+F: Grandpa, it's me. I've read them all. Come home. = Vovô, sou eu. Eu li todas. Volta pra casa.
+N: He arrived on the late train, eight days later. The whole town was in the square, and Leo handed him the key. = Ele chegou no trem da noite, oito dias depois. A cidade inteira estava na praça, e o Leo entregou a chave a ele.
+N: At exactly ten past four, the clock of Port Ellis began to move. = Exatamente às quatro e dez, o relógio de Port Ellis começou a andar.
+? Why did the grandfather stop the clock?|His wife never came back|It was too old|The town asked him to
+? What did the back of the note say?|That time hadn't really stopped|Where the money was|His address
+? How did the grandfather come back?|By train|By boat|He never did
+@B2|1|The Wrong Backpack
+N: There are towns that seem to be waiting for something, and Port Ellis was one of them. Leo felt it as soon as he stepped off the train, though he put it down to exhaustion.
+N: He'd accepted a job at the maritime museum without ever having seen the place, mostly because it was as far as possible from the life he'd just taken apart.
+N: The hotel receptionist slid a key across the desk without looking up. Upstairs, Leo unzipped his backpack, reached for a dry shirt and pulled out a map instead.
+M: Oh, you've got to be kidding me.
+N: Same color, same brand, same broken zip. Somebody on that train was about to discover his collection of football shirts.
+N: What he had in return was an iron key the length of his hand, a map drawn in brown ink, and a note so worn that it nearly came apart as he opened it.
+M: Don't trust the clock. Right. Any clock in particular?
+N: As if in reply, something flickered across the square. The face of the old tower clock had lit up from behind, just for a moment, and he could have sworn that somebody moved.
+N: It said ten past four. His watch said a quarter to nine. He stood there until his breath had fogged the glass, but the light didn't come back.
+? Why did Leo take the job?|To get away from his old life|He loves ships|His family lives there
+? Whose bag did he have?|A stranger's from the train|The receptionist's|A friend's
+? What made him stay at the window?|A light and a movement in the tower|A loud noise|The rain
+@B2|2|The Café
+F: Let me guess. Late train, no luggage, and you've already been to lost property.
+N: The woman behind the counter had flour on her forehead and the air of somebody who'd been running things since she could walk.
+M: Is there a sign on my back?
+F: There's a town of nine hundred people, and I know what eight hundred and ninety-nine of them had for breakfast. I'm Maya.
+M: Leo. Actually, you might be able to help me. Who looks after the clock tower?
+F: Nobody. It stopped before I'd started school, and whoever locked it took the key with them. The council's been arguing about the door ever since.
+N: He considered saying nothing. Then he laid the key on the counter, and next to it the note.
+N: He'd expected her to laugh. Instead she wiped her hands, very carefully, as though the paper might burn.
+F: Where did you get this?
+M: From a bag that isn't mine. Do you know what it means?
+F: No. But I'd know that handwriting anywhere. It's on the back of every photograph in my mother's house. My grandfather wound that clock for twenty years, and then one day he walked out and never so much as sent a postcard.
+? How does Maya know so much about Leo?|It's a very small town|She works at the station|She read his note
+? How does she react to the note?|She becomes very serious|She laughs|She gets angry with him
+? What did her grandfather do?|He left without explanation|He sold the clock|He became mayor
+@B2|3|The Key
+F: For the record, if we get arrested, you're a tourist and I've never seen you before.
+N: It was past eleven. The key slid into the lock and turned without a sound, which was odd, given that it had supposedly not been used in thirty years.
+M: Smell that? Somebody's been oiling this.
+N: They climbed in single file, a hundred and twelve steps, with Maya counting under her breath. At the top, a door no higher than her shoulder opened into a room behind the clock face.
+N: It wasn't a storeroom. Somebody had made a home of it. There was a bed, neatly made, a radio, a shelf of paperbacks and a heavy coat that Maya touched before she'd said a word.
+F: I used to climb inside this. He'd pretend that he couldn't find me.
+N: Leo, looking for a light switch, knocked over a biscuit tin. Dozens of envelopes slid across the floor, each with the same name on it and not one with a stamp.
+F: Maya, on her seventh birthday. Maya, on her eighth. Maya, on the day she finishes school. He remembered every single one. So why on earth didn't he post them?
+M: Maybe he was afraid you'd write back.
+N: She was about to answer when, far below, the street door shut. It didn't slam. It was closed gently, by somebody who had all the time in the world.
+? What was surprising about the lock?|It had been oiled recently|It was brand new|It was broken
+? How does Maya recognize the room?|By her grandfather's coat|By a photo|By the radio
+? What is Leo's theory about the letters?|He feared her reply|He forgot them|He had no money
+@B2|4|Mr. Webb
+N: Whoever was climbing the stairs was in no hurry. Twice the footsteps stopped, and twice they heard somebody catching his breath and swearing under it.
+W: One hundred and twelve. He might have mentioned it. Good evening to you both.
+N: The man was well over eighty, in a raincoat that had seen better decades. Leo's backpack was hanging from his shoulder.
+M: You were asleep next to me! From the airport to the coast!
+W: I was resting my eyes. Arthur Webb. I owe you an apology and a clean shirt. It was a very cold night, and yours were very warm.
+F: That note. My grandfather wrote it, didn't he? How long have you had it?
+W: Nine days. He sent me to do a job he was too much of a coward to do himself, and I say that as his oldest friend. I was supposed to burn those letters before anybody found them.
+F: He's alive.
+W: He's alive. He's in a village four hours inland, as far from the sea as a man can get. He's got it into his head that you grew up hating him, and that it's too late to ask.
+N: Maya said nothing for so long that the wind seemed to grow louder just to fill the gap. Then it did grow louder, and the great glass face began to hum.
+W: Oh no. No, no. I know that sound. I was out in it the last time.
+? What had Mr. Webb been sent to do?|Destroy the letters|Find Leo|Wind the clock
+? What does he think of his friend's decision?|It was cowardly|It was wise|It was funny
+? Why does the grandfather live inland?|To be far from the sea|For his health|To be near family
+@B2|5|The Storm
+N: The lights went at twenty to one. First the harbor, then the hill, then the hotel, as if somebody were blowing out candles.
+F: There's a boat out there. They're heading straight for the rocks. Why aren't they turning?
+M: Because they can't see any. What about the lighthouse?
+W: Automatic. Runs on the same power as your toaster. They thought it was progress.
+N: For a second nobody moved. Then the old man held out his hand, and his voice was quite different.
+W: The key, Leo. It was never about the door.
+N: Behind a panel in the wall was a second lock, and behind that an iron wheel as wide as Leo's arms. A chain ran from it up into the dark, to a bell that nobody under forty had ever heard.
+W: He turned it for nine hours that night, on his own. There are three of us, so I don't want to hear any complaints.
+N: It wouldn't budge. They threw their weight against it, rested, and tried again. Something gave way with a shriek of rust, and Maya was still shouting when the first stroke drowned her out.
+N: They found a rhythm. Pull, wait, pull. Between strokes, Leo watched a tiny light on the water. It wavered. It stood still. And then, unmistakably, it began to come round.
+? Why wasn't the lighthouse working?|There was no electricity|It had been demolished|Nobody was on duty
+? What was the key really for?|The bell mechanism|The front door only|The letters
+? What does the movement of the light mean?|The boat had changed course|The boat had sunk|Help had arrived
+@B2|6|Ten Past Four
+N: By seven, the café smelled of bacon and wet wool. Six men from the boat were eating in silence, the way people do when they've been frightened.
+N: Webb was in the corner, his hands wrapped around a mug. Maya pulled up a chair and didn't ask. She simply waited.
+W: There were two boats that night. Mine was the first. I followed that bell until I felt sand under me, and when I looked up at the tower it was ten past four.
+F: And the second?
+W: Your grandmother had gone out to help with the nets. He kept ringing until noon. He rang for a boat that had been gone for hours, and nobody had the heart to tell him.
+N: Leo had been turning the note over in his fingers. He held it up to the window, and faint pencil marks showed through on the other side.
+M: Don't trust the clock. It says that everything ended at ten past four. I've believed it for thirty years, and I was wrong.
+F: He wasn't warning anybody. He was talking to himself.
+N: She dialed the number herself. It rang for a long time. When somebody finally picked up, she found that she'd forgotten everything she had planned to say.
+F: Grandpa? We need someone who knows how to wind this clock.
+N: He came on the late train, a small man with an enormous suitcase. Nobody made a speech. Leo gave him the key, and at ten past four on a Sunday afternoon, time in Port Ellis went on.
+N: The museum job was dull, as it turned out. Leo stayed all the same. Somebody had to learn how to wind it next.
+? Why did the grandfather keep ringing until noon?|He wouldn't accept that the boat was lost|The storm lasted till noon|Webb asked him to
+? What does Maya realize about the note?|It was written to himself|It was a joke|It was a threat
+? Why does Leo stay in town?|To look after the clock one day|Because the job is exciting|Because he lost his ticket
+@C1|1|The Wrong Backpack
+N: Leo had a theory that you could tell a great deal about a town from its station. Port Ellis had one platform, one bench and a poster for a summer fair that had taken place eleven years earlier.
+N: He hadn't come for the charm. He'd come because the maritime museum was the only employer on two continents to have answered his email, and because nobody in Port Ellis knew what he'd walked away from.
+N: It wasn't until he was dripping onto the hotel carpet that he realized he'd been carrying somebody else's life up the hill. The backpack was identical, right down to the broken zip. The contents were anything but.
+M: Brilliant. A key, a map and not a single sock.
+N: The key was iron, absurdly large, the kind of thing you'd expect to find on a wall rather than in a bag. The map had been drawn from memory by somebody who loved the place. The note had been folded and unfolded so often that the creases had worn through.
+M: Don't trust the clock. As advice goes, I've had worse.
+N: He crossed to the window more out of habit than curiosity. Over the square rose a tower, and in the tower was a clock insisting that it was ten past four, in the teeth of all the evidence.
+N: He was about to draw the curtains when the dial lit up. It lasted no longer than a held breath, but it was long enough for a shadow to pass from one side to the other, unhurried, like a man crossing his own kitchen.
+? What does the poster suggest about the town?|Little changes there|It has great events|It's expensive
+? What do we learn about Leo's past?|He's leaving something behind|He used to be a sailor|He grew up nearby
+? How does the shadow move?|As if it felt at home|As if it were escaping|As if it were injured
+@C1|2|The Café
+F: You'll be the one with the wrong bag.
+M: Good news travels fast.
+F: Bad news, dear. Good news has to queue. Sit down, you're making the place look untidy.
+N: Maya ran the only café on the square, and she ran it as some people run ships. Within a minute Leo had been given eggs he hadn't asked for and relieved of most of his biography.
+M: Can I ask you about the clock?
+F: Everyone does, once. It gave up the ghost when I was in nappies. There's a perfectly good key somewhere, but it left town in my grandfather's pocket, along with my grandfather.
+N: She said it lightly, the way you mention an old injury when the weather changes. Leo thought about the light behind the dial, and about minding his own business. Then he put the key down between the salt and the pepper.
+N: It's a curious thing to watch a capable person come to a halt. She didn't touch the key. It was the note she picked up, and she read it holding it slightly away from her, as if it were giving off heat.
+F: I spent my whole childhood learning to forge this handwriting. I used to write myself birthday cards.
+M: He never got in touch?
+F: Not a word. My mother told me that he'd died. It was the kindest lie she could come up with, and I let her think that I'd swallowed it.
+? How does Maya talk about her loss at first?|Casually, hiding the pain|With open tears|With anger at Leo
+? What did she do as a child?|She imitated his handwriting|She wrote to newspapers|She climbed the tower
+? What did her mother say?|That he was dead|That he was at sea|That he'd come back
+@C1|3|The Key
+N: By eleven the square was empty but for a cat that evidently considered itself in charge.
+F: Last chance to be sensible.
+M: I moved to a town I'd never seen for a job I don't understand. That ship has sailed.
+N: The key went round as smoothly as if it had been used that morning. They exchanged a glance and decided, without discussing it, not to discuss it.
+N: The staircase wound up through the smell of cold stone and, more puzzlingly, of coffee. At the hundred and twelfth step a low door gave onto a room tucked in behind the dial, where the numbers showed backwards against the light of the square.
+F: Oh, you old fool. You never went anywhere at all, did you? Not at first.
+N: It was the room of somebody who'd meant to stay a night and had stayed for months. The blankets were folded. A tin mug hung on a nail. Over the chair lay a coat, and Maya buried her face in it before she could stop herself.
+N: The letters were in a biscuit tin, in order, one for every birthday and every occasion that he'd had to imagine. Congratulations on the driving test. I'm sorry about the boy, whoever he was.
+M: He made up your life so that he could be in it.
+F: He got most of it right. That's what I can't forgive.
+N: Neither of them heard the street door open. What they heard was the sound of it being closed, with great consideration, from the inside.
+? What does the smell of coffee suggest?|Someone has been there recently|The café is nearby|The room is a kitchen
+? What did the grandfather write about?|Events he could only imagine|His travels|The history of the clock
+? What hurts Maya most?|That he understood her so well|That he forgot her birthdays|That the room is small
+@C1|4|Mr. Webb
+W: I'd like it noted that I've been climbing for ten minutes and that nobody has offered me a chair.
+N: He was a long, stooped man, soaked to the skin, wearing what Leo recognized with some indignation as his own football shirt.
+M: That's my bag. And that's my shirt.
+W: Both true. Arthur Webb. We shared an armrest for six hours. You talk in your sleep, by the way. You should ring her.
+F: Mr. Webb, my grandfather's note was in your bag, and I'm going to need you to start talking.
+N: He took his time over it. He lowered himself onto the bed, looked at the tin and looked away again.
+W: Ten days ago he asked me for a favor, the first in thirty years. Go up, find the letters, put a match to them. He's eighty-four, and he wants to leave things tidy. I said yes. Then I got here, I sat where you're standing now, I read the first one, and I've been sleeping in this tower ever since like a burglar with a conscience.
+F: So he's alive, and he'd rather burn them than send them.
+W: He'd rather burn them than have you not answer. There's a difference, though it took me a week to see it.
+N: It might have become a quarrel. But the wind, which had been muttering all evening, suddenly found its voice, and the whole glass face of the clock began to sing, one thin, rising note.
+N: The color drained from the old man's face.
+W: Close the shutters. No, leave them open. Dear God, is there anybody out there tonight?
+? Where had Mr. Webb been staying?|In the tower|At the hotel|With the grandfather
+? Why hadn't he burned the letters?|He read one and couldn't do it|He'd lost his matches|Maya stopped him
+? What did the grandfather fear most?|Getting no answer|Being arrested|The storm
+@C1|5|The Storm
+N: The power cut came not as a darkness but as a silence. The fridge in the café, the buzz of the street lamps, the hum of the harbor, all the small noises that a town makes without noticing, stopped at once.
+F: There. Beyond the breakwater. Tell me that isn't a light.
+M: It's a light. It's going the wrong way.
+W: He can't tell it's the wrong way. With the town out, there's nothing between here and Ireland but guesswork.
+N: The lighthouse had been automated years ago, to general applause, and had now gone out along with everybody's kettles.
+W: He never wrote that note for the letters, you know. He gave me the key for those. But he told me, if you hear the glass sing, forget the clock and mind the bell.
+N: There was a second keyhole, painted over, that they'd taken for a flaw in the wall. Behind it stood a wheel, and it was seized solid.
+N: What followed was neither elegant nor quick. They heaved, and swore, and slid about in their socks. Webb gave orders that nobody obeyed. Leo had all but given up when the rust let go with a scream and the first stroke went through them like a wave through sand.
+N: You can't hear a thing like that and go on being a stranger. Below them, windows were opening. Someone lit a lantern on the quay, then someone else did. By two o'clock there was a string of them all along the harbor wall, swinging in the rain.
+N: The little light hesitated. It hung there for the length of five strokes, and Leo found that he'd stopped breathing. Then it turned its back on the rocks and came home.
+? How does the narrator describe the blackout?|As a sudden silence|As an explosion|As a relief
+? What was hidden behind paint?|A second keyhole|A window|A letter
+? How did the townspeople help?|They lit lanterns along the harbor|They called the police|They repaired the lighthouse
+@C1|6|Ten Past Four
+N: Nobody in Port Ellis went to bed. By first light the café was full to the door, and six fishermen who'd expected to be dead were being bullied into third helpings.
+N: Webb told it plainly, without looking up from his cup.
+W: Two boats went out and one came back. I ran mine up the beach at ten past four. Rose was in the other. He rang until midday, long after there was anybody to ring for, and then he went upstairs and stopped the clock with his bare hands.
+F: My grandmother was called Rose. Nobody ever told me how.
+W: Nobody dared. It was easier to say that the man had walked out. In a way it was even true.
+N: Leo had been holding the note up to the lamp for want of anything useful to do. There was a second line, in pencil, so faint that it seemed less written than remembered.
+M: Don't trust the clock. It told me that my life was over, and I took its word for it.
+N: Maya read that for some time. Then she went into the kitchen, where they could all hear her not crying, and came back with her coat on and the phone in her hand.
+F: You've got thirty years of post to deliver, old man. I suggest you start with the first one, and that you read it to me yourself.
+N: He came by the late train on a Sunday, clutching a hat he didn't put on. The square was packed, and for once it had nothing to say. He and Leo went up together. It took a while. At ten past four the hands trembled, as if waking, and the clock of Port Ellis picked up its sentence exactly where it had left off.
+N: Leo kept the job, which was dull, and the room at the hotel, which was damp. He rang the number that Webb had told him to ring. And on the first of every month he climbs a hundred and twelve steps to wind a clock that he has come, against all advice, to trust.
+? Why had nobody told Maya the truth?|It felt too painful to say|They didn't know it|Her grandfather paid them
+? What does the hidden line reveal?|He regrets believing his life was over|Where he lives|Who broke the clock
+? How has Leo changed by the end?|He has put down roots|He has gone home|He regrets coming
+@C2|1|The Wrong Backpack
+N: Port Ellis is the sort of place that maps include out of politeness. The line runs out there, for no better reason than that the sea begins, and passengers who arrive after dark tend to stand on the platform for a moment, as one does at the edge of a diving board.
+N: Leo stood there rather longer than most. He had engineered his own disappearance with some care, and it was only now, with the rain finding its way down his collar, that it struck him as something that other people might simply have called running away.
+N: He was halfway through undressing when he discovered the substitution. The backpack was his in every particular except that of belonging to him.
+M: Well. Somebody, somewhere, is the proud owner of nine football shirts and a phone charger.
+N: He laid out his inheritance on the bedspread. A key that had been forged rather than manufactured. A map, all tenderness and no scale. And a scrap of paper that had been opened and closed so many times that it had acquired the texture of cloth.
+M: Don't trust the clock.
+N: It's difficult to be addressed so directly by a stranger and not look round. The clock in question wasn't hard to find. It presided over the square from a height that nothing in the town's history seemed to justify, and maintained, against the testimony of the street lamps, that it was ten past four.
+N: He might have left it at that. He was, after all, in the business of leaving things. But as he reached for the curtain, a glow welled up behind the dial, faint as a thought, and across it, right to left, without the least suggestion of haste, went the silhouette of a man.
+? What does Leo begin to suspect about himself?|That he's fleeing, not starting over|That he's being followed|That he's ill
+? How is the map described?|Affectionate but imprecise|Technical and accurate|Unreadable
+? What tone does the narrator take toward the town?|Gently ironic|Openly hostile|Coldly scientific
+@C2|2|The Café
+F: Eggs. Don't argue, you've the look of a man who's been eating out of vending machines.
+M: I haven't said anything.
+F: You were about to be brave about it.
+N: Maya's café occupied the best corner of the square, and Maya occupied the café in much the same way that weather occupies a valley. Leo found himself fed, seated and thoroughly understood before he'd got one arm out of his coat.
+M: The clock over there. Is there a story?
+F: There's a sentence. It stopped. People have been trying to make a story of it ever since, and they always look at me when they get to the end.
+N: She'd turned to polish a glass that was past improving. He knew that manoeuvre. He'd been performing it for the better part of a year.
+N: So he said nothing, which was the wisest thing he had done in some time, and set the key on the counter, and beside it the note.
+N: It wasn't grief that crossed her face, or not at first. It was closer to the expression of someone who hears her own name called in a foreign railway station.
+F: He made his sevens like that. With the little belt. I've got a shoebox of his shopping lists, would you believe? Everyone else got a grandfather. I got handwriting.
+M: And he just left?
+F: He's supposed to have died. It was very tactfully done. My mother chose a nice illness for him, and I sent flowers in crayon. I was eleven before it dawned on me that nobody had ever mentioned a grave.
+? Why does Maya polish the glass?|To hide her feelings|Because it's dirty|To end the conversation politely
+? Why does Leo recognize her behavior?|He has been doing the same|He's a psychologist|He's met her before
+? How did she work out the lie?|There was never a grave|She found a letter|Her mother confessed
+@C2|3|The Key
+N: They met at eleven, two sensible adults with a torch between them and not one sensible reason.
+F: If anyone asks, we're admiring the masonry.
+N: A lock that has been neglected for thirty years ought to put up some resistance. This one yielded with the discretion of a good butler. Neither of them cared to remark on it.
+N: There's a particular quality to the air of a place where somebody has been alone for a long time. It met them at about the ninetieth step, cold stone and damp wool and, impossibly, fresh coffee. At the hundred and twelfth, a door that obliged them both to bow let them in behind the face of the clock.
+N: From there the hours ran backwards. The whole town lay beyond them, small and reversed, like something remembered.
+F: He was here. All that time we were laying a place for him, or not laying one, he was up here, watching us not lay it.
+N: She'd found the coat. She did what one does with a coat, and Leo gave his full attention to a shelf of paperbacks until it was over.
+N: The letters were in a biscuit tin, filed with a clerk's devotion. He had missed her life and so he'd composed one. He'd had her fall off a bicycle. He'd consoled her over a boy named, for want of information, that boy.
+M: How close did he get?
+F: The boy was called Kevin. Otherwise it's uncanny. Do you know, I believe I'd find it easier if he'd got me wrong.
+N: It was at this point, with no draft to account for it, that the street door was drawn shut, softly, as you'd close the door on a sleeping child.
+? What does the ease of the lock imply?|It's been in recent use|It was badly made|The key is magic
+? What did the grandfather do in the letters?|He invented her life in detail|He asked for money|He explained the clock
+? Why is the accuracy painful for Maya?|He knew her well, yet stayed away|She'd hoped for a funnier version|It reveals her secrets to Leo
+@C2|4|Mr. Webb
+N: The ascent was audible in every detail. There were pauses for breath, and pauses that were unmistakably for effect.
+W: One is told that there's a tower. One isn't told that it's vertical.
+N: What came in, sideways, was a very tall, very wet old man, on whom the emblem of a football club from the other hemisphere sat with a certain magnificence.
+M: That's my shirt.
+W: It is, and it's a disgrace what they've done with the midfield. Arthur Webb. You were asleep on my shoulder as far as the junction. You were having the most tremendous row with somebody named Clara, and if I may say so, she had a point.
+F: Mr. Webb.
+W: Yes. Forgive me. I chatter when I'm ashamed.
+N: He sat down on the bed as if he'd been given permission by it, and addressed himself to the biscuit tin.
+W: He asked me to burn them. It's the only thing he's asked of me since the night he gave me the rest of my life, so I could hardly say no. I had the match lit, my dear. Then I saw that he'd put, on your tenth, you'll be wanting to know about the stars by now. And the match burned down, and I've been up here for a week, like a dog that's been told to guard something and can't recall from whom.
+F: He'd sooner turn it all to ash than put a stamp on it.
+W: He'd sooner have no answer than get none. It's a wretched sort of arithmetic, but men have built entire lives on it. I rather think that this young man was planning to.
+N: It was then that the glass began to sing. It started below hearing, a pressure rather than a sound, and climbed until the great dial was ringing like the rim of a wineglass. Webb had stopped being charming. He looked every one of his years.
+W: That's the wind that comes before. God forgive us, somebody will be out in that.
+? Why does Mr. Webb chatter?|Out of shame|Out of joy|Because he's confused
+? What does he mean by "no answer" versus "getting none"?|Not asking hurts less than being ignored|Letters are often lost|Silence is a kind of answer
+? What does he imply about Leo?|He's making the same mistake|He's a bad traveler|He should support another team
+@C2|5|The Storm
+N: Darkness didn't fall on Port Ellis so much as get handed out, street by street, until everybody had some. What unnerved Leo was the quiet that came with it. One forgets how much of a town is humming.
+F: There, past the breakwater. It keeps going out.
+W: It isn't going out. It's going down behind the swell, and coming up again, and each time it's nearer the Molars. That's what we call them. You'll gather why.
+M: And the lighthouse?
+W: Runs off the mains. There was a ribbon-cutting. I believe there were canapés.
+N: He put out his hand for the key, and there was no comedy left in him.
+W: He told me one more thing. I took it for sentiment. If ever the glass sings, he said, never mind the clock. The clock's only for people who are already ashore.
+N: The second keyhole had been painted over by somebody who couldn't bear to look at it. The wheel behind it had rusted into a single thought. They put their shoulders to it, and it regarded them, so to speak, with contempt.
+N: One would like to report that courage did it. It was closer to bad temper. Maya, who had thirty years to discuss with that machinery, set her back against the wall and her feet against the spokes and told it, at length, what she thought of it. Somewhere in the course of these remarks it gave.
+N: The sound wasn't heard but undergone. It went out over the roofs, and it was answered, not at once, by a window, a lantern, a voice calling another voice by name. Half the town had never known that it had a bell, and the other half had never forgotten.
+N: They rang it blind, stroke upon stroke, for a scrap of light no bigger than a match. It dipped. It didn't come up. Leo went on pulling, because the alternative was to stop. And when it rose again it was a hand's breadth to the left, and then two, and then there was no doubt about it. It had heard.
+? What does the remark about the clock mean?|Only the bell helps those in danger|Clocks are useless at sea|The clock is always wrong
+? What finally moved the wheel?|Maya's fury|Webb's technique|A tool
+? How did the town respond to the bell?|People woke and joined in with light|They complained of the noise|They hid indoors
+@C2|6|Ten Past Four
+N: There are breakfasts that amount to a sacrament, and this was one, though chiefly in the form of bacon. Six men who had made their peace with drowning sat steaming in Maya's window and were told to use a napkin.
+N: Webb had been putting it off. She let him, until he'd run out of toast.
+W: There were two of us out that night. I came in on the bell like a blind man on a rope, and I lay on the sand and looked up, and it was ten past four. I thought it the most beautiful time I'd ever seen. Rose was in the second boat.
+F: He went on ringing.
+W: Until noon. You could see from the beach that there was nothing left to ring for. Not one of us went up to tell him. That's what I've had to live with. He came down by himself in the end, and the clock had stopped, and I've never asked him which of them stopped the other.
+N: Nobody had anything to add to that. Leo, who had been fidgeting with the note, tilted it toward the window, and a line of pencil surfaced on the back, like something rising through ice.
+M: Don't trust the clock. It is right twice a day, and I have lived in those two minutes.
+N: Maya read it through. She folded it along its old folds, since it knew the way, and asked Webb for the number in the voice she used for ordering flour.
+F: It's Maya. No, don't say anything, you'll only be sorry, and I haven't got all day. I've a tin here with my name on it. You can come and read them to me in the right order, and I'll tell you where you went wrong. His name was Kevin.
+N: He came on the last train, smaller than his handwriting. The square had filled and, being unsure of the etiquette, had taken off its hats. He went up on Leo's arm, a hundred and twelve steps, with a rest at every birthday. And at ten past four, which is to say at the correct time, the clock of Port Ellis cleared its throat and went on.
+N: Leo is still there. He'll tell you that he's between things. He writes to a certain Clara, who sometimes answers and sometimes doesn't, and he has found, rather to his surprise, that he can bear either. On the first of the month he winds the clock. He sets it by his phone, naturally. One has to trust something.
+? What guilt has Webb carried?|Nobody told the grandfather to stop|He stole the key|He caused the accident
+? What does the hidden line admit?|He'd been trapped in one moment|He misses the clock|He never loved the sea
+? What has Leo learned to accept?|That an answer may or may not come|That Clara was wrong|That clocks are unreliable

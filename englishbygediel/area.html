@@ -527,7 +527,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 .login-footer{text-align:center;font-size:11px;color:var(--fg3);margin-top:20px}
 .mat-ds{font-size:12.5px!important;line-height:1.4;color:var(--fg2,#5b5b66);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}.mat-ds b{font-weight:700;color:var(--fg,#1a1a22)}
 </style>
-<link rel="stylesheet" href="nova/estilo.css?v=c0da0ee1">
+<link rel="stylesheet" href="nova/estilo.css?v=5c270fc2">
 <script src="nova/tamanho.js?v=3c68ec44"></script>
 <script>document.documentElement.classList.add('nova')</script>
 
@@ -2161,7 +2161,7 @@ function capaAuto(titulo,idx){
 }
 function relDate(l){return l.release_at?new Date(l.release_at):null;}
 function relFuture(l){var d=relDate(l);return d&&d>new Date();}
-function isOpen(l){return !!((l.published||(l.release_at&&!relFuture(l)))&&ytId(l.youtube_url)&&!relFuture(l));}  // aula com data de liberação já vencida abre sozinha, mesmo sem o "publicada" marcado
+function isOpen(l){return !!((l.published||(l.release_at&&!relFuture(l)))&&(ytId(l.youtube_url)||(window.EBG_OUVIR&&EBG_OUVIR.abre(l)))&&!relFuture(l));}  // aula com data de liberação já vencida abre sozinha, mesmo sem o "publicada" marcado
 function fmtRel(l){var d=relDate(l);if(!d)return '';return d.toLocaleDateString('en-US',{day:'2-digit',month:'short'}).replace('.','');}
 function daysUntil(l){var d=relDate(l);if(!d)return 0;return Math.ceil((d-new Date())/86400000);}
 function fmtDate(d){var x=new Date(d);return x.toLocaleDateString('en-US')+' '+x.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});}
@@ -2317,7 +2317,7 @@ async function renderLesson(){
   var livroId=livroDaAula(l);
   if(isOpen(l)){
     var player=id?'<div class="player-wrap"><iframe referrerpolicy="strict-origin-when-cross-origin" id="les-yt" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&enablejsapi=1&playsinline=1&origin='+encodeURIComponent(location.origin)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><div id="lv-box" aria-hidden="true"></div></div>'
-      :'<div class="player-wrap" style="display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(80% 80% at 70% 20%,#3b2a8f,#0d0b16);padding:20px"><div><div style="font-size:46px">🎧</div><div style="font-weight:800;font-size:18px">Aula de listening</div><div style="opacity:.8;font-size:13px;margin-top:4px">O áudio e os exercícios estão no livro da aula'+(livroId?' ao lado':'')+'.</div></div></div>';
+      :'<div class="player-wrap ov-cp"><img src="'+esc(lessonCover(l)||'img/capas/base-azul.webp')+'" alt=""></div>';
     html+=livroId?'<div class="aula-grid"><div class="aula-video">'+player+'</div><aside class="aula-livro" id="aula-livro"></aside></div>':player;
   }else{
     var cov=lessonCover(l);
@@ -2359,7 +2359,7 @@ function abrirLivroAula(id){
   if(!document.getElementById('livro-css')){var c=document.createElement('link');c.id='livro-css';c.rel='stylesheet';c.href='livro/livro.css?v=4';document.head.appendChild(c);}
   var semLivro=function(){var g=el.closest('.aula-grid');if(g){var vd=g.querySelector('.aula-video');g.parentNode.replaceChild(vd.firstChild,g);}};
   if(window.Livro)return window.Livro.abrir(el,id,semLivro);
-  var s=document.createElement('script');s.src='nova/livro.js?v=8f890181';s.onload=function(){window.Livro.abrir(document.getElementById('aula-livro'),id,semLivro);};document.head.appendChild(s);
+  var s=document.createElement('script');s.src='nova/livro.js?v=be9ae394';s.onload=function(){window.Livro.abrir(document.getElementById('aula-livro'),id,semLivro);};document.head.appendChild(s);
 }
 function lessonNav(){
   var ls=_stLessons[_stCurMod.id]||[],i=ls.indexOf(_stCurLes);
@@ -3024,15 +3024,18 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="nova/marcas.js?v=8344d0ca"></script>
 <script src="nova/capas.js?v=ad7e0da7"></script>
 <script src="nova/capas-aulas.js?v=ec7d2a10"></script>
-<script src="nova/aulas.js?v=19975360"></script>
+<script src="nova/aulas.js?v=12a4ead9"></script>
 <script src="nova/nova.js?v=a7c931ac"></script>
 <script src="nova/paginas.js?v=80cc1145"></script>
 <script src="nova/nivel-frases.js?v=f0c01185"></script>
 <script src="nova/nivel-midia.js?v=27a16e02"></script>
-<script src="nova/nivel.js?v=3fea7ff4"></script>
+<script src="nova/nivel.js?v=6b54f680"></script>
+<script src="nova/conversas.js?v=1e020a73"></script>
+<script src="nova/ouvir.js?v=6764a188"></script>
 <script src="nova/jogos/som.js?v=8c4dbf6e"></script>
-<script src="nova/fala.js?v=ef97408a"></script>
-<script src="nova/aluno.js?v=a30c06f1"></script>
+<script src="nova/fala.js?v=13b7a2a2"></script>
+<script src="nova/pratica.js?v=c326d246"></script>
+<script src="nova/aluno.js?v=a6156647"></script>
 <script src="nova/prompts.js?v=3031e37d"></script>
 <script src="nova/telas.js?v=d0b39ea3"></script>
 <script src="nova/mundos.js?v=e1f93626"></script>
