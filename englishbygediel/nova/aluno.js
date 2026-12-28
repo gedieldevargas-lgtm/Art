@@ -119,17 +119,17 @@
   function meus(n) { var l = []; try { l = EBG_TREINO.minhas().filter(function (x) { return x.en.split(' ').length > 2; }); } catch (e) {} if (l.length < n) l = [{ en: 'How are you doing today?', pt: 'Como você está hoje?' }, { en: "I'm learning English every day.", pt: 'Estou aprendendo inglês todo dia.' }, { en: 'Can you say that again, please?', pt: 'Pode repetir, por favor?' }, { en: 'See you tomorrow!', pt: 'Até amanhã!' }]; var i = new Date().getDate() % Math.max(1, l.length - n + 1); return cartoes(l.slice(i, i + n)); }
   function cartoes(l) { return l.length ? '<div class="tf-fr" data-tffr="' + E(JSON.stringify(l.map(function (x) { return [x.en, x.pt || '']; }))) + '">' + l.map(function (x) { return '<button type="button" class="tf-f" data-tfo="' + E(x.en) + '"><span><b lang="en">' + E(x.en) + '</b>' + (x.pt ? '<small>' + E(x.pt) + '</small>' : '') + '</span>' + ic('som', 1) + '</button>'; }).join('') + '</div>' : ''; }
   function tipo(t, inf) {
-    var id = t._id; if (id && G[id]) return id; var l = ((inf && inf.links) || []).map(function (x) { return x.u; }).join(' '), T = (t.title || '') + ' ' + (t.sub || '');
+    var id = t._id; if (id && (G[id] || t._g)) return id; var l = ((inf && inf.links) || []).map(function (x) { return x.u; }).join(' '), T = (t.title || '') + ' ' + (t.sub || '');
     if (/#fala/.test(l)) return 'fala'; if (/#aula:/.test(l)) return 'aula'; if (/#jogo/.test(l)) return 'jogo'; if (/#prompts/.test(l)) return 'chatgpt5'; if (/palavras que (você já conhece|parecem)/i.test(T)) return 'cognatos'; if (/podcast/i.test(T)) return 'pod'; if (/m[uú]sica|louvor|playlist/i.test(T) && !/cantar/i.test(T)) return 'musica'; return '';
   }
   function frases(t, inf) {
-    var l = []; try { l = EBG_TREINO.daTarefa(t); } catch (e) {}
+    if (t._fr) return t._fr.slice(); var l = []; try { l = EBG_TREINO.daTarefa(t); } catch (e) {}   // _fr: frases do nível (nova/nivel.js)
     if (t._id === 'nomear' && inf) { l = []; String(inf.steps[1] || '').split(' · ').forEach(function (x) { var m = x.match(/^(.+?) \((.+)\)$/); if (m) l.push({ en: m[1], pt: m[2] }); }); }
     if ((t._id === 'grupo' || t._id === 'perguntaFam') && l[0] && !l[0].pt) l[0].pt = t.sub || ''; return l;
   }
   var ROT = { aula: 'Assistir a aula', jogo: 'Jogar agora', fala: 'Começar o treino', pod: 'Abrir os episódios', noticia: 'Escolher a notícia', video4: 'Escolher o vídeo', comentar: 'Abrir as aulas', versiculo: 'Abrir na Bíblia' };
   function abrir(key, i) {
-    var t = (W.CTX_TASKS[key] || [])[i], bd = $('task-modal-body'); if (!t || !bd) return; var inf = t.info || (t.ref ? ((W.TASK_INFO || {})[t.ref[0]] || [])[t.ref[1]] : ((W.TASK_INFO || {})[key] || [])[i]), k = key === '_idioma' ? 'idioma' : tipo(t, inf), g = G[k] || {}, x = frases(t, inf), d = new Date().getDate(), chv = d + ':' + (t._id || limpa(t.title));
+    var t = (W.CTX_TASKS[key] || [])[i], bd = $('task-modal-body'); if (!t || !bd) return; var inf = t.info || (t.ref ? ((W.TASK_INFO || {})[t.ref[0]] || [])[t.ref[1]] : ((W.TASK_INFO || {})[key] || [])[i]), k = key === '_idioma' ? 'idioma' : tipo(t, inf), g = Object.assign({}, G[k], t._g), x = frases(t, inf), d = new Date().getDate(), chv = d + ':' + (t._id || limpa(t.title));
     if (g.so1) x = x.slice(0, 1);
     var ls = ((inf && inf.links) || []).filter(function () { return !g.semLink; }), h = '';
     $('task-modal-title').textContent = g.t || limpa(t.title);

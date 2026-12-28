@@ -1,5 +1,7 @@
 /* ÁREA NOVA · Treinar falando (24/12: "pegue todos os conteúdos que a pessoa já treinou em checklist, conteúdos, e faça exercícios de treino de fala").
-   De onde vêm as frases: aulas que a pessoa já viu (vocab/aulas.js) e tarefas do checklist que ela marcou.
+   De onde vêm as frases: aulas que a pessoa já viu (vocab/aulas.js), tarefas do checklist que ela marcou e a biblioteca do nível dela (nova/nivel-frases.js e vocab/banco-*.js).
+   28/12: "mais sons nos botões ou quando a pessoa acertar", "no nível da pessoa", "uma biblioteca de palavras, frases e expressões conforme o nível", "conforme eu vou assistir nas aulas eu treino aquilo que eu aprendi".
+   Sons: nova/jogos/som.js, os mesmos dos jogos.
    Como volta: frase que não saiu volta logo; frase que saiu bem volta em 1, 3, 7, 16, 35 e 90 dias (mesma régua dos jogos).
    Nota: compara o que o celular entendeu com a frase. Onde o navegador não entende fala (app do Instagram, tela de início do iPhone), a pessoa se grava, compara com a voz e se dá a nota.
    Memória: fica no aparelho; se existir a tabela mi_fala (supabase/RODAR-21-COLEGAS-CONVERSAS-USO-FALA.sql), vale em todos os aparelhos. */
@@ -31,6 +33,7 @@
   /* ───── frases da pessoa ───── */
   function aulasDados() { return W.EBG_VOCAB_AULAS ? Promise.resolve() : new Promise(function (ok) { var s = D.createElement('script'); s.src = 'vocab/aulas.js?v=1'; s.onload = s.onerror = function () { ok(); }; D.head.appendChild(s); }); }
   function daTarefa(t) {
+    if (t && t._fr) return t._fr.filter(function (x) { return x.en && x.en.split(/\s+/).length <= 18; });
     var inf = t && (t.info || (t.ref && W.TASK_INFO && (TASK_INFO[t.ref[0]] || [])[t.ref[1]])), st = (inf && inf.steps) || [], out = [];
     st.forEach(function (s, i) {
       if (typeof s !== 'string' || /[…]|\.\.\."|___/.test(s)) return; var h = W.taskAudio ? taskAudio(s) : '', d = D.createElement('div'); d.innerHTML = h;
@@ -40,21 +43,29 @@
     return out;
   }
   function aprender(t) { daTarefa(t).forEach(function (x) { var k = K(x.en); if (k && !M[k]) M[k] = [0, hoje(), Math.floor(Date.now() / 1000), null, x.en, x.pt]; }); gravar(); }
+  /* nível de uma aula, pelo módulo dela (nas de listening, o nível vem escrito) */
+  var ORD = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], nivel = function () { return W.NVN ? NVN.nivel() : 'A1'; }, grau = function (l) { return Math.max(0, ORD.indexOf(l)); };
+  function nivelAula(n) { n = String(n || ''); var m = n.match(/\b[ABC][12]\b/g); return m ? m[m.length - 1] : /level\s*1|orienta|diagn|sons/i.test(n) ? 'A1' : /level\s*2|vocabul/i.test(n) ? 'A2' : /idioms|s[ée]ries|escrita/i.test(n) ? 'B2' : 'B1'; }
+  var limpo = function (en) { return String(en).split(' / ')[0].replace(/\s*\([^)]*\)\s*$/, ''); };
+  function dados(x) { var m = M[K(x.en)]; x.b = m ? m[0] : -1; x.v = m ? m[1] : 0; x.n = m ? m[3] : null; return x; }
+  function idsVistas() { var A = W.EBG_VOCAB_AULAS || {}, ids = []; try { ids = (JSON.parse(localStorage.getItem('jogos:ctx')) || {}).aulas || []; } catch (e) {} return ids.filter(function (id) { return A[id]; }); }
+  function daAula(id) { var a = (W.EBG_VOCAB_AULAS || {})[id]; return a ? a.w.map(function (w) { return { en: limpo(w[0]), pt: w[1], de: 'aula', lv: nivelAula(a.n) }; }).filter(function (x) { return x.en && x.en.split(/\s+/).length <= 14; }) : []; }
   function minhas() {
-    var P = {}, A = W.EBG_VOCAB_AULAS || {}, ids = [], ex = false; try { ids = (JSON.parse(localStorage.getItem('jogos:ctx')) || {}).aulas || []; } catch (e) {}
-    ids = ids.filter(function (id) { return A[id]; });
-    if (!ids.length && admin()) { ids = Object.keys(A).filter(function (id) { return /A1|A2/.test(A[id].n || ''); }).slice(0, 3); ex = true; }
-    ids.forEach(function (id) { A[id].w.forEach(function (w) { var en = w[0].split(' / ')[0].replace(/\s*\([^)]*\)\s*$/, ''), k = K(en); if (k && !P[k] && en.split(/\s+/).length <= 14) P[k] = { en: en, pt: w[1], de: 'aula' }; }); });
+    var P = {}; idsVistas().forEach(function (id) { daAula(id).forEach(function (x) { var k = K(x.en); if (k && !P[k]) P[k] = x; }); });
     for (var k in M) if (!P[k] && M[k][4]) P[k] = { en: M[k][4], pt: M[k][5], de: 'check' };
-    var l = Object.keys(P).map(function (k) { var x = P[k], m = M[k]; x.b = m ? m[0] : -1; x.v = m ? m[1] : 0; x.n = m ? m[3] : null; return x; }); l.exemplo = ex; return l;
+    return Object.keys(P).map(function (k) { return dados(P[k]); });
   }
+  function doNivel(L) { return W.NVN ? NVN.frases(L).concat(NVN.expressoes(L)).map(function (x) { return dados({ en: x.en, pt: x.pt, de: 'nivel', lv: L }); }) : []; }
   var mistura = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   /* mais frase do que palavra solta: 3 frases pra cada palavra */
   function fr(a) { var f = a.filter(function (x) { return /\s\S+\s/.test(x.en); }), p = a.filter(function (x) { return !/\s\S+\s/.test(x.en); }), o = []; while (f.length || p.length) { o = o.concat(f.splice(0, 3), p.splice(0, 1)); } return o; }
+  /* a rodada do dia: primeiro o que está na hora de voltar, depois o que veio das aulas vistas, e completa com o nível da pessoa */
   function rodada(so) {
     var l = minhas(), h = hoje(); if (so === 'dificil') return mistura(l.filter(dificil)).slice(0, POR);
-    var volta = mistura(l.filter(function (x) { return x.b >= 0 && x.v <= h; })).sort(function (a, b) { return a.b - b.b; }), novas = fr(mistura(l.filter(function (x) { return x.b < 0; }))), resto = mistura(l.filter(function (x) { return x.b >= 0 && x.v > h; }));
-    return volta.slice(0, novas.length ? 5 : POR).concat(novas).concat(volta.slice(5)).concat(resto).slice(0, POR);
+    var g = grau(nivel()), ja = {}, o = [], volta = mistura(l.filter(function (x) { return x.b >= 0 && x.v <= h; })).sort(function (a, b) { return a.b - b.b; }), novas = l.filter(function (x) { return x.b < 0; }),
+      perto = fr(mistura(novas.filter(function (x) { return grau(x.lv) >= g - 1; }))), longe = fr(mistura(novas.filter(function (x) { return grau(x.lv) < g - 1; }))), casa = mistura(doNivel(nivel()).filter(function (x) { return x.b < 0; })), resto = mistura(l.filter(function (x) { return x.b >= 0 && x.v > h; }));
+    function pega(a, n) { a.forEach(function (x) { var k = K(x.en); if (n > 0 && o.length < POR && !ja[k]) { ja[k] = 1; o.push(x); n--; } }); }
+    pega(volta, 4); pega(perto, 3); pega(casa, POR - o.length > 2 && longe.length && !perto.length ? POR - o.length - 1 : POR); pega(longe, 1); pega(volta, POR); pega(perto, POR); pega(longe, POR); pega(resto, POR); return o;
   }
   function dificil(x) { return x.n != null && x.n < 85; }
 
@@ -110,22 +121,52 @@
   var o = null, R = null, atual = null;
   function tela(h) { if (!o) { o = D.createElement('div'); o.id = 'nv-fala'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Treinar falando'); D.body.appendChild(o); } o.innerHTML = h; o.classList.add('on'); D.documentElement.style.overflow = 'hidden'; }
   function fechar() { calar(); if (o) { o.classList.remove('on'); o.innerHTML = ''; } D.documentElement.style.overflow = ''; R = null; }
-  var topo = function (p) { return '<div class="fl-t"><button type="button" class="fl-v" data-fl="sair">' + ic('esq') + 'Voltar</button>' + (p == null ? '' : '<span class="fl-b"><i style="width:' + p + '%"></i></span>') + '</div>'; };
+  /* sons: os mesmos dos jogos; o botão no alto desliga e o aparelho lembra */
+  var SOM = W.EBG_SOM || { toca: function () {}, mudo: function () {} }, som = function (k, a) { try { SOM.toca(k, a); } catch (e) {} }; try { if (localStorage.getItem('nv_som_fala') === '0') SOM.mudo(true); } catch (e) {}
+  var topo = function (p) { return '<div class="fl-t"><button type="button" class="fl-v" data-fl="sair">' + ic('esq') + 'Voltar</button>' + (p == null ? '<span class="fl-x"></span>' : '<span class="fl-b"><i style="width:' + p + '%"></i></span>') + '<button type="button" class="fl-s" data-fl="mudo" aria-pressed="' + !SOM.mudo() + '" aria-label="Sons">' + ic(SOM.mudo() ? 'mudo' : 'som') + '</button></div>'; };
+  var B = null;   // biblioteca aberta: {lv, aba, g}
   function inicio() {
-    tela(topo() + '<div class="fl-m"><p class="nv-day">Abrindo suas frases…</p></div>');
+    B = null; tela(topo() + '<div class="fl-m"><p class="nv-day">Abrindo suas frases…</p></div>');
     Promise.all([carregar(), aulasDados()]).then(function () {
-      if (!o || !o.classList.contains('on') || R) return; var l = minhas(), df = l.filter(dificil).length, bem = l.filter(function (x) { return x.b >= 1 && !dificil(x); }).length;
-      if (!l.length) return tela(topo() + '<div class="fl-m">' + ic('falar', 0, 'fl-g') + '<h1>Treinar falando</h1><p>Suas frases aparecem aqui quando você assiste uma aula ou marca uma tarefa do checklist.</p><button type="button" class="nv-btn" data-fl="aulas">Ir pras aulas</button></div>');
-      tela(topo() + '<div class="fl-m">' + ic('falar', 0, 'fl-g') + '<h1>Treinar falando</h1><p>' + (l.exemplo ? 'Frases de exemplo, porque você entrou como professor.' : 'Só com o que você já viu nas aulas e no checklist.') + '</p>'
-        + '<div class="fl-n"><span><b>' + l.length + '</b>frases suas</span><span><b>' + bem + '</b>já saem bem</span><span><b>' + df + '</b>pra melhorar</span></div>'
-        + '<button type="button" class="nv-btn fl-c" data-fl="comecar">' + ic('microfone', 1) + 'Começar</button>' + (df ? '<button type="button" class="fl-l" data-fl="dificil">Treinar só as difíceis</button>' : '') + '</div>');
+      if (!o || !o.classList.contains('on') || R || B) return; var l = minhas(), df = l.filter(dificil).length, bem = l.filter(function (x) { return x.b >= 1 && !dificil(x); }).length, na = idsVistas().length;
+      tela(topo() + '<div class="fl-m">' + ic('falar', 0, 'fl-g') + '<h1>Treinar falando</h1><p>' + (na ? 'Suas aulas e o nível ' + nivel() : 'Nível ' + nivel()) + '</p>'
+        + '<div class="fl-n"><span><b>' + (l.length || doNivel(nivel()).length) + '</b>' + (l.length ? 'frases suas' : 'frases do nível') + '</span><span><b>' + bem + '</b>já saem bem</span><span><b>' + df + '</b>pra melhorar</span></div>'
+        + '<button type="button" class="nv-btn fl-c" data-fl="comecar">' + ic('microfone', 1) + 'Começar</button><div class="fl-2"><button type="button" data-fl="bib">' + ic('livros') + 'Biblioteca</button>' + (df ? '<button type="button" data-fl="dificil">' + ic('alvo') + 'Só as difíceis</button>' : '') + '</div></div>');
     });
   }
-  var TIPO = { leia: ['Leia em voz alta', 1], como: ['Como se diz em inglês?', 0], ouca: ['Ouça e repita', 0] };
-  function comecar(so) {
-    var l = rodada(so); if (!l.length) return inicio(); var c = ['leia', 'como', 'ouca'], g = Math.floor(Math.random() * 3);
-    R = { fila: l.map(function (x, i) { var t = c[(i + g) % 3]; if (t === 'como' && !x.pt) t = 'leia'; return { x: x, t: t }; }), i: 0, tot: l.length, notas: [], pal: {}, voz: Math.random() < .5 ? 'f' : 'm' }; mostrar();
+
+  /* ───── biblioteca: das aulas, frases, expressões e palavras, de cada nível ───── */
+  var BANCO = {}, ABAS = [['aulas', 'Das aulas'], ['frases', 'Frases'], ['expr', 'Expressões'], ['pal', 'Palavras']];
+  function banco(L) {
+    if (BANCO[L]) return Promise.resolve(BANCO[L]);
+    var pega = function () { return (W.EBG_BANCO || []).filter(function (g) { return g[0] === L; }).map(function (g) { return { t: g[1], l: g[2].split('|').map(function (x) { var i = x.indexOf('='); return { en: limpo(x.slice(0, i)), pt: x.slice(i + 1), lv: L }; }).filter(function (x) { return x.en && x.pt; }) }; }); }, g = pega();
+    if (g.length) return Promise.resolve(BANCO[L] = g);
+    return new Promise(function (ok) { var s = D.createElement('script'); s.src = 'vocab/banco-' + L.toLowerCase() + '.js?v=2'; s.onload = s.onerror = function () { var g = pega(); if (g.length) BANCO[L] = g; ok(g); }; D.head.appendChild(s); });
   }
+  function grupos() {
+    var A = W.EBG_VOCAB_AULAS || {}, L = B.lv;
+    if (B.aba === 'aulas') return Promise.resolve(idsVistas().slice().reverse().map(function (id) { return { t: A[id].t, s: nivelAula(A[id].n), l: daAula(id) }; }).filter(function (g) { return g.l.length; }).sort(function (a, b) { return grau(b.s) - grau(a.s); }));
+    if (B.aba === 'expr') return Promise.resolve([{ t: 'Expressões do ' + L, l: NVN.expressoes(L) }]); if (B.aba === 'pal') return banco(L);
+    var P = EBG_TAREFAS.PACOTES, F = (W.NVFR || {}).FR || {}; return Promise.resolve(Object.keys(L === 'A1' ? P : F).map(function (k) { return { t: k, l: L === 'A1' ? P[k].f.map(function (x) { return { en: x[0], pt: x[1] }; }) : NVN.pares(F[k][L]) }; }));
+  }
+  function bib(lv, aba, g) {
+    B = { lv: lv || nivel(), aba: aba || (idsVistas().length ? 'aulas' : 'frases'), g: g == null ? -1 : g }; R = null; var eu = B;
+    aulasDados().then(grupos).then(function (gs) {
+      if (B !== eu) return; B.gs = gs; if (B.aba === 'expr') B.g = 0; var at = gs[B.g], h = '';
+      if (at) {
+        var l = at.l.map(dados); h = '<h2 class="fl-bt">' + E(at.t) + '</h2><button type="button" class="nv-btn fl-c" data-fl="treina">' + ic('microfone', 1) + 'Treinar ' + (l.length > POR ? POR + ' agora' : 'agora') + '</button><div class="fl-li">' + l.map(function (x) { return '<button type="button" class="fl-i" data-fl="w" data-w="' + E(x.en) + '"><i class="' + (x.b < 0 ? '' : x.n != null && x.n < 85 ? 'qs' : 'ok') + '"></i><span><b lang="en">' + E(x.en) + '</b><small>' + E(x.pt || '') + '</small></span>' + ic('som') + '</button>'; }).join('') + '</div>';
+      } else h = gs.length ? '<div class="fl-li g">' + gs.map(function (x, i) { var l = x.l.map(dados), n = l.filter(function (y) { return y.b >= 1 && !dificil(y); }).length; return '<button type="button" class="fl-i" data-fl="grupo:' + i + '"><span><b>' + E(x.t) + '</b><small>' + (x.s ? x.s + ' · ' : '') + n + ' de ' + l.length + '</small></span><em style="--p:' + Math.round(n / l.length * 100) + '%"></em>' + ic('dir') + '</button>'; }).join('') + '</div>' : '<div class="fl-vz"><p>' + (B.aba === 'aulas' ? 'As frases de cada aula entram aqui quando você assiste.' : 'Sem internet agora. Tente de novo.') + '</p>' + (B.aba === 'aulas' ? '<button type="button" class="nv-btn fl-c" data-fl="aulas">Ir pras aulas</button>' : '') + '</div>';
+      var rol = o && o.scrollTop; tela(topo() + '<div class="fl-bb"><h1>Biblioteca</h1><div class="fl-ab" role="tablist">' + ABAS.map(function (x) { return '<button type="button" role="tab" aria-selected="' + (x[0] === B.aba) + '" data-fl="aba:' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' + (B.aba === 'aulas' ? '' : '<div class="fl-nv" role="group" aria-label="Nível">' + ORD.map(function (n) { return '<button type="button" aria-pressed="' + (n === B.lv) + '" data-fl="lv:' + n + '">' + n + '</button>'; }).join('') + '</div>') + h + '</div>'); if (o) o.scrollTop = at || !rol ? 0 : rol;
+    });
+  }
+  /* treina um grupo: o que está pra voltar, depois o que é novo */
+  function treinar(l) { var h = hoje(); l = mistura(l.map(dados)); var a = l.filter(function (x) { return x.b >= 0 && x.v <= h; }), b = l.filter(function (x) { return x.b < 0; }), c = l.filter(function (x) { return x.b >= 0 && x.v > h; }); montar(a.concat(b, c).slice(0, POR)); }
+  var TIPO = { leia: ['Leia em voz alta', 1], como: ['Como se diz em inglês?', 0], ouca: ['Ouça e repita', 0] };
+  /* frase nova: primeiro ouve ou lê; traduzir de cabeça só o que a pessoa já viu */
+  function tipos(l) { var c = ['ouca', 'leia', 'como'], g = Math.floor(Math.random() * 3); return l.map(function (x, i) { var t = c[(i + g) % 3]; if (t === 'como' && (!x.pt || x.b < 0 && x.de !== 'aula' && x.de !== 'check')) t = i % 2 ? 'leia' : 'ouca'; return { x: x, t: t }; }); }
+  function montar(l) { if (!l.length) return inicio(); alvoBib = B; B = null; R = { fila: tipos(l), i: 0, tot: l.length, notas: [], pal: {}, seq: 0, voz: Math.random() < .5 ? 'f' : 'm' }; mostrar(); }
+  var alvoBib = null;
+  function comecar(so) { alvoBib = null; montar(rodada(so)); }
   function mostrar() {
     var q = R.fila[R.i]; if (!q) return final(); atual = q; q.fase = ''; if (W.EBG_GRAVADA) EBG_GRAVADA.voz(R.i % 2 ? (R.voz === 'f' ? 'm' : 'f') : R.voz);
     var x = q.x, h = q.t === 'como' ? '<h2>' + E(x.pt) + '</h2>' : q.t === 'leia' ? '<h2 lang="en">' + E(x.en) + '</h2>' : '<button type="button" class="fl-o" data-fl="ouvir" aria-label="Ouvir">' + ic('som', 1) + '</button>' + (x.pt ? '<p class="pt">' + E(x.pt) + '</p>' : '');
@@ -134,7 +175,7 @@
   }
   var mic = function (on, tx) { var b = o.querySelector('.fl-mic'), s = o.querySelector('.fl-a small'); if (b) b.classList.toggle('on', on); if (s) s.textContent = tx; };
   function falar() {
-    if (rec) return rec.para(); if (gr) return gr.para(); try { speechSynthesis.cancel(); } catch (e) {} var q = atual;
+    if (rec) return rec.para(); if (gr) return gr.para(); som('escolhe'); try { speechSynthesis.cancel(); } catch (e) {} var q = atual;
     if (semNota) return gravarVoz(function () { mic(true, 'Gravando. Toque pra parar'); }, function (r) { if (q !== atual || !R) return; if (r.semMic) return aviso('Libere o microfone deste site pra treinar falando.', 1); comparar(q); });
     mic(true, 'Pode falar'); ditar(function (r) {
       if (q !== atual || !R) return; mic(false, 'Toque e fale');
@@ -146,20 +187,20 @@
   function frase(x, marca) { return '<p class="en" lang="en">' + x.en.split(/\s+/).map(function (w, i) { return marca ? '<b class="' + (marca[i] ? 'ok' : 'no') + '">' + E(w) + '</b>' : E(w); }).join(' ') + '</p>' + (x.pt ? '<p class="pt">' + E(x.pt) + '</p>' : ''); }
   function acoes(n) { return '<div class="fl-2"><button type="button" data-fl="ouvir">' + ic('som', 1) + 'Ouvir</button><button type="button" data-fl="lento">' + ic('som') + 'Devagar</button>' + (n ? '<button type="button" data-fl="denovo">' + ic('repetir') + 'De novo</button>' : '') + '</div>'; }
   function resultado(q, r) {
-    q.r = r; q.fase = 'r'; q.x.en.split(/\s+/).forEach(function (w, i) { if (!r.marca[i]) { w = w.replace(/^[^\w']+|[^\w']+$/g, ''); if (w.length > 1 && !MIUDA.test(w)) R.pal[w.toLowerCase()] = w; } });
+    q.r = r; q.fase = 'r'; R.seq = r.nota >= 85 ? (R.seq || 0) + 1 : 0; som(r.nota >= 85 ? (R.seq >= 3 ? 'sobe' : 'certo') : r.nota >= 60 ? 'conta' : 'errado'); q.x.en.split(/\s+/).forEach(function (w, i) { if (!r.marca[i]) { w = w.replace(/^[^\w']+|[^\w']+$/g, ''); if (w.length > 1 && !MIUDA.test(w)) R.pal[w.toLowerCase()] = w; } });
     var c = r.nota >= 85 ? 'ok' : r.nota >= 60 ? 'qs' : 'no', t = r.nota >= 85 ? 'Muito bom' : r.nota >= 60 ? 'Quase lá' : 'Vamos de novo';
-    o.querySelector('.fl-m').innerHTML = '<span class="fl-k">' + TIPO[q.t][0] + '</span><div class="fl-nt ' + c + '" style="--p:' + r.nota + '%"><b>' + r.nota + '</b></div><h3>' + t + '</h3>' + frase(q.x, r.marca) + (r.nota < 85 && r.dito ? '<p class="ent">Entendi: <span lang="en">' + E(r.dito) + '</span></p>' : '') + acoes(1) + '<button type="button" class="nv-btn fl-c" data-fl="proxima">Próxima</button>';
+    o.querySelector('.fl-m').innerHTML = '<span class="fl-k">' + (R.seq >= 2 ? ic('fogo', 1) + R.seq + ' seguidas' : TIPO[q.t][0]) + '</span><div class="fl-nt ' + c + '" style="--p:' + r.nota + '%"><b>' + r.nota + '</b></div><h3>' + t + '</h3>' + frase(q.x, r.marca) + (r.nota < 85 && r.dito ? '<p class="ent">Entendi: <span lang="en">' + E(r.dito) + '</span></p>' : '') + acoes(1) + '<button type="button" class="nv-btn fl-c" data-fl="proxima">Próxima</button>';
   }
   function comparar(q) {
     q.fase = 'c'; o.querySelector('.fl-m').innerHTML = '<span class="fl-k">Compare</span>' + frase(q.x) + '<div class="fl-2"><button type="button" data-fl="eu">' + ic('microfone', 1) + 'Minha voz</button><button type="button" data-fl="ouvir">' + ic('som', 1) + 'A voz certa</button></div><h3>Como saiu?</h3><div class="fl-3"><button type="button" data-fl="n40">Diferente</button><button type="button" data-fl="n70">Parecido</button><button type="button" data-fl="n95">Igual</button></div><button type="button" class="fl-l" data-fl="denovo">Gravar de novo</button>';
     var a = new Audio(minhaVoz); a.play().catch(function () {});
   }
   function proxima() {
-    var q = atual; if (q.r) { R.notas.push(q.r.nota); marcar(q.x, q.r.nota); if (q.r.nota < 60 && !q.volta && R.fila.length < R.tot + 3) R.fila.push({ x: q.x, t: 'ouca', volta: 1 }); }
+    var q = atual; if (q.r) { R.notas.push(q.r.nota); marcar(q.x, q.r.nota); try { if (W.EBG_VOCAB && q.x.en.split(/\s+/).length <= 3) EBG_VOCAB.marcar(q.x.en, q.r.nota >= 60); } catch (e) {} if (q.r.nota < 60 && !q.volta && R.fila.length < R.tot + 3) R.fila.push({ x: q.x, t: 'ouca', volta: 1 }); }
     R.i++; mostrar();
   }
   function final() {
-    var n = R.notas, md = n.length ? Math.round(n.reduce(function (a, b) { return a + b; }, 0) / n.length) : 0, p = Object.keys(R.pal).map(function (k) { return R.pal[k]; }).slice(0, 10); if (n.length) feito();
+    var n = R.notas, md = n.length ? Math.round(n.reduce(function (a, b) { return a + b; }, 0) / n.length) : 0, p = Object.keys(R.pal).map(function (k) { return R.pal[k]; }).slice(0, 10); if (n.length) { feito(); som('vitoria'); }
     tela(topo(100) + '<div class="fl-m">' + (n.length ? '<div class="fl-nt ' + (md >= 85 ? 'ok' : md >= 60 ? 'qs' : 'no') + '" style="--p:' + md + '%"><b>' + md + '</b></div><h1>' + (md >= 85 ? 'Mandou bem!' : 'Treino feito') + '</h1>' : '<h1>Treino encerrado</h1>') + (p.length ? '<p>Toque pra ouvir as palavras pra melhorar</p><div class="fl-p">' + p.map(function (w) { return '<button type="button" lang="en" data-fl="w" data-w="' + E(w) + '">' + E(w) + '</button>'; }).join('') + '</div>' : n.length ? '<p>Todas as palavras saíram certas.</p>' : '') + '<button type="button" class="nv-btn fl-c" data-fl="comecar">Treinar mais</button><button type="button" class="fl-l" data-fl="sair">Sair</button></div>'); R.fim = 1;
   }
   /* terminou o treino: marca a tarefa do checklist sozinha */
@@ -167,7 +208,10 @@
   var alvo = '', doCheck = null;
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-fl]'); if (!b) return; var a = b.dataset.fl;
-    if (a === 'sair') { if (R && !R.fim) { R = null; calar(); return inicio(); } return fechar(); } if (a === 'aulas') { fechar(); return NV.go('modulos'); }
+    if (!/^(mic|ouvir|lento|w|eu)$/.test(a)) som(a === 'proxima' ? 'passa' : 'toque');
+    if (a === 'mudo') { var m = !SOM.mudo(); SOM.mudo(m); try { localStorage.setItem('nv_som_fala', m ? '0' : '1'); } catch (x) {} b.innerHTML = ic(m ? 'mudo' : 'som'); b.setAttribute('aria-pressed', !m); return som('toque'); }
+    if (a === 'sair') { if (R && !R.fim) { R = null; calar(); return alvoBib ? bib(alvoBib.lv, alvoBib.aba, alvoBib.g) : inicio(); } if (B) return B.g >= 0 && B.aba !== 'expr' ? bib(B.lv, B.aba) : inicio(); return fechar(); }
+    if (a === 'bib') return bib(); if (a === 'treina') return treinar(B.gs[B.g].l); var p = a.split(':'); if (p[0] === 'aba') return bib(B.lv, p[1]); if (p[0] === 'lv') return bib(p[1], B.aba); if (p[0] === 'grupo') return bib(B.lv, B.aba, +p[1]); if (a === 'aulas') { fechar(); return NV.go('modulos'); }
     if (a === 'comecar' || a === 'dificil') { if (W.EBG_GRAVADA) EBG_GRAVADA.para(); return comecar(a); } if (a === 'mic') return falar(); if (a === 'ouvir') return dizer(atual.x.en); if (a === 'lento') return dizer(atual.x.en, 1); if (a === 'w') return dizer(b.dataset.w);
     if (a === 'denovo') { atual.r = null; return mostrar(); } if (a === 'proxima') return proxima(); if (a === 'eu') { calar(); return void new Audio(minhaVoz).play().catch(function () {}); }
     if (/^n\d/.test(a)) { atual.r = { nota: +a.slice(1), marca: [] }; return proxima(); }
@@ -175,13 +219,12 @@
   D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o && o.classList.contains('on')) fechar(); });
   D.addEventListener('visibilitychange', function () { if (D.hidden && R) calar(); });
 
-  function abrir(chave) { doCheck = null; alvo = chave || ''; R = null; inicio(); }
+  function abrir(chave) { doCheck = null; alvo = chave || ''; R = null; alvoBib = null; inicio(); }
   /* treina só as frases de uma tarefa; no fim marca essa tarefa */
-  function com(l, ct) {
-    alvo = ''; doCheck = ct || null; if (W.EBG_GRAVADA) EBG_GRAVADA.para(); var c = ['ouca', 'leia', 'como'];
-    R = { fila: l.slice(0, POR).map(function (x, i) { var t = c[i % 3]; if (t === 'como' && !x.pt) t = 'leia'; return { x: x, t: t }; }), i: 0, tot: Math.min(POR, l.length), notas: [], pal: {}, voz: Math.random() < .5 ? 'f' : 'm' }; carregar(); mostrar();
-  }
-  W.EBG_TREINO = { com: com, abrir: abrir, fechar: fechar, minhas: minhas, nota: nota, aprender: aprender, daTarefa: daTarefa };
+  function com(l, ct) { alvo = ''; doCheck = ct || null; alvoBib = null; if (W.EBG_GRAVADA) EBG_GRAVADA.para(); carregar(); B = null; montar(l.slice(0, POR).map(dados)); }
+  /* treina o que uma aula ensina (botão dentro da aula) */
+  function aula(id) { alvo = ''; doCheck = null; alvoBib = null; return Promise.all([carregar(), aulasDados()]).then(function () { var l = daAula(id); if (l.length) treinar(l); return l.length; }); }
+  W.EBG_TREINO = { aula: aula, temAula: function (id) { return aulasDados().then(function () { return daAula(id).length; }); }, biblioteca: function (lv, aba) { doCheck = null; alvo = ''; bib(lv, aba); }, com: com, abrir: abrir, fechar: fechar, minhas: minhas, nota: nota, aprender: aprender, daTarefa: daTarefa };
 
   /* ───── checklist: aprende com o que foi marcado e ganha a tarefa de fala ───── */
   aulasDados(); var tinha = 0;
@@ -193,8 +236,8 @@
   var ml = W.miLink; W.miLink = function (u) { if (u === '#fala') return abrir(W._curTask && W._curTask.key); return ml && ml.apply(this, arguments); };
   var T = W.EBG_TAREFAS, ge = T && T.gerar;
   if (ge) T.gerar = function (lugar, tempo) {
-    var l = ge.apply(this, arguments), L = T.LUGARES[lugar]; if (tempo < 5 || !L || L.v < 1 || L.s < 1) return l; var n = 0; try { n = minhas().length; } catch (e) {} if (n < 4) return l; tinha = 1;
-    return l.concat({ icon: '🎤', title: 'Treinar falando: revise suas frases', sub: '8 frases que você já viu' + (L.v === 1 ? ' · fale baixinho' : ''), _mn: 3, _kind: 'fala', _fam: 'fala', _id: 'fala', mn: 3,
+    var l = ge.apply(this, arguments), L = T.LUGARES[lugar]; if (tempo < 5 || !L || L.v < 1 || L.s < 1) return l; tinha = 1;
+    return l.concat({ icon: '🎤', title: 'Treinar falando', sub: 'Das suas aulas e do nível ' + nivel() + (L.v === 1 ? ' · fale baixinho' : ''), _mn: 3, _kind: 'fala', _fam: 'fala', _id: 'fala', mn: 3,
       info: { why: 'Falar o que você já viu é o que faz a frase sair na hora da conversa.', steps: ['Abra o treino e toque no microfone', 'Leia, traduza ou repita cada frase falando', 'As que não saírem bem voltam pra você treinar de novo'], links: [{ t: 'Começar o treino de fala', u: '#fala' }] } });
   };
 })();

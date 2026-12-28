@@ -10,5 +10,7 @@ window.EBG_DIC9 = Object.assign(window.EBG_DIC9 || {}, {
   'A partir do plano Inteligente': 'From the Smart Plan up', 'As aulas deste módulo ainda vão entrar.': 'The lessons of this module are coming.',
   'deixou um recado': 'left a message', 'comentou numa aula': 'commented on a lesson', 'marcou presença': 'checked in',
   'de 14 dias ativos': 'of 14 active days', 'checklist médio': 'average checklist', 'aulas vistas': 'lessons watched', 'dias de estudo': 'study days', 'Aula assistida': 'Lesson watched', 'Próxima aula': 'Next lesson',
-  'Prestes a dormir': 'About to sleep', 'Tô no carro': 'In the car', 'Ônibus, metrô, Uber': 'Bus, subway, Uber', 'No trabalho': 'At work', 'Trocar foto': 'Change photo'
+  'Prestes a dormir': 'About to sleep', 'Tô no carro': 'In the car', 'Ônibus, metrô, Uber': 'Bus, subway, Uber', 'No trabalho': 'At work', 'Trocar foto': 'Change photo',
+  'Biblioteca': 'Library', 'Das aulas': 'From lessons', 'Frases': 'Sentences', 'Expressões': 'Expressions', 'Palavras': 'Words', 'Só as difíceis': 'Only the hard ones', 'Descobrir meu nível': 'Find my level', 'Descobrir meu jeito': 'Find my style', 'Treinar agora': 'Practice now', 'Treinar 8 agora': 'Practice 8 now', 'Falar': 'Speak',
+  'Vídeo do seu nível': 'A video at your level', 'Podcast do seu nível': 'A podcast at your level', 'Leitura do seu nível': 'Reading at your level', '3 expressões do seu nível': '3 expressions at your level', 'Ouvir o texto': 'Listen to the text', 'Toque nas expressões marcadas': 'Tap the marked expressions', 'Ir pras aulas': 'Go to lessons'
 });

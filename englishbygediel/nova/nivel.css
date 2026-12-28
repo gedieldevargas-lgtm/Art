@@ -1,0 +1,35 @@
+/* checklist por nível: chips, vídeos, podcasts e textos (nova/nivel.js) */
+#nv-nivel{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+#nv-nivel button{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 15px 0 12px;border:0;border-radius:14px;background:var(--card);color:var(--fg);font:inherit;font-size:15px;font-weight:600;cursor:pointer;--s:20px}
+#nv-nivel .nv-ls{display:flex;flex-basis:100%;gap:6px}#nv-nivel .nv-ls[hidden]{display:none}#nv-nivel .nv-ls button{flex:1;max-width:74px;justify-content:center;padding:0}#nv-nivel .nv-ls button[aria-pressed=true]{background:var(--g);color:#fff}
+.nm{display:grid;gap:14px}.nm>*{min-width:0}
+.nm-v{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0a1130}.nm-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.nm-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.nm-l.au{grid-template-columns:minmax(0,1fr)}
+.nm-o{display:flex;flex-direction:column;gap:7px;padding:0;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.nm-o .c{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:var(--card) center/cover}.nm-o .c em{position:absolute;right:6px;bottom:6px;padding:2px 7px;border-radius:8px;background:rgba(6,12,36,.82);color:#fff;font-style:normal;font-size:12px;font-weight:600}
+.nm-o b{font-size:14px;line-height:1.3;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.nm-o.on .c{outline:3px solid #2f6bff;outline-offset:2px}
+.nm-a{display:flex;align-items:center;gap:13px;padding:12px;border-radius:20px;background:var(--card)}.nm-a .i{flex:1;min-width:0}.nm-a b{display:block;font-size:16px;line-height:1.3;font-weight:600}
+.nm-pl{flex:none;width:52px;height:52px;border:0;border-radius:17px;display:grid;place-items:center;cursor:pointer;background:var(--g);color:#fff;--s:24px}
+.nm-a .br{display:flex;align-items:center;gap:10px;margin-top:3px}.nm-a small{font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nm-a input[type=range]{flex:1;min-width:0;height:26px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer;--p:0%}
+.nm-a input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#2f6bff var(--p),var(--line) 0)}.nm-a input::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#2f6bff var(--p),var(--line) 0)}
+.nm-a input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:#2f6bff}.nm-a input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#2f6bff}
+.nm-ve{flex:none;min-width:54px;height:44px;padding:0 8px;border:0;border-radius:14px;background:var(--card2);color:var(--fg);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.nm-t{line-height:1.8!important}.nova .tf-txt .nm-x{padding:0 1px;border-radius:0;border-bottom:2px dotted #5b95ff;cursor:pointer}.nova .tf-txt .nm-x.on{background:rgba(47,107,255,.2);color:inherit;border-bottom-style:solid;border-radius:6px 6px 0 0}
+.nm-g{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 16px;border-radius:16px;background:var(--card);font-size:16px;line-height:1.35}
+@media(max-width:480px){.nm-l{gap:8px}.nm-o b{font-size:13px}}
+/* Treinar falando: botão de som, sequência e biblioteca */
+.fl-x{flex:1}.fl-s{flex:none;width:44px;height:44px;border:0;border-radius:15px;background:rgba(255,255,255,.14);display:grid;place-items:center;--s:21px}.fl-k{display:inline-flex;align-items:center;gap:6px;--s:19px}
+.fl-bb{width:100%;max-width:760px;margin:0 auto;padding:18px 0 30px;display:grid;gap:16px;justify-items:center}#nv-fala .fl-bb h1{font-size:clamp(34px,8vw,48px)}
+.fl-ab,.fl-nv{display:flex;gap:6px;width:100%;padding:5px;border-radius:18px;background:rgba(255,255,255,.1)}.fl-ab button,.fl-nv button{flex:1 1 auto;min-width:0;height:44px;padding:0 6px;border:0;border-radius:14px;background:none;font-weight:600!important;font-size:15px!important;white-space:nowrap}.fl-nv{background:none;padding:0}.fl-nv button{background:rgba(255,255,255,.12)}
+#nv-fala .fl-ab button[aria-selected=true],#nv-fala .fl-nv button[aria-pressed=true]{background:#fff;color:#1a2f8f}
+#nv-fala .fl-bt{font-size:clamp(23px,5.6vw,30px);text-align:center;margin-top:4px}
+.fl-li{display:grid;gap:9px;width:100%}.fl-i{display:flex;align-items:center;gap:13px;width:100%;min-height:64px;padding:10px 16px;border:0;border-radius:18px;background:rgba(255,255,255,.11);text-align:left;--s:21px}.fl-i>span{flex:1;min-width:0}.fl-i b{display:block;font-size:16.5px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}.fl-i small{display:block;margin-top:2px;font-size:14px;line-height:1.3;color:rgba(255,255,255,.76)}
+.fl-i>i{flex:none;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.42)}.fl-i>i.ok{background:#5ee0a0;box-shadow:none}.fl-i>i.qs{background:#ffcf5c;box-shadow:none}
+.fl-i em{flex:none;width:52px;height:7px;border-radius:9px;background:linear-gradient(90deg,#5ee0a0 var(--p),rgba(255,255,255,.2) 0)}
+@media(min-width:760px){.fl-li.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fl-vz{display:grid;gap:18px;justify-items:center;padding:34px 0;text-align:center}
+/* botão Falar dentro da aula */
+.nova .au-bar{display:flex}.nova .au-bar .nv-btn{flex:1.5 1 auto;min-width:0}.nova .au-bar .au-b{flex:1 1 auto}
+@media(max-width:560px){.nova .au-bar{gap:7px}.nova .au-bar .nv-btn,.nova .au-bar .au-b{gap:5px;padding:0 9px;font-size:14.5px;--s:19px}.nova .au-v span{display:none}.nova .au-bar .au-v{flex:none;width:48px;padding:0}}
+@media(max-width:380px){.nova .au-bar [data-au=ebook] span{display:none}.nova .au-bar [data-au=ebook]{flex:none;width:48px;padding:0}}

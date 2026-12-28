@@ -37,8 +37,8 @@
     var h1 = v.querySelector('.nv-cap img'), ts = [].filter.call(v.children, function (x) { return x.tagName === 'DIV' && !x.className && !x.children.length; });
     if (ts[0]) ts[0].classList.add('au-esc'); if (ts[1] && h1) ts[1].classList.add('au-esc');   // número da aula e título: a capa já mostra
     var d = v.querySelector('.lesson-desc'); if (d) d.classList.add('au-esc');
-    b.className = 'au-bar'; b.innerHTML = '<button type="button" class="nv-btn" data-au="praticar" disabled>' + ic('jogos', 1) + '<span>Praticar</span></button><a class="au-b" data-au="ebook" target="_blank" rel="noopener" hidden>' + ic('livro') + '<span>E-book</span></a>' + (bv ? '<button type="button" class="au-b au-v' + (bv.classList.contains('on') ? ' on' : '') + '" data-au="vista" aria-pressed="' + bv.classList.contains('on') + '">' + ic('ok') + '<span>Vista</span></button>' : '');
-    base.insertAdjacentElement('afterend', b); if (bv) bv.parentNode.classList.add('au-esc');
+    b.className = 'au-bar'; b.innerHTML = '<button type="button" class="nv-btn" data-au="praticar" disabled>' + ic('jogos', 1) + '<span>Praticar</span></button><a class="au-b" data-au="ebook" target="_blank" rel="noopener" hidden>' + ic('livro') + '<span>E-book</span></a>' + '<button type="button" class="au-b" data-au="falar" hidden>' + ic('microfone') + '<span>Falar</span></button>' + (bv ? '<button type="button" class="au-b au-v' + (bv.classList.contains('on') ? ' on' : '') + '" data-au="vista" aria-pressed="' + bv.classList.contains('on') + '">' + ic('ok') + '<span>Vista</span></button>' : '');
+    base.insertAdjacentElement('afterend', b); falas(b, l); if (bv) bv.parentNode.classList.add('au-esc');
     var rr = v.querySelector('.react-row'), bt = v.querySelector('.lesson-btns'), nav = v.querySelector('.les-nav'), pt = b;
     if (lv) { lv.classList.add('au-lv'); pt.insertAdjacentElement('afterend', lv); pt = lv; }
     if (bt) { pt.insertAdjacentElement('afterend', bt); pt = bt; } pt.insertAdjacentElement('afterend', rr); if (nav) v.appendChild(nav);
@@ -51,12 +51,14 @@
       b.querySelector('[data-au=praticar]').disabled = false; if (aberta === l.id) praticar(1);
     }, 150);
   }
+  /* Falar: treina em voz alta o que esta aula ensina (nova/fala.js) */
+  function falas(b, l) { var id = W.livroDaAula && livroDaAula(l), f = b.querySelector('[data-au=falar]'); if (!id || !W.EBG_TREINO || !EBG_TREINO.temAula || (W.isOpen && !isOpen(l))) return; EBG_TREINO.temAula(id).then(function (n) { if (n) { f.dataset.l = id; f.hidden = false; } }); }
   function praticar(sem) {
     var v = D.getElementById('mod-view-lesson'), lv = v.querySelector('.au-lv'), b = v.querySelector('[data-au=praticar]'), on = sem ? true : !lv.classList.contains('on'); if (!lv) return; aberta = on ? W._stCurLes.id : ''; lv.classList.toggle('on', on); b.setAttribute('aria-expanded', on); b.querySelector('span').textContent = on ? 'Fechar' : 'Praticar';
     if (on) { lv.querySelectorAll('details.lv-sec').forEach(function (d) { d.open = true; }); if (!sem) setTimeout(function () { b.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60); }
   }
   D.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-au]'); if (!b || b.tagName === 'A') return; if (b.dataset.au === 'praticar') return praticar();
+    var b = e.target.closest('[data-au]'); if (!b || b.tagName === 'A') return; if (b.dataset.au === 'praticar') return praticar(); if (b.dataset.au === 'falar') { try { var y = D.getElementById('les-yt'); y.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'); } catch (x) {} return EBG_TREINO.aula(b.dataset.l); }
     if (b.dataset.au === 'vista') { var o = D.getElementById('btn-vista'); if (!o) return; o.click(); var on = o.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
   });
 

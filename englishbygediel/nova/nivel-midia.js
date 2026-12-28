@@ -1,6 +1,6 @@
 /* ÁREA NOVA · vídeos (v), séries (s) e podcasts (p) por nível, todos abrindo dentro da plataforma. Conferidos um a um em 28/12/2026 (existe, pode embutir, toca).
    Formato: [tipo, id do YouTube ou mp3, título, minutos, jeitos de aprender (posição em NVM.I), canal, episódio].
-   Trocou ou acrescentou? Abra nova/conferir.html: ela toca cada um e mostra o que parou de funcionar. */
+   Podcasts: conversas gravadas pra plataforma (nova/voz/conversa) e as do elllo que abrem fora do site deles. Trocou ou acrescentou? Abra nova/conferir.html: ela toca cada um e mostra o que parou de funcionar. */
 window.NVM={I:["musical","linguistica","logica","corporal","visual","interpessoal","intrapessoal","naturalista","existencial"],SER:{"A1":"Let's Learn English","A2":"Let's Learn English 2","B1":"English at Work","B2":"Alice in Wonderland","C1":"Crash Course Study Skills","C2":"Crash Course Philosophy"},M:{
 A1:[
 ["s","WR9_nsLyaEY","Welcome!",4,"51","VOA Learning English",1],
@@ -21,20 +21,14 @@ A1:[
 ["v","owx3ao42kwI","Jesus Loves Me (song)",3,"08","Listener Kids"],
 ["v","3ielOb6ztVY","Be Verbs - Introductions",0,"51","elllo"],
 ["v","7STtfJar73c","Likes and Favorites",0,"65","elllo"],
-["p","https://elllo.org/Audio/AGTK/A1-03-NatTodd-Farorites.mp3","Likes and Favorites",0,"65","elllo"],
 ["v","xBYASXpstjs","Basic Verbs",0,"6","elllo"],
-["p","https://elllo.org/Audio/AGTK/A1-02-MegTodd-Colors.mp3","Colors",0,"4","elllo"],
-["p","https://elllo.org/Audio/AGTK/A1-07-MegTodd-Cities-Adjective.mp3","Adjectives",0,"4","elllo"],
-["p","https://elllo.org/Audio/AGTK/A1-08-MegTodd-Days-of-Week-Busy.mp3","Days of the Week",0,"6","elllo"],
-["p","https://elllo.org/Audio/AGTK/A1-18-AbidemiTodd-Languages.mp3","Languages, Nationalities and Countries",0,"1","elllo"],
-["p","https://elllo.org/Audio/AGTK/A1-09-ShantelTodd-Celebrities-SubjectPronoun.mp3","Subject Pronouns",0,"5","elllo"],
-["p","https://elllo.org/Audio/AGTK/A1-10-ShantelTodd-Family-ObjectPronouns.mp3","Object Pronouns",0,"5","elllo"],
-["p","https://elllo.org/Audio/AGTK/A1-11-NatTodd-This-That-3.mp3","Demonstrative Pronouns",0,"42","elllo"],
-["p","https://elllo.org/Audio/AGTK/A1-12-NatTodd-Adjectives.mp3","Adjectives and Adverbs of Intensity",0,"41","elllo"],
-["p","https://elllo.org/Audio/AGTK/A1-13-MegTodd-Holidays.mp3","Months and Time Prepositions",0,"85","elllo"],
-["p","https://elllo.org/Audio/AGTK/A1-14Todd-Nat-Ordinals.mp3","Ordinals",0,"2","elllo"],
 ["v","RM4AsIawZ9E","Present Simple - Be Verbs",0,"51","elllo"],
-["p","https://elllo.org/Audio/AGTK/A1-24-AimeeTodd-House-Articles.mp3","Articles",0,"4","elllo"]
+["p","nova/voz/conversa/a1-first-day.mp3","First Day of Class",1,"51","Conversa"],
+["p","nova/voz/conversa/a1-coffee.mp3","Two Coffees, Please",1,"32","Conversa"],
+["p","nova/voz/conversa/a1-morning.mp3","My Morning",1,"63","Conversa"],
+["p","nova/voz/conversa/a1-family.mp3","This Is My Family",1,"54","Conversa"],
+["p","nova/voz/conversa/a1-where.mp3","Where Is the Station?",1,"47","Conversa"],
+["p","nova/voz/conversa/a1-weather.mp3","Rain on Saturday",1,"07","Conversa"]
 ],
 A2:[
 ["s","4XaAE5NRHVM","Budget Cuts",5,"51","VOA Learning English",1],
@@ -55,14 +49,10 @@ A2:[
 ["v","6k8cpUkKK4c","Count on Me (lyric video)",3,"05","Bruno Mars"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/grammar/L3-03-PresentContinuous-DanielHanna-Everyone.mp3","Present Continuous - Where is everyone?",2,"1","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/grammar/L3-05-HanaDaniel-Plans-GoingTo.mp3","Going To",2,"6","elllo"],
-["p","https://elllo.org/Audio/AGTK/A2-08-Abidemi-Todd-Expensive.mp3","Adjectives",0,"2","elllo"],
-["p","https://elllo.org/Audio/AGTK/A2-09-AimeeTodd-LA-vs-SF-Comparatives.mp3","Comparatives",0,"4","elllo"],
 ["v","FW0henUS1p4","Love it / Hate it",0,"36","elllo"],
 ["v","0ZaQUdS7sCU","Saving and Wasting Money",0,"2","elllo"],
-["p","https://elllo.org/Audio/A1501/1503-AbidemiTodd-SavingMoney.mp3","Saving and Wasting Money",0,"2","elllo"],
 ["v","REH2n_jZV1I","Pack Rat",0,"42","elllo"],
 ["v","BrN9S84DQWs","At the Mall",0,"24","elllo"],
-["p","https://elllo.org/Audio/A1501/1501-KatieTodd-MallShops-Places.mp3","At the Mall",0,"24","elllo"],
 ["v","4vl7AajOQP4","My English Town",0,"4","elllo"],
 ["v","6m0dN_muOP4","A Typical Day",0,"6","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1451-1500/1452-AimeeTodd-Routines.mp3","A Typical Day",5,"6","elllo"],
@@ -73,17 +63,11 @@ A2:[
 ["v","Ge6NCLMkJ5E","House on Loan",0,"4","elllo"],
 ["v","-zLlRlr4yhs","Meg has to move",0,"6","elllo"],
 ["v","xap64D9PAyc","How International are you?",0,"58","elllo"],
-["p","https://elllo.org/Audio/A1451/1457-Katie-International-Experience.mp3","How International are you?",0,"58","elllo"],
 ["v","o5oSo3o0fjM","Farm Animals",0,"7","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1401-1450/1406-MegTodd-Travel-Thailand.mp3","20 Years Abroad",4,"68","elllo"],
 ["v","7i7NmC2daac","Disc Golf",0,"3","elllo"],
 ["v","AFofVdat3M0","Super City",0,"4","elllo"],
-["p","https://elllo.org/Audio/A1551/1584-Sarah-Superlatives-Cities.mp3","Super City",0,"4","elllo"],
-["p","https://elllo.org/Audio/A1301/1346-Shirley-Melbourne.mp3","City Down Under",0,"4","elllo"],
-["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1301-1350/1304-Ana-PortugalTips.mp3","Travel Tips For Portugal",3,"74","elllo"],
-["p","https://elllo.org/Audio/A0901/939-Mari-Food.mp3","Mari's Favorite Foods",0,"3","elllo"],
-["p","https://elllo.org/Audio/A0901/931-Noami-School.mp3","Middle School",0,"5","elllo"],
-["p","https://elllo.org/Audio/A0901/916-Mari-Ability.mp3","Mari's Abilities",0,"30","elllo"]
+["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1301-1350/1304-Ana-PortugalTips.mp3","Travel Tips For Portugal",3,"74","elllo"]
 ],
 B1:[
 ["s","KN2jyw6D1ak","Preparing for an Interview",5,"56","BBC Learning English",1],
@@ -107,7 +91,6 @@ B1:[
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/grammar/L4-02-Causative-Verbs-Teaching-Job.mp3","Causative Verbs",5,"52","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/grammar/L4-03-RachelTodd-UsedTo-ParentsFarm.mp3","Used to",7,"76","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/grammar/L4-04-Would-Mel-VDay.mp3","Would for Past Tense",3,"5","elllo"],
-["p","https://elllo.org/Audio/AGTK/B1-05-Should-Sarah-Gov-Job.mp3","Should for Suggestions",0,"52","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/grammar/L4-10-Zero-Conditional-Sarah-Moods.mp3","Zero Conditionals",6,"6","elllo"],
 ["v","EIIUO_HY7jA","Media - Then and Now",0,"4","elllo"],
 ["v","i7CIm-LHxgQ","Nepal Travel Tips",0,"74","elllo"],
@@ -121,12 +104,7 @@ B1:[
 ["v","gtIvnXkGTkE","Food We Hate",0,"3","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1201-1250/1236-Erina-Hotel.mp3","Hotel for Her",3,"4","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1201-1250/1235-Mike-Hotel.mp3","Hotel for Him",2,"4","elllo"],
-["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1201-1250/1230-Rebecca-Gym.mp3","New Gym",3,"3","elllo"],
-["p","https://elllo.org/Audio/A1101/1121-Shifani-Radio.mp3","Teen Host",0,"01","elllo"],
-["p","https://elllo.org/Audio/A1101/1118-Dream-Warren.mp3","His Dreams",0,"86","elllo"],
-["p","https://elllo.org/Audio/A1101/1117-Dream-Lindsay.mp3","Her Dreams",0,"86","elllo"],
-["p","https://elllo.org/Audio/A1001/1017-Jake-BunyanMyth.mp3","Paul Bunyan",0,"1","elllo"],
-["p","https://elllo.org/Audio/A0951/988-George-Breakup.mp3","The Break Up",0,"5","elllo"]
+["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1201-1250/1230-Rebecca-Gym.mp3","New Gym",3,"3","elllo"]
 ],
 B2:[
 ["s","yZxlx7FegBM","Down the Rabbit-Hole",6,"14","BBC Learning English",1],
@@ -164,11 +142,7 @@ B2:[
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1451-1500/1490-Ben-Hanna-Music-Business.mp3","The Music Industry",5,"0","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1201-1250/1223-Todd-SoccerMom.mp3","Soccer Moms",2,"5","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1151-1200/1200-Julia-UltraRun.mp3","Born to Run",4,"3","elllo"],
-["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1151-1200/1184-Maria-Personality.mp3","Character Changes",3,"6","elllo"],
-["p","https://elllo.org/Audio/A1001/1043A-Nabil-Curry.mp3","Eggplant Curry",0,"3","elllo"],
-["p","https://elllo.org/Audio/A1001/1027-Shirley-UK.mp3","Countries United",0,"1","elllo"],
-["p","https://elllo.org/Audio/A1001/1015-CleAnn-Culture.mp3","The Big Mix",0,"8","elllo"],
-["p","https://elllo.org/Audio/A1001/1006-Monica-Winning.mp3","Winning",0,"3","elllo"]
+["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1151-1200/1184-Maria-Personality.mp3","Character Changes",3,"6","elllo"]
 ],
 C1:[
 ["s","E7CwqNHn_Ns","Taking Notes",9,"12","CrashCourse",1],
@@ -194,18 +168,11 @@ C1:[
 ["v","V34Y6Qtznb4","Body Idioms - Part 1",0,"13","elllo"],
 ["v","Z6QZGe0KlQQ","Brain Drain",0,"85","elllo"],
 ["v","onoiAcgxY2c","Out of Country",0,"85","elllo"],
-["p","https://elllo.org/Audio/A1351/1373-SarahTodd-01-Sleep.mp3","Sleeping Patterns",0,"6","elllo"],
-["p","https://elllo.org/Audio/A1351/1369-Meg-01-Military.mp3","Women in Uniform",0,"3","elllo"],
-["p","https://elllo.org/Audio/A1351/1365-AdamSarah-01-DoOver.mp3","His Do Over",0,"68","elllo"],
-["p","https://elllo.org/Audio/A1351/1363-Warren-NewYork.mp3","New York Tips",0,"74","elllo"],
-["p","https://elllo.org/Audio/A1301/1325-Dan-SlowTravel.mp3","Slow Travel",0,"74","elllo"],
-["p","https://elllo.org/Audio/A1301/1324-Dan-Location.mp3","Where to work in Asia",0,"2","elllo"],
-["p","https://elllo.org/Audio/A1301/1348-Rory-SinglesDay.mp3","Single's Day",0,"5","elllo"],
-["p","https://elllo.org/Audio/A1301/1341-amy-email-habits.mp3","E-Mail Habits",0,"2","elllo"],
-["p","https://elllo.org/Audio/A1301/1339-Jeremy-Bus.mp3","Pet Peeves on the Bus",0,"24","elllo"],
-["p","https://elllo.org/Audio/A1301/1315-josh-restaurant.mp3","You know a good place?",0,"3","elllo"],
-["p","https://elllo.org/Audio/A1301/1320-abidemi-differences.mp3","Shockingly Different",0,"5","elllo"],
-["p","https://elllo.org/Audio/A1301/1319-abidemi-going-to-canada.mp3","First Memories of Canada",0,"85","elllo"]
+["p","nova/voz/conversa/c1-shortcut.mp3","The Trouble with Shortcuts",1,"61","Conversa"],
+["p","nova/voz/conversa/c1-open-office.mp3","Whose Idea Was the Open Office?",1,"25","Conversa"],
+["p","nova/voz/conversa/c1-memory.mp3","Can You Trust Your Memory?",1,"86","Conversa"],
+["p","nova/voz/conversa/c1-slow-city.mp3","A City Built for Walking",1,"743","Conversa"],
+["p","nova/voz/conversa/c1-small-talk.mp3","In Defence of Small Talk",1,"50","Conversa"]
 ],
 C2:[
 ["s","1A_CAkYt3GY","What Is Philosophy?",11,"81","CrashCourse",1],
@@ -226,17 +193,10 @@ C2:[
 ["v","wjgGvuAT_BM","Bitcoin Part 1",0,"2","elllo"],
 ["v","biNWv0gNU_A","Breaking Bad Habits",0,"3","elllo"],
 ["v","JAGxAzOZvho","Health Coach",0,"3","elllo"],
-["p","https://elllo.org/Audio/A1301/1302-amy-small-changes.mp3","Change Climate Change",0,"7","elllo"],
-["p","https://elllo.org/Audio/A1301/1301-amy-climate-change.mp3","Climate Change",0,"7","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1251-1300/1299-Spencer-Curtis-ComfortClothing.mp3","Fashion Sense",3,"4","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1201-1250/1249-Todd-Life.mp3","Life on the Road",3,"74","elllo"],
-["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1251-1300/1259-Spencer-Curtis-1-Company.mp3","Good Company",0,"2","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1201-1250/1222-Peter-Ships.mp3","Shipwrecks",3,"71","elllo"],
 ["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1151-1200/1171-Nathan-Rage.mp3","Road Rage",3,"53","elllo"],
-["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1151-1200/1167-Julia-Trip1.mp3","Cambodia Road Trip Part 1",4,"74","elllo"],
-["p","https://elllo.org/Audio/A1051/1094-Rachel-Welfare.mp3","Welfare",0,"8","elllo"],
-["p","https://elllo.org/Audio/A1051/1053-Ray-CustomBan.mp3","Banned by Customs",0,"2","elllo"],
-["p","https://elllo.org/Audio/A0951/985-Greg-Organs.mp3","Organ Donation",0,"8","elllo"],
-["p","https://elllo.org/Audio/A0951/983-Greg-Wages.mp3","Minimum Wage",0,"2","elllo"]
+["p","https://s3-us-west-1.amazonaws.com/elllo-audio/views-1151-1200/1167-Julia-Trip1.mp3","Cambodia Road Trip Part 1",4,"74","elllo"]
 ]
 }};

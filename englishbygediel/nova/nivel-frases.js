@@ -1,7 +1,7 @@
 /* ÁREA NOVA · frases, objetos, expressões e textos por NÍVEL (A2 a C2). O A1 usa as frases que já existem em membros-tarefas.js.
    Formato: inglês=português, separados por | . Pra acrescentar, é só escrever na linha do lugar e do nível.
    FR: 4 frases por lugar e nível · OB: 6 coisas do lugar (B = B1/B2, C = C1/C2) · EX: expressões por nível · TX: textos curtos com 5 expressões marcadas entre { } */
-window.NVF = {
+window.NVFR = {
 FR: {
 'Em Casa': {
 A2: "I'm going to stay home tonight.=Vou ficar em casa hoje à noite.|Can you help me set the table?=Pode me ajudar a pôr a mesa?|I usually relax after dinner.=Eu costumo relaxar depois do jantar.|The living room is bigger than my bedroom.=A sala é maior que o meu quarto.",

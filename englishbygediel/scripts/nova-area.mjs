@@ -21,22 +21,36 @@ try {
   const cssRel = Function('return ' + corte.replace(/\+\s*$/, ''))(), av = (dash.match(/'(\.md-av\{[^']*)'/) || [])[1] || '';
   fs.writeFileSync(path.join(raiz, 'nova/relatorio.css'), GER + NVT.tok(av + '\n' + cssRel + '\n@media print{body>*:not(#nv-relv){display:none!important}#nv-relv{position:static!important;background:#fff!important;padding:0!important}.rp{box-shadow:none;border-radius:0;max-width:none}.rp-bar{display:none!important}}\n'));
   // os estilos da pasta nova/, juntos e já com as medidas; os dos jogos vão num arquivo à parte
-  fs.writeFileSync(path.join(raiz, 'nova/estilo.css'), GER + medidas() + ['nova.css', 'aluno.css', 'admin.css', 'professor.css', 'tamanho.css', 'leve.css'].map(f => NVT.tok(le('nova/' + f))).join('\n'));
+  fs.writeFileSync(path.join(raiz, 'nova/estilo.css'), GER + medidas() + ['nova.css', 'aluno.css', 'admin.css', 'professor.css', 'nivel.css', 'tamanho.css', 'leve.css'].map(f => NVT.tok(le('nova/' + f))).join('\n'));
   fs.writeFileSync(path.join(raiz, 'nova/jogos-estilo.css'), GER + medidas() + NVT.tok(le('nova/jogos.css')));
   const troca = (re, por, oque) => { if (!re.test(h)) throw new Error('não achei ' + oque + ' na membros.html'); h = h.replace(re, () => por); };
   troca(/<\/style>\s*<!-- LOGIN SCREEN -->/, `</style>\n<link rel="stylesheet" href="${v('nova/estilo.css')}">\n${js('nova/tamanho.js')}\n<script>document.documentElement.classList.add('nova')</script>\n\n<!-- LOGIN SCREEN -->`, 'o fim do estilo');
-  troca(/<script src="membros-modo\.js[^>]*><\/script>/, [js('nova/regras.js'), ...(fs.existsSync(path.join(raiz, 'nova/voz-aulas.js')) ? [js('nova/voz-aulas.js')] : []), js('nova/voz.js')].join('\n'), 'membros-modo.js');
+  troca(/<script src="membros-modo\.js[^>]*><\/script>/, [js('nova/regras.js'), ...(fs.existsSync(path.join(raiz, 'nova/voz-aulas.js')) ? [js('nova/voz-aulas.js')] : []), js('nova/voz-nivel.js'), js('nova/voz.js')].join('\n'), 'membros-modo.js');
   troca(/<script src="membros-gratis\.js[^>]*><\/script>\n?/, '', 'membros-gratis.js');
   troca(/<script src="membros-topo\.js[^>]*><\/script>\n?/, '', 'membros-topo.js');
   troca(/(?=<script src="membros-idioma\.js)/, js('nova/ingles.js') + '\n', 'membros-idioma.js');
   if (!h.includes('membros-meu-perfil.js')) troca(/(?=<script src="membros-idioma\.js)/, js('membros-meu-perfil.js') + '\n', 'membros-idioma.js');   // perfil do aluno (na área atual ele entra por outro ramo)
   troca(/livro\/livro\.js\?v=\d+/, v('nova/livro.js'), 'o material das aulas');
-  troca(/<\/body>/, [js('nova/icones.js'), js('nova/marcas.js'), js('nova/capas.js'), js('nova/capas-aulas.js'), js('nova/aulas.js'), js('nova/nova.js'), js('nova/paginas.js'), js('nova/fala.js'), js('nova/aluno.js'), js('nova/prompts.js'), js('nova/telas.js'), js('nova/mundos.js'), js('nova/gente.js'), js('nova/ajustes.js'), js('nova/admin.js'), js('nova/flutua.js'), js('nova/ofertas.js'), js('nova/calendario.js'), js('nova/curriculo.js'), js('nova/professor.js'), js('nova/setas.js')].join('\n') + '\n</body>', 'o fim da página');
+  troca(/<\/body>/, [js('nova/icones.js'), js('nova/marcas.js'), js('nova/capas.js'), js('nova/capas-aulas.js'), js('nova/aulas.js'), js('nova/nova.js'), js('nova/paginas.js'), js('nova/nivel-frases.js'), js('nova/nivel-midia.js'), js('nova/nivel.js'), js('nova/jogos/som.js'), js('nova/fala.js'), js('nova/aluno.js'), js('nova/prompts.js'), js('nova/telas.js'), js('nova/mundos.js'), js('nova/gente.js'), js('nova/ajustes.js'), js('nova/admin.js'), js('nova/flutua.js'), js('nova/ofertas.js'), js('nova/calendario.js'), js('nova/curriculo.js'), js('nova/professor.js'), js('nova/setas.js')].join('\n') + '\n</body>', 'o fim da página');
   /* leveza (nova/leve.css e nova/leve.js) */
   // cópia do membros-app.js em que os ícones 3D antigos só baixam se aparecerem na tela (a área nova troca quase todos pelos de linha)
   const app = fs.readFileSync(path.join(raiz, 'membros-app.js'), 'utf8'), app2 = app.replace("return '<img class=\"ic3d'", "return '<img loading=\"lazy\" class=\"ic3d'").replace("<img class=\"bgi\" src", "<img loading=\"lazy\" class=\"bgi\" src").replace("<img class=\"fg a-'", "<img loading=\"lazy\" class=\"fg a-'");
   if (app2.length - app.length !== 45) throw new Error('membros-app.js mudou de forma');
-  fs.writeFileSync(path.join(raiz, 'nova/app.js'), '/* GERADO por scripts/nova-area.mjs a partir de membros-app.js. Não editar aqui. */\n' + app2);
+  // professor: todas as aulas contam como vistas e o nível é C2, só no aparelho dele. ST (o que vai pro banco, pro perfil e pras maratonas) continua só com o que ele abriu de verdade
+  let app3 = app2; const trocaA = (de, por, n = 1) => { if (app3.split(de).length - 1 !== n) throw new Error('membros-app.js mudou de forma: ' + de); app3 = app3.split(de).join(por); };
+  trocaA("  var FLAT=null,hmIdx=-1,TODAS_AULAS=null;", `  var FLAT=null,hmIdx=-1,TODAS_AULAS=null;
+  function profNao(){return LS.get('nv_prof_nao',{});}
+  function jaViu(id){return souAdmin()?!profNao()[id]:(ST.vistas||[]).indexOf(id)>=0;}
+  function nAulas(){return souAdmin()&&FLAT?FLAT.filter(function(x){return (!window.isOpen||isOpen(x.l))&&jaViu(x.l.id);}).length:(ST.vistas||[]).length;}
+  function meuNivel(){return souAdmin()?LS.get('nv_prof_nivel','C2'):ST.nivel;}`);
+  trocaA("TODAS_AULAS.forEach(function(l){if(ST.vistas.indexOf(l.id)>=0)", "TODAS_AULAS.forEach(function(l){if(jaViu(l.id))");
+  trocaA("nivel:ST.nivel||null,aulas:ids", "nivel:meuNivel()||null,aulas:ids"); trocaA("window._isAdmin].join();if(g!==_sig){_sig=g;", "window._isAdmin,LS.get('nv_prof_nivel','')].join();if(g!==_sig){_sig=g;pubJogos();");
+  trocaA("function aulasVistas(){return (ST.vistas||[]).length;}", "function aulasVistas(){return nAulas();}"); trocaA("if(!FLAT)return null;var v=ST.vistas||[];", "if(!FLAT)return null;"); trocaA("isOpen(it.l))&&v.indexOf(it.l.id)<0;", "isOpen(it.l))&&!jaViu(it.l.id);");
+  trocaA("    if(ST.nivel)return /^A1/i.test(ST.nivel);", "    if(meuNivel())return /^A1/i.test(meuNivel());");
+  trocaA("eu:function(){return {nivel:ST.nivel,prisma:ST.prisma,", "eu:function(){return {nivel:meuNivel(),prisma:ST.prisma,prismaTop:(ST.prismaRes||{}).top||[],"); trocaA("seq:sequencia(),aulas:(ST.vistas||[]).length,", "seq:sequencia(),aulas:nAulas(),");
+  trocaA("vista:function(id){return (ST.vistas||[]).indexOf(id)>=0;}", "vista:function(id){return jaViu(id);}");
+  trocaA("alternarVista:function(id){", "alternarVista:function(id){if(souAdmin()){var pn=profNao();if(pn[id])delete pn[id];else pn[id]=1;LS.set('nv_prof_nao',pn);pubJogos();return !pn[id];}");
+  fs.writeFileSync(path.join(raiz, 'nova/app.js'), '/* GERADO por scripts/nova-area.mjs a partir de membros-app.js. Não editar aqui. */\n' + app3);
   troca(/membros-app\.js\?v=\d+/, v('nova/app.js'), 'o membros-app.js');
   troca(/<script src="sb-fallback\.js[^>]*><\/script>/, h.match(/<script src="sb-fallback\.js[^>]*><\/script>/)[0] + '\n' + js('nova/leve.js'), 'o sb-fallback.js');
   troca(/<\/body>/, "<script>document.documentElement.classList.add('nv-ok')</script>\n</body>", 'o fim da página');
@@ -44,7 +58,7 @@ try {
   troca(/<link rel="stylesheet" href="(https:\/\/fonts\.googleapis\.com[^"]*)">/, h.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^"]*"/)[0] + ' media="print" onload="this.media=\'all\'">', 'as letras antigas');
   troca(/<link rel="manifest"/, '<link rel="preconnect" href="https://jzdxcefnlwjgimymgsux.supabase.co" crossorigin>\n<link rel="preconnect" href="https://cdn.jsdelivr.net">\n<link rel="manifest"', 'o começo da página');
   // jogos: jogos-area.html é a jogos.html (que não muda) com a voz gravada e, por cima, os jogos no visual novo e o conteúdo por nível (nova/jogos/)
-  const vozJ = ['nova/voz-aulas.js', 'nova/voz-jogos.js', 'nova/voz.js'].filter(f => fs.existsSync(path.join(raiz, f)));
+  const vozJ = ['nova/voz-aulas.js', 'nova/voz-jogos.js', 'nova/voz-nivel.js', 'nova/voz.js'].filter(f => fs.existsSync(path.join(raiz, f)));
   h = h.replace('</head>', () => `<script>window.NV_VOZ=${JSON.stringify(vozJ.map(v))}</script>\n</head>`);
   // só os ícones que os jogos usam (o convidado não baixa os 157 KB da lista inteira)
   const W0 = globalThis.window; globalThis.window = {}; Function(le('nova/icones.js') + '\n' + le('nova/marcas.js'))(); const NVI = window.NVI, MARCA = window.NVMARCA; globalThis.window = W0;
