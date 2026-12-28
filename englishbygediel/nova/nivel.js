@@ -53,7 +53,7 @@
   function passos(l, o) { o.info = Object.assign({}, o.info, { steps: l.map(function (x) { return x.en + ' = ' + x.pt; }) }); o._fr = l; }
   function sem(o) { o.info = Object.assign({}, o.info, { links: [] }); }
   function adapta(o, place, L, max) {
-    var d = dia(), f = L === 'A1' ? null : frs(place, L), id = o._id, x, l;
+    var d = dia(), f = L === 'A1' ? (place === 'No Trabalho' && W.EBG_MEUTRAB && EBG_MEUTRAB.frases(L).length ? frs(place, L) : null) : frs(place, L), id = o._id, x, l;
     if (id === 'video4' || id === 'serie') {
       l = escolhe(id === 'serie' ? 's' : 'v', L, max); if (!l.length) return o; sem(o); o._mn = o.mn = l[0][3] || o._mn;
       o.title = id === 'serie' ? 'Ver a série: ' + V.SER[L] : 'Ver 1 vídeo: ' + l[0][2]; o.sub = id === 'serie' ? 'Episódio ' + l[0][6] + ' · ' + l[0][2] : 'Nível ' + L;
@@ -80,7 +80,7 @@
     else if (id === 'comentar') { l = pares(F.CO[L]); passos(l, o); }
     else if (id === 'perguntaFam') { l = pares(F.PF[L]); passos(l, o); o.title = 'Perguntar em inglês pra alguém de casa: "' + l[0].en + '"'; o.sub = l[0].pt; }
     else if (id === 'shadow') { l = f ? f : ex('A1', 4, 1); passos(l, o); o._g = { f: 'Ouça e fale junto, imitando o ritmo da voz.', x: 1, b: 0 }; }
-    else if (L === 'A1') return o;
+    else if (!f) return o;
     else if (id === 'frase1') { x = f[d % 4]; passos([x], o); o.title = 'Frase pra usar agora: "' + x.en + '"'; o.sub = x.pt; }
     else if (id === 'frases3' || id === 'frases4') { l = id === 'frases3' ? [0, 1, 2].map(function (i) { return f[(d + i) % 4]; }) : f; passos(l, o); o.sub = l[0].en + ' · ' + l[1].en; }
     else if (id === 'frase1esc') { x = f[(d + 1) % 4]; passos([x], o); o.title = 'Escrever a sua versão de: "' + x.en + '"'; o.sub = 'Copie e troque uma parte pela sua realidade'; }

@@ -2,7 +2,7 @@
    Uso: node scripts/conteudo.mjs */
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const R = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), le = f => fs.readFileSync(path.join(R, f), 'utf8'), tem = f => fs.existsSync(path.join(R, f));
-const T = JSON.parse(le('nova/conteudo/tempos.json')); let n = 0, falta = [], NO_AR = ['historia', 'debate', 'ditado'];   // práticas já liberadas na área nova
+const T = JSON.parse(le('nova/conteudo/tempos.json')); let n = 0, falta = [], NO_AR = ['historia', 'debate', 'ditado', 'profissao'];   // práticas já liberadas na área nova
 export function ler(txt) {
   const L = []; let c;
   txt.split('\n').forEach(l => {
