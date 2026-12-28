@@ -26,7 +26,7 @@ button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline
 .capa{height:100svh;min-height:560px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:90px var(--m) max(7svh,44px)}
 .capa .ret{position:absolute;right:max(2vw,calc(var(--m) - 60px));bottom:0;height:min(86svh,62vw);width:auto;-webkit-mask-image:linear-gradient(#000 74%,transparent 99%);mask-image:linear-gradient(#000 74%,transparent 99%)}
 .capa .tx{position:relative;width:min(100%,54vw)}.capa h1{font-size:clamp(58px,8.4vw,136px);line-height:1.27}.capa p{margin-top:24px;font-size:clamp(20px,1.9vw,27px);line-height:1.32;max-width:23em;color:#d5dcea}
-.ini{display:inline-flex;align-items:center;gap:12px;height:58px;margin-top:34px;padding:0 28px 0 22px;border:0;border-radius:29px;background:var(--latao);color:var(--tinta);font-weight:600;font-size:18px;text-decoration:none;transition:background .2s;--s:22px}
+.tm .pp[hidden]{display:none}.capa .ini{padding:0 30px}.ini{display:inline-flex;align-items:center;gap:12px;height:58px;margin-top:34px;padding:0 28px 0 22px;border:0;border-radius:29px;background:var(--latao);color:var(--tinta);font-weight:600;font-size:18px;text-decoration:none;transition:background .2s;--s:22px}
 @media(hover:hover){.ini:hover{background:#ecca82}}
 /* 2 · o que a pessoa precisa → o que o plano faz */
 .nec{display:grid;align-content:center;gap:clamp(24px,5svh,56px);padding:84px var(--m) 40px}
