@@ -483,4 +483,6 @@
 .nova body.nv-mini #nv-cfg{display:none!important}
 
 .nova .games-frame-wrap.menu{min-height:0;overflow:visible}
+.nova .games-frame-wrap.nv-palco{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0;z-index:9000;background:#0a1536!important}
+.nova.nv-jogando #pane-jogos{animation:none!important;transform:none!important}.nova.nv-jogando .main{z-index:9000!important}
 .nova #pane-jogos .gf-btn{display:inline-flex!important;align-items:center;justify-content:center;line-height:1}

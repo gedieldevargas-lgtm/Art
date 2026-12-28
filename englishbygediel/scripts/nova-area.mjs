@@ -43,11 +43,24 @@ try {
   // já abre a conexão com o banco enquanto a página monta; letras antigas não seguram mais a primeira tela
   troca(/<link rel="stylesheet" href="(https:\/\/fonts\.googleapis\.com[^"]*)">/, h.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^"]*"/)[0] + ' media="print" onload="this.media=\'all\'">', 'as letras antigas');
   troca(/<link rel="manifest"/, '<link rel="preconnect" href="https://jzdxcefnlwjgimymgsux.supabase.co" crossorigin>\n<link rel="preconnect" href="https://cdn.jsdelivr.net">\n<link rel="manifest"', 'o começo da página');
-  // jogos em tela cheia, já com a voz gravada (a jogos.html não muda)
+  // jogos: jogos-area.html é a jogos.html (que não muda) com a voz gravada e, por cima, os jogos no visual novo e o conteúdo por nível (nova/jogos/)
   const vozJ = ['nova/voz-aulas.js', 'nova/voz-jogos.js', 'nova/voz.js'].filter(f => fs.existsSync(path.join(raiz, f)));
   h = h.replace('</head>', () => `<script>window.NV_VOZ=${JSON.stringify(vozJ.map(v))}</script>\n</head>`);
-  const jg = fs.readFileSync(path.join(raiz, 'jogos.html'), 'utf8');
-  if (/<script src="voz\.js[^>]*><\/script>/.test(jg)) { fs.writeFileSync(path.join(raiz, 'jogos-area.html'), jg.replace(/<script src="voz\.js[^>]*><\/script>/, m => m + '\n' + vozJ.map(js).join('\n'))); h = h.replace('<a href="jogos.html" target="_blank"', '<a href="jogos-area.html" target="_blank"'); }
+  // só os ícones que os jogos usam (o convidado não baixa os 157 KB da lista inteira)
+  const W0 = globalThis.window; globalThis.window = {}; Function(le('nova/icones.js') + '\n' + le('nova/marcas.js'))(); const NVI = window.NVI, MARCA = window.NVMARCA; globalThis.window = W0;
+  const usados = [...new Set(['vivo', 'convidado', 'pecas'].flatMap(f => [...le('nova/jogos/' + f + '.js').matchAll(/'([a-z0-9-]+)'/g)].map(m => m[1])).filter(n => NVI[n]))], falta = ['esq', 'som', 'mudo', 'check', 'x', 'fogo'].filter(n => !usados.includes(n));
+  if (falta.length) throw new Error('ícones dos jogos: ' + falta);
+  fs.writeFileSync(path.join(raiz, 'nova/jogos/icones.js'), GER.replace(', em px normal', '') + 'window.NVI=' + JSON.stringify(Object.fromEntries(usados.map(n => [n, [NVI[n][0]]]))) + ';window.NVMARCA=' + JSON.stringify({ whatsapp: MARCA.whatsapp }) + ';\n');
+  fs.writeFileSync(path.join(raiz, 'nova/jogos/ui-estilo.css'), GER + medidas() + NVT.tok(le('nova/jogos/ui.css')));
+  const cssJ = `<link rel="stylesheet" href="${v('nova/jogos/ui-estilo.css')}">`, baseJ = ['icones', 'som', 'pecas', 'sala'].map(f => js('nova/jogos/' + f + '.js'));
+  let jg = le('jogos.html'); const trocaJ = (re, por, oque) => { if (!re.test(jg)) throw new Error('não achei ' + oque + ' na jogos.html'); jg = jg.replace(re, por); };
+  trocaJ(/<script src="voz\.js[^>]*><\/script>/, m => m + '\n' + vozJ.map((f, i) => i ? js(f) : js(f).replace('<script', '<script id="nvz"')).join('\n'), 'a voz');
+  trocaJ(/<\/head>/, () => cssJ + '\n</head>', 'o fim do cabeçalho');
+  trocaJ(/<\/body>/, () => [...baseJ, js('nova/jogos/qr.js'), js('nova/jogos/banco-quiz.js'), js('nova/jogos/vivo.js')].join('\n') + '\n</body>', 'o fim da página');
+  fs.writeFileSync(path.join(raiz, 'jogos-area.html'), jg.replace(/<!doctype html>/i, m => m + '\n<!-- GERADA por scripts/nova-area.mjs a partir da jogos.html. Não editar aqui: mexa na pasta nova/jogos/. -->'));
+  troca(/data-src="jogos\.html"/, 'data-src="jogos-area.html"', 'a tela dos jogos'); troca(/<a href="jogos\.html" target="_blank"/, '<a href="jogos-area.html" target="_blank"', 'os jogos em tela cheia');
+  // página de quem foi convidado pra uma partida: sem cadastro e sem nada do banco
+  fs.writeFileSync(path.join(raiz, 'jogar.html'), le('nova/jogos/jogar.modelo.html').replace('<!--CSS-->', () => cssJ).replace('<!--JS-->', () => [...baseJ, js('nova/jogos/convidado.js')].join('\n')));
   troca(/<div id="login-screen" class="boot">/, '<div id="nv-ab" aria-hidden="true"></div>\n<script>' + le('nova/abertura.js').replace(/^\/\*[\s\S]*?\*\/\s*/, '') + '</script>\n<div id="login-screen" class="boot">', 'a tela de entrada');   // abertura com a logo: dentro da página, sem mais um pedido
   troca(/&enablejsapi=1&origin=/, '&enablejsapi=1&playsinline=1&origin=', 'o vídeo da aula');   // no iPhone o vídeo toca na página, e assim consegue ir pro canto
   h = h.replace('<!doctype html>', '<!doctype html>\n<!-- GERADA por scripts/nova-area.mjs a partir da membros.html. Não editar aqui: mexa na pasta nova/. -->');
