@@ -1,7 +1,7 @@
 /* ÁREA NOVA · Calendário do modo professor (pedido de 28/12): as aulas fixas e os compromissos, no jeito da agenda da Central.
    A mesma tela serve pra qualquer professor. Só no Modo administrador dá pra abrir o calendário de outro professor e pôr compromisso nele.
    Os compromissos ficam na tabela prof_agenda (supabase/RODAR-24-CALENDARIO.sql). Enquanto ela não existe, ficam no aparelho.
-   Ligações preparadas e desligadas: Central (cfg.centralAgenda) e Google Agenda (cfg.gcalId). */
+   A agenda da Central aparece aqui só no login do Gediel e só pra leitura. A do Google de cada professor está pronta e desligada (cfg.gcalId). */
 (function () {
   'use strict';
   var W = window, D = document, NV = W.NV; if (!NV) return; var ic = NV.ic;
@@ -13,6 +13,7 @@
   var ld = function (k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, sv = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   var aviso = function (t, ok) { if (W.toast) toast(t, ok ? '#10b981' : '#ef4444'); }, cfg = function () { return ((W.EBG_ACESSO || {}).estado || {}).cfg || {}; };
   var HH = function () { return celular() ? 48 : 44; }, celular = function () { return W.matchMedia('(max-width:760px)').matches; };
+  var low = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
   var LEG = [['ind', 'Individual'], ['cas', 'Casal'], ['tur', 'Turma'], ['com', 'Compromisso']];
 
   /* ───────── compromissos: no banco quando a tabela existir, senão neste aparelho ───────── */
@@ -31,15 +32,15 @@
     if (r.error || !(r.data || []).length) throw r.error || new Error('sem acesso'); c.id = r.data[0].id; return c;
   }
 
-  /* ───────── agendas de fora: Central (só o Gediel) e Google Agenda (cada professor a sua). Só leem até ele mandar ligar ───────── */
-  var GT = null;
+  /* ───────── agendas de fora: Central (só o Gediel) e Google Agenda (cada professor a sua). As duas só leem ───────── */
+  var GT = null, CT = 0, CENTRAL = 'https://' + (/^deploy-preview|^localhost/.test(location.hostname) ? 'deploy-preview-20--' : '') + 'gedielcentral.netlify.app/.netlify/functions/agenda-prof';   /* no endereço de teste usa a cópia de teste da Central */   /* só o login do Gediel consegue ler; nada é gravado lá */
   var FORA = {
-    central: { nome: 'Central', liga: function () { return cfg().centralAgenda; }, ok: function () { return !!cfg().centralAgenda; },
+    central: { nome: 'Central', liga: function () { return true; }, ok: function () { return CT === 1; },
       ler: async function () {
-        var t = (await _sb.auth.getSession()).data.session, r = await fetch(cfg().centralAgenda, { headers: { Authorization: 'Bearer ' + (t ? t.access_token : '') } }); if (!r.ok) throw new Error('central');
-        return ((await r.json()).itens || []).filter(function (x) { return !x.sala; }).map(function (x) { return { id: 'x' + x.id, t: x.t, d: x.k === 'blk' ? x.d : null, wd: x.k === 'rot' ? x.wd || [] : [], desde: x.from, s: x.s, e: x.e }; });
-      },
-      manda: async function (c) { var t = (await _sb.auth.getSession()).data.session; await fetch(cfg().centralAgenda, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (t ? t.access_token : '') }, body: JSON.stringify({ item: { id: 'ebg-' + c.id, t: c.t, d: c.d, wd: c.wd, s: c.s, e: c.e, del: c.del ? 1 : 0 } }) }); } },
+        var t = (await _sb.auth.getSession()).data.session, r;
+        try { r = await fetch(CENTRAL, { headers: { Authorization: 'Bearer ' + (t ? t.access_token : '') }, signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error('central'); r = await r.json(); CT = 1; } catch (e) { CT = -1; throw e; }
+        return (r.itens || []).map(function (x) { return { id: 'x' + x.id, t: x.t, d: x.k === 'blk' ? x.d : null, wd: x.k === 'rot' ? x.wd || [] : [], desde: x.from, pula: x.pula, s: x.s, e: x.e }; });
+      } },
     google: { nome: 'Google Agenda', liga: function () { return cfg().gcalId; }, ok: function () { return !!(GT && GT.ate > Date.now()); },
       conecta: function () {
         return new Promise(function (ok, no) {
@@ -60,7 +61,7 @@
     var l = [], w = dia(k).getDay();
     S.enc.forEach(function (e) { if (e.status === 'cancelado') return; var i = new Date(e.inicio); if (ymd(i) !== k) return; var a = S.alunos.filter(function (x) { return x.id === e.mentoria_id; })[0]; if (!a) return; var s = i.getHours() * 60 + i.getMinutes(); l.push({ id: 'e' + e.id, k: 'aula', a: a, enc: e, t: a.nome, c: tipo(a), s: s, e: s + 60, st: e.status }); });
     S.alunos.forEach(function (a) { if (!vale(a, k)) return; var s = min(a.hora); if (l.some(function (x) { return x.a === a && Math.abs(x.s - s) < 60; })) return; l.push({ id: 'f' + a.id, k: 'aula', a: a, t: a.nome, c: tipo(a), s: s, e: s + 60, st: 'fixa' }); });
-    [[S.comp, 'com'], [S.fora, 'for']].forEach(function (g) { g[0].forEach(function (c) { if (!(c.d === k || (c.wd || []).length && c.wd.indexOf(w) >= 0 && !(c.d && k < c.d) && !(c.desde && k < c.desde))) return; var s = min(c.s); l.push({ id: g[1] + c.id, k: g[1], comp: c, t: c.t, c: g[1], s: s, e: Math.max(s + 15, min(c.e)) }); }); });
+    [[S.comp, 'com'], [S.fora, 'for']].forEach(function (g) { g[0].forEach(function (c) { if (!(c.d === k || (c.wd || []).length && c.wd.indexOf(w) >= 0 && (c.pula || []).indexOf(k) < 0 && !(c.d && k < c.d) && !(c.desde && k < c.desde))) return; var s = min(c.s); if (g[1] === 'for' && l.some(function (x) { return x.k === 'aula' && Math.abs(x.s - s) < 30 && low(c.t).indexOf(low(x.t).split(' ')[0]) >= 0; })) return; l.push({ id: g[1] + c.id, k: g[1], comp: c, t: c.t, c: g[1], s: s, e: Math.max(s + 15, min(c.e)) }); }); });
     return l.sort(function (x, y) { return x.s - y.s || x.e - y.e; });
   }
   /* aulas no mesmo horário ficam lado a lado */
@@ -73,7 +74,7 @@
     function titulo() { if (vista() === 'dia') return S.ref === ymd(new Date()) ? 'Hoje' : sem(S.ref) + ', ' + dia(S.ref).getDate() + ' ' + mes(S.ref); var a = seg(S.ref), b = mais(a, 6); return dia(a).getDate() + (mes(a) === mes(b) ? '' : ' ' + mes(a)) + ' a ' + dia(b).getDate() + ' ' + mes(b); }
     function topo() {
       return '<div class="cal-t"><h2>' + E(titulo()) + '</h2><div class="cal-nv"><button type="button" data-cal="ant" aria-label="Anterior">' + ic('esq') + '</button><button type="button" data-cal="hoje">Hoje</button><button type="button" data-cal="prox" aria-label="Próximo">' + ic('dir') + '</button></div><div class="cal-vs" role="group" aria-label="Ver por">' + [['dia', 'Dia'], ['sem', 'Semana']].map(function (x) { return '<button type="button" data-cal="vista" data-v="' + x[0] + '" aria-pressed="' + (vista() === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-        (F ? '<button type="button" class="cal-lg" data-cal="liga">' + ic('repetir') + '<span>' + F.nome.split(' ')[0] + '<em>' + (F.nome.split(' ')[1] ? ' ' + F.nome.split(' ')[1] : '') + '</em></span><i class="cal-pt' + (F.ok() ? ' ok' : '') + '"></i></button>' : '') + '<button type="button" class="cal-mais" data-cal="novo" aria-label="Novo">' + ic('mais1') + '<span>Novo</span></button></div>';
+        (F ? '<button type="button" class="cal-lg" data-cal="liga">' + ic('repetir') + '<span>' + F.nome.split(' ')[0] + '<em>' + (F.nome.split(' ')[1] ? ' ' + F.nome.split(' ')[1] : '') + '</em></span><i class="cal-pt' + (F.ok() ? ' lig' : '') + '"></i></button>' : '') + '<button type="button" class="cal-mais" data-cal="novo" aria-label="Novo">' + ic('mais1') + '<span>Novo</span></button></div>';
     }
     function bloco(x, y0, hh) { var alt = Math.max(24, (x.e - x.s) / 60 * hh - 3); return '<button type="button" class="cal-b c-' + x.c + (x.st === 'pedido' ? ' ped' : '') + (x.st === 'feito' ? ' feito' : '') + (alt < 40 ? ' bx' : '') + '" data-cal="item" data-id="' + E(x.id) + '" style="top:' + ((x.s - y0) / 60 * hh).toFixed(1) + 'px;height:' + alt.toFixed(1) + 'px;left:' + (x.f / x.n * 100) + '%;width:calc(' + (100 / x.n) + '% - 3px)"><b>' + E(x.t) + '</b><small>' + hm(x.s) + '</small></button>'; }
     function semana() {
@@ -94,9 +95,10 @@
     async function busca() {
       S.alunos = K.alunos(); S.enc = K.enc(); pinta();
       try { S.comp = await lerComp(K.dono); } catch (e) { aviso('Não consegui abrir os compromissos'); }
-      await busFora(); pinta();
+      pinta(); await busFora(); pinta();
     }
-    async function busFora() { if (!F || !F.ok()) return; try { S.fora = await F.ler(mais(seg(S.ref), -7), mais(seg(S.ref), 13)); } catch (e) { S.fora = []; } }
+    var ult = 0;
+    async function busFora() { ult = Date.now(); if (!F || K.fora === 'google' && !F.ok()) return; try { S.fora = await F.ler(mais(seg(S.ref), -7), mais(seg(S.ref), 13)); } catch (e) { S.fora = []; } }
     /* pôr ou mudar */
     function editar(c, k, h) {
       var novo = !c, aula = novo && K.novaAula && !K.dono.exemplo; c = c || { t: '', d: k || S.ref, wd: [], s: h || '09:00', e: h ? hm(Math.min(min(h) + 60, 1439)) : '10:00' };
@@ -119,12 +121,11 @@
     }
     async function salva(c) {
       try { await gravaComp(K.dono, c); } catch (e) { return aviso('Não salvou. Tenta de novo.'); }
-      if (K.fora === 'central' && F.ok()) F.manda(c).catch(function () { aviso('Salvou aqui, mas não chegou na Central'); });
       NV.fechaFolha(); if (!c.del) S.ref = c.d; S.comp = await lerComp(K.dono).catch(function () { return S.comp; }); pinta(); aviso(c.del ? 'Apagado' : 'Salvo', 1);
     }
     function ligacao() {
       var on = F.ok(), pode = !!F.liga(), g = K.fora === 'google';
-      NV.folha('<h2>' + F.nome + '</h2><div class="cal-es ' + (on ? 'ok' : '') + '">' + ic(on ? 'okc' : 'relogio') + '<b>' + (on ? 'Ligada' : pode ? 'Falta conectar' : 'Ainda não ligada') + '</b></div><ul class="cal-ul"><li>' + ic('okc') + 'As aulas fixas já aparecem aqui</li><li>' + ic(on ? 'okc' : 'relogio') + (g ? 'Os compromissos do seu Google entram junto' : 'Os outros compromissos da Central entram junto') + '</li></ul>' + (g && pode && !on ? '<button type="button" class="nv-btn" id="cal-cg">Conectar</button>' : ''), 'fo-prp fo-cal', F.nome);
+      NV.folha('<h2>' + F.nome + '</h2><div class="cal-es ' + (on ? 'ok' : '') + '">' + ic(on ? 'okc' : 'relogio') + '<b>' + (on ? 'Ligada' : !g && CT < 0 ? 'A Central não respondeu agora' : pode ? 'Falta conectar' : 'Ainda não ligada') + '</b></div><ul class="cal-ul"><li>' + ic('okc') + 'As aulas fixas já aparecem aqui</li><li>' + ic(on ? 'okc' : 'relogio') + (g ? 'Os compromissos do seu Google entram junto' : 'Os compromissos marcados na Central também') + '</li>' + (g ? '' : '<li>' + ic('olho') + 'Só o seu login vê</li><li>' + ic('lapis') + 'Pra mudar um deles, abra a Central</li>') + '</ul>' + (g ? '' : '<a class="nv-btn" target="_blank" rel="noopener" href="https://gedielcentral.netlify.app/#agd">Abrir a Central</a>') + (g && pode && !on ? '<button type="button" class="nv-btn" id="cal-cg">Conectar</button>' : ''), 'fo-prp fo-cal', F.nome);
       var b = D.getElementById('cal-cg'); if (b) b.onclick = async function () { b.disabled = true; try { await F.conecta(); NV.fechaFolha(); await busFora(); pinta(); } catch (e) { b.disabled = false; aviso('O Google não conectou'); } };
     }
     function ver(x) {
@@ -144,7 +145,7 @@
       if (k === 'item') { S.dt = b.closest('.cal-col') ? b.closest('.cal-col').dataset.d : S.ref; var x = doDia(S, S.dt).filter(function (y) { return y.id === b.dataset.id; })[0]; if (x) ver(x); }
     }
     busca();
-    return { pinta: function () { S.alunos = K.alunos(); S.enc = K.enc(); pinta(); }, sai: function () { viva = false; K.host.removeEventListener('click', clique); }, estado: S };
+    return { pinta: function () { S.alunos = K.alunos(); S.enc = K.enc(); pinta(); if (Date.now() - ult > 12e4) busFora().then(pinta); }, sai: function () { viva = false; K.host.removeEventListener('click', clique); }, estado: S };
   };
   W.EBG_CAL.tabela = temTabela;
 })();
