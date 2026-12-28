@@ -16,4 +16,19 @@
     a.src = 'nova/voz/sim/' + c.dataset.p + '-' + G.nome(G.chave(t)) + '.mp3'; a.defaultPlaybackRate = a.playbackRate = rate < .7 ? .72 : rate < .85 ? .86 : 1; try { a.preservesPitch = true; } catch (e) {}
     var r = a.play(); if (r && r.catch) r.catch(function (e) { if (e && e.name === 'AbortError') return; cai(); });
   };
+  /* falar: o botão fica no mesmo lugar e muda de cara (Falar, Parar, Escrevendo). Na página antiga ele ganhava a classe "rec", que é a do selo de recorde, e ia parar em cima do título */
+  var K = window.EBG_KQ, ESPERA = 0; function aviso(t) { var h = document.getElementById('hx'); if (h) h.innerHTML = '<div class="ph" role="status">' + t + '</div>'; }
+  window.listen = listen = function (b, ta) {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return aviso('Este navegador não ouve. Digite a resposta ou abra no Chrome ou no Safari.');
+    function cara(e) { if (!b.isConnected) return; b.className = 'btn' + (e ? ' km-' + e : ''); b.innerHTML = e === 'on' ? '<s></s>Parar' : e === 'fim' ? 'Escrevendo…' : K.ic('microfone') + 'Falar'; }
+    if (REC) { cara('fim'); REC.stop(); clearTimeout(ESPERA); ESPERA = setTimeout(function () { if (REC) { try { REC.abort(); } catch (e) {} REC = null; } cara(''); }, 4000); return; }
+    if (cala) try { cala(); } catch (e) {} para(); var h = document.getElementById('hx'), r = new SR(), base = ta.value ? ta.value.trim() + ' ' : ''; if (h && h.querySelector('[role="status"]')) h.innerHTML = '';
+    r.lang = 'en-US'; r.continuous = true; r.interimResults = true;
+    r.onresult = function (e) { var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; if (!ta.disabled && !document.querySelector('#hx .fbk')) { ta.value = base + t; ta.scrollTop = ta.scrollHeight; } };
+    r.onend = function () { clearTimeout(ESPERA); if (REC === r) REC = null; cara(''); };
+    r.onerror = function (e) { if (/not-allowed|service/.test(e.error)) aviso('Libere o microfone no navegador e toque em Falar de novo.'); else if (e.error === 'no-speech' && !ta.value) aviso('Não ouvi nada. Toque em Falar e responda em voz alta.'); };
+    try { r.start(); REC = r; cara('on'); } catch (e) { REC = null; aviso('O microfone não abriu. Toque em Falar de novo.'); }
+  };
+  /* depois da nota, no celular, leva a tela até ela */
+  var reage = window.EBG_REAGE; window.EBG_REAGE = function (bom) { reage(bom); setTimeout(function () { var n = document.getElementById('nx'), c = n && n.closest('.ansbox'); if (c && n.getBoundingClientRect().bottom > innerHeight) c.scrollIntoView({ block: 'end', behavior: 'smooth' }); }, 60); };
 })();

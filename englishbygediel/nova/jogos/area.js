@@ -15,7 +15,7 @@
   /* ---------- topo dos jogos ---------- */
   function atual() { var m = location.hash.match(/^#([gs])\/(\w+)/); return m ? m[2] : ''; }
   function mudoBot() { return '<button type="button" class="kico" data-mudo aria-label="' + (ST.mute ? 'Ligar o som' : 'Desligar o som') + '">' + ic(ST.mute ? 'mudo' : 'som') + '</button>'; }
-  head = function (g, extra) { return '<div class="top kt"><button type="button" class="kico" data-volta aria-label="Voltar">' + ic('esq') + '</button><div class="mono"><span class="lvp">' + EBG_NV() + '</span>' + esc(g.n) + '</div>' + (extra || '') + mudoBot() + '</div>'; };
+  head = function (g, extra) { return '<div class="top kt"><button type="button" class="kico" data-volta aria-label="Voltar">' + ic('esq') + '</button><div class="mono"><span class="lvp">' + EBG_NV() + '</span><span class="ktn">' + esc(g.n) + '</span></div>' + (extra || '') + mudoBot() + '</div>'; };
   D.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-volta],[data-mudo]'); if (!t) return;
     if (t.hasAttribute('data-volta')) { if (location.hash) location.hash = ''; else menu(); return; }
@@ -23,7 +23,7 @@
   });
 
   /* ---------- emojis viram ícones de linha (menos onde a figura é o próprio jogo: memória, dado, avatar) ---------- */
-  var EMO = {}; ('✅check ❌x ✕x ✖x ⏭dir ⏰relogio ⏱relogio 🔊ouvir 🔀embaralhar 🔁repetir 🔄repetir 🎲dado ✋mao 🚫proibido 🏆trofeu 👑trofeu 🔥fogo 💡brilho 🤝aperto 👥pessoas 📱celular 🎤microfone 🎙microfone 📡sinal 📘livro 📗livro ⭐estrela 👁olho 🧽trocar 🗑lixo ✏lapis 🎰dado 🐢pausa 🌊ondas ☀sol 🏳bandeira ✂tesoura 🎁presente 🎉confete 🥇medalha 🥈medalha 🥉medalha ⏩dir ▶play ⬆subir ⌫esq 😕triste 🙂rosto 🆕mais1 🧠cerebro 🎨paleta ⚔aperto 🎧ouvir 📝nota ✍escrever 💼trabalho 👂orelha 🐌pausa 🎯alvo ⚠aviso 🌱planta 🌿folha 🌳natureza 💪peso 🛂arquivo 📚modulos 🔎lupa 🔍lupa 🏅medalha 🙏oracao 🌶fogo 💬conversa ❤coracao ♥coracao 💛coracao 🎭palco 🏠casa ◀esq 🧊gelo ♻repetir 🏷lista 🐾folha 📺tv 🦸raio 🎬filme 📜livro').split(' ').forEach(function (p) { var c = Array.from(p)[0]; EMO[c] = p.slice(c.length); });
+  var EMO = {}; ('✅check ❌x ✕x ✖x ⏭dir ⏰relogio ⏱relogio 🔊ouvir 🔀embaralhar 🔁repetir 🔄repetir 🎲dado ✋mao 🚫proibido 🏆trofeu 👑trofeu 🔥fogo 💡brilho 🤝aperto 👥pessoas 📱celular 🎤microfone 🎙microfone 📡sinal 📘livro 📗livro ⭐estrela 👁olho 🧽trocar 🗑lixo ✏lapis 🎰dado 🐢ampulheta 🌊ondas ☀sol 🏳bandeira ✂tesoura 🎁presente 🎉confete 🥇medalha 🥈medalha 🥉medalha ⏩dir ▶play ⬆subir ⌫esq 😕triste 🙂rosto 🆕mais1 🧠cerebro 🎨paleta ⚔aperto 🎧ouvir 📝nota ✍escrever 💼trabalho 👂orelha 🐌ampulheta 🎯alvo ⚠aviso 🌱planta 🌿folha 🌳natureza 💪peso 🛂arquivo 📚modulos 🔎lupa 🔍lupa 🏅medalha 🙏oracao 🌶fogo 💬conversa ❤coracao ♥coracao 💛coracao 🎭palco 🏠casa ◀esq 🧊gelo ♻repetir 🏷lista 🐾folha 📺tv 🦸raio 🎬filme 📜livro').split(' ').forEach(function (p) { var c = Array.from(p)[0]; EMO[c] = p.slice(c.length); });
   var RX = /(?:\p{Extended_Pictographic}|[✕✖⌫◀])(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}]|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu, PULA = '.mc,.cube,.fface,.pc-q,.pc-logo,script,style,textarea,.stamp,.kq,.fh-name,.fh-cd,svg';
   function limpa(r) {
     var g = atual(); r.querySelectorAll('.ce-big').forEach(function (e) { if (!g || e.dataset.k) return; e.dataset.k = 1; e.innerHTML = '<img class="kfig" src="nova/img/jogos/' + g + '.webp" alt="" onerror="this.remove()">'; });
