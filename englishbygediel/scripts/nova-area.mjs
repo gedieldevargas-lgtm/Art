@@ -61,7 +61,7 @@ try {
   let jg = le('jogos.html'); const trocaJ = (re, por, oque) => { if (!re.test(jg)) throw new Error('não achei ' + oque + ' na jogos.html'); jg = jg.replace(re, por); };
   const temJ = f => fs.existsSync(path.join(raiz, 'nova/jogos/' + f)), pele = `<link rel="stylesheet" href="${v('nova/jogos/pele-estilo.css')}">`;
   trocaJ(/<script src="voz\.js[^>]*><\/script>/, m => m + '\n' + vozJ.map((f, i) => i ? js(f) : js(f).replace('<script', '<script id="nvz"')).join('\n'), 'a voz');
-  trocaJ(/<script src="vocab\/motor\.js[^>]*><\/script>/, () => (temJ('banco-c2.js') ? js('nova/jogos/banco-c2.js') + '\n' : '') + js('nova/jogos/motor.js'), 'o motor de palavras');
+  trocaJ(/<script src="vocab\/motor\.js[^>]*><\/script>/, () => (fs.existsSync(path.join(raiz, 'vocab/banco-c2.js')) ? js('vocab/banco-c2.js') + '\n' : '') + js('nova/jogos/motor.js'), 'o motor de palavras');
   trocaJ(/const head=\(/, () => 'let head=(', 'o topo dos jogos');
   trocaJ(/const lvPlat=[^\n]*/, () => 'const lvPlat=()=>EBG_NV();', 'o nível da plataforma'); trocaJ(/const faixa=[^\n]*/, () => 'const faixa=()=>0;', 'a faixa'); trocaJ(/&&!ST\.lvlManual/g, () => '', 'o nível à mão');
   trocaJ(/LVN=\{A1:1,A2:1,B1:2,B2:2,C1:3\}/, () => 'LVN={A1:1,A2:1,B1:2,B2:2,C1:3,C2:3}', 'os níveis das palavras'); trocaJ(/w\.lv=LVN\[it\.lv\]\|\|1;/, m => m + 'w.nv=it.lv;', 'o nível de cada palavra');
