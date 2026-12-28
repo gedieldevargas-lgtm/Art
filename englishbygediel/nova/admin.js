@@ -276,7 +276,7 @@
   var arT = 0; new MutationObserver(function () { if (!arT) arT = setTimeout(function () { arT = 0; arruma(); }, 16); }).observe(H, { childList: true, subtree: true });
 
   /* ───────── abrir, voltar, sair ───────── */
-  function cab() { var x = pilha[pilha.length - 1], t = T[x.k]; raiz.querySelector('.adn-h h1').textContent = t.t; raiz.querySelector('.adn-hr').innerHTML = (t.d ? t.d() : '') + (x.k === 'home' ? '<button type="button" class="adn-v" data-mm="aluno" aria-label="Ver como aluno">' + ic('olho') + '</button>' : ''); }
+  function cab() { var x = pilha[pilha.length - 1], t = T[x.k]; raiz.querySelector('.adn-h h1').textContent = t.t; raiz.querySelector('.adn-hr').innerHTML = (t.d ? t.d() : '') + (x.k === 'home' ? NVT.botao() + '<button type="button" class="adn-v" data-mm="aluno" aria-label="Ver como aluno">' + ic('olho') + '</button>' : ''); }
   function mostra(op) {
     var x = pilha[pilha.length - 1]; vez++; devolve(); mSt.textContent = ''; H.innerHTML = ''; H.className = ''; C.innerHTML = ''; raiz.dataset.t = x.k; cab(); T[x.k].m(x.a, op || {}); raiz.scrollTop = op && op.y || 0;
   }
