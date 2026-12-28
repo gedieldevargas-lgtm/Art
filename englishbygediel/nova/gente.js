@@ -22,6 +22,9 @@
   function ehProf(id) { return /professor/.test(((P.nomes || {})[id] || {}).plano || ''); }
   /* a palavra segue o papel da pessoa, não o login: professor tem alunos, aluno tem colegas (pedido de 25/12) */
   function prof() { return souProf() || !!(P.eu && ehProf(P.eu.id)); }
+  /* total de alunos que o Gediel já teve: número dito por ele em 28/12. Pra mudar, é só aqui. Vale só no perfil dele; as listas seguem com a contagem de verdade */
+  var ALUNOS_ATE_HOJE = 832;
+  function total(id, n) { return P.regra && id === P.regra ? Math.max(ALUNOS_ATE_HOJE, n) : n; }
   function pal(n) { return prof() ? (n === 1 ? 'aluno' : 'alunos') : (n === 1 ? 'colega' : 'colegas'); }
   async function regra() { if (P.regra === undefined && W._sb) { var x = null; try { var r = await _sb.rpc('professor_id'); x = r.error ? null : r.data; } catch (e) {} P.regra = x || null; } return P.regra; }
   function todos() { var me = P.eu && P.eu.id; return Object.keys(P.nomes || {}).filter(function (i) { return i !== me && !ehProf(i); }); }
@@ -75,7 +78,7 @@
     if (pr) nc = Object.keys(r[0]).filter(function (i) { return i !== id && !ehProf(i); }).length;
     var st = [[pub.ofensiva || 0, 'dias seguidos'], [pub.vistas || 0, 'aulas'], [nc, nc === 1 ? 'colega' : 'colegas']];
     var b = o.querySelector('.gp-pe'); if (!b) return;
-    b.innerHTML = av(id, n, 'g') + '<h2>' + E(n) + '</h2>' + (pr ? '<p class="nv">Professor · ' + nc + (nc === 1 ? ' aluno</p>' : ' alunos</p>') : pub.nivel ? '<p class="nv">Nível ' + E(pub.nivel) + '</p>' : '') + (pr ? '<button type="button" class="nv-btn" data-gp="prof">' + ic('conversa') + 'Falar com o professor</button>' : '<div data-gpk="' + E(id) + '" data-gpg="1">' + botao(id, 1) + '</div><div class="st">' + st.map(function (x) { return '<span><b>' + x[0] + '</b>' + x[1] + '</span>'; }).join('') + '</div>') +
+    b.innerHTML = av(id, n, 'g') + '<h2>' + E(n) + '</h2>' + (pr ? '<p class="nv">Professor · ' + (nc = total(id, nc)) + (nc === 1 ? ' aluno</p>' : ' alunos</p>') : pub.nivel ? '<p class="nv">Nível ' + E(pub.nivel) + '</p>' : '') + (pr ? '<button type="button" class="nv-btn" data-gp="prof">' + ic('conversa') + 'Falar com o professor</button>' : '<div data-gpk="' + E(id) + '" data-gpg="1">' + botao(id, 1) + '</div><div class="st">' + st.map(function (x) { return '<span><b>' + x[0] + '</b>' + x[1] + '</span>'; }).join('') + '</div>') +
       (cq.length && !pr ? '<div class="gp-cq">' + ic('trofeu') + '<b>' + cq.length + '</b><span class="fx">' + cq.map(function (c) { return selo(c.badge); }).join('') + '</span></div>' : '') + po.map(function (x) { return '<div class="po nv-cru">' + E(x.texto) + '<small>' + quando(x.criado) + '</small></div>'; }).join('') + (est(id).st === 'colega' && !est(id).fixo ? '<button type="button" class="tira" data-gp="desf" data-u="' + E(id) + '">Remover dos ' + pal(2) + '</button>' : '');
     fotos(b);
   }
@@ -131,7 +134,7 @@
     faixa();
   }
   async function faixa() {
-    if (!$('gp-cl')) return; await Promise.all([nomes(), colegas()]); var c = $('gp-cl'), pd = $('gp-ped'); if (!c) return; var l = meus(), nc = $('gp-nc'); if (nc) { nc.innerHTML = '<b>' + l.length + '</b> ' + pal(l.length); nc.hidden = !l.length; } var bl = D.querySelector('.gp-ac [data-gp="lista"]'); if (bl && prof()) bl.innerHTML = ic('pessoas') + 'Meus alunos';
+    if (!$('gp-cl')) return; await Promise.all([nomes(), colegas(), regra()]); var c = $('gp-cl'), pd = $('gp-ped'); if (!c) return; var l = meus(), nc = $('gp-nc'); if (nc) { var tt = total((await eu() || {}).id, l.length); nc.innerHTML = '<b>' + tt + '</b> ' + pal(tt); nc.hidden = !tt; } var bl = D.querySelector('.gp-ac [data-gp="lista"]'); if (bl && prof()) bl.innerHTML = ic('pessoas') + 'Meus alunos';
     c.innerHTML = l.slice(0, 40).map(function (x) { return '<button type="button" data-gp="ver" data-u="' + x.u + '">' + av(x.u, nm(x.u)) + '<small>' + E(nm(x.u).split(' ')[0]) + '</small></button>'; }).join(''); c.hidden = !l.length;
     if (pd) pd.innerHTML = (souProf() ? [] : P.col).filter(function (x) { return x.st === 'pediu'; }).map(function (x) { return '<div class="gp-ped" data-u="' + x.u + '"><button type="button" class="p" data-gp="ver" data-u="' + x.u + '">' + av(x.u, nm(x.u)) + '<span><b>' + E(nm(x.u)) + '</b><small>quer ser seu ' + pal(1) + '</small></span></button><button type="button" class="gp-b" data-gp="ok" data-u="' + x.u + '">Aceitar</button><button type="button" class="x" data-gp="desf" data-u="' + x.u + '" aria-label="Agora não">' + ic('x') + '</button></div>'; }).join(''); fotos($('pane-perfil'));
   }
