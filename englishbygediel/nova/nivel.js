@@ -48,7 +48,7 @@
   }
 
   /* ───── cada tarefa com o conteúdo do nível ───── */
-  function frs(place, L) { return pares((F.FR[place] || F.FR['Em Casa'])[L]); }
+  function frs(place, L) { var pr = place === 'No Trabalho' && W.EBG_MEUTRAB ? EBG_MEUTRAB.frases(L) : []; if (pr.length > 3) return pr; return pares((F.FR[place] || F.FR['Em Casa'])[L]); }
   function ex(L, n, k) { var l = pares(F.EX[L]), i = (dia() * 3 + (k || 0)) % l.length, o = []; for (var j = 0; j < n; j++) o.push(l[(i + j) % l.length]); return o; }
   function passos(l, o) { o.info = Object.assign({}, o.info, { steps: l.map(function (x) { return x.en + ' = ' + x.pt; }) }); o._fr = l; }
   function sem(o) { o.info = Object.assign({}, o.info, { links: [] }); }
@@ -63,6 +63,10 @@
       o._g = { t: 'Podcast do seu nível', f: OUV[L], tempo: 0, semLink: 1, b: function () { return corpoAudio(l, L); } };
     } else if (id === 'historia') {
       var P = W.EBG_PRATICA, ep = P ? P.proximo(L) : 1; o.title = 'Ouvir a história: episódio ' + ep; o.sub = P ? P.HT[ep - 1] : ''; o._g = { t: 'História do seu nível', f: 'Ouça o episódio ' + ep + ', responda 3 perguntas e fale algumas frases.', go: 1 };
+    } else if (id === 'profissao') {
+      x = W.EBG_MEUTRAB && EBG_MEUTRAB.nome(); o.sub = x ? x + ' · nível ' + L : 'Escolha a sua área'; o._g = { t: 'Inglês da profissão', f: 'Ouça as frases do seu trabalho e treine falando.', go: 1 };
+    } else if (id === 'ditado') {
+      o.title = 'Ditado: 5 frases do nível ' + L; o.sub = 'Ouça, escreva e veja na hora onde errou'; o._g = { t: 'Ditado do seu nível', f: 'Ouça a frase, escreva e veja palavra por palavra o que acertou.', go: 1 };
     } else if (id === 'debate') {
       x = W.EBG_PRATICA && EBG_PRATICA.debate(L); if (x) { o.title = 'Debate: ' + x[0]; o.sub = x[1] || 'Escolha o seu lado e defenda falando'; } o._g = { t: 'Debate do seu nível', f: 'Ouça os dois lados, escolha o seu e defenda falando.', go: 1 };
     } else if (id === 'expr') {
@@ -88,17 +92,19 @@
 
   /* ───── o que combina com o jeito da pessoa ───── */
   var JT = {
-    musical: 'historia musica cantar shadow pod ouvir30', linguistica: 'historia cognatos noticia expr diario diario5 frase1esc comentar emailTrab', logica: 'debate jogoComplete jogoMonta jogoFlash cognatos expr noticia', corporal: 'narrar shadow nomear objetos6 cantar story',
-    visual: 'video4 serie jogoImagem objetos6 nomear story', interpessoal: 'debate chatgpt5 grupo perguntaFam ensinar comentar storyFam', intrapessoal: 'diario diario5 frase1esc orar frase1 pod', naturalista: 'narrar nomear objetos6 video4 pod', existencial: 'debate historia versiculo orar diario noticia pod video4'
+    musical: 'historia musica cantar shadow pod ouvir30', linguistica: 'ditado historia cognatos noticia expr diario diario5 frase1esc comentar emailTrab', logica: 'ditado debate jogoComplete jogoMonta jogoFlash cognatos expr noticia', corporal: 'narrar shadow nomear objetos6 cantar story',
+    visual: 'video4 ditado serie jogoImagem objetos6 nomear story', interpessoal: 'debate chatgpt5 grupo perguntaFam ensinar comentar storyFam', intrapessoal: 'diario diario5 frase1esc orar frase1 pod', naturalista: 'narrar nomear objetos6 video4 pod', existencial: 'debate historia versiculo orar diario noticia pod video4'
   };
   T.CATALOGO.push({ id: 'expr', kind: 'expr', mn: 2, need: {}, not: ['Na igreja'], b: function () { return { icon: '💬', title: '3 expressões do seu nível', sub: '', info: { why: 'Expressão pronta é o que faz a fala soar natural.', steps: [] } }; } });
   /* práticas do nível (nova/pratica.js): a tarefa abre a tela da prática, que marca sozinha quando a pessoa termina */
   function pratica(id, icon, title, sub, why, bt) { return { icon: icon, title: title, sub: sub, info: { why: why, steps: [], links: [{ t: bt, u: '#pratica:' + id }] } }; }
   T.CATALOGO.push({ id: 'historia', kind: 'ouvir', mn: 3, need: { e: 1, s: 1 }, not: ['No Trabalho', 'Na igreja'], b: function () { return pratica('historia', '📖', 'Ouvir a história', '', 'História faz você querer ouvir o próximo capítulo em inglês.', 'Ouvir o episódio'); } });
   T.CATALOGO.push({ id: 'debate', kind: 'falar', mn: 4, need: { v: 2, s: 1 }, not: ['Na igreja', 'No Trabalho'], b: function () { return pratica('debate', '💬', 'Fazer 1 debate', '', 'Defender uma ideia tira a frase pronta do caminho.', 'Entrar no debate'); } });
+  T.CATALOGO.push({ id: 'ditado', kind: 'escrever', mn: 3, need: { e: 1, s: 2 }, not: ['Na igreja', 'No Trabalho'], b: function () { return pratica('ditado', '✍️', 'Fazer 1 ditado', '', 'Escrever o que ouviu mostra qual som ainda escapa de você.', 'Começar o ditado'); } });
+  T.CATALOGO.push({ id: 'profissao', kind: 'falar', mn: 3, need: { v: 1 }, not: ['Na igreja', 'Prestes a dormir', 'No carro', 'Vou pro banho'], b: function () { return pratica('profissao', '💼', 'Treinar o inglês da sua profissão', '', 'A frase que você usa no trabalho é a que mais fica.', 'Abrir as frases'); } });
   var CAT = {}, g0 = T.gerar, a0 = T.alternativas; T.CATALOGO.forEach(function (t) { CAT[t.id] = t; });
   var FACIL = 'nomear objetos6 jogoImagem jogoOuvir ouvir30 cognatos0'.split(' ');
-  var PRAT = ['historia', 'debate'];   // uma por dia na frente
+  var PRAT = ['historia', 'debate', 'ditado', 'profissao'];   // uma por dia na frente
   function candidatas(place, tier, X, excl) {
     var L = nivel(), T0 = T.TIER[place === 'Só 5 minutos' ? Math.min(tier, 5) : tier] || T.TIER[10], j = jeitos(), n = ORD.indexOf(L);
     // o tempo de cada tarefa é o do vídeo ou episódio de verdade

@@ -28,7 +28,7 @@ try {
   fs.writeFileSync(path.join(raiz, 'nova/jogos-estilo.css'), GER + medidas() + NVT.tok(le('nova/jogos.css')));
   const troca = (re, por, oque) => { if (!re.test(h)) throw new Error('não achei ' + oque + ' na membros.html'); h = h.replace(re, () => por); };
   troca(/<\/style>\s*<!-- LOGIN SCREEN -->/, `</style>\n<link rel="stylesheet" href="${v('nova/estilo.css')}">\n${js('nova/tamanho.js')}\n<script>document.documentElement.classList.add('nova')</script>\n\n<!-- LOGIN SCREEN -->`, 'o fim do estilo');
-  troca(/<script src="membros-modo\.js[^>]*><\/script>/, [js('nova/regras.js'), ...(fs.existsSync(path.join(raiz, 'nova/voz-aulas.js')) ? [js('nova/voz-aulas.js')] : []), js('nova/voz-nivel.js'), js('nova/voz.js')].join('\n'), 'membros-modo.js');
+  troca(/<script src="membros-modo\.js[^>]*><\/script>/, [js('nova/regras.js'), ...(fs.existsSync(path.join(raiz, 'nova/voz-aulas.js')) ? [js('nova/voz-aulas.js')] : []), js('nova/voz-nivel.js'), js('nova/voz-praticas.js'), js('nova/voz.js')].join('\n'), 'membros-modo.js');
   troca(/<script src="membros-gratis\.js[^>]*><\/script>\n?/, '', 'membros-gratis.js');
   troca(/<script src="membros-topo\.js[^>]*><\/script>\n?/, '', 'membros-topo.js');
   troca(/(?=<script src="membros-idioma\.js)/, js('nova/ingles.js') + '\n', 'membros-idioma.js');
@@ -37,7 +37,7 @@ try {
   // aula de Listening com conversa nossa abre sem vídeo quando a data de liberação chega (sem data marcada, continua fechada)
   troca(/&&ytId\(l\.youtube_url\)&&!relFuture\(l\)\);\}/, '&&(ytId(l.youtube_url)||(window.EBG_OUVIR&&EBG_OUVIR.abre(l)))&&!relFuture(l));}', 'isOpen');
   troca(/'<div class="player-wrap" style="display:grid[\s\S]*?Aula de listening[\s\S]*?<\/div><\/div><\/div>';/, `'<div class="player-wrap ov-cp"><img src="'+esc(lessonCover(l)||'img/capas/base-azul.webp')+'" alt=""></div>';`, 'a aula sem vídeo');
-  troca(/<\/body>/, [js('nova/icones.js'), js('nova/marcas.js'), js('nova/capas.js'), js('nova/capas-aulas.js'), js('nova/aulas.js'), js('nova/nova.js'), js('nova/paginas.js'), js('nova/nivel-frases.js'), js('nova/nivel-midia.js'), js('nova/nivel.js'), js('nova/conversas.js'), js('nova/ouvir.js'), js('nova/jogos/som.js'), js('nova/fala.js'), js('nova/pratica.js'), js('nova/aluno.js'), js('nova/prompts.js'), js('nova/telas.js'), js('nova/mundos.js'), js('nova/gente.js'), js('nova/atalhos.js'), js('nova/ajustes.js'), js('nova/admin.js'), js('nova/flutua.js'), js('nova/ofertas.js'), js('nova/calendario.js'), js('nova/curriculo.js'), js('nova/professor.js'), js('nova/setas.js')].join('\n') + '\n</body>', 'o fim da página');
+  troca(/<\/body>/, [js('nova/icones.js'), js('nova/marcas.js'), js('nova/capas.js'), js('nova/capas-aulas.js'), js('nova/aulas.js'), js('nova/nova.js'), js('nova/paginas.js'), js('nova/nivel-frases.js'), js('nova/nivel-midia.js'), js('nova/nivel.js'), js('nova/conversas.js'), js('nova/ouvir.js'), js('nova/jogos/som.js'), js('nova/fala.js'), js('nova/pratica.js'), js('nova/ditado.js'), js('nova/profissao-frases.js'), js('nova/profissao.js'), js('nova/aluno.js'), js('nova/prompts.js'), js('nova/telas.js'), js('nova/mundos.js'), js('nova/gente.js'), js('nova/atalhos.js'), js('nova/ajustes.js'), js('nova/admin.js'), js('nova/flutua.js'), js('nova/ofertas.js'), js('nova/calendario.js'), js('nova/curriculo.js'), js('nova/professor.js'), js('nova/setas.js')].join('\n') + '\n</body>', 'o fim da página');
   /* leveza (nova/leve.css e nova/leve.js) */
   // cópia do membros-app.js em que os ícones 3D antigos só baixam se aparecerem na tela (a área nova troca quase todos pelos de linha)
   const app = fs.readFileSync(path.join(raiz, 'membros-app.js'), 'utf8'), app2 = app.replace("return '<img class=\"ic3d'", "return '<img loading=\"lazy\" class=\"ic3d'").replace("<img class=\"bgi\" src", "<img loading=\"lazy\" class=\"bgi\" src").replace("<img class=\"fg a-'", "<img loading=\"lazy\" class=\"fg a-'");
@@ -64,7 +64,7 @@ try {
   troca(/<link rel="stylesheet" href="(https:\/\/fonts\.googleapis\.com[^"]*)">/, h.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^"]*"/)[0] + ' media="print" onload="this.media=\'all\'">', 'as letras antigas');
   troca(/<link rel="manifest"/, '<link rel="preconnect" href="https://jzdxcefnlwjgimymgsux.supabase.co" crossorigin>\n<link rel="preconnect" href="https://cdn.jsdelivr.net">\n<link rel="manifest"', 'o começo da página');
   // jogos: jogos-area.html é a jogos.html (que não muda) com a voz gravada e, por cima, os jogos no visual novo e o conteúdo por nível (nova/jogos/)
-  const vozJ = ['nova/voz-aulas.js', 'nova/voz-jogos.js', 'nova/voz-nivel.js', 'nova/voz.js'].filter(f => fs.existsSync(path.join(raiz, f)));
+  const vozJ = ['nova/voz-aulas.js', 'nova/voz-jogos.js', 'nova/voz-nivel.js', 'nova/voz-praticas.js', 'nova/voz.js'].filter(f => fs.existsSync(path.join(raiz, f)));
   h = h.replace('</head>', () => `<script>window.NV_VOZ=${JSON.stringify(vozJ.map(v))}</script>\n</head>`);
   // só os ícones que os jogos usam (o convidado não baixa os 157 KB da lista inteira)
   const W0 = globalThis.window; globalThis.window = {}; Function(le('nova/icones.js') + '\n' + le('nova/marcas.js'))(); const NVI = window.NVI, MARCA = window.NVMARCA; globalThis.window = W0;

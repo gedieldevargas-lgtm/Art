@@ -95,16 +95,16 @@
   }
 
   function sai() { H = G = null; CT = null; F.modo(null); F.inicio(); }
-  var AB = { historia: historia, debate: debates };
+  var NIV = {}, AB = { historia: historia, debate: debates };
   function abre(k, ct) { CT = ct || null; F.modo({ volta: sai }); pagina('', '<p>Abrindo…</p>'); F.carregar().then(function () { AB[k](); }); }
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-pt]'); if (!b) return; var p = b.dataset.pt.split(':'), k = p[0]; if (k !== 'mic' && k !== 'ini') som('toque'); if (k !== 'perg' && k !== 'mic') try { NVN.parar(); } catch (x) {}
-    if (k === 'abre') return abre(p[1]); if (k === 'hist') return historia(p[1]); if (k === 'ep') return episodio(+p[1]); if (k === 'falaep') return falaEp(); if (k === 'ouvede') return episodio(H.n);
+    if (k === 'abre') return abre(p[1]); if (k === 'hist') return historia(p[1]); if (NIV[k]) return NIV[k](p[1]); if (k === 'ep') return episodio(+p[1]); if (k === 'falaep') return falaEp(); if (k === 'ouvede') return episodio(H.n);
     if (k === 'deb') return debates(p[1]); if (k === 'dn') return debate(+p[1]); if (k === 'lado') { G.lado = +p[1]; G.tot = G.pal = 0; G.usou = {}; return fala(1); } if (k === 'mic') return mic(); if (k === 'prov') return tocaProv(); if (k === 'ini') return F.dizer(b.dataset.t.replace(/…/g, ' ').trim()); if (k === 'fala2') return fala(2); if (k === 'fimdeb') return fimDeb();
     if (k === 'perg') { NVN.parar(); var q = b.closest('.pt-q'); perguntas(q, H.d.q, fimEp); q.scrollIntoView({ block: 'center' }); }
   });
   var CARD = [['historia', 'livro', 'História'], ['debate', 'conversa', 'Debates']];
-  W.EBG_PRATICA = { abre: abre, cartoes: function () { return '<div class="pt-g">' + CARD.filter(function (c) { return (W.EBG_PRONTO || []).indexOf(c[0]) >= 0; }).map(function (c) { return '<button type="button" data-pt="abre:' + c[0] + '">' + ic(c[1]) + '<b>' + c[2] + '</b></button>'; }).join('') + '</div>'; }, proximo: function (L) { return Math.min(6, hv(L) + 1); }, HT: HT, debate: function (L) { var f = feitos(), l = DB[L] || [], i = 0; while (i < l.length && f[chaveD(L, i + 1)]) i++; return l[i] || l[0]; } };
+  W.EBG_PRATICA = { sai: sai, fez: fez, pagina: pagina, tarefa: function () { var c = CT; CT = null; return c; }, niveis: niveis, poe: function (id, i, nome, fn, k) { AB[id] = fn; NIV[k] = fn; CARD.push([id, i, nome]); }, abre: abre, cartoes: function () { return '<div class="pt-g">' + CARD.filter(function (c) { return (W.EBG_PRONTO || []).indexOf(c[0]) >= 0; }).map(function (c) { return '<button type="button" data-pt="abre:' + c[0] + '">' + ic(c[1]) + '<b>' + c[2] + '</b></button>'; }).join('') + '</div>'; }, proximo: function (L) { return Math.min(6, hv(L) + 1); }, HT: HT, debate: function (L) { var f = feitos(), l = DB[L] || [], i = 0; while (i < l.length && f[chaveD(L, i + 1)]) i++; return l[i] || l[0]; } };
 
   /* ───── no checklist ───── */
   var ml = W.miLink; W.miLink = function (u) { var m = /^#pratica:(\w+)/.exec(u); if (m) return abre(m[1], W._curTask && { key: W._curTask.key, i: W._curTask.i }); return ml && ml.apply(this, arguments); };
