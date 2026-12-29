@@ -21,7 +21,7 @@
     for (var i = 0; i < MOL.length; i++) { var x = MOL[i], m; if ((x.a && c.lastIndexOf(x.a, 0)) || (x.z && c.slice(-x.z.length) !== x.z) || !(m = c.match(x.re))) continue; if (!x.a && m[1] && / /.test(m[1]) && /(^|\s)(?!d[aeo]s?\b)\p{Ll}{3,}/u.test(m[1]) && traz(m[1]) == null) continue; var j = 1; return x.en.replace(/#(\d)?/g, function (_, p) { var v = m[p ? +p : j++] || '', t = /\p{L}/u.test(v) && v.length < c.length ? traz(v) : null; return t == null ? v : t; }); }
     return null;
   }
-  var ENF = /^([^\p{L}\p{N}#]*)([\s\S]*?)([^\p{L}\p{N}#]*)$/u, PT = /[ãõçáéíóúâêôà]|\b(de|da|do|das|dos|que|não|com|seu|sua|você|uma|pra|pro|para|em|no|na|os|as|ou|por|mais|sem|ainda|e|são)\b|\p{L}{3}(ar|ir|ndo|mente)\b/iu;
+  var ENF = /^([^\p{L}\p{N}#]*)([\s\S]*?)([^\p{L}\p{N}#]*)$/u, PT = /[ãõçáéíóúâêôà]|\b(de|da|do|das|dos|que|não|com|seu|sua|você|uma|pra|pro|para|em|no|na|os|as|ou|por|mais|sem|ainda|e(?!-)|são)\b|\p{L}{3}(ar|ir|ndo|mente)\b/iu;
   function um(c) {   // uma frase inteira
     if (Object.prototype.hasOwnProperty.call(DIC, c)) return DIC[c];
     if (/\d/.test(c)) { var ns = c.match(N), k = c.replace(N, '#'); if (Object.prototype.hasOwnProperty.call(NUM, k)) { var j = 0; return NUM[k].replace(/#(\d)?/g, function (m, p) { return ns[p ? p - 1 : j++]; }); } }

@@ -692,7 +692,9 @@ window.EBG_DIC22={
 "Pra aluno antigo ou venda por fora: e-mail + nome do produto.":"For former students or outside sales: email + product name.",
 "Pra entrar de novo, use este e-mail e a senha que você criou:":"To log in again, use this email and the password you created:",
 "Pra liberar":"To unlock",
+"Pra liberar #":"To unlock #",
 "Pra liberar Checklist de hoje":"To unlock today's Checklist",
+"Pra liberar Indique e ganhe":"To unlock Refer and earn",
 "Pra poder curtir, rode o SQL":"To enable likes, run the SQL",
 "Pra que eu quero o inglês":"Why I want English",
 "Pra quem":"Who it's for",
@@ -1297,7 +1299,5 @@ window.EBG_DIC22={
 "Sua fala":"Your speaking",
 "Sua frase em inglês":"Your sentence in English",
 "Sua língua acompanha o que você sabe. Isso é raro.":"Your tongue keeps up with what you know. That's rare.",
-"Sua mentoria está sendo preparada.":"Your mentoring is being prepared.",
-"Sua mentoria termina em":"Your mentoring ends on",
-"Sua mentoria terminou em":"Your mentoring ended on"
+"Sua mentoria está sendo preparada.":"Your mentoring is being prepared."
 };
