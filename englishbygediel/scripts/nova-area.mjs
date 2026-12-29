@@ -124,6 +124,13 @@ try {
   trocaA("  async function tourAuto(){\n    if(T||!U)return;", "  async function tourAuto(){\n    if(T||!U)return;\n    if(document.querySelector('#pw-ov.open,#mi-entry.on,#mi-onb.on'))return setTimeout(tourAuto,1500);");
   /* passeio curto: só os menus do dia a dia, e nenhum que o plano ainda não abre */
   trocaA("if(!celular())menus.forEach(function(m){p.push(", "if(!celular())menus.filter(function(m){return ['maratona','feed','modulos','jogos','mais'].indexOf(m.k)>=0&&!(window.NVR&&NVR.trancado(m.k));}).forEach(function(m){p.push(");
+  /* Materiais: quem não comprou vê a oferta com o preço (antes: "Não achei essa compra"); quem comprou com outro e-mail pede a liberação dali */
+  trocaA("if(m.tipo!=='programa'&&$('pw-ov')){await semCompra(m,land||(AS().cfg||{}).checkout||'');return;}", "if(m.tipo!=='programa'){irCheckout(m.checkout||land,m.nome);return;}");
+  trocaA("filter(function(m){return m.nome===nome||(u&&m.checkout&&u.indexOf(m.checkout)>=0);})[0];\n    if(mt)return {", "filter(function(m){return m.tipo==='produto'&&(m.nome===nome||(u&&m.checkout&&u.indexOf(m.checkout)>=0));})[0];\n    if(mt)return {mt:mt,");
+  trocaA("img:mt.capa_url,preco:mt.preco", "img:mt.capa_url||capaEbook(mt),preco:mt.preco");
+  trocaA("+(o.planos?'<button class=\"of-alt\" data-of=\"planos\">", "+(o.mt?'<button class=\"of-alt\" data-of=\"ja\">Já comprei</button>':'')+(o.planos?'<button class=\"of-alt\" data-of=\"planos\">");
+  trocaA("if(b.dataset.of==='planos'){ov.remove();go('planos');}", "if(b.dataset.of==='ja'){ov.remove();semCompra(o.mt,'');}if(b.dataset.of==='planos'){ov.remove();go('planos');}");
+  trocaA("Se comprou <b>'+E(m.nome||'este e-book')+'</b> com outro e-mail, é só avisar: a liberação é na hora.</p>'", "Se a compra foi com outro e-mail, é só avisar.</p>'");
   { const i = app3.indexOf('  var SYNC={ok:false,'), f = app3.indexOf('  /* limpeza: apaga caches antigos'); if (i < 0 || f < i || f - i > 9000) throw new Error('membros-app.js mudou de forma (sincronia)'); app3 = app3.slice(0, i) + le('nova/app-sincronia.js') + app3.slice(f); }
   fs.writeFileSync(path.join(raiz, 'nova/app.js'), '/* GERADO por scripts/nova-area.mjs a partir de membros-app.js. Não editar aqui. */\n' + app3);
   troca(/membros-app\.js\?v=\d+/, v('nova/app.js'), 'o membros-app.js');

@@ -33,4 +33,17 @@
   W.EBG_CURTO = curto;
   /* no celular não existe Ctrl+V: a caixa da Comunidade só pergunta */
   var ir = W.goTo; if (ir) W.goTo = function (k) { var r = ir.apply(this, arguments); if (k === 'feed' && W.innerWidth < 681) [80, 600, 1600].forEach(function (t) { setTimeout(function () { var x = D.getElementById('fd-tx'); if (x) x.placeholder = 'O que há de novo?'; }, t); }); return r; };
+  /* e-book: o produto "Cartas de João, English on Mission" não é o Planner. O nome manda, o produto só ajuda */
+  var EB = W.EBG_EBOOKS; if (EB) { var limpa = function (m) { return m && !/planner/i.test(m.nome || '') ? Object.assign({}, m, { produto: String(m.produto || '').replace(/,?\s*english on mission/ig, '') }) : m; }, dm = EB.deMaterial, ob = EB.obrigado; EB.deMaterial = function (m) { return dm(limpa(m)); }; EB.obrigado = function (m) { var a = [].slice.call(arguments); a[0] = limpa(m); return ob.apply(this, a); }; }
+  /* busca: botão de voltar e o ícone de cada menu (antes, tudo com o mesmo alfinete) */
+  function busca(o) {
+    var NV = W.NV, inp = D.getElementById('bs-in'), res = D.getElementById('bs-res'); if (!NV || !inp || !res) return;
+    var b = D.createElement('button'), t = D.createElement('div'); b.type = 'button'; b.className = 'bs-vt'; b.setAttribute('aria-label', 'Voltar'); b.innerHTML = NV.ic('esq'); b.onclick = function () { o.remove(); }; t.className = 'bs-tp'; inp.parentNode.insertBefore(t, inp); t.appendChild(b); t.appendChild(inp); inp.placeholder = 'Buscar'; inp.focus();
+    var por = {}; [].forEach.call(D.querySelectorAll('.sidebar .nav-pill'), function (n) { var s = n.querySelectorAll('span'), x = s[1] && s[1].textContent.trim(); if (x) por[x] = NV.icDe(NV.chave(n)); });
+    var f = function () { [].forEach.call(res.querySelectorAll('.it:not([data-ok])'), function (e) { e.dataset.ok = 1; var x = e.querySelector('b'), m = e.querySelector('small'); if (m && m.textContent === 'Menu') { m.remove(); var k = por[x.textContent.trim()]; if (k) e.firstElementChild.innerHTML = NV.ic(k); } }); }; f(); new MutationObserver(f).observe(res, { childList: true });
+  }
+  new MutationObserver(function (l) { l.forEach(function (r) { [].forEach.call(r.addedNodes, function (n) { if (n.id === 'bs-ov') busca(n); }); }); }).observe(D.body, { childList: true });
+  /* aviso automático da Comunidade: a etiqueta já diz o que é; saem os desenhos do texto */
+  function limpaAvisos() { [].forEach.call(D.querySelectorAll('#pane-feed .fd-post.auto .fd-tx:not([data-lp])'), function (e) { e.dataset.lp = 1; [].forEach.call(e.querySelectorAll('.nvi,img.emoji'), function (x) { x.remove(); }); var w = D.createTreeWalker(e, 4), n; while ((n = w.nextNode())) { var t = n.nodeValue.replace(/(\p{Extended_Pictographic}|\uFE0F|\u200D)+\s?/gu, ''); if (t !== n.nodeValue) n.nodeValue = t.trim() ? t : ''; } }); }
+  (function ve() { var p = D.getElementById('pane-feed'); if (!p) return setTimeout(ve, 800); new MutationObserver(limpaAvisos).observe(p, { childList: true, subtree: true }); limpaAvisos(); })();
 })();

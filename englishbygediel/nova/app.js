@@ -2633,7 +2633,7 @@
   async function semCompra(m,land){
     var em='';try{em=((await window._sb.auth.getUser()).data.user||{}).email||'';}catch(e){}
     var ov=$('pw-ov');
-    ov.innerHTML='<div class="pw"><h3>🔒 Não achei essa compra na sua conta</h3><p style="font-size:14px;line-height:1.5;margin:8px 0 14px">Você entrou com <b>'+E(em||'este e-mail')+'</b>. Se comprou <b>'+E(m.nome||'este e-book')+'</b> com outro e-mail, é só avisar: a liberação é na hora.</p>'
+    ov.innerHTML='<div class="pw"><h3>🔒 Não achei essa compra na sua conta</h3><p style="font-size:14px;line-height:1.5;margin:8px 0 14px">Você entrou com <b>'+E(em||'este e-mail')+'</b>. Se a compra foi com outro e-mail, é só avisar.</p>'
       +'<button class="sim" data-sc="wa" style="display:block;width:100%">💬 Já comprei, pedir liberação</button>'
       +(land?'<button class="nao" data-sc="buy" style="display:block;width:100%">Quero comprar</button>':'')
       +'<button class="nao" data-fechar style="display:block;width:100%">Fechar</button></div>';
@@ -2646,7 +2646,7 @@
   async function abrirMaterial(m){
     if(!matLivre(m)){
       var kb=ebkDe(m),land=m.tipo==='programa'?'':(m.checkout||(kb&&kb.url)||'');
-      if(m.tipo!=='programa'&&$('pw-ov')){await semCompra(m,land||(AS().cfg||{}).checkout||'');return;}
+      if(m.tipo!=='programa'){irCheckout(m.checkout||land,m.nome);return;}
       if(land&&m.tipo!=='programa'){window.open(land,'_blank','noopener');return;}
       irCheckout(m.tipo==='programa'?(AS().cfg||{}).checkout:(m.checkout||(AS().cfg||{}).checkout),'"'+m.nome+'"');return;}
     if(m.arquivo){
@@ -2922,8 +2922,8 @@
   /* ───────── tela de oferta: todo clique em algo pago mostra o que a pessoa leva antes do checkout ───────── */
   function ofertaDe(url,oque){
     var cf=AS().cfg||{},nome=String(oque||'').replace(/^"|"$/g,''),pl=planos(),u=String(url||'');
-    var mt=(AS().mats||[]).filter(function(m){return m.nome===nome||(u&&m.checkout&&u.indexOf(m.checkout)>=0);})[0];
-    if(mt)return {t:mt.nome,sub:mt.secao||'Material',img:mt.capa_url,preco:mt.preco,itens:[mt.descricao||'Acesso ao material completo','Ler online e baixar o PDF','Acesso pra sempre na sua conta','Liberado na hora, no mesmo login'].filter(Boolean),url:u};
+    var mt=(AS().mats||[]).filter(function(m){return m.tipo==='produto'&&(m.nome===nome||(u&&m.checkout&&u.indexOf(m.checkout)>=0));})[0];
+    if(mt)return {mt:mt,t:mt.nome,sub:mt.secao||'Material',img:mt.capa_url||capaEbook(mt),preco:mt.preco,itens:[mt.descricao||'Acesso ao material completo','Ler online e baixar o PDF','Acesso pra sempre na sua conta','Liberado na hora, no mesmo login'].filter(Boolean),url:u};
     var cd=(CARDS||[]).filter(function(c){return c.titulo===nome;})[0];
     var md=(MODS_ALL||[]).filter(function(m){return m.name===nome||(u&&m.checkout&&u.indexOf(m.checkout)>=0);})[0];
     if(md&&md.trilha==='mini')return {t:md.name,sub:'Mini curso',img:md.cover_url||md.capa_url,preco:cd&&/^R\$/.test(cd.tag||'')?cd.tag:'',itens:[md.sub||'Todas as aulas do mini curso','Aulas em vídeo no seu ritmo','Acesso no mesmo login'],url:u};
@@ -2943,12 +2943,12 @@
       +(o.tag?'<div class="pl-promo">'+E(o.tag)+'</div>':'')+(o.de?'<div class="pl-de">de '+E(o.de)+'</div>':'')+(o.preco?'<div class="of-p">'+E(o.preco)+'</div>':'')
       +'<div class="of-l">O que você leva</div><ul>'+o.itens.filter(Boolean).map(function(i){return '<li>'+E(i)+'</li>';}).join('')+'</ul>'
       +'<button class="pl-btn" data-of="pagar">Quero liberar agora</button>'
-      +(o.planos?'<button class="of-alt" data-of="planos">Comparar todos os planos</button>':'')
+      +(o.mt?'<button class="of-alt" data-of="ja">Já comprei</button>':'')+(o.planos?'<button class="of-alt" data-of="planos">Comparar todos os planos</button>':'')
       +'<div class="of-f">Pagamento seguro pela Kiwify. Liberado no mesmo login logo depois da compra.</div></div>';
     document.body.appendChild(ov);
     ov.addEventListener('click',function(e){var b=e.target.closest('[data-of]');if(e.target===ov||(b&&b.dataset.of==='x')){ov.remove();return;}
       if(!b)return;if(b.dataset.of==='pagar'){ov.remove();window.open(o.url||url||(AS().cfg||{}).checkout,'_blank','noopener');}
-      if(b.dataset.of==='planos'){ov.remove();go('planos');}});
+      if(b.dataset.of==='ja'){ov.remove();semCompra(o.mt,'');}if(b.dataset.of==='planos'){ov.remove();go('planos');}});
   };
   /* ───── link de cadastro privado (Painel Admin → Criar acesso) ───── */
   var CV_PROD={inteligente:'Plano Inteligente',genio:'Plano Gênio',instituicao:'Plano Instituição'};

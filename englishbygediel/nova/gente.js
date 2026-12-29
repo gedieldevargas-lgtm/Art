@@ -188,7 +188,8 @@
   D.addEventListener('click', async function (e) {
     var b = e.target.closest('[data-zpt]'); if (b) { var x = TEMA[+b.dataset.zpt]; b.parentNode.remove(); tema = x[1]; poe(pLinha(1, bolha({ meu: 1, t: x[0], h: quando(new Date()) }))); await digita(x[2], x[3] ? '<div class="zp-t"><button type="button" data-zpg="' + x[3] + '">' + E(x[4]) + '</button></div>' : ''); if (matchMedia('(hover:hover)').matches) $('ai-txt').focus(); return; }
     b = e.target.closest('[data-zpg]'); if (b) { aiToggle(); return goTo(b.dataset.zpg); }
-    b = e.target.closest('[data-gp]'); if (!b) return; var a = b.dataset.gp, u = b.dataset.u;
+    b = e.target.closest('[data-gp]:not([data-gp="1"])'); if (!b) return;   // "1" só marca a caixa já desenhada: tocar nela não é pedido nenhum
+    var a = b.dataset.gp, u = b.dataset.u;
     if (a === 'lista') return lista(); if (a === 'convs') return conversas(); if (a === 'conv') return conversa(u); if (a === 'zx') return fechaConv(); if (a === 'prof') { NV.fechaFolha(); return aiToggle(); }
     if (a === 'ver') { fechaConv(); return pessoa(u); } if (a === 'desf' && !b.dataset.ok) { if (est(u).st !== 'pediu') { b.dataset.ok = 1; b.textContent = est(u).st === 'pedi' ? 'Cancelar?' : 'Remover mesmo?'; return; } }
     b.disabled = true; await mexe(a, u); b.disabled = false; if (a === 'desf' && b.classList.contains('tira')) pessoa(u);
