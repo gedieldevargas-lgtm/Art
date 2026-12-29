@@ -26,7 +26,8 @@
     var l = ld('nv_propostas', []); if (subindo || !l.length) return; subindo = true;
     try { while (l.length) { var y = l[l.length - 1], c = G.confere(y.p); if (c && c.n && !c.ex) { var r = await _sb.from('propostas').insert({ dados: G.enxuga(y.p) }).select('id').single(); if (r.error) break; L.unshift({ k: r.data.id, id: r.data.id, p: y.p }); } l.pop(); sv('nv_propostas', l); } } finally { subindo = false; }
   }
-  var link = function (x) { var b = location.origin + location.pathname.replace(/[^/]*$/, '') + 'proposta.html'; return x.id && BD ? b + '?p=' + x.id : b + '#p=' + G.codifica(x.p); };
+  /* o link do cliente sai sempre no endereço oficial, mesmo gerado no teste (28/12: ele aprovou publicar só a página da proposta). O banco é o mesmo */
+  var link = function (x) { var b = 'https://englishbygediel.netlify.app/proposta.html'; return x.id && BD ? b + '?p=' + x.id : b + '#p=' + G.codifica(x.p); };
   async function guarda(x) {
     if (BD) { var r = x.id ? await _sb.from('propostas').update({ dados: G.enxuga(x.p) }).eq('id', x.id).select('id').single() : await _sb.from('propostas').insert({ dados: G.enxuga(x.p) }).select('id').single(); if (r.error) throw r.error; x.id = x.k = r.data.id; } x.k = x.k || chave();
     L = L.filter(function (y) { return y !== x && y.k !== x.k; }); L.unshift(x); if (!BD) sv('nv_propostas', L.slice(0, 60));
