@@ -108,3 +108,5 @@ button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline
 /* parado: reduzir movimento ou impressão */
 .calmo *,.quieto *{transition:none!important;animation:none!important}.calmo .ps{opacity:1}.calmo .tm .pp{display:none}
 @media print{.tm,.ini,.px{display:none!important}body{background:var(--noite);-webkit-print-color-adjust:exact;print-color-adjust:exact}.sl,.capa,.inv{min-height:0;height:auto;break-inside:avoid}.sl.s-diag{height:auto}.s-diag>.pin{position:static;height:auto}.qd{position:static;height:auto}.pas{padding:40px 0}.ps{min-height:0;margin-bottom:18px}}
+/* no endereço de teste a Netlify põe uma barra "Collaborate" por cima da página: quem recebe a proposta não precisa ver */
+iframe[title="Netlify Drawer"]{display:none!important}
