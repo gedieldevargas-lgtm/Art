@@ -202,7 +202,6 @@ body[data-tela="entrada"] { overflow-x: hidden; }
 .passo-perfil { padding: 28px 0 0; margin: 0; }
 .entrada .entrada-topo { margin-bottom: 0; }
 .modos-rotulo { text-align: center; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-.modos-dica { text-align: center; color: var(--muted); font-size: var(--step-small); margin-top: 6px; }
 .faixa { position: absolute; left: -10%; width: 120%; overflow: hidden; pointer-events: none; z-index: 0; }
 .faixa div { display: flex; width: max-content; animation: corre 40s linear infinite; }
 .faixa span { display: inline-flex; align-items: center; gap: 26px; padding-right: 26px; white-space: nowrap; font: 600 clamp(2.25rem, 1.5rem + 3.4vw, 4.25rem)/1 var(--sans); letter-spacing: -.035em; }

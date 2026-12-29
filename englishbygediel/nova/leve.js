@@ -14,7 +14,7 @@
       fetch('https://jzdxcefnlwjgimymgsux.supabase.co/auth/v1/health', { mode: 'no-cors', cache: 'no-store', signal: cc ? cc.signal : undefined }).then(function () { localStorage.removeItem('mi_sbproxy'); }, function () {});
     }
   } catch (e) {}
-  var G = new Map(), FORA = /mi_conversas|mi_presencas|mi_estado\b|\/storage\/|\/realtime\//, RPC = /\/rpc\/(sou_admin|prof_eu|meus_professores|devocionais_livre)(\?|$)/;
+  var G = new Map(), FORA = /mi_chat|mi_conversas|mi_presencas|mi_estado\b|\/storage\/|\/realtime\//, RPC = /\/rpc\/(sou_admin|prof_eu|meus_professores|devocionais_livre)(\?|$)/;
   var cab = function (h, n) { if (!h) return ''; if (h.get) return h.get(n) || ''; for (var k in h) if (k.toLowerCase() === n) return h[k]; return ''; };
   function esquece(url) {
     var m = url.match(/\/rest\/v1\/(\w+)/), t = m && m[1] !== 'rpc' ? m[1] : null;

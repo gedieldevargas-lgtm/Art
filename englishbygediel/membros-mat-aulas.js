@@ -1,4 +1,24 @@
 /* Materiais › "Material das aulas": e-books das aulas, por módulo. Só abre o que a pessoa já assistiu (marcou como vista). */
+/* MATERIAL FECHADO (29/12): o texto das aulas, as conversas de Listening e os PDFs não têm mais endereço aberto. Quem entrega é a função netlify/functions/material, que confere login e plano.
+   Fora do site publicado (cópia de teste sem a função) lê da pasta, como antes. */
+window.EBG_MAT = (function () {
+  var L = null, T = {};
+  function pede(c) { return _sb.auth.getSession().then(function (r) { var s = r.data && r.data.session; if (!s) throw new Error('sem login'); return fetch('/material/' + c, { headers: { Authorization: 'Bearer ' + s.access_token }, cache: 'no-cache' }); }); }
+  function pasta(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok && !/text\/html/.test(r.headers.get('content-type') || '') ? r.text() : null; }).catch(function () { return null; }); }
+  /* texto de um material: tipo 'aulas' ou 'ouvir'. null = não existe ou a pessoa não pode */
+  function texto(tipo, id) {
+    if (tipo === 'aulas' && T[id]) { var t = T[id]; delete T[id]; return Promise.resolve(t); }
+    return pede(tipo + '/' + encodeURIComponent(id) + '.js').then(function (r) { if (r.ok) return /javascript/.test(r.headers.get('content-type') || '') ? r.text() : null; return r.status === 404 ? pasta((tipo === 'aulas' ? 'livro/aulas/' : 'nova/listening/') + encodeURIComponent(id) + '.js') : null; }).catch(function () { return null; });
+  }
+  /* roda o texto na página, no lugar do <script src> */
+  function roda(tipo, id) { return texto(tipo, id).then(function (t) { if (!t) return false; try { (0, eval)(t); return true; } catch (e) { return false; } }); }
+  /* adianta vários de uma vez (livro completo) */
+  function varios(ids) { var g = [], i; for (i = 0; i < ids.length; i += 60) g.push(ids.slice(i, i + 60)); return Promise.all(g.map(function (x) { return pede('varios?ids=' + x.map(encodeURIComponent).join(',')).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.textos) for (var k in d.textos) T[k] = d.textos[k]; }).catch(function () {}); })); }
+  /* o que o plano da pessoa abre: { id da aula: { b: material, ok: 1 ou 0, pdf } }. null = sem a função (cópia de teste) */
+  function lista(nova) { return L && !nova ? L : L = pede('lista').then(function (r) { if (r.status === 404) return null; if (!r.ok) throw new Error('lista ' + r.status); return r.json().then(function (d) { return d.aulas; }); }).catch(function (e) { L = null; throw e; }); }
+  if (window._sb) _sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') { L = null; T = {}; } });
+  return { texto: texto, roda: roda, varios: varios, lista: lista };
+})();
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -21,15 +41,16 @@
     if (!lista) { try { lista = await (await fetch('livro/aulas/_lista.json?v=1')).json(); } catch (e) { lista = []; } }
     var m = await _sb.from('mi_modules').select('id,name,ord').order('ord');
     var l = await _sb.from('mi_lessons').select('id,module_id,title,ord,published,youtube_url,release_at').order('ord');
-    dados = { mods: m.data || [], les: l.data || [] };
+    var fe = await EBG_MAT.lista();   // sem resposta: não guarda nada, e a próxima abertura tenta de novo
+    dados = { mods: m.data || [], les: l.data || [], fe: fe };
   }
-  function pdfDe(l) { var id = window.livroDaAula ? livroDaAula(l) : null; return id && lista.indexOf(id) >= 0 ? id : null; }
+  function pdfDe(l) { if (dados.fe) return (dados.fe[l.id] || {}).b || null; var id = window.livroDaAula ? livroDaAula(l) : null; return id && lista.indexOf(id) >= 0 ? id : null; }
   async function desenhar() {
     var el = $('mat-aulas'); if (!el || ocupado) return; ocupado = true;
     try {
       if (!dados) { el.innerHTML = '<div class="ma-vazio">Carregando…</div>'; await carregar(); }
       var itens = [];
-      dados.les.forEach(function (l) { var b = pdfDe(l); if (!b) return; var md = dados.mods.filter(function (x) { return x.id === l.module_id; })[0]; if (!md) return; itens.push({ l: l, b: b, mod: md, ok: vista(l.id) }); });
+      dados.les.forEach(function (l) { var b = pdfDe(l); if (!b) return; var md = dados.mods.filter(function (x) { return x.id === l.module_id; })[0]; if (!md) return; itens.push({ l: l, b: b, mod: md, ok: vista(l.id) && !(dados.fe && !dados.fe[l.id].pdf), pdf: dados.fe ? dados.fe[l.id].pdf : 'livro/pdf/' + b + '.pdf' }); });
       if (!itens.length) { el.innerHTML = '<div class="ma-vazio">Os e-books das aulas aparecem aqui.</div>'; return; }
       var bloq = itens.filter(function (x) { return !x.ok; }), lib = itens.filter(function (x) { return x.ok; });
       var h = '';
@@ -44,7 +65,7 @@
         var tot = itens.filter(function (x) { return x.mod.id === md.id; }).length, doMod = lib.filter(function (x) { return x.mod.id === md.id; });
         if (!doMod.length) return;
         h += '<div class="ma-h">📁 ' + esc(md.name) + ' <i>' + doMod.length + '/' + tot + '</i></div><div class="ma-g">' + doMod.map(function (x) {
-          return '<div class="ma-c"><div class="t">📘 ' + esc(x.l.title) + '</div><div class="ma-b"><a class="p" href="livro/pdf/' + esc(x.b) + '.pdf" target="_blank" rel="noopener" download>⬇ E-book</a><button class="s" data-ma-ir="' + x.l.id + '" data-ma-mod="' + x.mod.id + '">Abrir aula</button></div></div>';
+          return '<div class="ma-c"><div class="t">📘 ' + esc(x.l.title) + '</div><div class="ma-b"><a class="p" href="' + esc(x.pdf) + '" target="_blank" rel="noopener" download>⬇ E-book</a><button class="s" data-ma-ir="' + x.l.id + '" data-ma-mod="' + x.mod.id + '">Abrir aula</button></div></div>';
         }).join('') + '</div>';
       });
       el.innerHTML = h;

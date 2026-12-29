@@ -133,7 +133,7 @@
     }
 
     /* ---------- sair ---------- */
-    function sai() { if (location.hash) location.hash = ''; else menu(); }
+    function sai() { EBG_SAI(); }
     function voltar() {
       S.toca('toque'); if (!sala && fase === 'casa') return sai(); if (!sala) { limpa(); return casa(); } if (fase === 'casa') return telaSala();
       var m = D.createElement('div'); m.className = 'kfim'; m.innerHTML = '<div role="dialog" aria-label="Encerrar a partida"><h2>Encerrar a partida?</h2>' + K.bot('Continuar jogando', { id: 'kn0', c: '' }) + K.bot('Encerrar', { id: 'ks0', c: 'ver' }) + '</div>'; E.appendChild(m); m.onclick = function (e) { if (e.target === m) m.remove(); }; liga('kn0', function () { m.remove(); }); liga('ks0', function () { var s = sala; sala = null; esquece(); s.fecha(); limpa(); solo.pts = 0; casa(); });

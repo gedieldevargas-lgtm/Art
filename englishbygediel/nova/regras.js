@@ -82,23 +82,24 @@
     var k = e.target.closest('.dev.dv-lk'); if (k && dv()) { e.stopPropagation(); if (window.go2) go2('planos'); }
   }, true);
 
-  var pt = false, fd = null;
+  var fd = null;
   setInterval(function () {
     var s = S(); if (!s.pronto) return;
     var f = gratis(), d = dv(), b = document.body;
     b.classList.toggle('nv-gratis', f); b.classList.toggle('nv-semprog', !temPrograma()); b.classList.toggle('nv-dv', d);
-    if (f && !pt) {
-      pt = true;
-      if (window.EBG_LANG) EBG_LANG.depoisTour = function () {};
-      if (LS.g('mi_lang') === 'en') { LS.s('mi_lang', 'pt'); try { if (!sessionStorage.getItem('nv_pt')) { sessionStorage.setItem('nv_pt', '1'); location.reload(); return; } } catch (e) {} }
-    }
     var p = $('pane-agendar'); if (p && !ob) { ob = new MutationObserver(pintarAg); ob.observe(p, { childList: true }); }
     if (!temPrograma() && window.currentPage === 'agendar') pintarAg();
     if (d && !fd && $('pane-feed')) { fd = document.createElement('div'); fd.className = 'nv-feedlk nv-gx'; fd.innerHTML = '<span data-nvi="cadeado"></span><b>A partir do plano Inteligente</b><button type="button" class="nv-btn" data-nvg="planos">Ver os planos</button>'; $('pane-feed').insertAdjacentElement('afterbegin', fd); if (window.NV) NV.pintar(fd); }
     if (fd && !fd.isConnected && d) $('pane-feed').insertAdjacentElement('afterbegin', fd);
   }, 400);
 
-  window.NVR = { ligar: ligar, podeAula: podeAula, quantas: quantas, temPrograma: temPrograma, gratis: gratis, admin: admin, oferta: oferta, trancado: function (p) { return !temPrograma() && (p === 'maratona' || p === 'indicar'); } };
+  /* jogos, simulações, aulas e materiais com assunto (29/12): viagem e cultura abrem no Programa; fé, no Programa ou no Mission */
+  function acesso() { if (!S().pronto) { try { return JSON.parse(LS.g('jogos:ab')) || {}; } catch (e) { return {}; } } var p = temPrograma(); return { p: p, m: p || temEom() || !!(window.NVR.biblia && NVR.biblia()) }; }
+  function abre(area, nome) { if (!window.irCheckout) return; window.EBG_OFEOM = area === 'fe'; try { irCheckout('', nome); } finally { window.EBG_OFEOM = false; } }   // fé: a oferta é o plano Mission
+  var visto = '';
+  setInterval(function () { if (!S().pronto) return; var a = JSON.stringify(acesso()); if (a === visto) return; visto = a; LS.s('jogos:ab', a); try { var w = $('games-frame').contentWindow; if (w.EBG_ACESSO_MUDOU) w.EBG_ACESSO_MUDOU(); } catch (e) {} }, 700);
+
+  window.NVR = { acesso: acesso, abre: abre, ligar: ligar, podeAula: podeAula, quantas: quantas, temPrograma: temPrograma, gratis: gratis, admin: admin, oferta: oferta, trancado: function (p) { return !temPrograma() && (p === 'maratona' || p === 'indicar'); } };
 })();
 
 /* O que é só sinal escrito nas regras ("subject + verb", "go → went") aparece na tela, mas não é falado: vira uma pausa curta.

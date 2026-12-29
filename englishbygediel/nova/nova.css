@@ -483,6 +483,8 @@
 .nova body.nv-mini #nv-cfg{display:none!important}
 
 .nova .games-frame-wrap.menu{min-height:0;overflow:visible}
+.nova .games-frame-wrap:not(.nv-pr){position:relative}.nova .games-frame-wrap #games-frame{transition:opacity .2s}.nova .games-frame-wrap:not(.nv-pr) #games-frame{opacity:0}
+.nova .games-frame-wrap:not(.nv-pr)::before{content:"";position:absolute;left:50%;top:150px;width:46px;height:46px;margin-left:-23px;border-radius:50%;border:4px solid rgba(91,149,255,.25);border-top-color:#5b95ff;box-sizing:border-box;animation:nvGira .8s linear infinite}@keyframes nvGira{to{transform:rotate(360deg)}}
 .nova .games-frame-wrap #games-frame{border-radius:26px}.nova .games-frame-wrap.nv-palco #games-frame{border-radius:0}
 .nova .games-frame-wrap.nv-palco{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0;z-index:9000;background:#0a1536!important}
 .nova.nv-jogando #pane-jogos{animation:none!important;transform:none!important}.nova.nv-jogando .main{z-index:9000!important}

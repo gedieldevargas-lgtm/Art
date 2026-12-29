@@ -527,7 +527,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 .login-footer{text-align:center;font-size:11px;color:var(--fg3);margin-top:20px}
 .mat-ds{font-size:12.5px!important;line-height:1.4;color:var(--fg2,#5b5b66);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}.mat-ds b{font-weight:700;color:var(--fg,#1a1a22)}
 </style>
-<link rel="stylesheet" href="nova/estilo.css?v=dafd1ec8">
+<link rel="stylesheet" href="nova/estilo.css?v=11e1c913">
 <script src="nova/tamanho.js?v=3c68ec44"></script>
 <script>document.documentElement.classList.add('nova')</script>
 
@@ -618,7 +618,8 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
       <input class="login-field" id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
     </div>
     <button class="login-btn" id="login-submit" onclick="doLogin()">Entrar</button>
-    <div class="login-footer">Problemas com acesso? Fale com o suporte 💬</div>
+    <div class="login-footer" style="font-size:13px;line-height:1.9;color:var(--fg2)">Ainda não tem conta? <a id="login-criar" href="cadastro.html?u=gratis" style="color:var(--fg);font-weight:700">Criar acesso grátis</a><br><a href="https://wa.me/5555999895429?text=Oi%20Gediel!%20Preciso%20de%20ajuda%20pra%20entrar%20na%20plataforma." target="_blank" rel="noopener" style="color:inherit">Problemas com acesso? Fale com o suporte</a></div>
+    <script>(function(){var i=(new URLSearchParams(location.search).get("ir")||"").replace(/[^\w-]/g,"").slice(0,30);if(i)document.getElementById("login-criar").href+="&ir="+i})()</script>
   </div>
 </div>
 
@@ -1195,9 +1196,11 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
   </div>
 </div>
 
+<script>window.EBG_DICS=["membros-idioma-dic1.js?v=50d5bdc6","membros-idioma-dic2.js?v=53490b9c","membros-idioma-dic3.js?v=7efb9129","membros-idioma-dic4.js?v=2f002dbe","membros-idioma-dic5.js?v=c685f21c","membros-idioma-dic6.js?v=925bd191","membros-idioma-dic7.js?v=d796aa7a","membros-idioma-dic8.js?v=c5c5f004","membros-idioma-dic9.js?v=41723ff2","nova/ingles-1.js?v=33818c17","nova/ingles-2.js?v=cfbf4f80","nova/ingles-3.js?v=1ed51b32","nova/ingles-4.js?v=50ef928d","nova/ingles-5.js?v=f4a5b4a6","nova/ingles.js?v=1a6e4312"]</script>
+<script src="nova/idioma-carga.js?v=ef8bd5ce"></script>
 <script src="membros-datas.js?v=2"></script>
 <script src="sb-fallback.js?v=1"></script>
-<script src="nova/leve.js?v=2f14aa03"></script>
+<script src="nova/leve.js?v=fa63f63e"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
 <script>
 // ═══════════════════════════ LIVES ═══════════════════════════
@@ -1679,7 +1682,7 @@ function taskDone(){
   if(_curTask){
     _ctxChecked[_curTask.key]=_ctxChecked[_curTask.key]||[];
     if(!_ctxChecked[_curTask.key][_curTask.i]){_ctxChecked[_curTask.key][_curTask.i]=true;renderMarTasks(_curTask.key);}
-    toast('🔥 Tarefa concluída! Constância é o segredo.','#10b981');
+    if(window.NVVIT)NVVIT.feita(_curTask.key,_curTask.i);
   }
   closeTaskModal();
 }
@@ -2361,7 +2364,7 @@ function abrirLivroAula(id){
   if(!document.getElementById('livro-css')){var c=document.createElement('link');c.id='livro-css';c.rel='stylesheet';c.href='livro/livro.css?v=4';document.head.appendChild(c);}
   var semLivro=function(){var g=el.closest('.aula-grid');if(g){var vd=g.querySelector('.aula-video');g.parentNode.replaceChild(vd.firstChild,g);}};
   if(window.Livro)return window.Livro.abrir(el,id,semLivro);
-  var s=document.createElement('script');s.src='nova/livro.js?v=be9ae394';s.onload=function(){window.Livro.abrir(document.getElementById('aula-livro'),id,semLivro);};document.head.appendChild(s);
+  var s=document.createElement('script');s.src='nova/livro.js?v=e2fb21ea';s.onload=function(){window.Livro.abrir(document.getElementById('aula-livro'),id,semLivro);};document.head.appendChild(s);
 }
 function lessonNav(){
   var ls=_stLessons[_stCurMod.id]||[],i=ls.indexOf(_stCurLes);
@@ -2952,7 +2955,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-notif.js?v=3"></script>
 <script src="membros-plano.js?v=6"></script>
 <script src="membros-foto.js?v=6"></script>
-<script src="membros-gif.js?v=2"></script>
+<script src="nova/gif.js?v=89a5cb13"></script>
 <script src="membros-capas.js?v=1"></script>
 <script src="membros-busca.js?v=1"></script>
 <script src="membros-renovacao.js?v=4"></script>
@@ -2961,20 +2964,11 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-origem.js?v=1"></script>
 <script src="membros-alunos.js?v=5"></script>
 <script src="membros-feed.js?v=11"></script>
-<script src="membros-gamificacao.js?v=4"></script>
+<script src="membros-gamificacao.js?v=5"></script>
 <script src="membros-perfil.js?v=14"></script>
-<script src="membros-idioma-dic1.js?v=1"></script>
-<script src="membros-idioma-dic2.js?v=1"></script>
-<script src="membros-idioma-dic3.js?v=1"></script>
-<script src="membros-idioma-dic4.js?v=1"></script>
-<script src="membros-idioma-dic5.js?v=1"></script>
-<script src="membros-idioma-dic6.js?v=1"></script>
-<script src="membros-idioma-dic7.js?v=2"></script>
-<script src="membros-idioma-dic8.js?v=1"></script>
-<script src="membros-idioma-dic9.js?v=5"></script>
 <script src="membros-meu-perfil.js?v=2"></script>
-<script src="nova/ingles.js?v=f6f0c7b8"></script>
-<script src="membros-idioma.js?v=8"></script>
+<script src="nova/missoes-dados.js?v=63d913a1"></script>
+<script src="nova/idioma.js?v=0b14b059"></script>
 <script src="membros-modos.js?v=16"></script>
 <script src="membros-tema.js?v=2"></script>
 <script src="membros-prof-com.js?v=1"></script>
@@ -3001,19 +2995,19 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-aula-extra.js?v=1"></script>
 <script src="membros-meta.js?v=1"></script>
 <script src="membros-diag.js?v=1"></script>
-<script src="nova/regras.js?v=a1b23ce5"></script>
+<script src="nova/regras.js?v=e6787fe2"></script>
 <script src="nova/voz-aulas.js?v=64d4d3ee"></script>
 <script src="nova/voz-nivel.js?v=102dd78e"></script>
 <script src="nova/voz-praticas.js?v=9a018a44"></script>
 <script src="nova/voz.js?v=51ffd06e"></script>
-<script src="membros-tutorial.js?v=4"></script>
+<script src="membros-tutorial.js?v=5"></script>
 <script src="membros-instalar.js?v=2"></script>
 <script src="membros-devocional.js?v=13"></script>
-<script src="membros-links.js?v=2"></script>
+<script src="membros-links.js?v=3"></script>
 <script src="voz.js?v=2"></script>
 <script src="vocab/motor.js?v=1"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
-<script src="nova/app.js?v=0c811ab8"></script>
+<script src="nova/app.js?v=3451f5ef"></script>
 <script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>
@@ -3028,35 +3022,41 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="nova/capas.js?v=ad7e0da7"></script>
 <script src="nova/capas-aulas.js?v=ec7d2a10"></script>
 <script src="nova/aulas.js?v=12a4ead9"></script>
-<script src="nova/nova.js?v=01410714"></script>
-<script src="nova/paginas.js?v=80cc1145"></script>
+<script src="nova/nova.js?v=a4acfb25"></script>
+<script src="nova/paginas.js?v=a20ea469"></script>
 <script src="nova/nivel-frases.js?v=f0c01185"></script>
 <script src="nova/nivel-midia.js?v=0c856d38"></script>
 <script src="nova/nivel.js?v=42541c27"></script>
 <script src="nova/conversas.js?v=533194d8"></script>
-<script src="nova/ouvir.js?v=5db53517"></script>
+<script src="nova/ouvir.js?v=8331e3c2"></script>
 <script src="nova/jogos/som.js?v=8c4dbf6e"></script>
 <script src="nova/fala.js?v=0a287d1e"></script>
 <script src="nova/pratica.js?v=3146d559"></script>
 <script src="nova/ditado.js?v=0c7c2f4c"></script>
 <script src="nova/profissao-frases.js?v=2d9d6658"></script>
 <script src="nova/profissao.js?v=0929d8d9"></script>
-<script src="nova/aluno.js?v=a6156647"></script>
+<script src="nova/aluno.js?v=99300d40"></script>
 <script src="nova/prompts.js?v=3031e37d"></script>
-<script src="nova/telas.js?v=d0b39ea3"></script>
-<script src="nova/mundos.js?v=e1f93626"></script>
-<script src="nova/gente.js?v=4690bcf4"></script>
+<script data-leitor="nova/livrao-leitor.js?v=cb801f78" data-css="nova/livrao-estilo.css?v=b6e5af8d" src="nova/livrao.js?v=de8f170c"></script>
+<script src="nova/telas.js?v=8ce90f2d"></script>
+<script src="nova/missoes.js?v=ab5e0886"></script>
+<script src="nova/mundos.js?v=fe624c75"></script>
+<script src="nova/gente.js?v=3637e2ec"></script>
+<script src="nova/chat.js?v=1037f687"></script>
 <script src="nova/atalhos.js?v=5a287e0a"></script>
-<script src="nova/ajustes.js?v=9854041a"></script>
+<script src="nova/ajustes.js?v=1d71a2b6"></script>
 <script src="nova/admin.js?v=e3c38eaf"></script>
 <script src="nova/flutua.js?v=3bf72975"></script>
 <script src="nova/ofertas.js?v=440628e1"></script>
 <script src="nova/calendario.js?v=6270cd19"></script>
-<script src="nova/curriculo.js?v=95a0f8d8"></script>
-<script src="nova/professor.js?v=4cbaf52c"></script>
+<script src="nova/curriculo.js?v=d8170db0"></script>
+<script src="nova/professor.js?v=5568906f"></script>
 <script src="nova/setas.js?v=98f5edd5"></script>
 <script src="nova/largura.js?v=bcacd5a3"></script>
 <script src="nova/curto.js?v=746c3984"></script>
+<script src="nova/gesto.js?v=ddbadea6"></script>
+<script src="nova/vitoria.js?v=9cecea82"></script>
+<script src="nova/temas.js?v=0467bc52"></script>
 <script>document.documentElement.classList.add('nv-ok')</script>
 </body>
 </html>

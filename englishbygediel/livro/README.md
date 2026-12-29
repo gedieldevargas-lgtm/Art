@@ -32,3 +32,7 @@ Também dá para forçar pela descrição com uma linha `livro: unit-16`.
 - `conversa`: passa as falas do português para o inglês, aceitando várias respostas certas.
 
 A correção ignora maiúsculas e pontuação e aceita formas contraídas (I'm = I am). Se a resposta tiver um pequeno erro de escrita, o aluno vê "Quase!".
+
+## Material fechado (29/12/2026)
+Na publicação, `scripts/material-fechado.mjs` tira do site aberto o texto das aulas, as conversas de Listening e os PDFs. Quem entrega é a função `netlify/functions/material`, que confere login e plano com a mesma regra da área (`nova/regras.js` e `membros-acesso.js`). Se uma dessas regras mudar, mude também a função.
+Aula nova continua igual: o arquivo em `livro/aulas` e o PDF em `livro/pdf`. As prévias `index.html`, `ebook.html` e `slides.html` só funcionam no computador, com o servidor local.

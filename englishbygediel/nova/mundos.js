@@ -38,7 +38,7 @@
   var F = W.EBG_FILMES || [], NIVEIS = [['A1', 'Iniciante'], ['A2', 'Básico'], ['B1', 'Intermediário'], ['B2', 'Intermediário avançado'], ['C1', 'Avançado'], ['CR', 'Cristãos']], FL = 'todos', DB = ld('mi_filmes', {}), IMG = ld('mi_fl_img3', {});
   var acha = function (id) { return F.filter(function (f) { return f.id === id; })[0]; }, est = function (id) { return DB[id] || {}; };
   function nivel() { var n = ''; try { n = MI_APP.eu().nivel || ''; } catch (e) {} return n === 'C2' ? 'C1' : /^[ABC][12]$/.test(n) ? n : 'A1'; }
-  function poster(f) { var s = est(f.id).s, u = IMG[f.id]; return '<button type="button" class="flv" data-fv="' + E(f.id) + '" aria-label="' + E(f.t) + '"><span class="fn">' + E(f.t) + '</span>' + (u === '' ? '' : '<img alt="" loading="lazy" data-fid="' + E(f.id) + '" src="' + E(u || 'img/cinema/' + f.id + '.jpg') + '">') + (s === 'visto' || s === 'quero' ? '<i class="fls ' + s + '">' + ic(s === 'visto' ? 'ok' : 'estrela') + '</i>' : '') + '</button>'; }
+  function poster(f) { var s = est(f.id).s, u = IMG[f.id]; return '<button type="button" class="flv" data-fv="' + E(f.id) + '" aria-label="' + E(f.t) + '"><span class="fn">' + E(f.t) + '</span>' + (u === '' ? '' : '<img alt="" loading="lazy" data-fid="' + E(f.id) + '" src="' + E(u || 'img/cinema/' + f.id + '.jpg') + '">') + (s === 'visto' || s === 'quero' ? '<i class="fls ' + s + '">' + ic(s === 'visto' ? 'ok' : 'estrela') + '</i>' : '') + (W.NVMIS && NVMIS.tem(f.id) ? '<i class="flm' + (NVMIS.fim(f.id) ? ' ok' : '') + '">' + ic(NVMIS.fim(f.id) ? 'trofeu' : 'alvo') + '</i>' : '') + '</button>'; }
   function fila(n) { return '<div class="flr">' + F.filter(function (f) { var s = est(f.id).s || 'nao'; return f.n === n && (FL === 'todos' || s === FL); }).map(poster).join('') + '</div>'; }
   function filmes(el) {
     if (!el) return; var eu = nivel(), ord = NIVEIS.slice().sort(function (a, b) { return (b[0] === eu) - (a[0] === eu); }), rol = {}; [].forEach.call(el.querySelectorAll('.flr'), function (r) { rol[r.parentNode.dataset.n] = r.scrollLeft; });
@@ -53,11 +53,13 @@
   }
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-fv],[data-ffx],[data-fst],[data-fnt]'); if (!b) return; var d = b.dataset, a;
-    if (d.fv) return ficha(d.fv); if (d.ffx) { FL = d.ffx; return filmes($('pane-filmes')); } a = (d.fst || d.fnt).split(':'); var x = DB[a[0]] = DB[a[0]] || {};
-    if (d.fst) x.s = a[1]; else x.r = x.r === +a[1] ? 0 : +a[1]; sv('mi_filmes', DB); ficha(a[0]); D.querySelector('.fol').classList.add('on'); if (W.currentPage === 'filmes') filmes($('pane-filmes')); else { var c = D.querySelector('.cu-f .flr'); if (c) { var l = c.scrollLeft; c.outerHTML = fila(nivel()); D.querySelector('.cu-f .flr').scrollLeft = l; } }
+    if (d.fv) return W.NVMIS && NVMIS.tem(d.fv) ? NVMIS.abre(d.fv) : ficha(d.fv);   // filme com missão abre a missão (nova/missoes.js)
+    if (d.ffx) { FL = d.ffx; return filmes($('pane-filmes')); } a = (d.fst || d.fnt).split(':'); var x = DB[a[0]] = DB[a[0]] || {};
+    if (d.fst) x.s = a[1]; else x.r = x.r === +a[1] ? 0 : +a[1]; sv('mi_filmes', DB); ficha(a[0]); D.querySelector('.fol').classList.add('on'); atualiza();
   });
   D.addEventListener('input', function (e) { var t = e.target; if (t.dataset && t.dataset.fcm) { (DB[t.dataset.fcm] = DB[t.dataset.fcm] || {}).c = t.value; sv('mi_filmes', DB); } });
-  W.EBG_FILMES_UI = { render: filmes, setTab: function (n) { FL = 'todos'; var p = $('pane-filmes'); filmes(p); setTimeout(function () { var s = p.querySelector('[data-n="' + n + '"]'); if (s) s.scrollIntoView({ block: 'start' }); }, 250); } };
+  function atualiza() { if (W.currentPage === 'filmes') filmes($('pane-filmes')); else { var c = D.querySelector('.cu-f .flr'); if (c) { var l = c.scrollLeft; c.outerHTML = fila(nivel()); D.querySelector('.cu-f .flr').scrollLeft = l; } } }
+  W.EBG_FILMES_UI = { ficha: ficha, est: est, atualiza: atualiza, marca: function (id, k, v) { (DB[id] = DB[id] || {})[k] = v; sv('mi_filmes', DB); }, render: filmes, setTab: function (n) { FL = 'todos'; var p = $('pane-filmes'); filmes(p); setTimeout(function () { var s = p.querySelector('[data-n="' + n + '"]'); if (s) s.scrollIntoView({ block: 'start' }); }, 250); } };
 
   /* ───────── maratonas: lista com o título grande; a explicação abre no toque ───────── */
   var MR = W.EBG_MARATONAS;

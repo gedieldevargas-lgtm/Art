@@ -544,7 +544,8 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
       <input class="login-field" id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
     </div>
     <button class="login-btn" id="login-submit" onclick="doLogin()">Entrar</button>
-    <div class="login-footer">Problemas com acesso? Fale com o suporte 💬</div>
+    <div class="login-footer" style="font-size:13px;line-height:1.9;color:var(--fg2)">Ainda não tem conta? <a id="login-criar" href="cadastro.html?u=gratis" style="color:var(--fg);font-weight:700">Criar acesso grátis</a><br><a href="https://wa.me/5555999895429?text=Oi%20Gediel!%20Preciso%20de%20ajuda%20pra%20entrar%20na%20plataforma." target="_blank" rel="noopener" style="color:inherit">Problemas com acesso? Fale com o suporte</a></div>
+    <script>(function(){var i=(new URLSearchParams(location.search).get("ir")||"").replace(/[^\w-]/g,"").slice(0,30);if(i)document.getElementById("login-criar").href+="&ir="+i})()</script>
   </div>
 </div>
 
@@ -2886,7 +2887,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-origem.js?v=1"></script>
 <script src="membros-alunos.js?v=5"></script>
 <script src="membros-feed.js?v=11"></script>
-<script src="membros-gamificacao.js?v=4"></script>
+<script src="membros-gamificacao.js?v=5"></script>
 <script src="membros-perfil.js?v=14"></script>
 <script src="membros-idioma-dic1.js?v=1"></script>
 <script src="membros-idioma-dic2.js?v=1"></script>
@@ -2927,11 +2928,11 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="membros-meta.js?v=1"></script>
 <script src="membros-diag.js?v=1"></script>
 <script src="membros-modo.js?v=2"></script>
-<script src="membros-tutorial.js?v=4"></script>
+<script src="membros-tutorial.js?v=5"></script>
 <script src="membros-instalar.js?v=2"></script>
 <script src="membros-devocional.js?v=13"></script>
 <script src="membros-gratis.js?v=1"></script>
-<script src="membros-links.js?v=2"></script>
+<script src="membros-links.js?v=3"></script>
 <script src="voz.js?v=2"></script>
 <script src="vocab/motor.js?v=1"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>

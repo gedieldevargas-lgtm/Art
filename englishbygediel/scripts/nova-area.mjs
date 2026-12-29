@@ -24,20 +24,31 @@ try {
   const cssRel = Function('return ' + corte.replace(/\+\s*$/, ''))(), av = (dash.match(/'(\.md-av\{[^']*)'/) || [])[1] || '';
   fs.writeFileSync(path.join(raiz, 'nova/relatorio.css'), GER + NVT.tok(av + '\n' + cssRel + '\n@media print{body>*:not(#nv-relv){display:none!important}#nv-relv{position:static!important;background:#fff!important;padding:0!important}.rp{box-shadow:none;border-radius:0;max-width:none}.rp-bar{display:none!important}}\n'));
   // os estilos da pasta nova/, juntos e já com as medidas; os dos jogos vão num arquivo à parte
-  fs.writeFileSync(path.join(raiz, 'nova/estilo.css'), GER + medidas() + ['nova.css', 'aluno.css', 'admin.css', 'professor.css', 'nivel.css', 'tamanho.css', 'leve.css', 'largura.css', 'celular.css'].map(f => NVT.tok(le('nova/' + f))).join('\n'));
+  fs.writeFileSync(path.join(raiz, 'nova/estilo.css'), GER + medidas() + ['nova.css', 'aluno.css', 'admin.css', 'professor.css', 'nivel.css', 'tamanho.css', 'leve.css', 'chat.css', 'largura.css', 'celular.css', 'missoes.css'].map(f => NVT.tok(le('nova/' + f))).join('\n'));
+  fs.appendFileSync(path.join(raiz, 'nova/estilo.css'), '\n' + NVT.tok(le('nova/livrao-cartao.css')));
+  fs.writeFileSync(path.join(raiz, 'nova/livrao-estilo.css'), GER + NVT.tok(le('nova/livrao.css')));   // livro completo: só baixa quando o professor abre
   fs.writeFileSync(path.join(raiz, 'nova/jogos-estilo.css'), GER + medidas() + NVT.tok(le('nova/jogos.css')));
   const troca = (re, por, oque) => { if (!re.test(h)) throw new Error('não achei ' + oque + ' na membros.html'); h = h.replace(re, () => por); };
   troca(/<\/style>\s*<!-- LOGIN SCREEN -->/, `</style>\n<link rel="stylesheet" href="${v('nova/estilo.css')}">\n${js('nova/tamanho.js')}\n<script>document.documentElement.classList.add('nova')</script>\n\n<!-- LOGIN SCREEN -->`, 'o fim do estilo');
   troca(/<script src="membros-modo\.js[^>]*><\/script>/, [js('nova/regras.js'), ...(fs.existsSync(path.join(raiz, 'nova/voz-aulas.js')) ? [js('nova/voz-aulas.js')] : []), js('nova/voz-nivel.js'), js('nova/voz-praticas.js'), js('nova/voz.js')].join('\n'), 'membros-modo.js');
   troca(/<script src="membros-gratis\.js[^>]*><\/script>\n?/, '', 'membros-gratis.js');
+  troca(/<script src="membros-gif\.js[^>]*><\/script>/, js('nova/gif.js'), 'membros-gif.js');   // GIFs de cena e de reação no lugar dos emojis animados
+  troca(/toast\('[^']*Tarefa concluída![^']*','#10b981'\);/, "if(window.NVVIT)NVVIT.feita(_curTask.key,_curTask.i);", 'o aviso de tarefa concluída');
   troca(/<script src="membros-topo\.js[^>]*><\/script>\n?/, '', 'membros-topo.js');
-  troca(/(?=<script src="membros-idioma\.js)/, js('nova/ingles.js') + '\n', 'membros-idioma.js');
+  // idioma: português é o normal; em inglês o dicionário baixa antes do resto (nova/idioma-carga.js) e nova/idioma.js entra no lugar do membros-idioma.js
+  const DICS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => 'membros-idioma-dic' + n + '.js').concat(fs.readdirSync(path.join(raiz, 'nova')).filter(f => /^ingles.*\.js$/.test(f)).sort().map(f => 'nova/' + f)), carga = `<script>window.EBG_DICS=${JSON.stringify(DICS.map(v))}</script>\n` + js('nova/idioma-carga.js');
+  h = h.replace(/<script src="membros-idioma-dic\d+\.js[^>]*><\/script>\n?/g, '');
+  troca(/(?=<script src="membros-datas\.js)/, carga + '\n', 'membros-datas.js');
+  troca(/(?=<script src="membros-idioma\.js)/, js('nova/missoes-dados.js') + '\n', 'membros-idioma.js');   // missões dos filmes
   if (!h.includes('membros-meu-perfil.js')) troca(/(?=<script src="membros-idioma\.js)/, js('membros-meu-perfil.js') + '\n', 'membros-idioma.js');   // perfil do aluno (na área atual ele entra por outro ramo)
+  troca(/<script src="membros-idioma\.js[^>]*><\/script>/, js('nova/idioma.js'), 'membros-idioma.js');
   troca(/livro\/livro\.js\?v=\d+/, v('nova/livro.js'), 'o material das aulas');
   // aula de Listening com conversa nossa abre sem vídeo ; só uma data marcada pra depois segura
   troca(/&&ytId\(l\.youtube_url\)&&!relFuture\(l\)\);\}/, '&&(ytId(l.youtube_url)||(window.EBG_OUVIR&&EBG_OUVIR.abre(l)))&&!relFuture(l));}', 'isOpen');
   troca(/'<div class="player-wrap" style="display:grid[\s\S]*?Aula de listening[\s\S]*?<\/div><\/div><\/div>';/, `'<div class="player-wrap ov-cp"><img src="'+esc(lessonCover(l)||'img/capas/base-azul.webp')+'" alt=""></div>';`, 'a aula sem vídeo');
-  troca(/<\/body>/, [js('nova/icones.js'), js('nova/marcas.js'), js('nova/capas.js'), js('nova/capas-aulas.js'), js('nova/aulas.js'), js('nova/nova.js'), js('nova/paginas.js'), js('nova/nivel-frases.js'), js('nova/nivel-midia.js'), js('nova/nivel.js'), js('nova/conversas.js'), js('nova/ouvir.js'), js('nova/jogos/som.js'), js('nova/fala.js'), js('nova/pratica.js'), js('nova/ditado.js'), js('nova/profissao-frases.js'), js('nova/profissao.js'), js('nova/aluno.js'), js('nova/prompts.js'), js('nova/telas.js'), js('nova/mundos.js'), js('nova/gente.js'), js('nova/atalhos.js'), js('nova/ajustes.js'), js('nova/admin.js'), js('nova/flutua.js'), js('nova/ofertas.js'), js('nova/calendario.js'), js('nova/curriculo.js'), js('nova/professor.js'), js('nova/setas.js'), js('nova/largura.js'), js('nova/curto.js')].join('\n') + '\n</body>', 'o fim da página');
+  troca(/<\/body>/, [js('nova/icones.js'), js('nova/marcas.js'), js('nova/capas.js'), js('nova/capas-aulas.js'), js('nova/aulas.js'), js('nova/nova.js'), js('nova/paginas.js'), js('nova/nivel-frases.js'), js('nova/nivel-midia.js'), js('nova/nivel.js'), js('nova/conversas.js'), js('nova/ouvir.js'), js('nova/jogos/som.js'), js('nova/fala.js'), js('nova/pratica.js'), js('nova/ditado.js'), js('nova/profissao-frases.js'), js('nova/profissao.js'), js('nova/aluno.js'), js('nova/prompts.js'), js('nova/telas.js'), js('nova/missoes.js'), js('nova/mundos.js'), js('nova/gente.js'), js('nova/chat.js'), js('nova/atalhos.js'), js('nova/ajustes.js'), js('nova/admin.js'), js('nova/flutua.js'), js('nova/ofertas.js'), js('nova/calendario.js'), js('nova/curriculo.js'), js('nova/professor.js'), js('nova/setas.js'), js('nova/largura.js'), js('nova/curto.js'), js('nova/gesto.js'), js('nova/vitoria.js'), js('nova/temas.js')].join('\n') + '\n</body>', 'o fim da página');
+  // livro completo (só o professor vê): a porta vem junto, o leitor e o estilo só baixam quando ele abre
+  troca(/(?=<script src="nova\/telas\.js)/, js('nova/livrao.js').replace('<script', `<script data-leitor="${v('nova/livrao-leitor.js')}" data-css="${v('nova/livrao-estilo.css')}"`) + '\n', 'nova/telas.js');
   /* leveza (nova/leve.css e nova/leve.js) */
   // cópia do membros-app.js em que os ícones 3D antigos só baixam se aparecerem na tela (a área nova troca quase todos pelos de linha)
   const app = fs.readFileSync(path.join(raiz, 'membros-app.js'), 'utf8'), app2 = app.replace("return '<img class=\"ic3d'", "return '<img loading=\"lazy\" class=\"ic3d'").replace("<img class=\"bgi\" src", "<img loading=\"lazy\" class=\"bgi\" src").replace("<img class=\"fg a-'", "<img loading=\"lazy\" class=\"fg a-'");
@@ -56,9 +67,12 @@ try {
   trocaA("eu:function(){return {nivel:ST.nivel,prisma:ST.prisma,", "eu:function(){return {nivel:meuNivel(),prisma:ST.prisma,prismaTop:(ST.prismaRes||{}).top||[],"); trocaA("seq:sequencia(),aulas:(ST.vistas||[]).length,", "seq:sequencia(),aulas:nAulas(),");
   trocaA("vista:function(id){return (ST.vistas||[]).indexOf(id)>=0;}", "vista:function(id){return jaViu(id);}");
   trocaA("alternarVista:function(id){", "alternarVista:function(id){if(souAdmin()){var pn=profNao();if(pn[id])delete pn[id];else pn[id]=1;LS.set('nv_prof_nao',pn);pubJogos();return !pn[id];}");
+  app3 = app3.replace(/var CTX_EN=\{[^}]*\}/g, 'var CTX_EN={}');   // os lugares do checklist ficam no idioma escolhido (antes: inglês depois de alguns acessos)
+  trocaA("'<div class=\"th-sau\" data-notr=\"1\"><span>Welcome, <b>'+E(nm0||'friend')+'</b> 🙏</span>'", "'<div class=\"th-sau\"><span>Que bom te ver'+(nm0?', <b data-notr=\"fixo\">'+E(nm0)+'</b>':'')+'</span>'");
+  trocaA("  function festa(k){", "  function festa(k){if(window.NVVIT)return NVVIT.dia(k);");   // checklist completo: a tela nova (nova/vitoria.js)
   // o checklist diário começa no Inteligente e não faz parte do Grátis: vale só na hora de mostrar, venha a lista do padrão ou do banco (a edição dos planos não muda)
   const reCk = '/^\\s*checklist di[aá]rio\\s*$/i';
-  trocaA("  var FLAT=null,hmIdx=-1,TODAS_AULAS=null;", `  window.NV_BENEF=function(x){var l=(x.beneficios||[]).slice(),tem=function(b){return ${reCk}.test(b);};if(x.k==='gratis')return l.filter(function(b){return !tem(b);});if(x.k==='inteligente'&&!l.some(tem)){var i=l.findIndex(function(b){return /aulas do programa/i.test(b);});l.splice(i<0?l.length:i+1,0,'Checklist diário');}return l;};
+  trocaA("  var FLAT=null,hmIdx=-1,TODAS_AULAS=null;", `  window.NV_BENEF=function(x){var l=(x.beneficios||[]).slice(),tem=function(b){return ${reCk}.test(b);};if(x.k==='gratis')return l.filter(function(b){return !tem(b);}).map(function(b){return /^\\s*jogos( liberados)?\\s*$/i.test(b)?'10 jogos e 2 simulações':b;});if(x.k==='inteligente'&&!l.some(tem)){var i=l.findIndex(function(b){return /aulas do programa/i.test(b);});l.splice(i<0?l.length:i+1,0,'Checklist diário');}return l;};
   var FLAT=null,hmIdx=-1,TODAS_AULAS=null;`);
   trocaA("'<ul>'+(x.beneficios||[]).map(", "'<ul>'+NV_BENEF(x).map(");
   trocaA("itens:p.beneficios||[],", "itens:NV_BENEF(p),");
@@ -77,6 +91,7 @@ try {
   trocaA("(nome?E(nome)+', bem-vindo(a)':'Bem-vindo(a)')+'! Me deixa te conhecer 😊</h2>'", "(nome?E(nome)+', que bom ter você aqui':'Que bom ter você aqui')+'!</h2>'");
   trocaA("Umas perguntas rápidas, 2 minutinhos. Assim eu monto o app com a sua cara: seus interesses, seu objetivo e o tempo que cabe no seu dia.", "São 2 minutos. Assim eu monto tudo pro seu objetivo e pro tempo que cabe no seu dia.");
   trocaA("<div class=\"card\" style=\"font-size:14px;line-height:1.7\">💬 Perguntas curtas, só tocar<br>🎯 No fim você vê o seu plano<br>🧭 E eu te mostro o próximo passo pra liberar o checklist e as aulas</div>", "<div class=\"card ob-l\"><span>💬 Só tocar nas respostas</span><span>🎯 No fim, o seu plano</span><span>'+(semPrograma()?'▶️ E por onde começar hoje':'🧭 E o passo que abre as suas aulas')+'</span></div>");
+  trocaA("||/devocion/i.test(nome))", "||/devocion/i.test(nome)||window.EBG_OFEOM)");
   trocaA("<h2>Agora, o seu diagnóstico 🧭</h2>'", "<h2>Agora, o seu diagnóstico</h2>'");
   trocaA("'<p class=\"s\">O <b>checklist de hoje</b> e as <b>aulas</b> são montados pra você a partir de 2 testes. Por isso eles só liberam depois que você fizer os dois:</p>'", "'<p class=\"s\">'+(semPrograma()?'Dois testes grátis. Eles escolhem os jogos, os filmes e as frases do seu nível.':'O <b>checklist</b> e as <b>aulas</b> abrem quando você faz um dos dois testes. Com os dois, fica ainda mais com a sua cara.')+'</p>'");
   trocaA("Ao todo, uns '+(MIN_PRISMA+MIN_BUSSOLA)+' minutos. Faça num lugar tranquilo, com fone.", "Os dois juntos: uns '+(MIN_PRISMA+MIN_BUSSOLA)+' minutos, com fone.");
@@ -103,7 +118,7 @@ try {
   // tour: só aponta pro que está na tela. No celular não existe o menu lateral, então ele termina na barra de baixo
   trocaA("    menus.forEach(function(m){p.push({k:m.k,t:m.lb,d:tourTexto(m.k,m.lb),el:m.el,menu:true,kick:'Menu'});});\n    var lg=$('lang-btn');if(lg)p.push(", "    if(!celular())menus.forEach(function(m){p.push({k:m.k,t:m.lb,d:tourTexto(m.k,m.lb),el:m.el,menu:true,kick:'Menu'});});\n    var lg=$('lang-btn');if(lg&&lg.offsetParent)p.push(");
   trocaA("    if(modo==='novos'){\n", "    if(modo==='novos'&&celular())return [];\n    if(modo==='novos'){\n");
-  trocaA("Treine vocabulário e frases jogando. Os que têm o selo JOGAR já funcionam; os outros estão chegando.", "31 jogos e 6 simulações no seu nível. Dá pra jogar sozinho ou chamar amigos pelo link.");
+  trocaA("Treine vocabulário e frases jogando. Os que têm o selo JOGAR já funcionam; os outros estão chegando.", "Jogos e simulações no seu nível. Dá pra jogar sozinho ou chamar amigos pelo link.");
   trocaA("As aulas gravadas do Programa, liberadas 2 por semana. Cada aula tem quiz e comentários. Nas que ainda vão sair, vote em \"estou esperando\".", "As aulas gravadas, por assunto. Cada uma tem prática, e-book e comentários.");
   trocaA("A sua aula da vez. Use ◀ ▶ pra voltar ou avançar entre as aulas.", "A sua próxima aula. Toque em Assistir, ou use as setas pra ver as outras.");
   trocaA("    config:'Seu nome e foto. Aqui também dá pra rever o vídeo de boas-vindas e este tour.',", "    config:'Seu nome, foto e letra maior. Aqui dá pra rever este tour.',\n    feed:'Conte suas vitórias e converse com os colegas.',\n    mais:'Perfil, diagnóstico, planos, relatórios e configurações.',");
@@ -158,19 +173,22 @@ try {
   let mot = le('vocab/motor.js'); const trocaM = (a, b) => { if (!mot.includes(a)) throw new Error('vocab/motor.js mudou de forma: ' + a.slice(0, 40)); mot = mot.split(a).join(b); };
   trocaM("ORDEM = ['A1', 'A2', 'B1', 'B2', 'C1']", "ORDEM = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']"); trocaM("if (c === 'C2') c = 'C1';", ''); trocaM('var c = contexto().nivel;', 'var c = window.EBG_NV ? EBG_NV() : contexto().nivel;'); trocaM("/\\b([ABC][12])\\b/", "/\\b([ABC][12])\\b/");
   fs.writeFileSync(path.join(raiz, 'nova/jogos/motor.js'), '/* GERADO por scripts/nova-area.mjs a partir de vocab/motor.js. Não editar aqui. */\n' + mot);
-  let jg = le('jogos.html'); const trocaJ = (re, por, oque) => { if (!re.test(jg)) throw new Error('não achei ' + oque + ' na jogos.html'); jg = jg.replace(re, por); };
+  let jg = le('jogos.html').replace(/<script>\/\*so-antiga\*\/[\s\S]*?<\/script>/, ''); const trocaJ = (re, por, oque) => { if (!re.test(jg)) throw new Error('não achei ' + oque + ' na jogos.html'); jg = jg.replace(re, por); };
   const temJ = f => fs.existsSync(path.join(raiz, 'nova/jogos/' + f)), pele = `<link rel="stylesheet" href="${v('nova/jogos/pele-estilo.css')}">`;
   trocaJ(/<script src="voz\.js[^>]*><\/script>/, m => m + '\n' + vozJ.map((f, i) => i ? js(f) : js(f).replace('<script', '<script id="nvz"')).join('\n'), 'a voz');
   trocaJ(/<script src="vocab\/motor\.js[^>]*><\/script>/, () => (fs.existsSync(path.join(raiz, 'vocab/banco-c2.js')) ? js('vocab/banco-c2.js') + '\n' : '') + js('nova/jogos/motor.js'), 'o motor de palavras');
   trocaJ(/const head=\(/, () => 'let head=(', 'o topo dos jogos');
+  trocaJ(/\/\* Modo hub:[\s\S]*?\n route\(\)\}\)\(\);/, () => '', 'o modo hub');   // a vitrine do Hub usa a jogos.html; aqui quem tranca é nova/jogos/trava.js
   trocaJ(/const lvPlat=[^\n]*/, () => 'const lvPlat=()=>EBG_NV();', 'o nível da plataforma'); trocaJ(/const faixa=[^\n]*/, () => 'const faixa=()=>0;', 'a faixa'); trocaJ(/&&!ST\.lvlManual/g, () => '', 'o nível à mão');
   trocaJ(/LVN=\{A1:1,A2:1,B1:2,B2:2,C1:3\}/, () => 'LVN={A1:1,A2:1,B1:2,B2:2,C1:3,C2:3}', 'os níveis das palavras'); trocaJ(/w\.lv=LVN\[it\.lv\]\|\|1;/, m => m + 'w.nv=it.lv;', 'o nível de cada palavra');
   trocaJ(/\(?(ST\.lvl|lv)===1\?w\.lv===1:\1===2\?w\.lv<=2:w\.lv>=2\)?/g, m => (m[0] === '(' ? '(' : '') + 'nvOK(w)' + (m.endsWith(')') ? ')' : ''), 'as palavras do nível');
-  trocaJ(/<\/style>\s*(?=<\/body>)/, () => '</style>\n' + [...baseJ, js('nova/jogos/qr.js'), ...['banco-quiz', 'banco-conversa', 'banco', 'tipos', 'simula', 'area', 'nivel-jogos', 'fontes', 'vivo'].filter(f => temJ(f + '.js')).map(f => js('nova/jogos/' + f + '.js'))].join('\n') + '\n' + cssJ + pele + '\n', 'o fim da página');
+  trocaJ(/<\/style>\s*(?=<\/body>)/, () => '</style>\n' + [...baseJ, js('nova/jogos/qr.js'), ...['banco-quiz', 'banco-conversa', 'banco', 'tipos', 'simula', 'trava', 'area', 'nivel-jogos', 'fontes', 'vivo'].filter(f => temJ(f + '.js')).map(f => js('nova/jogos/' + f + '.js'))].join('\n') + '\n' + cssJ + pele + '\n', 'o fim da página');
   trocaJ(/<div class="av big">\$\{s\.av\}<\/div>/, () => '${window.EBG_PESSOA?EBG_PESSOA(s,1):""}', 'a pessoa da simulação'); trocaJ(/<div class="av" id="av">\$\{s\.av\}<\/div>/, () => '${window.EBG_PESSOA?EBG_PESSOA(s):""}', 'quem pergunta'); trocaJ(/if\(av\)av\.textContent=good\?'🙂':'🤨';/u, () => 'EBG_REAGE(good);', 'a reação de quem pergunta');
   trocaJ(/🧑‍🏫 Treino \(com dica e resposta modelo\)/u, () => '💡 Treino', 'o modo treino'); trocaJ(/🎯 Real \(sem ajuda\)/u, () => '🎯 Real', 'o modo real'); trocaJ(/<p class="mut sm">Você responde falando[^\n]*?<\/p>/u, () => '', 'a explicação da simulação');
+  trocaJ(/onclick="location\.hash=''"/g, () => 'onclick="EBG_SAI()"', 'os botões de sair dos jogos');
   trocaJ(/fillStyle='#12121b'/g, () => "fillStyle='#0b1a45'", 'a cor da cobrinha');
-  trocaJ(/<head>/, () => '<head>\n' + js('nova/jogos/nivel.js'), 'o começo da página');
+  trocaJ(/<head>/, () => '<head>\n' + carga + '\n' + js('membros-datas.js') + '\n' + js('nova/jogos/nivel.js'), 'o começo da página');
+  trocaJ(/(<body[^>]*>)/, m => m + '\n' + js('nova/idioma.js'), 'o corpo da página');
   fs.writeFileSync(path.join(raiz, 'jogos-area.html'), jg.replace(/<!doctype html>/i, m => m + '\n<!-- GERADA por scripts/nova-area.mjs a partir da jogos.html. Não editar aqui: mexa na pasta nova/jogos/. -->'));
   troca(/data-src="jogos\.html"/, 'data-src="jogos-area.html"', 'a tela dos jogos'); troca(/<a href="jogos\.html" target="_blank"/, '<a href="jogos-area.html" target="_blank"', 'os jogos em tela cheia');
   // cópia da área antiga: /membros.html abre a nova (regra na netlify.toml), e esta fica guardada pra voltar atrás

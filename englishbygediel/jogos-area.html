@@ -1,5 +1,8 @@
 <!doctype html>
 <!-- GERADA por scripts/nova-area.mjs a partir da jogos.html. Não editar aqui: mexa na pasta nova/jogos/. --><html lang="pt-BR"><head>
+<script>window.EBG_DICS=["membros-idioma-dic1.js?v=50d5bdc6","membros-idioma-dic2.js?v=53490b9c","membros-idioma-dic3.js?v=7efb9129","membros-idioma-dic4.js?v=2f002dbe","membros-idioma-dic5.js?v=c685f21c","membros-idioma-dic6.js?v=925bd191","membros-idioma-dic7.js?v=d796aa7a","membros-idioma-dic8.js?v=c5c5f004","membros-idioma-dic9.js?v=41723ff2","nova/ingles-1.js?v=33818c17","nova/ingles-2.js?v=cfbf4f80","nova/ingles-3.js?v=1ed51b32","nova/ingles-4.js?v=50ef928d","nova/ingles-5.js?v=f4a5b4a6","nova/ingles.js?v=1a6e4312"]</script>
+<script src="nova/idioma-carga.js?v=ef8bd5ce"></script>
+<script src="membros-datas.js?v=804e8ec7"></script>
 <script src="nova/jogos/nivel.js?v=142bc126"></script><meta charset="utf-8"><script src="porta-gratis.js?v=1" data-ir="jogos"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07070f"><title>Jogos de Inglês · English by Gediel</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
@@ -253,7 +256,8 @@ body.fh-on{overflow:hidden}
 @media(max-width:520px){.covers{grid-template-columns:repeat(3,1fr)!important;gap:9px!important}.cv .tt b{font-size:12px!important}.cv .tt small{display:-webkit-box!important;font-size:9.5px!important;line-height:1.2!important}}
 .cv .tt small{display:-webkit-box!important;text-align:center;font-size:10.5px;line-height:1.25;opacity:.95!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}.cv .tt{padding-top:34px!important}
 .ce .ic3d{width:1.15em;height:1.15em;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
-</style></head><body><script src="voz.js?v=2"></script>
+</style></head><body>
+<script src="nova/idioma.js?v=0b14b059"></script><script src="voz.js?v=2"></script>
 <script id="nvz" src="nova/voz-aulas.js?v=64d4d3ee"></script>
 <script src="nova/voz-jogos.js?v=1187466d"></script>
 <script src="nova/voz-nivel.js?v=102dd78e"></script>
@@ -376,12 +380,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 let TM=null;function stopT(){if(TM){clearInterval(TM);TM=null}}
 function countdown(sec,onTick,onEnd){stopT();let left=sec;onTick(left);TM=setInterval(()=>{left--;onTick(left);if(left<=0){stopT();beep();onEnd()}},1000)}
 function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.value=.15;o.start();o.stop(c.currentTime+.35)}catch(e){}if(navigator.vibrate)navigator.vibrate(200)}
-let head=(g,extra='')=>`<div class="top"><button class="btn sm" onclick="location.hash=''">← Jogos</button><div class="mono">${window.lvPill?lvPill():''}${g.e} ${esc(g.n)}</div>${extra||'<span></span>'}</div>`;
+let head=(g,extra='')=>`<div class="top"><button class="btn sm" onclick="EBG_SAI()">← Jogos</button><div class="mono">${window.lvPill?lvPill():''}${g.e} ${esc(g.n)}</div>${extra||'<span></span>'}</div>`;
 const gById=id=>G.find(g=>g.id===id);
 function endScreen(g,score,unit,msg,missed){stopT();played(g.id);addXP(Math.max(5,score));const rec=best(g.id,score);
  A().innerHTML=`${head(g)}<div class="stage card"><div class="mono">fim de jogo</div><div class="word huge">${score}</div><div class="mut">${esc(unit)}${rec?' · <b style="color:var(--warn)">novo recorde! 🏆</b>':' · recorde: '+(ST.best[g.id]||0)}</div><p>${msg||''}</p>
  ${missed&&missed.length?`<div class="missed"><div class="mono" style="border:0">revise estas</div>${missed.map(m=>`<div><span><b>${esc(m[0])}</b> · <span class="mut">${esc(m[1])}</span></span>${spk(m[0])}</div>`).join('')}</div>`:''}
- <div class="row" style="justify-content:center;margin-top:16px"><button class="btn pri big" onclick="openG('${g.id}')">Jogar de novo</button><button class="btn big" onclick="location.hash=''">Outros jogos</button></div></div>`}
+ <div class="row" style="justify-content:center;margin-top:16px"><button class="btn pri big" onclick="openG('${g.id}')">Jogar de novo</button><button class="btn big" onclick="EBG_SAI()">Outros jogos</button></div></div>`}
 
 /* ================= MENU ================= */
 function cln(){if(window.CLEAN){try{window.CLEAN()}catch(e){}window.CLEAN=null}}
@@ -890,7 +894,7 @@ function tower(g){const L=ST.lvl,pools={};const take=t=>{if(!pools[t]||!pools[t]
   else{sfx('bad');$('#fb').innerHTML=`<div class="bad-msg">${k<0?'⏰ Tempo esgotado!':'❌ Resposta errada.'} ${esc(cur.x)}</div><button class="btn pri big" id="nx" style="margin-top:10px">Ver resultado</button>`;$('#nx').onclick=()=>final(safeVal(),'lose')}}
  function final(v,how){stopT();played(g.id);addXP(5+step*4);const rec=best(g.id,how==='win'?15:step);
   A().innerHTML=`${head(g)}<div class="stage card"><div class="mono">${how==='win'?'você chegou ao topo!':how==='stop'?'você parou e levou':'você leva pra casa'}</div><div class="word huge trophy" style="color:var(--warn)">${brl(v)}</div><p class="mut">${step} ${step===1?'acerto':'acertos'} · nível ${LV[L].n}${rec?' · <b style="color:var(--warn)">novo recorde! 🏆</b>':''}</p>
-  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri big" onclick="openG('show')">Jogar de novo</button><button class="btn big" onclick="location.hash=''">Outros jogos</button></div></div>`;if(v>0)celebrate(how==='win'||v>=100000);else sfx('bad')}
+  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri big" onclick="openG('show')">Jogar de novo</button><button class="btn big" onclick="EBG_SAI()">Outros jogos</button></div></div>`;if(v>0)celebrate(how==='win'||v>=100000);else sfx('bad')}
  intro()}
 
 /* ---------- DUELO CARA A CARA ---------- */
@@ -900,7 +904,7 @@ function duel(g){A().innerHTML=`${head(g)}<div class="stage card" style="text-al
  A().querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{N=+b.dataset.r;A().querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b))});
  $('#go').onclick=()=>{const P=[$('#n1').value||'Player 1',$('#n2').value||'Player 2'],sc=[0,0],qs=getQs(ST.lvl,N);let r=0,cur,locked,done,to;
   const half=p=>`<div class="half h${p}" id="h${p}"><div class="row sp"><b>${esc(P[p])}</b><span class="dsc">${sc[p]}</span></div><div class="dq" data-q></div><div class="dopts">${[0,1,2,3].map(k=>`<button class="dbtn" data-p="${p}" data-k="${k}"></button>`).join('')}</div></div>`;
-  A().innerHTML=`<div class="duel">${half(1)}<div class="mid"><button class="btn sm" onclick="location.hash=''">✕</button><b id="mid">pronto?</b><span class="mono" id="rc"></span></div>${half(0)}</div>`;
+  A().innerHTML=`<div class="duel">${half(1)}<div class="mid"><button class="btn sm" onclick="EBG_SAI()">✕</button><b id="mid">pronto?</b><span class="mono" id="rc"></span></div>${half(0)}</div>`;
   A().querySelectorAll('.dbtn').forEach(b=>b.onclick=()=>tap(+b.dataset.p,+b.dataset.k));
   const fill=()=>{A().querySelectorAll('[data-q]').forEach(e=>e.textContent=cur.q);A().querySelectorAll('.dbtn').forEach(b=>{const k=+b.dataset.k;b.textContent=cur.opts[k].t;b.className='dbtn';b.disabled=false})};
   const blank=()=>{A().querySelectorAll('[data-q]').forEach(e=>e.textContent='');A().querySelectorAll('.dbtn').forEach(b=>{b.textContent='';b.className='dbtn';b.disabled=true})};
@@ -968,7 +972,7 @@ function podium(g,rows,opt){opt=opt||{};stopT();const R=rows.map(r=>({n:r[0],s:r
  <div class="podium">${top.map((r,i)=>r?`<div class="pd" style="--h:${hh[i]}px;animation-delay:${[.3,.6,0][i]}s"><span class="pm">${med[i]}</span><b>${esc(r.n)}</b><small>${r.s} pts</small><i></i></div>`:'<div></div>').join('')}</div>
  ${R.length>3?`<div class="missed">${R.slice(3).map((r,i)=>`<div><span>${i+4}. ${esc(r.n)}</span><b>${r.s}</b></div>`).join('')}</div>`:''}
  ${R.length>1?`<div id="prd" style="margin-top:16px"><button class="btn pri big" id="pg">🎁 Sortear prenda pra ${esc(loserNames)}</button></div>`:''}
- <div class="row" style="justify-content:center;margin-top:14px"><button class="btn big" onclick="openG('${g.id}')">Jogar de novo</button><button class="btn big" onclick="location.hash=''">Outros jogos</button></div></div>`;
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn big" onclick="openG('${g.id}')">Jogar de novo</button><button class="btn big" onclick="EBG_SAI()">Outros jogos</button></div></div>`;
  celebrate(true);const pg=$('#pg');if(pg)pg.onclick=()=>prenda(loserNames)}
 function prenda(who){const p=pick(PRENDAS);sfx('deal');$('#prd').innerHTML=`<div class="mono">prenda pra ${esc(who)}</div><div class="table" style="height:280px;max-width:300px;--c1:#f59e0b;--c2:#ec4899"><div class="pc live deal"><div class="pc-in"><div class="pc-f pc-front" style="padding:40px 22px"><div class="crn ctl red"><b>🎁</b><small>prenda</small></div><div class="pc-q" style="font-size:20px">${esc(p[0])}</div><div class="pc-pt on">${esc(p[1])}</div><div class="crn cbr red"><b>🎁</b></div></div><div class="pc-f pc-back"><div class="pc-logo">🎁</div></div></div></div></div><div class="row" style="justify-content:center;margin-top:10px">${spk(p[0])}<button class="btn" id="pg2">🔀 Outra prenda</button></div>`;setTimeout(()=>sfx('flip'),300);setTimeout(()=>say(p[0]),700);$('#pg2').onclick=()=>prenda(who)}
 
@@ -1192,7 +1196,7 @@ function wyrG(g){let order=shuf(WYRT.map((_,i)=>i)),ci=0,node,depth,path,turn=0;
    $('#nx').onclick=()=>{stopT();turn++;if(node[2+k]){node=node[2+k];depth++;render()}else end()}},380)};
  const end=()=>{played(g.id);addXP(10);sfx('ok');A().innerHTML=`${head(g)}<div class="stage card"><div class="mono">seu caminho</div><div class="word" style="font-family:Fredoka;font-size:28px">Você escolheu…</div>
   <div class="wpath">${path.map((p,i)=>`<div style="animation-delay:${i*.15}s"><span class="mono">${'🔥'.repeat(i+1)}</span><b>${esc(p[0+p[2]])}</b><small>em vez de ${esc(p[1-p[2]])}</small></div>`).join('')}</div>
-  <p class="mut sm">Conversem: alguém escolheria diferente? Por quê? (“I would have chosen… because…”)</p><div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri big" id="nw">Nova sequência</button><button class="btn big" onclick="location.hash=''">Outros jogos</button></div></div>`;$('#nw').onclick=()=>{ci++;start()}};
+  <p class="mut sm">Conversem: alguém escolheria diferente? Por quê? (“I would have chosen… because…”)</p><div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri big" id="nw">Nova sequência</button><button class="btn big" onclick="EBG_SAI()">Outros jogos</button></div></div>`;$('#nw').onclick=()=>{ci++;start()}};
  played(g.id);start()}
 
 /* ---------- SIMULAÇÕES ---------- */
@@ -1309,7 +1313,7 @@ function simRun(s){let mode='treino';const rate=[.8,.92,1][ST.lvl-1];
   ${flags?'<p class="bad-msg">🚩 Você usou uma resposta de risco. Veja abaixo.</p>':''}
   <div style="text-align:left">${goods.length?`<div class="mono" style="margin-top:10px">mandou bem</div>${goods.map(x=>`<div class="fi ok">✅ ${esc(x)}</div>`).join('')}`:''}${bads.length?`<div class="mono" style="margin-top:10px">pra treinar</div>${bads.map(x=>`<div class="fi bad">🎯 ${esc(x)}</div>`).join('')}`:''}
   <div class="mono" style="margin-top:12px">pergunta por pergunta</div>${res.map(r=>`<details class="rq"><summary><b style="color:${r.score>=70?'var(--ok)':r.score>=45?'var(--warn)':'var(--bad)'}">${r.score}</b> ${esc(r.q.q)}</summary><div class="mut sm">Você: “${esc(r.a||'—')}”</div><div class="sm">Modelo: ${esc(r.q.model)} ${spk(r.q.model)}</div></details>`).join('')}</div>
-  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri big" id="ag">Treinar de novo</button><button class="btn big" onclick="location.hash=''">Outras simulações</button></div></div>`;
+  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri big" id="ag">Treinar de novo</button><button class="btn big" onclick="EBG_SAI()">Outras simulações</button></div></div>`;
   $('#ag').onclick=intro;if(ok)celebrate(true);else sfx('bad')};
  window.CLEAN=()=>{if(REC)REC.stop()};intro()}
 function openSim(id){const s=SIMS.find(x=>x.id===id);if(!s){location.hash='';return}stopT();cln();if('speechSynthesis' in window)speechSynthesis.cancel();scrollTo(0,0);simRun(s)}
@@ -1418,19 +1422,7 @@ RUN.fc=g=>flash(g);
 if(VB&&VB.pronto&&VB.pronto.then)VB.pronto.then(()=>{try{applyLevel();if(!location.hash.slice(1))menu()}catch(e){}});
 route();
 </script><script id="hubmode">
-/* Modo hub: quem chega pelo catálogo (jogos.html?hub=1) joga os grátis; os outros mostram 🔒 e levam pra mentoria.
-   Dentro da área de membros (sem ?hub) tudo fica liberado. */
-(function(){const Q=new URLSearchParams(location.search);if(Q.has('hub'))try{sessionStorage.setItem('jogos:hub','1')}catch(e){}
- let HUB=Q.has('hub');try{HUB=HUB||sessionStorage.getItem('jogos:hub')==='1'}catch(e){}if(!HUB)return;
- const FREE=new Set(['who','show','wyr','ws','quiz','visa']);
- const lock=(x)=>{stopT();cln();A().innerHTML=`${head(x)}<div class="stage card"><div class="ce-big">🔒</div><div class="word" style="font-family:Fredoka">${esc(x.n)}</div><p class="mut">${esc(x.d)}</p><p>Esse ${SIMS.includes(x)?'treino':'jogo'} é exclusivo de quem está no <b>Programa Inteligente</b>. Lá dentro você tem todos os jogos e simulações liberados, com lives, aulas e acompanhamento.</p>
-  <div class="row" style="justify-content:center;margin-top:12px"><a class="btn pri big" href="index.html#aplicar" style="text-decoration:none;color:#fff">Quero entrar no programa</a><button class="btn big" onclick="location.hash=''">Ver os jogos liberados</button></div><p class="mut sm" style="margin-top:12px">Já é aluno? <a href="membros.html">Entre na área de membros</a>.</p></div>`};
- const _o=openG;openG=function(id){if(!FREE.has(id)){const g=gById(id);if(g)return lock(g)}return _o(id)};
- const _s=openSim;openSim=function(id){if(!FREE.has(id)){const s=SIMS.find(x=>x.id===id);if(s)return lock(s)}return _s(id)};
- const _m=menu;menu=function(){_m();A().querySelectorAll('.cv').forEach(c=>{const m=(c.getAttribute('onclick')||'').match(/'[gs]\/(\w+)'/);if(m&&!FREE.has(m[1]))c.classList.add('locked')});
-  const b=A().querySelector('.backlnk');if(b){b.href='index.html';b.textContent='← Catálogo'}
-  const t=A().querySelector('.ttl');if(t&&!A().querySelector('.hubnote'))t.insertAdjacentHTML('afterend','<p class="hubnote">🎁 Os jogos com cadeado são do <a href="index.html#aplicar">Programa Inteligente</a>. Os liberados são grátis pra você testar agora.</p>')};
- route()})();
+
 </script>
 <style>.cv.locked{filter:saturate(.35) brightness(.7)}.cv.locked::after{content:"🔒";position:absolute;top:10px;right:10px;font-size:20px;background:rgba(0,0,0,.55);border-radius:99px;padding:4px 8px}.hubnote{margin:6px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(255,211,110,.1);border:1px solid rgba(255,211,110,.3);font-size:14px}.hubnote a{color:var(--warn)}
 .chips{display:flex!important;flex-wrap:wrap!important;gap:6px;padding:5px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid var(--bd);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.chips .chip:not(.on){background:rgba(255,255,255,.07)!important;color:var(--tx)!important}
@@ -1440,7 +1432,7 @@ route();
 .top .lives,.top .hearts{white-space:nowrap;font-size:14px;letter-spacing:-2px}
 .chips .chip{white-space:normal;text-align:center;line-height:1.15}
 </style>
-<script src="nova/jogos/icones.js?v=a98d8e9f"></script>
+<script src="nova/jogos/icones.js?v=08e06915"></script>
 <script src="nova/jogos/som.js?v=8c4dbf6e"></script>
 <script src="nova/jogos/pecas.js?v=1acda603"></script>
 <script src="nova/jogos/sala.js?v=f9ee55b3"></script>
@@ -1450,9 +1442,10 @@ route();
 <script src="nova/jogos/banco.js?v=013eb46c"></script>
 <script src="nova/jogos/tipos.js?v=1177e92c"></script>
 <script src="nova/jogos/simula.js?v=d8e29bfb"></script>
-<script src="nova/jogos/area.js?v=0f521496"></script>
+<script src="nova/jogos/trava.js?v=0d011025"></script>
+<script src="nova/jogos/area.js?v=27d19209"></script>
 <script src="nova/jogos/nivel-jogos.js?v=4d00a239"></script>
-<script src="nova/jogos/fontes.js?v=c3f34174"></script>
-<script src="nova/jogos/vivo.js?v=d25a8c4f"></script>
-<link rel="stylesheet" href="nova/jogos/ui-estilo.css?v=074caf56"><link rel="stylesheet" href="nova/jogos/pele-estilo.css?v=0b4a366b">
+<script src="nova/jogos/fontes.js?v=660843d5"></script>
+<script src="nova/jogos/vivo.js?v=4cb663ce"></script>
+<link rel="stylesheet" href="nova/jogos/ui-estilo.css?v=074caf56"><link rel="stylesheet" href="nova/jogos/pele-estilo.css?v=20e7ad8b">
 </body></html>

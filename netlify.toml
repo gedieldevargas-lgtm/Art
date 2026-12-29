@@ -5,7 +5,12 @@
   publish = "."
   # copia as capas do Hub do Supabase pra dentro do site (economiza a cota de tráfego do Supabase)
   # e monta a área nova (area.html) a partir da membros.html, sem mexer nela
-  command = "node scripts/capas-hub.mjs && node scripts/nova-area.mjs"
+  # e, por último, fecha o material das aulas: ele sai do endereço aberto e só a função "material" entrega, conferindo login e plano
+  command = "node scripts/capas-hub.mjs && node scripts/nova-area.mjs && node scripts/material-fechado.mjs"
+
+# só na prévia: a área por dentro com uma aluna de mentira (previa.html). Na publicação ela não existe
+[context.deploy-preview]
+  command = "node scripts/capas-hub.mjs && node scripts/nova-area.mjs && node scripts/previa.mjs && node scripts/material-fechado.mjs"
 
 # cadastra sozinho os devocionais da playlist do YouTube na área de membros
 [functions."devocionais-sync"]
@@ -41,6 +46,27 @@
   to = "/area.html"
   status = 200
   force = true
+
+# material das aulas (texto, conversas e lista): quem responde é a função, que confere login e plano
+[[redirects]]
+  from = "/material/*"
+  to = "/.netlify/functions/material/:splat"
+  status = 200
+  force = true
+
+# o código das funções (e os dados delas) não é página do site
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# PDFs das aulas: endereço que só a função informa, fora dos buscadores
+[[headers]]
+  for = "/m/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
 
 # plano B de conexão: se o aparelho não consegue falar direto com o Supabase, passa por aqui
 [[redirects]]
