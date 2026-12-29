@@ -82,6 +82,7 @@
   }
   async function iniciar(user,depois){
     var t=0;while(!AS().pronto&&t++<20)await new Promise(function(r){setTimeout(r,200);});
+    if(!AS().pronto)return depois&&depois();   // internet lenta: sem o plano confirmado não mostra (nem grava) o tutorial errado
     try{
       var S=AS();if(S.admin||window._isAdmin){var q=new URLSearchParams(location.search).get('tutorial');
         if(q&&SL[q]){mostrar(SL[q],q==='eom'?'eom':'',function(){});}return depois&&depois();}
