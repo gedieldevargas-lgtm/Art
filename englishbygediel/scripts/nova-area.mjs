@@ -56,6 +56,9 @@ try {
   trocaA("eu:function(){return {nivel:ST.nivel,prisma:ST.prisma,", "eu:function(){return {nivel:meuNivel(),prisma:ST.prisma,prismaTop:(ST.prismaRes||{}).top||[],"); trocaA("seq:sequencia(),aulas:(ST.vistas||[]).length,", "seq:sequencia(),aulas:nAulas(),");
   trocaA("vista:function(id){return (ST.vistas||[]).indexOf(id)>=0;}", "vista:function(id){return jaViu(id);}");
   trocaA("alternarVista:function(id){", "alternarVista:function(id){if(souAdmin()){var pn=profNao();if(pn[id])delete pn[id];else pn[id]=1;LS.set('nv_prof_nao',pn);pubJogos();return !pn[id];}");
+  // o checklist diário não faz parte do Grátis: a linha sai do card, venha ela da lista padrão ou da que está salva no banco
+  trocaA("beneficios:['Checklist diário','Jogos liberados'", "beneficios:['Jogos liberados'");
+  trocaA("'<ul>'+(x.beneficios||[]).map(", "'<ul>'+(x.beneficios||[]).filter(function(b){return x.k!=='gratis'||!/^\\s*checklist di[aá]rio\\s*$/i.test(b);}).map(");
   fs.writeFileSync(path.join(raiz, 'nova/app.js'), '/* GERADO por scripts/nova-area.mjs a partir de membros-app.js. Não editar aqui. */\n' + app3);
   troca(/membros-app\.js\?v=\d+/, v('nova/app.js'), 'o membros-app.js');
   troca(/<script src="sb-fallback\.js[^>]*><\/script>/, h.match(/<script src="sb-fallback\.js[^>]*><\/script>/)[0] + '\n' + js('nova/leve.js'), 'o sb-fallback.js');
