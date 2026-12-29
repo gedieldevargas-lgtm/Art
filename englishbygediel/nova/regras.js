@@ -49,7 +49,10 @@
         var E = window.EBG_DV = window.EBG_DV || {}, l0 = E.livre; E.livre = function () { return true; };
         try { return g.apply(this, arguments); } finally { E.livre = l0; }
       }
-      return g.apply(this, arguments);
+      if (page === 'filmes' && s.pronto && gratis()) { oferta('Filmes por nível'); return; }      // antes caía numa página de planos vazia
+      var r = g.apply(this, arguments);
+      if (page !== 'planos' && window.currentPage === 'planos') { var pp = $('pane-planos'); if (pp && !pp.innerHTML.trim()) g.call(this, 'planos', null); }   // quem é mandado pros planos vê os planos, nunca a tela vazia
+      return r;
     };
     var o = window.openLesson;
     window.openLesson = function (id) {
