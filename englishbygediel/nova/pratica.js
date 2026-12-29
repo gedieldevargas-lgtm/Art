@@ -32,7 +32,7 @@
     OUV.carrega('historia-' + L.toLowerCase() + '-' + n).then(function (d) {
       if (!H || H.n !== n || H.L !== L) return; if (!d) return pagina('', '<div class="fl-vz"><p>Sem internet agora. Tente de novo.</p></div>');
       pagina('', '<span class="fl-k">Episódio ' + n + ' · ' + L + '</span><h1 lang="en">' + HT[n - 1] + '</h1>' + OUV.html(d) + '<div class="pt-q"><button type="button" class="nv-btn fl-c" data-pt="perg">Já ouvi</button></div>'); H.d = d;
-      if (L < 'B2') { var b = F.corpo().querySelector('[data-ov=ler]'); if (b) b.click(); }
+      var b = F.corpo().querySelector('[data-ov=ler]'); if (b) b.click();
     });
   }
   function fimEp(ac) {

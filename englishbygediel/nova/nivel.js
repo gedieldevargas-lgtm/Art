@@ -148,6 +148,7 @@
     if (AT !== a) {
       parar(); AT = a; AU = AU || new Audio(); AU.src = a.dataset.nma; AU.playbackRate = AU.defaultPlaybackRate = parseFloat(a.querySelector('.nm-ve').textContent) || 1; var r = a.querySelector('input'), s = a.querySelector('small');
       AU.ontimeupdate = function () { if (AT !== a) return; a.dispatchEvent(new CustomEvent('nm-t', { bubbles: true, detail: AU.currentTime })); if (!r._m && AU.duration) r.value = AU.currentTime / AU.duration * 1000; r.style.setProperty('--p', r.value / 10 + '%'); if (AU.duration) s.textContent = tempo(AU.duration - AU.currentTime); };
+      AU.onplaying = function () { (function anda() { if (AT !== a || AU.paused) return; a.dispatchEvent(new CustomEvent('nm-t', { bubbles: true, detail: AU.currentTime })); requestAnimationFrame(anda); })(); };   // a palavra acende na hora certa: o relógio do áudio só avisa 4 vezes por segundo
       AU.onended = function () { parar(); a.classList.add('ok'); }; AU.onerror = function () { s.textContent = 'sem internet'; parar(); };
       [].forEach.call(a.parentNode.children, function (x) { x.classList.toggle('on', x === a); }); a.closest('.nm').dataset.nm = a.dataset.nma;
     }
