@@ -1,0 +1,212 @@
+# Debates por nível. @nível|número|pergunta|lado 1 (F defende)|lado 2 (M defende)|pergunta em português (até o B1)
+# 1> é a provocação pra quem escolheu o lado 1 (quem fala é M). 2> é a provocação pra quem escolheu o lado 2 (quem fala é F).
+@A1|1|Cats or dogs?|Cats|Dogs|Gatos ou cachorros?
+F: I like cats. They are quiet and clean. = Eu gosto de gatos. Eles são quietos e limpos.
+M: I like dogs. A dog is your friend. = Eu gosto de cachorros. O cachorro é seu amigo.
+F: Dogs are noisy. My cat sleeps all day. = Cachorros são barulhentos. Meu gato dorme o dia todo.
+M: My dog plays with me. It's fun! = Meu cachorro brinca comigo. É divertido!
+1> But cats don't play with you. Why do you like cats? = Mas gatos não brincam com você. Por que você gosta de gatos?
+2> But dogs need a lot of time. Do you have time? = Mas cachorros precisam de muito tempo. Você tem tempo?
+@A1|2|Beach or mountains?|Beach|Mountains|Praia ou montanha?
+F: I love the beach. The sun is hot and the water is blue. = Eu amo a praia. O sol é quente e a água é azul.
+M: I love the mountains. The air is good and it is quiet. = Eu amo as montanhas. O ar é bom e é tranquilo.
+F: At the beach I can swim. = Na praia eu posso nadar.
+M: In the mountains I can walk and see animals. = Na montanha eu posso caminhar e ver animais.
+1> The beach is full of people. Is that good? = A praia é cheia de gente. Isso é bom?
+2> It is cold in the mountains. Do you like the cold? = É frio na montanha. Você gosta do frio?
+@A1|3|Coffee or tea?|Coffee|Tea|Café ou chá?
+F: I drink coffee every morning. It is strong and hot. = Eu tomo café toda manhã. É forte e quente.
+M: I drink tea. It is good for me and I sleep well. = Eu tomo chá. Faz bem pra mim e eu durmo bem.
+F: Coffee with milk is delicious! = Café com leite é uma delícia!
+M: Tea with lemon is delicious too. = Chá com limão também é uma delícia.
+1> How many coffees do you drink in a day? Is it too much? = Quantos cafés você toma por dia? É demais?
+2> Tea is hot water with leaves. Is it really good? = Chá é água quente com folhas. É bom mesmo?
+@A1|4|Morning or night?|Morning|Night|Manhã ou noite?
+F: I like the morning. I have energy and I work well. = Eu gosto da manhã. Eu tenho energia e trabalho bem.
+M: I like the night. The house is quiet and I can study. = Eu gosto da noite. A casa fica quieta e eu posso estudar.
+F: I get up at six. The day is long. = Eu acordo às seis. O dia é longo.
+M: At six I am sleeping! = Às seis eu estou dormindo!
+1> And what do you do at night? Are you tired? = E o que você faz à noite? Você fica cansado?
+2> And in the morning? Are you happy when you get up? = E de manhã? Você acorda feliz?
+@A1|5|Cook at home or eat out?|Cook at home|Eat out|Cozinhar em casa ou comer fora?
+F: I cook at home. It is cheap and healthy. = Eu cozinho em casa. É barato e saudável.
+M: I eat out. I don't like to wash the dishes! = Eu como fora. Eu não gosto de lavar louça!
+F: I know what is in my food. = Eu sei o que tem na minha comida.
+M: And I can try new food every week. = E eu posso provar comida nova toda semana.
+1> Do you have time to cook every day? = Você tem tempo de cozinhar todo dia?
+2> Is it expensive? How many times a week do you eat out? = É caro? Quantas vezes por semana você come fora?
+@A2|1|City or countryside?|City|Countryside|Cidade ou interior?
+F: I prefer the city because everything is near. I can walk to the cinema and to work. = Eu prefiro a cidade porque tudo é perto. Posso ir a pé ao cinema e ao trabalho.
+M: I prefer the countryside. Life is slower and people say hello. = Eu prefiro o interior. A vida é mais lenta e as pessoas dizem oi.
+F: But there aren't many jobs there. = Mas não tem muitos empregos lá.
+M: Maybe, but I can hear the birds and not the cars. = Talvez, mas eu escuto os pássaros e não os carros.
+1> You lost two hours in traffic yesterday. Is the city really better? = Você perdeu duas horas no trânsito ontem. A cidade é melhor mesmo?
+2> What do you do in the countryside on a Saturday night? = O que você faz no interior num sábado à noite?
+@A2|2|Travel alone or with friends?|Alone|With friends|Viajar sozinho ou com amigos?
+F: Last year I traveled alone, and it was the best trip of my life. I chose everything. = Ano passado viajei sozinha, e foi a melhor viagem da minha vida. Eu escolhi tudo.
+M: I went with three friends. We laughed all the time, and it was cheaper. = Eu fui com três amigos. A gente riu o tempo todo, e foi mais barato.
+F: But you have to wait for everybody in the morning! = Mas você tem que esperar todo mundo de manhã!
+M: That's true. But who took your photos? = É verdade. Mas quem tirou as suas fotos?
+1> What do you do if you get sick and you are alone? = O que você faz se ficar doente e estiver sozinho?
+2> What happens when your friends want to go to a different place? = O que acontece quando seus amigos querem ir a um lugar diferente?
+@A2|3|Books or movies?|Books|Movies|Livros ou filmes?
+F: Books are better because you use your imagination. = Livros são melhores porque você usa a imaginação.
+M: Movies are better. In two hours you know the whole story. = Filmes são melhores. Em duas horas você sabe a história toda.
+F: But the book always has more details. = Mas o livro sempre tem mais detalhes.
+M: And a movie has music, and you can watch it with your family. = E o filme tem música, e você pode ver com a família.
+1> When did you finish your last book? Tell the truth! = Quando você terminou seu último livro? Fala a verdade!
+2> Did you ever watch a movie that was worse than the book? = Você já viu um filme que era pior que o livro?
+@A2|4|Work from home or in an office?|From home|In an office|Trabalhar de casa ou no escritório?
+F: I work from home. I don't spend time on the bus, and I have lunch with my kids. = Eu trabalho de casa. Não perco tempo no ônibus e almoço com meus filhos.
+M: I like the office. I talk to people, and at six o'clock my work is finished. = Eu gosto do escritório. Falo com as pessoas, e às seis meu trabalho acabou.
+F: At home I can work in comfortable clothes. = Em casa eu posso trabalhar com roupa confortável.
+M: At home I work next to my bed. That's dangerous! = Em casa eu trabalho do lado da cama. Isso é perigoso!
+1> How do you stop working when your office is your living room? = Como você para de trabalhar quando seu escritório é a sala?
+2> Do you really need to be there every day? = Você precisa mesmo estar lá todo dia?
+@A2|5|Save money or enjoy it now?|Save it|Enjoy it now|Guardar dinheiro ou aproveitar agora?
+F: I save a little every month. I feel safe when I have money in the bank. = Eu guardo um pouco todo mês. Me sinto segura quando tenho dinheiro no banco.
+M: I work hard, so I want to enjoy my money. We only live once! = Eu trabalho muito, então quero aproveitar meu dinheiro. A gente só vive uma vez!
+F: And what happens if your car breaks? = E o que acontece se seu carro quebrar?
+M: Then I will take the bus and remember my vacation. = Aí eu pego o ônibus e lembro das minhas férias.
+1> What are you saving for? Are you ever going to use it? = Pra que você está guardando? Vai usar algum dia?
+2> What was the last thing you bought and didn't need? = Qual foi a última coisa que você comprou e não precisava?
+@B1|1|Should children have cell phones?|Yes|No|Crianças deveriam ter celular?
+F: I think they should. If something happens on the way to school, a child needs to be able to call. = Acho que sim. Se algo acontecer no caminho da escola, a criança precisa poder ligar.
+M: I don't agree. When I was ten, I played outside. Now kids look at a screen even at the table. = Eu não concordo. Quando eu tinha dez anos, brincava na rua. Hoje as crianças olham pra tela até na mesa.
+F: That's the parents' job. You can set limits. = Isso é tarefa dos pais. Dá pra colocar limites.
+M: Have you ever tried to take a phone away from a twelve-year-old? = Você já tentou tirar o celular de alguém de doze anos?
+1> If you give a child a phone, how will you know who they are talking to? = Se você der um celular a uma criança, como vai saber com quem ela fala?
+2> All the other kids in the class have one. Won't your child feel left out? = Todas as outras crianças da sala têm. A sua não vai se sentir de fora?
+@B1|2|Is it better to study in the morning or late at night?|Morning|Late at night|É melhor estudar de manhã ou tarde da noite?
+F: In the morning my mind is fresh. I've learned more since I started getting up at five thirty. = De manhã minha mente está descansada. Aprendi mais desde que comecei a acordar às cinco e meia.
+M: At five thirty my mind doesn't exist. I study better when everyone has gone to bed. = Às cinco e meia minha mente não existe. Estudo melhor quando todo mundo já foi dormir.
+F: But you're already tired at that time. = Mas a essa hora você já está cansado.
+M: Not really. Nobody calls me, nobody needs me, and I can concentrate. = Na verdade, não. Ninguém me liga, ninguém precisa de mim, e eu me concentro.
+1> What do you do when you've slept only four hours? Do you still study? = O que você faz quando dormiu só quatro horas? Ainda assim estuda?
+2> How do you remember anything if you study when you're half asleep? = Como você lembra de algo se estuda meio dormindo?
+@B1|3|Would you rather have more money or more free time?|More money|More free time|Você prefere mais dinheiro ou mais tempo livre?
+F: More money, for now. If I earned more, I could help my family and worry less. = Mais dinheiro, por enquanto. Se eu ganhasse mais, poderia ajudar minha família e me preocupar menos.
+M: I'd choose time. My father worked every weekend, and he missed a lot of birthdays. = Eu escolheria tempo. Meu pai trabalhava todo fim de semana e perdeu muitos aniversários.
+F: But free time without money is just staying at home. = Mas tempo livre sem dinheiro é só ficar em casa.
+M: Staying at home with the people you love isn't so bad. = Ficar em casa com quem você ama não é tão ruim.
+1> When would you have enough? Can you give me a number? = Quando seria suficiente? Você me diz um número?
+2> And who would pay the bills while you were enjoying your free time? = E quem pagaria as contas enquanto você aproveita o tempo livre?
+@B1|4|Is it a good idea to work with your friends?|Good idea|Bad idea|É uma boa ideia trabalhar com amigos?
+F: Definitely. You already trust each other, and work becomes more fun. = Com certeza. Vocês já confiam um no outro, e o trabalho fica mais divertido.
+M: I've done it, and I lost the friend. It's hard to tell a friend that his work isn't good. = Eu já fiz, e perdi o amigo. É difícil dizer a um amigo que o trabalho dele não está bom.
+F: Real friends can be honest with each other. = Amigos de verdade conseguem ser honestos.
+M: Until there's money involved. Then everything changes. = Até ter dinheiro envolvido. Aí tudo muda.
+1> Imagine that your friend arrives late every day. What do you say? = Imagine que seu amigo chega atrasado todo dia. O que você diz?
+2> So would you rather trust a stranger with your business? = Então você prefere confiar seu negócio a um estranho?
+@B1|5|Can you learn English without living abroad?|Yes|Not really|Dá pra aprender inglês sem morar fora?
+F: Of course you can. I've never lived abroad, and I use English at work every day. = Claro que dá. Eu nunca morei fora e uso inglês no trabalho todo dia.
+M: You can learn a lot, but it isn't the same. When I moved to Canada, I had to speak to buy bread. = Dá pra aprender muito, mas não é igual. Quando me mudei pro Canadá, eu tinha que falar pra comprar pão.
+F: I know people who lived there for years and only spoke Portuguese. = Conheço gente que morou lá por anos e só falava português.
+M: That's true. Living there doesn't help if you hide. = É verdade. Morar lá não ajuda se você se esconder.
+1> If you never leave Brazil, who do you practice with? = Se você nunca sai do Brasil, com quem você pratica?
+2> So what should someone do if they can't afford to travel? = Então o que deve fazer quem não pode pagar uma viagem?
+@B2|1|Should companies adopt a four-day week?|Yes|No
+F: Absolutely. In the trials I've read about, people got the same amount done and took fewer sick days.
+M: I'm skeptical. It might work for a design studio, but try telling a hospital or a bakery to close on Fridays.
+F: Nobody's saying that everybody has to stop on the same day. You organize shifts.
+M: Which means hiring more people. Who's going to pay for that, the customer?
+1> And if you had to squeeze five days of work into four, wouldn't you simply end up more exhausted?
+2> Isn't that exactly what people said a century ago, when the weekend was invented?
+@B2|2|Does social media do more harm than good?|More harm|More good
+F: It does, as far as I'm concerned. We compare our ordinary Tuesday with other people's best day of the year.
+M: That's not the platform, that's us. My aunt found her brother online after thirty years.
+F: One happy story doesn't cancel out the hours that disappear every night.
+M: Nobody forces you to scroll. You could say the same thing about television.
+1> If it's so harmful, how come you haven't deleted your accounts?
+2> Would you still say so if you saw your own screen time from last week?
+@B2|3|Is a university degree still worth it?|Yes|Not anymore
+F: I'd say so. It isn't only the diploma, it's the people you meet and learning how to think.
+M: You can learn how to think for free. What you can't get back is four years and all that money.
+F: Would you let someone operate on you who had learned it from videos?
+M: Fair enough. But most of us aren't surgeons. In my field nobody has ever asked for my diploma.
+1> What would you tell someone who graduated two years ago and still can't find a job?
+2> And when two hundred people apply for the same position, what do you think the recruiter looks at first?
+@B2|4|Should tourists be limited in famous places?|Yes|No
+F: Something has to be done. In some old towns, the locals can't afford to live there anymore.
+M: And who keeps those towns alive? Take away the tourists, and half of the shops would close.
+F: I'm not saying ban them. I'm saying sell a limited number of tickets.
+M: So the rich get in, and everyone else looks at the pictures.
+1> Imagine you've saved for ten years, and when you finally arrive, there are no tickets left. Is that fair?
+2> Would you feel the same if there were forty strangers taking photos of your front door every morning?
+@B2|5|Is it ever right to tell a white lie?|Yes|No
+F: Of course it is. If my grandmother knits me an ugly sweater, I'm going to love it.
+M: You can thank her without lying. Tell her that you're touched, because that's true.
+F: And when a friend asks how he did, five minutes before a job interview?
+M: Then I'd find something true to encourage him with. Small lies teach you how to tell big ones.
+1> How would you feel if you found out that everybody had been politely lying to you for years?
+2> So a friend with a terrible haircut asks what you think, and the photographer is waiting. What do you say?
+@C1|1|Should we trust experts or our own judgment?|Experts|Our own judgment
+F: I'd trust the experts, by and large. I can't check every bridge that I cross, and I'd rather that somebody competent had.
+M: By and large, sure. But experts disagree, and they've been spectacularly wrong. Somebody still has to decide, and that somebody's you.
+F: Being wrong occasionally isn't an argument for guessing. It's an argument for better experts.
+M: I'm not in favor of guessing. I'm in favor of asking awkward questions before I sign anything.
+1> When two experts contradict each other, and both have impressive titles, what do you actually go by?
+2> Where do you draw the line between thinking for yourself and simply refusing to be told?
+@C1|2|Is ambition a virtue?|A virtue|A trap
+F: Without it, nothing gets built. Every hospital that you've ever walked into was somebody's unreasonable ambition.
+M: And every burnout, too. Ambition has a way of moving the finish line the moment you get close to it.
+F: That's greed. Ambition, properly speaking, is caring enough about something to be inconvenienced by it.
+M: That's a lovely definition. I've yet to meet anyone who remembered it at eleven at night in the office.
+1> Tell me honestly, has your ambition ever cost somebody else more than it cost you?
+2> If everybody took your advice and settled for enough, who'd have bothered to invent the things you rely on?
+@C1|3|Should art be separated from the artist?|Yes|No
+F: The work stands on its own. Once a song's in the world, it belongs to the people who sing it.
+M: It's convenient to think so. But when I pay for a ticket, the money doesn't go to the song.
+F: If we only kept the work of decent people, our museums would be very quiet places.
+M: I'm not suggesting that we burn anything. I'm suggesting that we stop pretending not to know.
+1> Would you hang on your own wall a beautiful painting by somebody who'd hurt a person you love?
+2> How far back are you prepared to go? Do we audit everyone, or only the ones who are still alive?
+@C1|4|Does technology bring us closer or push us apart?|Closer|Apart
+F: Closer, without a doubt. My grandparents emigrated and never heard their mother's voice again. I call mine from the supermarket.
+M: And how long is it since you actually sat down with her? We've swapped presence for contact and called it progress.
+F: For some of us it was never a choice between a call and a visit. It was a call or nothing.
+M: Granted. It's a marvelous substitute. My worry is that we've stopped noticing that it's a substitute.
+1> How many of the people you message every week would notice if you stopped?
+2> Aren't you romanticizing it a little? People were perfectly capable of ignoring each other with a newspaper.
+@C1|5|Is failure really the best teacher?|Yes|It's overrated
+F: Nothing I got right first time ever stayed with me. It's the embarrassments that I can recite by heart.
+M: Failure teaches you what doesn't work, and there's an infinite supply of that. I've learned far more from watching someone do it well.
+F: But you can watch for years and freeze the first time it counts.
+M: And you can fail for years and conclude that you're the problem. It takes support to turn a failure into a lesson.
+1> If failure teaches so well, why do the same people keep making the same mistakes?
+2> Has anyone ever become good at something without being bad at it first, in front of other people?
+@C2|1|Is it possible to be entirely honest and still be kind?|Possible|Impossible
+F: Possible, though I'll concede that it's a craft. Most of what passes for brutal honesty is brutality that has found an alibi.
+M: You're letting yourself off lightly. There are truths that wound however beautifully you wrap them, and choosing not to say them is a form of dishonesty.
+F: Silence isn't a lie. I'm under no obligation to publish everything that crosses my mind.
+M: Until somebody asks you outright. Then your silence speaks, and rather loudly.
+1> Suppose a friend asks whether you think she married the wrong man, and you do. Walk me through your entirely honest, entirely kind answer.
+2> If the two can't coexist, which do you quietly give up, and does the other person know?
+@C2|2|Does knowing how something works spoil its magic?|It spoils it|It deepens it
+F: It spoils it, I'm afraid. I studied music, and it was years before I could hear a song without taking it to pieces.
+M: But you came out on the other side, didn't you? The astronomer doesn't love the night any less for knowing what's burning up there.
+F: Doesn't he? He loves something, certainly. I'm not convinced that it's the same night.
+M: Perhaps it's better. Wonder that can't survive an explanation was only ever ignorance in evening dress.
+1> Then would you rather not know how the people closest to you really think?
+2> Is there really nothing whose workings you'd prefer, on balance, never to have been shown?
+@C2|3|Should we judge the past by the standards of the present?|We should|We shouldn't
+F: We should, and we do. To say that they were of their time is to forget that there were people of their time who objected.
+M: That's a fair hit. Still, it's awfully comfortable to be brave retrospectively. We flatter ourselves that we'd have been among the objectors.
+F: All the more reason to keep the standard high. It's a rehearsal for noticing what we're getting wrong now.
+M: Or a way of avoiding it. Nothing distracts from today's sins quite like a good look at yesterday's.
+1> What do you suppose will be held against you in a hundred years, and what are you doing about it this week?
+2> If nobody may be judged by standards that they didn't share, on what grounds do you admire anybody?
+@C2|4|Is a perfectly fair society worth its price?|Worth any price|Not at any price
+F: I distrust the question. Nobody ever asks whether an unfair society is worth its price, and we go on paying it daily.
+M: Touché. But perfection's the word that alarms me. Fairness enforced to the last decimal needs somebody holding the calculator.
+F: Then let's have imperfect fairness, and quarrel about the decimals. That's rather better than what's on offer.
+M: On that I'd shake your hand. It's the people with no doubts about the decimals who keep me awake.
+1> Whose freedom would you be willing to curtail to get there, and would you say it to their face?
+2> Isn't that exactly the sort of caution that's always been recommended by those who were doing nicely as things stood?
+@C2|5|Can a translation ever equal the original?|It can|It can't
+F: It can, and now and then it does something worse. It improves on it, and nobody quite knows where to look.
+M: It can be a masterpiece, certainly. But it's another masterpiece. Something always stays behind, like furniture that wouldn't go through the door.
+F: And something's gained that the author never had. Every language has rooms that the others lack.
+M: Which rather proves my point. If you've moved house, however splendidly, you can't claim that you never left.
+1> Then pick a word from your own language that you've never managed to carry across, and persuade me that nothing was lost.
+2> By that logic, does anybody who speaks a second language ever truly say what they mean in it?

@@ -1,0 +1,165 @@
+# Podcasts do checklist. @arquivo|título|voz dela|voz dele|nome dela|nome dele
+@a1-first-day|First Day of Class|af_bella|am_fenrir|Sara|Daniel
+F: Hi! Is this the English class? = Oi! Esta é a aula de inglês?
+M: Yes, it is. Welcome! My name is Daniel. = É, sim. Bem-vinda! Meu nome é Daniel.
+F: Nice to meet you, Daniel. I'm Sara. = Prazer, Daniel. Eu sou a Sara.
+M: Nice to meet you too, Sara. Where are you from? = Prazer, Sara. De onde você é?
+F: I'm from Brazil. And you? = Sou do Brasil. E você?
+M: I'm from Canada. Is this your first day? = Sou do Canadá. É o seu primeiro dia?
+F: Yes, it is. I'm a little nervous. = É, sim. Estou um pouco nervosa.
+M: Don't worry. The teacher is very nice. = Não se preocupe. A professora é muito legal.
+F: What's the teacher's name? = Qual é o nome da professora?
+M: Her name is Julia. She's funny. = O nome dela é Julia. Ela é engraçada.
+F: That's good! Is this chair free? = Que bom! Esta cadeira está livre?
+M: Yes, please. Sit here, next to me. = Sim, por favor. Senta aqui, do meu lado.
+F: Thank you, Daniel. = Obrigada, Daniel.
+M: You're welcome. Look, here is the teacher! = De nada. Olha, a professora chegou!
+@a1-coffee|Two Coffees, Please|af_bella|am_michael|Atendente|Cliente
+F: Good morning! What can I get you? = Bom dia! O que vai querer?
+M: Good morning. Two coffees, please. = Bom dia. Dois cafés, por favor.
+F: Small, medium or large? = Pequeno, médio ou grande?
+M: One small and one large, please. = Um pequeno e um grande, por favor.
+F: Do you want milk? = Quer leite?
+M: Milk in the small one. The large one is black. = Leite no pequeno. O grande é puro.
+F: OK. Do you want something to eat? = Certo. Quer algo pra comer?
+M: Yes. What do you have? = Sim. O que vocês têm?
+F: We have sandwiches, cake and fruit. = Temos sanduíches, bolo e frutas.
+M: One cheese sandwich, please. How much is it? = Um sanduíche de queijo, por favor. Quanto é?
+F: It's nine dollars. = São nove dólares.
+M: Here you are. = Aqui está.
+F: Thank you. Here is one dollar back. = Obrigada. Aqui está um dólar de troco.
+M: Thanks. Have a good day! = Obrigado. Tenha um bom dia!
+F: You too! See you tomorrow. = Você também! Até amanhã.
+@a1-morning|My Morning|af_heart|am_fenrir|Kelly|Tom
+F: What time do you wake up, Tom? = Que horas você acorda, Tom?
+M: I wake up at six o'clock. = Eu acordo às seis horas.
+F: Six o'clock? That's early! = Seis horas? É cedo!
+M: Yes, but I like the morning. It's quiet. = Sim, mas eu gosto da manhã. É tranquila.
+F: What do you do first? = O que você faz primeiro?
+M: First, I drink water. Then I run in the park. = Primeiro, bebo água. Depois corro no parque.
+F: Every day? = Todo dia?
+M: No, only on Monday, Wednesday and Friday. = Não, só na segunda, na quarta e na sexta.
+F: And on Saturday? = E no sábado?
+M: On Saturday, I sleep! I wake up at nine. = No sábado, eu durmo! Acordo às nove.
+F: Do you eat breakfast? = Você toma café da manhã?
+M: Always. I eat bread and eggs, and I drink coffee. = Sempre. Como pão e ovos, e bebo café.
+F: I don't eat breakfast. I'm always late. = Eu não tomo café da manhã. Estou sempre atrasada.
+M: Wake up at six, like me! = Acorda às seis, como eu!
+F: No, thank you, Tom. I love my bed. = Não, obrigada, Tom. Eu amo a minha cama.
+@a1-family|This Is My Family|af_bella|am_michael|Paula|James
+F: Is this a photo of your family? = Esta é uma foto da sua família?
+M: Yes, it is. This is my mother, and this is my father. = É, sim. Esta é minha mãe, e este é meu pai.
+F: Your mother is beautiful. Who is this? = Sua mãe é linda. Quem é este?
+M: This is my brother, Ben. He's tall! = Este é meu irmão, Ben. Ele é alto!
+F: Yes, he is! How old is he? = É mesmo! Quantos anos ele tem?
+M: He's twenty. He plays basketball. = Ele tem vinte. Ele joga basquete.
+F: And who is this little girl? = E quem é esta menininha?
+M: That's my sister, Lucy. She's six years old. = É minha irmã, Lucy. Ela tem seis anos.
+F: She has a big smile. = Ela tem um sorriso grande.
+M: Yes, she's always happy. She loves to sing. = Sim, ela está sempre feliz. Ela ama cantar.
+F: Do you live together? = Vocês moram juntos?
+M: Yes, we live in a small house near the beach. = Sim, moramos numa casa pequena perto da praia.
+F: And who is this? = E quem é este?
+M: That's Max. He's our dog. He's part of the family too. = É o Max. Ele é o nosso cachorro. Ele também é da família.
+@a1-where|Where Is the Station?|af_heart|am_fenrir|Turista|Peter
+F: Excuse me. Where is the train station? = Com licença. Onde fica a estação de trem?
+M: The train station? It's near the park. = A estação de trem? Fica perto do parque.
+F: Is it far from here? = É longe daqui?
+M: No, it isn't. It's five minutes on foot. = Não, não é. São cinco minutos a pé.
+F: Great. How do I get there? = Ótimo. Como eu chego lá?
+M: Go straight and turn left at the bank. = Siga reto e vire à esquerda no banco.
+F: Straight, and then left at the bank. OK. = Reto, e depois à esquerda no banco. Certo.
+M: Then walk past the supermarket. The station is on the right. = Depois passe pelo supermercado. A estação fica à direita.
+F: On the right. Thank you so much! = À direita. Muito obrigada!
+M: Are you a tourist? = Você é turista?
+F: Yes, I am. This is my first time here. = Sou, sim. É a minha primeira vez aqui.
+M: Do you like the city? = Você gosta da cidade?
+F: I love it! People are very friendly. = Eu amo! As pessoas são muito simpáticas.
+M: Thank you! Have a nice trip. = Obrigado! Boa viagem.
+@a1-weather|Rain on Saturday|af_bella|am_fenrir|Anna|Mike
+F: Hello, Mike! How are you? = Alô, Mike! Tudo bem?
+M: Hi, Anna! I'm good, thanks. And you? = Oi, Anna! Tudo bem, obrigado. E você?
+F: I'm fine. Is it hot there today? = Tudo bem. Está calor aí hoje?
+M: No, it's cold and it's raining. = Não, está frio e está chovendo.
+F: Oh no! It's sunny here. = Ah, não! Aqui está sol.
+M: Lucky you! What do you do on sunny days? = Que sorte! O que você faz nos dias de sol?
+F: I go to the beach with my friends. = Eu vou à praia com meus amigos.
+M: And on rainy days? = E nos dias de chuva?
+F: I stay home and listen to music. = Fico em casa e ouço música.
+M: Me too! Do you play the guitar? = Eu também! Você toca violão?
+F: A little. I know four songs. = Um pouco. Sei quatro músicas.
+M: Four songs! Play one for me now. = Quatro músicas! Toca uma pra mim agora.
+F: Now? OK, but don't laugh! = Agora? Tá bom, mas não ria!
+M: I promise. I'm listening. = Prometo. Estou ouvindo.
+@c1-shortcut|The Trouble with Shortcuts|bf_emma|bm_george|Ingrid|Theo
+F: You've been learning the piano for a year now, haven't you? How's it going?
+M: Honestly? I hit a wall about three months ago. I'd been cutting corners from day one, and it finally caught up with me.
+F: Cutting corners how?
+M: I skipped the boring bits. Scales, timing, all of it. I went straight for the songs I wanted to show off.
+F: And I take it that worked, right up until it didn't.
+M: Exactly. I could play four pieces rather well, as long as nobody asked for a fifth.
+F: So what tipped you off?
+M: A friend put a simple tune in front of me, something a child could read, and I went completely blank. It was humbling, to say the least.
+F: I had much the same experience with French. I'd memorised so many phrases that people assumed I was fluent, and then they'd reply.
+M: And that's when the wheels come off.
+F: Every single time. What I've come to realise is that a shortcut isn't always a waste. It gets you hooked. The trouble starts when you mistake it for the road.
+M: I like that. It buys you motivation, but it doesn't buy you skill.
+F: So have you gone back to the scales?
+M: Ten minutes a day. I grumble the whole way through, but I've stopped dreading the fifth song.
+@c1-open-office|Whose Idea Was the Open Office?|bf_emma|bm_george|Margaret|Alan
+F: They're finally putting the walls back up at work. After six years of open plan, we're getting doors again.
+M: Good heavens. What brought that on?
+F: Somebody actually measured it. It turned out people were speaking to each other less, not more. They'd just put their headphones on and send a message to the person opposite.
+M: Which rather defeats the purpose.
+F: Quite. The whole thing was sold to us as collaboration, but I suspect it had far more to do with the rent.
+M: To be fair, though, I did pick things up simply by overhearing them. As a newcomer, that was worth its weight in gold.
+F: I don't doubt it. But you were paying for it with your concentration.
+M: I suppose so. By four o'clock I couldn't string two sentences together.
+F: What gets me is how long it took anyone to say so out loud. We all privately loathed it, and we all assumed we were the odd one out.
+M: Nobody wants to be the person who objects to teamwork.
+F: Precisely. It's remarkably hard to argue against a word that sounds that nice.
+M: So what's the lesson? Bring back the corner office?
+F: Not at all. Just let people choose. Give them a door, and trust them to leave it open.
+@c1-memory|Can You Trust Your Memory?|bf_emma|bm_george|Cecily|Hugh
+F: My sister and I had an argument at Christmas about something that happened thirty years ago. We both remember it vividly, and we can't both be right.
+M: What was it?
+F: A dog chased one of us across a field. I'd swear it was me. She'd swear it was her.
+M: And neither of you is lying.
+F: That's the unsettling part. I can picture the field. I can practically feel the wet grass.
+M: There's a decent explanation for that. Every time you recall something, you aren't playing back a recording. You're putting it together again from scratch.
+F: So the more often I tell the story, the further it drifts?
+M: It may well do. Your favourite memories could turn out to be the least reliable, simply because you've handled them the most.
+F: Well, that's a cheerful thought.
+M: Look at it this way. Memory probably didn't evolve to keep records. It's there to help you work out what to do next.
+F: In which case, the point isn't whose dog it was. It's that we're both still wary of dogs.
+M: There you are. The facts got muddled, but the lesson survived.
+F: I'm still not letting her have the story, mind you.
+@c1-slow-city|A City Built for Walking|bf_emma|bm_george|Frances|Ralph
+F: I've just come back from a week in a town where the centre is closed to cars. I didn't expect to feel so strongly about it.
+M: In what sense?
+F: You notice what's missing. There's no hum in the background. You can hear cutlery, and people laughing two streets away.
+M: Presumably the shopkeepers were up in arms when it was first proposed.
+F: They fought it tooth and nail. They were convinced it would kill off their trade.
+M: And did it?
+F: Quite the opposite, by all accounts. Someone driving past at fifty kilometres an hour isn't a customer. Someone wandering by with an ice cream very much is.
+M: It can't have been painless, though. What about deliveries, or anyone who struggles to walk?
+F: That's where it stands or falls. They've got small electric carts, and vans are allowed in before nine. It isn't perfect, but someone had clearly thought it through.
+M: That's usually the bit that gets glossed over.
+F: I came home and found myself resenting my own street, which I'd never given a second thought.
+M: Careful. That's how people end up at council meetings.
+F: Funny you should say that. There's one on Thursday.
+@c1-small-talk|In Defence of Small Talk|bf_emma|bm_george|Nadia|Bernard
+F: I used to look down on small talk. I thought it was what people did when they had nothing to say.
+M: And now?
+F: Now I think I'd got it the wrong way round. It isn't about the words at all. It's more like tuning up before a concert.
+M: So the weather is the orchestra finding the same note.
+F: More or less. Nobody goes to a concert for the tuning, but try skipping it.
+M: I'll grant you that. Still, there's a limit. I've sat through dinners that never made it past the tuning.
+F: Then someone has to be brave enough to play something. It only takes one slightly odd question.
+M: Such as?
+F: Instead of asking what someone does, ask what they've changed their mind about lately.
+M: That could go horribly wrong.
+F: It could. But in my experience, people light up. It's as though they'd been waiting for someone to ask.
+M: All right, then. What have you changed your mind about lately?
+F: Small talk. Weren't you listening?
+M: I walked straight into that one.

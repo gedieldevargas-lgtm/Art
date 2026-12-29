@@ -187,18 +187,6 @@
     var u = await usuario(); if (!u || !l) return;
     postarAuto({ tipo: 'voto', k: 'voto-' + l.id, meta: { lesson: l.id }, texto: '🙋 ' + primeiroNome(u) + ' votou esperando a aula “' + (l.title || '') + '”. Quem mais tá na fila?' });
   }
-  async function checarCompras() {
-    try {
-      var u = await usuario(), S = (window.EBG_ACESSO || {}).estado; if (!u || !S || !S.pronto) return;
-      var lim = Date.now() - 7 * 864e5;
-      for (var c of (S.compras || [])) {
-        var nome = c.produto || ''; if (!nome || /programa|maratona|plano/i.test(nome)) continue;
-        if (!c.created_at || new Date(c.created_at).getTime() < lim) continue;
-        postarAuto({ tipo: 'compra', k: 'compra-' + (c.pedido || nome), meta: { produto: nome }, texto: '🛒 ' + primeiroNome(u) + ' garantiu o material “' + nome + '”. Bons estudos! 📘' });
-      }
-    } catch (e) {}
-  }
-
   /* ───────── encaixe nas funções do app ───────── */
   function encaixar() {
     envolverChecklist();
@@ -214,7 +202,7 @@
     }
   }
   setInterval(encaixar, 1000);
-  setTimeout(checarOfensiva, 6000); setTimeout(checarCompras, 8000);
+  setTimeout(checarOfensiva, 6000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) checarOfensiva(); });
   window.EBG_GAME = { aposVoto: aposVoto, feedbackAula: feedbackAula, ganhar: ganhar, voa: voa, dentro: dentro };
 })();

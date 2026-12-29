@@ -1,0 +1,788 @@
+# Conversas das aulas de Listening. Escritas pra plataforma. @aula|voz dela|voz dele|nome dela|nome dele
+# F e M são as falas (inglês = português). ? é a pergunta, com a resposta certa primeiro.
+@elllo-002|af_heart|am_fenrir|Lucy|Mark
+F: Mark, what food do you like? = Mark, de que comida você gosta?
+M: I like pizza. And you? = Eu gosto de pizza. E você?
+F: I like pizza too, but my favorite food is pasta. = Eu também gosto de pizza, mas minha comida favorita é macarrão.
+M: Do you like sports? = Você gosta de esportes?
+F: Yes! I love swimming. = Sim! Eu amo nadar.
+M: Really? I don't like water. I like soccer. = Sério? Eu não gosto de água. Eu gosto de futebol.
+F: What's your favorite color? = Qual é a sua cor favorita?
+M: My favorite color is blue. = Minha cor favorita é azul.
+F: Blue? The color of water! = Azul? A cor da água!
+M: Yes, but I like it from the beach! = Sim, mas eu gosto dela da praia!
+? Qual é a comida favorita da Lucy?|Macarrão|Pizza|Peixe
+? Do que o Mark não gosta?|De água|De futebol|De azul
+? Qual é a cor favorita do Mark?|Azul|Vermelho|Verde
+@elllo-004|af_bella|am_michael|Nina|Paul
+F: Paul, where is your car? = Paul, onde está o seu carro?
+M: It's over there. My car is red. = Está ali. Meu carro é vermelho.
+F: I see two red cars. = Eu vejo dois carros vermelhos.
+M: My car is next to the white one. = Meu carro está ao lado do branco.
+F: OK! And look at this store. I like the blue shirt. = Certo! E olha essa loja. Gosto da camisa azul.
+M: Me too. But I have five blue shirts! = Eu também. Mas eu tenho cinco camisas azuis!
+F: Five? What's your favorite color? = Cinco? Qual é a sua cor favorita?
+M: Black! = Preto!
+F: Black? But you have five blue shirts! = Preto? Mas você tem cinco camisas azuis!
+M: I know. They are presents from my mother. = Eu sei. São presentes da minha mãe.
+? De que cor é o carro do Paul?|Vermelho|Branco|Azul
+? Quantas camisas azuis o Paul tem?|Cinco|Duas|Três
+? Quem deu as camisas pra ele?|A mãe dele|A Nina|Uma amiga
+@elllo-005|af_sarah|am_puck|Amy|Leo
+F: Leo, how is your new city? = Leo, como é a sua cidade nova?
+M: It is a beautiful city. There are many old buildings. = É uma cidade linda. Tem muitos prédios antigos.
+F: Is it big? = É grande?
+M: Yes, it's very big. The streets are busy. = Sim, é muito grande. As ruas são movimentadas.
+F: And your apartment? = E o seu apartamento?
+M: My apartment is small, but it's clean and quiet. = Meu apartamento é pequeno, mas é limpo e silencioso.
+F: Is it cheap? = É barato?
+M: No! This is expensive. Everything is expensive here. = Não! Isto é caro. Tudo é caro aqui.
+F: Are the people friendly? = As pessoas são simpáticas?
+M: Yes, they are. My neighbor is great. He makes delicious cakes! = Sim, são. Meu vizinho é ótimo. Ele faz bolos deliciosos!
+? Como são as ruas da cidade?|Movimentadas|Vazias|Sujas
+? Como é o apartamento do Leo?|Pequeno e silencioso|Grande e barato|Velho e barulhento
+? O que o vizinho dele faz?|Bolos|Pão|Café
+@elllo-006|af_heart|am_michael|Grace|Tim
+F: Tim, are you free this week? = Tim, você está livre esta semana?
+M: Let's see. I work on Monday. = Vamos ver. Trabalho na segunda.
+F: And on Tuesday? = E na terça?
+M: On Tuesday I have an English class. = Na terça eu tenho aula de inglês.
+F: What about Wednesday and Thursday? = E na quarta e na quinta?
+M: On Wednesday I play soccer, and on Thursday I visit my mom. = Na quarta eu jogo futebol, e na quinta visito minha mãe.
+F: You are very busy! What do you do on Sunday? = Você é muito ocupado! O que você faz no domingo?
+M: We go to church on Sunday, and then we have lunch together. = Vamos à igreja no domingo, e depois almoçamos juntos.
+F: And Friday night? = E sexta à noite?
+M: Friday night is free! = Sexta à noite está livre!
+F: Great! Dinner at my house. = Ótimo! Jantar na minha casa.
+M: Perfect. See you on Friday! = Perfeito. Até sexta!
+? O que o Tim faz na terça?|Aula de inglês|Futebol|Visita a mãe
+? Quando ele visita a mãe?|Na quinta|Na quarta|No domingo
+? O que os dois vão fazer na sexta?|Jantar|Jogar futebol|Trabalhar
+@elllo-007|bf_emma|am_fenrir|Kate|Rafael
+F: Hi! I'm Kate. Where are you from? = Oi! Eu sou a Kate. De onde você é?
+M: Hi, Kate. I'm Rafael. I'm from Brazil. I'm Brazilian. = Oi, Kate. Eu sou o Rafael. Sou do Brasil. Sou brasileiro.
+F: Nice! Do you speak Spanish? = Legal! Você fala espanhol?
+M: No, I speak Portuguese. In Brazil we speak Portuguese. = Não, eu falo português. No Brasil a gente fala português.
+F: Of course! I'm from England, but my father is Italian. = Claro! Eu sou da Inglaterra, mas meu pai é italiano.
+M: Do you speak Italian? = Você fala italiano?
+F: A little. I speak English and French. = Um pouco. Eu falo inglês e francês.
+M: Who is your friend over there? = Quem é a sua amiga ali?
+F: That's Ada. She's from Nigeria. = É a Ada. Ela é da Nigéria.
+M: Does she speak English? = Ela fala inglês?
+F: Yes, very well. She's our English teacher! = Sim, muito bem. Ela é a nossa professora de inglês!
+? Que língua o Rafael fala?|Português|Espanhol|Italiano
+? De onde é o pai da Kate?|Da Itália|Da Inglaterra|Da França
+? Quem é a Ada?|A professora de inglês|A irmã da Kate|Uma turista
+@elllo-008|af_bella|am_puck|Jen|Oscar
+F: Oscar, look at this poster! Do you know her? = Oscar, olha esse cartaz! Você conhece ela?
+M: Yes! She is a singer. She is from Colombia. = Sim! Ela é cantora. Ela é da Colômbia.
+F: And these two men? = E esses dois homens?
+M: They are brothers. They are famous. = Eles são irmãos. Eles são famosos.
+F: Are they singers too? = Eles também são cantores?
+M: No, they are actors. They are in the new movie. = Não, eles são atores. Eles estão no filme novo.
+F: Is it good? = É bom?
+M: Yes! It is a great movie. I have two tickets. = Sim! É um ótimo filme. Eu tenho dois ingressos.
+F: Two tickets? Who is the other person? = Dois ingressos? Quem é a outra pessoa?
+M: You are! We are late, let's go! = Você! Estamos atrasados, vamos!
+? O que a mulher do cartaz faz?|É cantora|É atriz|É professora
+? Os dois homens são…|irmãos|pai e filho|amigos
+? Quantos ingressos o Oscar tem?|Dois|Um|Quatro
+@elllo-009|af_sarah|am_michael|Beth|Ryan
+F: Who is the woman in this photo, Ryan? = Quem é a mulher nesta foto, Ryan?
+M: That's my grandmother. I love her. = É a minha avó. Eu amo ela.
+F: She looks so happy. Do you visit her? = Ela parece tão feliz. Você visita ela?
+M: Yes, I visit her every month. = Sim, visito ela todo mês.
+F: And the children? = E as crianças?
+M: Those are my cousins. I see them every week. = São meus primos. Vejo eles toda semana.
+F: Every week? That's nice! = Toda semana? Que legal!
+M: They live near me. I help them with math, and they help me with my phone! = Eles moram perto de mim. Eu ajudo eles com matemática, e eles me ajudam com o celular!
+F: Can you help me with math too? = Você pode me ajudar com matemática também?
+M: Sure! Call me tomorrow. = Claro! Me liga amanhã.
+? Com que frequência o Ryan visita a avó?|Todo mês|Toda semana|Todo dia
+? Com o que os primos ajudam o Ryan?|Com o celular|Com matemática|Com a casa
+? O que a Beth pede?|Ajuda com matemática|Uma foto|O telefone da avó
+@elllo-010|af_heart|am_puck|Mia|Jack
+M: Oh no! Where is everything? = Ah, não! Onde está tudo?
+F: Calm down, Jack. What do you need? = Calma, Jack. Do que você precisa?
+M: I need my phone, my keys and my bag. = Preciso do meu celular, das minhas chaves e da minha bolsa.
+F: Is this your phone? = Este é o seu celular?
+M: Yes! This is my phone. Thank you! = Sim! Este é meu celular. Obrigado!
+F: And these keys? = E estas chaves?
+M: No, these are for the car. Those are my keys, on the table. = Não, estas são do carro. Aquelas são minhas chaves, na mesa.
+F: Good. Is that your bag? The black one, under the chair? = Bom. Aquela é sua bolsa? A preta, embaixo da cadeira?
+M: Yes, that's my bag! You are amazing, Mia. = Sim, aquela é minha bolsa! Você é incrível, Mia.
+F: Jack, one question. = Jack, uma pergunta.
+M: What? = O quê?
+F: Where are your shoes? = Onde estão os seus sapatos?
+? Onde estão as chaves do Jack?|Na mesa|No carro|Na bolsa
+? Onde está a bolsa preta?|Embaixo da cadeira|Em cima da mesa|Na porta
+? O que o Jack esqueceu no final?|Os sapatos|O celular|O carro
+@elllo-011|af_bella|am_michael|Emma|Chris
+F: Good morning, Chris! It's very cold today. = Bom dia, Chris! Está muito frio hoje.
+M: Yes, it's really cold! Is Dan here? = Sim, está muito frio mesmo! O Dan está aqui?
+F: He's at home. He's a little tired. = Ele está em casa. Ele está um pouco cansado.
+M: Oh, OK. Let's have a hot chocolate. = Ah, tudo bem. Vamos tomar um chocolate quente.
+F: Good idea! Look, this café is so pretty. = Boa ideia! Olha, este café é tão bonito.
+M: Yes, but look at the price. Ten dollars! = Sim, mas olha o preço. Dez dólares!
+F: Ten dollars? It's too expensive. = Dez dólares? É caro demais.
+M: The café on Green Street is quite cheap. = O café da Green Street é bem barato.
+F: Is it good? = É bom?
+M: It's very good, and it's really warm inside. = É muito bom, e é bem quentinho lá dentro.
+F: Perfect. Let's go fast! = Perfeito. Vamos rápido!
+? Por que o Dan está em casa?|Está um pouco cansado|Está com frio|Está trabalhando
+? Quanto custa o chocolate no primeiro café?|Dez dólares|Dois dólares|Vinte dólares
+? Como é o café da Green Street?|Barato e quentinho|Bonito e caro|Frio e pequeno
+@elllo-012|af_sarah|am_fenrir|Sofia|Ben
+F: Ben, when is your birthday? = Ben, quando é o seu aniversário?
+M: My birthday is in July. It's on July 4th. = Meu aniversário é em julho. É no dia 4 de julho.
+F: In the summer! My birthday is in December. = No verão! Meu aniversário é em dezembro.
+M: Is it near Christmas? = É perto do Natal?
+F: Very near! Christmas is on December 25th, and my birthday is on December 26th. = Muito perto! O Natal é em 25 de dezembro, e meu aniversário é em 26 de dezembro.
+M: So, one present or two? = Então, um presente ou dois?
+F: One present. Every year! = Um presente. Todo ano!
+M: Oh, no! Hey, what time is our class today? = Ah, não! Ei, que horas é a nossa aula hoje?
+F: The class is at 7. In the evening. = A aula é às 7. À noite.
+M: Great. See you at seven, then! = Ótimo. Até as sete, então!
+? Quando é o aniversário do Ben?|4 de julho|25 de dezembro|7 de junho
+? Quantos presentes a Sofia ganha?|Um|Dois|Nenhum
+? Que horas é a aula?|Às 7 da noite|Às 7 da manhã|Às 4 da tarde
+@elllo-013|af_heart|am_michael|Olivia|Peter
+F: Good morning. How can I help you? = Bom dia. Como posso ajudar?
+M: Good morning. I have a meeting with Ms. Brown. = Bom dia. Tenho uma reunião com a senhora Brown.
+F: Is it today? Today is March 1st. = É hoje? Hoje é 1º de março.
+M: Yes, March 1st, at ten o'clock. = Sim, 1º de março, às dez horas.
+F: Oh, I'm Ms. Brown! My office is on the third floor. = Ah, eu sou a senhora Brown! Meu escritório é no terceiro andar.
+M: Nice to meet you! Is this your daughter in the photo? = Prazer! Esta é a sua filha na foto?
+F: Yes. She was second in the race. = Sim. Ela ficou em segundo na corrida.
+M: Second place! Congratulations! = Segundo lugar! Parabéns!
+F: Thank you. It was her first race. = Obrigada. Foi a primeira corrida dela.
+M: Wow! Is this your first meeting today? = Uau! Esta é a sua primeira reunião hoje?
+F: No, it's my fourth. Let's have some coffee! = Não, é a quarta. Vamos tomar um café!
+? Em que andar fica o escritório?|No terceiro|No primeiro|No segundo
+? Em que lugar a filha ficou na corrida?|Segundo|Primeiro|Quarto
+? Quantas reuniões ela já teve, contando esta?|Quatro|Uma|Três
+@elllo-015|af_bella|am_puck|Hannah|Greg
+M: So, Hannah, do you live in an apartment? = Então, Hannah, você mora em apartamento?
+F: No, I live in a small house. = Não, moro numa casa pequena.
+M: What is in the living room? = O que tem na sala?
+F: There is an old sofa, a lamp and a TV. = Tem um sofá velho, uma luminária e uma TV.
+M: Is the sofa comfortable? = O sofá é confortável?
+F: Yes! The sofa is very old, but I love it. My cat loves it too. = Sim! O sofá é muito velho, mas eu amo. Meu gato também ama.
+M: You have a cat! And the kitchen? = Você tem um gato! E a cozinha?
+F: The kitchen is big. There is an orange tree near the window. = A cozinha é grande. Tem uma laranjeira perto da janela.
+M: An orange tree in the kitchen? = Uma laranjeira na cozinha?
+F: No! The tree is in the garden. I see it from the kitchen. = Não! A árvore é no jardim. Eu vejo ela da cozinha.
+? Como é a casa da Hannah?|Pequena|Grande|Nova
+? Quem também ama o sofá?|O gato|O cachorro|O Greg
+? Onde fica a laranjeira?|No jardim|Na cozinha|Na sala
+@elllo-018|bf_emma|bm_george|Alice|Henry
+F: How was your trip, Henry? = Como foi sua viagem, Henry?
+M: Wonderful! I went to Lisbon. It is a beautiful city. = Maravilhosa! Fui a Lisboa. É uma cidade linda.
+F: What's it like in the summer? = Como é no verão?
+M: Hot, sunny and full of tourists. The streets are busy until midnight. = Quente, ensolarada e cheia de turistas. As ruas são movimentadas até meia-noite.
+F: Was your hotel nice? = Seu hotel era bom?
+M: It was old and a bit noisy, but the view was amazing. = Era antigo e um pouco barulhento, mas a vista era incrível.
+F: And the food? = E a comida?
+M: Fresh fish, sweet pastries, strong coffee. I was so happy! = Peixe fresco, doces, café forte. Eu estava tão feliz!
+F: Look at this restaurant in my guide. This is expensive! = Olha este restaurante no meu guia. Isto é caro!
+M: Don't go there. The small, simple places are better. = Não vá lá. Os lugares pequenos e simples são melhores.
+F: Can you write the names for me? = Você pode escrever os nomes pra mim?
+M: Of course. I have a long list! = Claro. Eu tenho uma lista longa!
+? Como era o hotel do Henry?|Antigo, mas com vista incrível|Novo e silencioso|Caro e perto da praia
+? O que ele recomenda?|Lugares pequenos e simples|O restaurante do guia|Comer no hotel
+? O que a Alice pede no final?|Os nomes dos lugares|Uma foto da cidade|O telefone do hotel
+@elllo-019|af_sarah|am_michael|Julia|Nick
+F: Nick, you know Brazil well. Should I visit Rio or your city? = Nick, você conhece bem o Brasil. Devo visitar o Rio ou a sua cidade?
+M: Well, Rio is bigger than my city, and it's more famous. = Bem, o Rio é maior que minha cidade, e é mais famoso.
+F: Is it more expensive too? = É mais caro também?
+M: Yes, but it's cheaper than Europe. = Sim, mas é mais barato que a Europa.
+F: That's true. London is more expensive than Lisbon, and Lisbon isn't cheap! = É verdade. Londres é mais cara que Lisboa, e Lisboa não é barata!
+M: My city is smaller and quieter, and the food is better. = Minha cidade é menor e mais tranquila, e a comida é melhor.
+F: Better than in Rio? = Melhor que no Rio?
+M: My mother cooks there, so yes! = Minha mãe cozinha lá, então sim!
+F: Look at these two photos. Which beach is nicer? = Olha estas duas fotos. Qual praia é mais bonita?
+M: This is better. The water is clearer and there are fewer people. = Isto é melhor. A água é mais clara e tem menos gente.
+F: OK. Rio for three days, and your mother's house for a week! = Certo. Rio por três dias, e a casa da sua mãe por uma semana!
+? Como é a cidade do Nick, comparada ao Rio?|Menor e mais tranquila|Maior e mais famosa|Mais cara
+? Por que a comida lá é melhor?|A mãe dele cozinha|Tem mais restaurantes|É mais barata
+? Quanto tempo ela vai ficar na casa da mãe dele?|Uma semana|Três dias|Um mês
+@elllo-021|af_heart|am_fenrir|Carla|Steve
+F: Steve, how do you save so much money? = Steve, como você economiza tanto dinheiro?
+M: I'm an easy person. I don't need expensive things. = Eu sou uma pessoa fácil de lidar. Não preciso de coisas caras.
+F: I'm terrible with money. I eat out almost every day. = Eu sou péssima com dinheiro. Como fora quase todo dia.
+M: Every day? That's your problem! = Todo dia? Esse é o seu problema!
+F: I know. I'm too tired to cook after work. = Eu sei. Estou cansada demais pra cozinhar depois do trabalho.
+M: I cook on Sunday, and I freeze the food for the whole week. = Eu cozinho no domingo e congelo a comida pra semana toda.
+F: That's smart. Teach me your tricks! = Que esperto. Me ensina seus truques!
+M: Sure. But you have to help me too. = Claro. Mas você também tem que me ajudar.
+F: With what? = Com o quê?
+M: You dress so well, and I have two shirts. = Você se veste tão bem, e eu tenho duas camisas.
+F: So you teach me to cook, and I take you shopping. = Então você me ensina a cozinhar, e eu te levo às compras.
+M: OK, it's a deal. But only on sale! = Certo, fechado. Mas só na promoção!
+? Por que a Carla gasta tanto?|Come fora quase todo dia|Compra muitas roupas|Viaja muito
+? O que o Steve faz no domingo?|Cozinha pra semana toda|Vai às compras|Come fora
+? O que a Carla vai fazer pelo Steve?|Levar ele às compras|Cozinhar pra ele|Emprestar dinheiro
+@elllo-023|bf_emma|am_michael|Ruby|Tom
+F: Tom, I'm going to the mall on Saturday. Do you want to come? = Tom, vou ao shopping no sábado. Quer ir?
+M: Which one? The new mall near the river? = Qual? O shopping novo perto do rio?
+F: Yes. They have a variety of stores, and the food court is great. = Sim. Tem uma variedade de lojas, e a praça de alimentação é ótima.
+M: I need new running shoes, so that's perfect. = Preciso de tênis de corrida novos, então perfeito.
+F: And I need a present for my nephew. He's turning five. = E eu preciso de um presente pro meu sobrinho. Ele vai fazer cinco anos.
+M: Easy! Get him a dinosaur. = Fácil! Dá um dinossauro pra ele.
+F: Good idea! Let's meet at ten in the morning. = Boa ideia! Vamos nos encontrar às dez da manhã.
+M: Ten? How long do you want to stay there? = Dez? Quanto tempo você quer ficar lá?
+F: All day! We can have lunch and see a movie. = O dia todo! A gente pode almoçar e ver um filme.
+M: Sounds good. But I choose the movie. = Combinado. Mas eu escolho o filme.
+F: No problem. No dinosaurs, please! = Sem problema. Sem dinossauros, por favor!
+? O que o Tom precisa comprar?|Tênis de corrida|Um presente|Um livro
+? Quantos anos o sobrinho vai fazer?|Cinco|Dez|Quinze
+? Quanto tempo a Ruby quer ficar no shopping?|O dia todo|Uma hora|Só a manhã
+@elllo-031|af_bella|bm_george|Laura|Simon
+F: Let's take this quiz, Simon. How international are you? = Vamos fazer este teste, Simon. Quão internacional você é?
+M: OK, let's find out! = Certo, vamos descobrir!
+F: Question one. How many languages do you speak? = Pergunta um. Quantas línguas você fala?
+M: English and a little German. Apart from that, nothing. = Inglês e um pouco de alemão. Fora isso, nada.
+F: Question two. Do you have friends from other countries? = Pergunta dois. Você tem amigos de outros países?
+M: Yes, a few. One from Japan and two from Mexico. = Sim, alguns. Um do Japão e dois do México.
+F: Question three. Do you cook food from other countries? = Pergunta três. Você cozinha comida de outros países?
+M: Not at all! I burn water. = Nem um pouco! Eu queimo água.
+F: Ha! Last one. How many countries have you visited? = Ha! Última. Quantos países você já visitou?
+M: Eleven, I think. = Onze, eu acho.
+F: Eleven? That's a lot! Your score is seven out of ten. = Onze? É bastante! Sua nota é sete de dez.
+M: Not bad! With cooking lessons, I can get an eight. = Nada mal! Com aulas de culinária, chego no oito.
+? Que línguas o Simon fala?|Inglês e um pouco de alemão|Inglês e japonês|Alemão e espanhol
+? Quantos países ele visitou?|Onze|Sete|Três
+? No que ele é ruim?|Cozinhar|Fazer amigos|Viajar
+@elllo-035|af_sarah|am_puck|Diana|Felipe
+F: Felipe, tell me about São Paulo. = Felipe, me fala de São Paulo.
+M: It's the biggest city in Brazil. More than eleven million people! = É a maior cidade do Brasil. Mais de onze milhões de pessoas!
+F: Wow. Is it the most beautiful too? = Uau. É a mais bonita também?
+M: Well, for beaches, go to the northeast. It's the most beautiful place. = Bem, pra praia, vá ao nordeste. É o lugar mais bonito.
+F: So what's the best thing about São Paulo? = Então qual é a melhor coisa de São Paulo?
+M: The food! You can find the best pizza in the country there. = A comida! Lá você encontra a melhor pizza do país.
+F: And the worst thing? = E a pior coisa?
+M: The traffic. Friday evening is the worst time to drive. = O trânsito. Sexta à noite é a pior hora pra dirigir.
+F: Where are you taking me first? = Aonde você vai me levar primeiro?
+M: To the top of a very tall building. Look at this photo. = Ao topo de um prédio bem alto. Olha esta foto.
+F: Oh my! This is the best view. = Nossa! Esta é a melhor vista.
+M: Wait until you see it at night. = Espera até você ver à noite.
+? Qual é a melhor coisa de São Paulo pro Felipe?|A comida|As praias|O clima
+? Qual é a pior hora pra dirigir?|Sexta à noite|Segunda de manhã|Domingo à tarde
+? Aonde ele vai levar a Diana primeiro?|Ao topo de um prédio|A uma pizzaria|À praia
+@elllo-036|bf_isabella|am_fenrir|Zoe|Marcus
+M: Zoe, I'm going to Melbourne next month! What should I know? = Zoe, vou a Melbourne no mês que vem! O que eu devo saber?
+F: Oh, you're going Down Under! You'll love it. = Ah, você vai pra Austrália! Você vai amar.
+M: Why do people call it that? = Por que as pessoas chamam assim?
+F: Because it's at the bottom of the map. People joke that we live upside down! = Porque fica na parte de baixo do mapa. Brincam que a gente vive de cabeça pra baixo!
+M: Ha! What's the weather like in January? = Ha! Como é o tempo em janeiro?
+F: It's summer, so it's hot. But take a jacket. It can change in one hour. = É verão, então é quente. Mas leve uma jaqueta. Pode mudar em uma hora.
+M: How do I get around the city? = Como eu ando pela cidade?
+F: Take the tram. It's free in the city center. = Pegue o bonde. É de graça no centro.
+M: Free? I like this city already! = De graça? Já gosto dessa cidade!
+F: And one weekend, drive along the coast. The beaches are gorgeous. = E num fim de semana, dirija pela costa. As praias são lindas.
+M: But you drive on the left there! = Mas lá vocês dirigem do lado esquerdo!
+F: True. Maybe take the bus! = Verdade. Talvez pegue o ônibus!
+? Por que ele deve levar uma jaqueta?|O tempo muda rápido|É inverno|Faz frio no bonde
+? O que é de graça no centro?|O bonde|O ônibus|O museu
+? Por que a Zoe sugere o ônibus no final?|Lá se dirige do lado esquerdo|O carro é caro|A praia é perto
+@elllo-038|af_heart|am_michael|Yuna|Dave
+M: Yuna, what's your favorite cuisine? = Yuna, qual é a sua culinária favorita?
+F: That's hard. I love Italian food, but my number one has to be Peruvian. = Difícil. Amo comida italiana, mas o número um tem que ser a peruana.
+M: Really? What's so special about it? = Sério? O que tem de tão especial?
+F: They make a dish with raw fish, lime and onion. It's so fresh! = Eles fazem um prato com peixe cru, limão e cebola. É tão fresco!
+M: Raw fish? I'm not sure about that. = Peixe cru? Não tenho certeza disso.
+F: The lime juice changes the fish. It tastes amazing. = O suco de limão muda o peixe. Fica incrível.
+M: Can I replace the fish with something else? = Posso substituir o peixe por outra coisa?
+F: You can use mushrooms, but it's not the same. = Pode usar cogumelos, mas não é a mesma coisa.
+M: And do you cook it at home? = E você cozinha isso em casa?
+F: Every Sunday. My rule is simple. The fish has to be from that morning. = Todo domingo. Minha regra é simples. O peixe tem que ser daquela manhã.
+M: OK, invite me next Sunday. = Certo, me convida no próximo domingo.
+F: Deal! And bring the limes. = Fechado! E traz os limões.
+? Qual é a culinária favorita da Yuna?|A peruana|A italiana|A japonesa
+? O que pode substituir o peixe?|Cogumelos|Frango|Queijo
+? O que o Dave tem que levar?|Limões|Peixe|Cebola
+@elllo-039|bf_emma|bm_fable|Holly|Owen
+F: Owen, what was your middle school like? = Owen, como era a sua escola no fundamental?
+M: It was small. We had only two hundred students. = Era pequena. Tínhamos só duzentos alunos.
+F: Mine was huge! What time did you start? = A minha era enorme! Que horas vocês começavam?
+M: Normally at half past eight, but I was always late. = Normalmente às oito e meia, mas eu sempre chegava atrasado.
+F: Did you have lunch at school? = Você almoçava na escola?
+M: Yes, in the canteen. The chips were great, and the soup was terrible. = Sim, na cantina. As batatas eram ótimas, e a sopa era horrível.
+F: What was your favorite subject? = Qual era a sua matéria favorita?
+M: History. I loved the stories. Did you find any subject boring? = História. Eu amava as histórias. Você achava alguma matéria chata?
+F: I always find boring any class after lunch. I just want to sleep! = Eu sempre acho chata qualquer aula depois do almoço. Só quero dormir!
+M: Me too! And now I'm a teacher, and I teach after lunch. = Eu também! E agora sou professor, e dou aula depois do almoço.
+F: Good luck with that! Well, nice talking to you, Owen. = Boa sorte com isso! Bem, foi bom conversar com você, Owen.
+M: You too, Holly. See you! = Com você também, Holly. Até mais!
+? O que era horrível na cantina?|A sopa|As batatas|O suco
+? Qual era a matéria favorita do Owen?|História|Matemática|Inglês
+? O que o Owen faz hoje?|É professor|É cozinheiro|É escritor
+@elllo-040|af_bella|am_puck|Tess|Adam
+M: Tess, can you play any instruments? = Tess, você sabe tocar algum instrumento?
+F: Yes, I can play the drums. More specifically, I can play one song on the drums! = Sim, sei tocar bateria. Mais especificamente, sei tocar uma música na bateria!
+M: One song is a good start. Can you dance? = Uma música é um bom começo. Você sabe dançar?
+F: No! I'm a dork on the dance floor. What about you? = Não! Sou uma boba na pista de dança. E você?
+M: I can juggle. I learned in college. = Eu sei fazer malabarismo. Aprendi na faculdade.
+F: Really? How many balls? = Sério? Quantas bolas?
+M: Three. Four on a good day. = Três. Quatro num dia bom.
+F: That's so cool! Where can I learn? = Que legal! Onde eu posso aprender?
+M: There's a circus school downtown. You can enroll online. = Tem uma escola de circo no centro. Você pode se matricular pela internet.
+F: Last question. Can you speak three languages and juggle at the same time? = Última pergunta. Você consegue falar três línguas e fazer malabarismo ao mesmo tempo?
+M: That's a tricky question! I can speak one and drop two balls. = Essa é uma pergunta difícil! Consigo falar uma e derrubar duas bolas.
+? O que a Tess sabe fazer na bateria?|Tocar uma música|Tocar qualquer música|Dar aula
+? Onde o Adam aprendeu malabarismo?|Na faculdade|Na escola de circo|Com a Tess
+? Como a pessoa se matricula na escola de circo?|Pela internet|Pelo telefone|Indo lá
+@elllo-045|af_sarah|am_michael|Megan|Luke
+F: Luke, you look terrible. Are you OK? = Luke, você está com uma cara péssima. Tudo bem?
+M: I have a headache, and I slept four hours. = Estou com dor de cabeça e dormi quatro horas.
+F: You should rest. Go home early today. = Você deveria descansar. Vá pra casa mais cedo hoje.
+M: I can't. I have to finish this report. = Não posso. Tenho que terminar este relatório.
+F: You shouldn't work so late. It's the third time this week. = Você não deveria trabalhar até tão tarde. É a terceira vez nesta semana.
+M: I know, but my boss is waiting for it. = Eu sei, mas meu chefe está esperando.
+F: Then you should talk to him. He's a reasonable man. = Então você deveria falar com ele. Ele é um homem razoável.
+M: Should I call him? Or should I send an email? = Devo ligar pra ele? Ou devo mandar um e-mail?
+F: You should call. An email sounds cold. = Você deveria ligar. E-mail soa frio.
+M: What should I say? = O que eu devo dizer?
+F: Tell him the truth. You need one more day to do it well. = Diga a verdade. Você precisa de mais um dia pra fazer bem feito.
+M: You're right. You should be my boss, Megan. = Você tem razão. Você deveria ser minha chefe, Megan.
+? What's wrong with Luke?|He slept badly and has a headache|He lost his report|He argued with his boss
+? Why should he call, not email?|An email sounds cold|His boss never reads emails|It's faster
+? What does Luke need?|One more day|A new job|A holiday
+@elllo-057|af_heart|am_puck|Priya|Will
+M: Priya, is it true you had your own radio show at sixteen? = Priya, é verdade que você tinha seu próprio programa de rádio aos dezesseis?
+F: Yes! Every Saturday morning, on a small local station. = Sim! Todo sábado de manhã, numa pequena rádio local.
+M: That sounds daunting. Were you nervous? = Parece intimidador. Você ficava nervosa?
+F: Terrified. The manager asked if I was up to it, and I said yes before I could think. = Apavorada. O gerente perguntou se eu dava conta, e eu disse sim antes de pensar.
+M: So how did you prepare? = E como você se preparava?
+F: I had to come up with three topics every week. Music, school, anything. = Eu tinha que inventar três temas por semana. Música, escola, qualquer coisa.
+M: And did anything ever go wrong? = E alguma coisa já deu errado?
+F: Once, a guest didn't show up. I had twenty minutes of silence to fill. = Uma vez, um convidado não apareceu. Eu tinha vinte minutos de silêncio pra preencher.
+M: What did you do? = O que você fez?
+F: I invented a quiz on the spot, and people started calling. It was our best show. = Inventei um quiz na hora, e as pessoas começaram a ligar. Foi o nosso melhor programa.
+M: So a disaster became your biggest hit! = Então um desastre virou o seu maior sucesso!
+F: Exactly. Now, when something goes wrong, I just think, OK, quiz time. = Exatamente. Agora, quando algo dá errado, eu só penso: hora do quiz.
+? When was her radio show?|On Saturday mornings|Every evening|On Sunday nights
+? What went wrong once?|A guest didn't come|The microphone broke|She lost her voice
+? How did she fill the time?|She made up a quiz|She played music|She read the news
+@elllo-058|af_bella|am_fenrir|Nora|Caleb
+F: Caleb, what did you want to be when you were a kid? = Caleb, o que você queria ser quando era criança?
+M: A truck driver. I liked the idea of always being on the move. = Caminhoneiro. Eu gostava da ideia de estar sempre em movimento.
+F: And now you're a photographer. That's quite a change! = E agora você é fotógrafo. Que mudança!
+M: Not really. I still travel all the time. I just carry a camera. = Nem tanto. Ainda viajo o tempo todo. Só que levo uma câmera.
+F: Was it hard at the beginning? = Foi difícil no começo?
+M: Very. For two years I made almost no money, but I stuck to it. = Muito. Por dois anos quase não ganhei dinheiro, mas persisti.
+F: What kind of photos do you take? = Que tipo de foto você tira?
+M: All kinds. You have to be versatile. Weddings, food, football games. = Todos os tipos. Você tem que ser versátil. Casamentos, comida, jogos de futebol.
+F: Your portfolio must be pretty eclectic! = Seu portfólio deve ser bem eclético!
+M: It is. A bride, a burger and a goalkeeper, all on one page. = É mesmo. Uma noiva, um hambúrguer e um goleiro, na mesma página.
+F: So what's the next dream? = E qual é o próximo sonho?
+M: A book. And maybe, one day, a truck to sell it from. = Um livro. E talvez, um dia, um caminhão pra vender ele.
+? What did Caleb want to be?|A truck driver|A football player|A chef
+? How were his first two years?|He earned very little|He got famous|He traveled abroad
+? What does he want to do next?|Publish a book|Open a restaurant|Stop traveling
+@elllo-059|af_sarah|bm_george|Isla|Ravi
+M: Isla, do you still have that list of dreams? = Isla, você ainda tem aquela lista de sonhos?
+F: I do! I wrote it at fifteen. Do you want to hear it? = Tenho! Escrevi aos quinze. Quer ouvir?
+M: Of course. Be honest, though. Was it realistic? = Claro. Mas seja sincera. Era realista?
+F: Not even close. Number one was to win a gold medal in any sport. = Nem perto. O número um era ganhar uma medalha de ouro em qualquer esporte.
+M: Any sport? That sounds a bit egotistical! = Qualquer esporte? Parece um pouco egocêntrico!
+F: I was fifteen! But look, there's a common theme. Learn sign language, teach my grandma to read, build a library. = Eu tinha quinze! Mas olha, tem um tema em comum. Aprender língua de sinais, ensinar minha avó a ler, construir uma biblioteca.
+M: They're all about helping people communicate. = São todos sobre ajudar as pessoas a se comunicar.
+F: Right. I just wanted to make a difference. = Isso. Eu só queria fazer a diferença.
+M: Have you done any of them? = Você já realizou algum?
+F: Two. My grandma sends me messages every day now. = Dois. Minha avó me manda mensagem todo dia agora.
+M: That's better than a gold medal. = Isso é melhor que uma medalha de ouro.
+F: She sends about forty stickers a day, so I'm not so sure! = Ela manda umas quarenta figurinhas por dia, então não tenho tanta certeza!
+? What was her first dream?|To win a gold medal|To build a library|To be a teacher
+? What do her dreams have in common?|Helping people communicate|Getting rich|Traveling
+? What does her grandma do now?|Sends her messages|Teaches sign language|Runs a library
+@elllo-060|af_heart|am_michael|Ellie|Hank
+F: Hank, tell me a folk story from your country. = Hank, me conta uma história popular do seu país.
+M: Sure. Do you know Paul Bunyan? He's an American folk hero. = Claro. Você conhece Paul Bunyan? Ele é um herói popular americano.
+F: No. Was he a real person? = Não. Ele existiu de verdade?
+M: Probably not. He's mythical, a giant who worked in the forests. = Provavelmente não. Ele é mítico, um gigante que trabalhava nas florestas.
+F: What did he do there? = O que ele fazia lá?
+M: He cut down trees for lumber. They say he could cut a whole forest in a day. = Ele derrubava árvores pra fazer madeira. Dizem que cortava uma floresta inteira num dia.
+F: I feel sorry for the forest! Did he work alone? = Fiquei com pena da floresta! Ele trabalhava sozinho?
+M: No, he had a giant blue ox. When they walked, their footprints became lakes. = Não, ele tinha um boi azul gigante. Quando andavam, as pegadas viravam lagos.
+F: That's not too bad for an explanation! In Brazil we have a boy who makes your hair messy and hides your things. = Nada mal como explicação! No Brasil temos um menino que bagunça seu cabelo e esconde suas coisas.
+M: What does he look like? = Como ele é?
+F: He has one leg, a red hat, and he travels in the wind. = Ele tem uma perna só, um gorro vermelho e viaja no vento.
+M: That explains where my keys go! = Isso explica aonde vão as minhas chaves!
+? What was Paul Bunyan's job?|Cutting down trees|Building houses|Catching fish
+? Where did the lakes come from, in the story?|Giant footprints|Heavy rain|A broken river
+? What does the boy from Brazil do?|Hides your things|Cuts trees|Makes it rain
+@elllo-061|af_bella|am_puck|Tara|Neil
+M: Hey, Tara. How was your date with Josh last night? = Oi, Tara. Como foi seu encontro com o Josh ontem?
+F: It's funny you mention that. We broke up. = Engraçado você falar isso. A gente terminou.
+M: Oh no, I'm sorry! What happened? = Ah, não, sinto muito! O que aconteceu?
+F: I told him, look, it's not working out. We want different things. = Eu disse: olha, não está dando certo. A gente quer coisas diferentes.
+M: How did he take it? = Como ele reagiu?
+F: At first he was quiet. Then he said I only care about my job. = Primeiro ficou quieto. Depois disse que eu só ligo pro meu trabalho.
+M: Ouch. That was uncalled for. = Ai. Isso foi desnecessário.
+F: He apologized later. He's a good guy. We're not meant to be, that's all. = Ele pediu desculpa depois. Ele é um cara legal. Não nascemos um pro outro, só isso.
+M: And how are you feeling? = E como você está se sentindo?
+F: Sad, but lighter. Does that make sense? = Triste, mas mais leve. Faz sentido?
+M: It does. Come on, let's get some ice cream. = Faz. Vem, vamos tomar um sorvete.
+F: You always know what to say, Neil. = Você sempre sabe o que dizer, Neil.
+? Who ended the relationship?|Tara did|Josh did|Neil did
+? What did Josh say about her?|She only cares about her job|She is always late|She talks too much
+? How does she feel now?|Sad, but lighter|Very angry|Happy and excited
+@elllo-082|af_sarah|am_fenrir|Paula|Omar
+F: Omar, it smells incredible in here. What are you making?
+M: Eggplant curry. It's my grandfather's recipe. Can you handle spicy food?
+F: I'm not much of a spicy food person, to be honest. My eyes water just looking at a chili.
+M: Don't worry, I can tone it down. The secret isn't the chili anyway. It's patience.
+F: How long does it take?
+M: About two hours. You roast the eggplant first, until the skin turns black. Then you scoop out the inside.
+F: You burn it on purpose?
+M: Exactly. That's where the smoky flavor comes from. Here, give it a try.
+F: Wow. That's rich, and it's hardly spicy at all. I could eat a whole pot of this.
+M: Careful what you wish for. My mother would have you over every weekend.
+F: I'd say yes every single time. Is it hard to make?
+M: Not really. The hard part is opening all the windows before the smoke alarm goes off.
+? Whose recipe is it?|His grandfather's|His mother's|A restaurant's
+? Why does he burn the eggplant?|To get a smoky flavor|By accident|To make it spicy
+? What's the hard part, according to Omar?|Avoiding the smoke alarm|Finding eggplants|Cutting the chili
+@elllo-083|bf_emma|am_michael|Fiona|Marco
+F: Marco, here's a silly question. If you could merge two countries, which ones would you pick?
+M: Ha! Geography is not my forte, but I'd say Italy and Mexico.
+F: Why on earth those two?
+M: Think about the food. Pasta for lunch and tacos for dinner, without a passport.
+F: Just to clarify, you'd redraw the map of the world for a taco?
+M: Without hesitation. What about you?
+F: I'm a bit on-the-fence. Part of me says Iceland and Jamaica, so we'd have hot springs and beaches.
+M: And one very confused weather forecast.
+F: True. But imagine the national anthem! Choirs and reggae.
+M: OK, serious question now. Do you think borders will ever disappear?
+F: Let's change the subject before we fall out. We were having such a nice time.
+M: Fair enough. So, what would the flag look like?
+? Why does Marco choose Italy and Mexico?|Because of the food|Because of the music|Because of the weather
+? How does Fiona feel at first?|Undecided|Very sure|Annoyed
+? What does she want to avoid?|A serious argument|Talking about flags|Traveling
+@elllo-084|af_heart|bm_fable|Renée|Colin
+M: Renée, your family has such a fascinating mix. Where does it all come from?
+F: Well, I'm from a small island in the Caribbean. I'm of African, Indian and French descent.
+M: Indian? I didn't expect that in the Caribbean.
+F: Most people don't. When slavery was abolished, the plantation owners still wanted cheap workers.
+M: So they brought people from India?
+F: Yes, as indentured laborers. They signed a contract for five years, often without understanding it.
+M: And after the five years?
+F: Some went home, but many stayed. My great-grandfather was one of them. He planted rice until his retirement.
+M: And you can still see that today?
+F: Everywhere. At my grandmother's table we had curry, plantains and French bread in the same meal.
+M: That's a history book on a plate.
+F: Exactly. It's a painful history, and a delicious one. I try to tell both parts.
+? What surprised Colin?|That she has Indian ancestors|That she speaks French|That she plants rice
+? How long was the workers' contract?|Five years|Ten years|One year
+? What does Renée try to do?|Tell both sides of the story|Forget the past|Write a cookbook
+@elllo-085|bf_isabella|am_puck|Gemma|Troy
+M: Gemma, you coach kids. How important is winning at that age?
+F: Less than their parents think! If you only focus on winning, they stop enjoying the game.
+M: But isn't competition healthy?
+F: It is, up to a point. But you can't force yourself to train when you're ill, and I had a girl last year who did.
+M: That sounds counterproductive.
+F: It was. She got injured and missed the whole season. She was eleven, Troy.
+M: Was it the other kids putting pressure on her?
+F: No, it was the adults. Parents were shouting from the side at every match. It became a hostile environment.
+M: So what did you do about it?
+F: I made one rule. Parents can only say two things. Well done, and what do you want to eat?
+M: Did it work?
+F: We lost more games than ever, and not one child quit. I call that my best season.
+? What happened to the girl?|She got injured|She won a medal|She changed teams
+? Who created the pressure?|The parents|The other kids|The coach
+? Why was it Gemma's best season?|No child gave up|They won every game|They got a prize
+@elllo-094|af_bella|am_michael|Rachel|Dean
+F: You look half asleep, Dean. Rough night?
+M: My neighbor's car alarm went off at three. After that, I was convinced someone was trying to break in.
+F: Aren't you being slightly paranoid?
+M: At three in the morning, everyone is paranoid. How about you? Do you sleep well?
+F: I'm a deep sleeper. We once had an earthquake, and I only found out over breakfast.
+M: I'd pay good money for that. Even when I do sleep, I wake up groggy.
+F: Do you look at your phone in bed?
+M: Only to check the time. And the news. And then somehow it's one o'clock.
+F: There's your answer. Try leaving it in the kitchen. I read ten pages of something dull, and I conk out by page four.
+M: What are you reading at the moment?
+F: The manual for my washing machine. I've been on the same chapter since August.
+M: Lend it to me when you've finished. On second thoughts, you never will.
+? What woke Dean up?|A car alarm|An earthquake|His phone
+? What does Rachel suggest?|Keeping the phone out of the bedroom|Drinking tea|Sleeping later
+? What does she read in bed?|A washing machine manual|The news|A crime novel
+@elllo-095|af_sarah|am_fenrir|Captain Reyes|Jon
+M: You joined the army at nineteen. What did your family make of it?
+F: My mother cried, and my uncle told me I was not suited for it. Too small, he said.
+M: Did that get to you?
+F: It got me out of bed every morning. I was determined not to be the weak link in the team.
+M: What was the hardest part of the training?
+F: The obstacle course. There's a wall, over two meters high, and I simply couldn't reach the top.
+M: So how did you get over it?
+F: I didn't, not on my own. A colleague knelt down and let me step on his back. Then I pulled him up after me.
+M: So the point was never to do it alone.
+F: Exactly. It took me three weeks of bruises to work that out.
+M: What would you say to a young woman who's thinking about it?
+F: Go for it. And if someone tells you that you're too small, ask them who's going to fit through the window.
+? What did her uncle think?|That she was too small|That she was too young|That she'd be great
+? What did the wall teach her?|To rely on the team|To jump higher|To train alone
+? What's her advice?|To go ahead|To wait a few years|To listen to family
+@elllo-096|af_heart|am_puck|Lena|Victor
+F: If you could do one thing over, what would it be?
+M: I'd have left my first job sooner. I stayed six years, mostly out of fear.
+F: Fear of what, exactly?
+M: Of starting again, of looking foolish, something along those lines.
+F: What would you have done instead?
+M: A friend was building a robotics company in his garage. It was cutting edge at the time, and he asked me to join.
+F: And you turned him down.
+M: I told him it was a hobby. It now employs four hundred people.
+F: Ouch. Do you ever bring it up?
+M: He does, every Christmas. But here's the thing. I don't regret the money. I regret not finding work you can put your heart into, the kind you'd do for free.
+F: It's not as if it's too late, though.
+M: That's what my daughter says. So on Thursdays I try out something new. Last week it was pottery.
+F: And how did that go?
+M: Let's just say it holds water, as long as you don't pour any in.
+? Why did Victor stay in his job?|He was afraid of change|He loved it|He needed the money
+? What does he really regret?|Not having a passion|Losing money|Moving to another city
+? How was his pottery?|Not very good|Perfect|He sold it
+@elllo-097|af_bella|am_michael|Dana|Philip
+M: I've got three days in New York. Where do I even start?
+F: Not with a list, that's for sure. People run from one landmark to the next and see nothing.
+M: But I can't imagine going there and skipping the famous sights!
+F: Then pick one a day, and get lost in a neighborhood for the rest of the time.
+M: Any neighborhood in particular?
+F: Start on the Lower East Side. Eat something you can't pronounce, then walk across the bridge at sunset.
+M: What was your own most memorable experience there?
+F: Oddly enough, bird-watching in Central Park. A man with binoculars waved me over and showed me a hawk.
+M: A hawk? In the middle of Manhattan?
+F: It had a nest on a very expensive building. The residents had tried to get rid of it, and half the city protested.
+M: Who won?
+F: The hawk, naturally. That's what I love about the place. Everyone's fighting for an address, even the birds.
+? What does Dana recommend?|One famous sight a day|Following a list|Staying in the hotel
+? Who showed her the hawk?|A man with binoculars|A tour guide|A resident
+? What happened to the hawk's nest?|It stayed|It was removed|It fell
+@elllo-098|bf_emma|bm_george|Harriet|Miles
+F: You've been living out of a suitcase for four years, Miles. Does that make you a tourist or an expat?
+M: Neither, really. I stay three months in each place. Long enough to have a favorite baker.
+F: What was the turning point? You used to be the sort of man who did six cities in a week.
+M: I was looking through my photos one evening, and I couldn't tell Prague from Budapest. I'd been there, but I hadn't been present.
+F: That's rather sad.
+M: It was. So the next time I picked one village, and I didn't move for a month.
+F: Weren't you bored stiff?
+M: For about nine days. Then the old man next door handed me a spade, and I spent the rest of the month planting beans.
+F: There must be a downside, though.
+M: Goodbyes. You get quite good at arriving and never any better at leaving.
+F: Is it a big deal, money-wise?
+M: It's cheaper than you'd think. Moving is what costs you. Staying put is practically free.
+? How long does Miles stay in each place?|Three months|A week|A year
+? What made him change?|He couldn't tell cities apart in his photos|He ran out of money|He got ill
+? What is the worst part for him?|Saying goodbye|Being bored|Paying for hotels
+@elllo-099|af_sarah|am_fenrir|Vivian|Seth
+F: You've worked remotely all over Asia. If you had to choose one place, what would it be?
+M: Off the top of my head, I'd say a little island in the south of Thailand. It has one road and surprisingly good internet.
+F: Isn't it a bit too secluded?
+M: That's precisely the appeal. There's nothing to do after six, so I actually finish my work.
+F: And if someone needs a proper city?
+M: Taipei. It's safe, the trains run like clockwork, and you can get dumplings at two in the morning.
+F: Did you ever stick out as a foreigner?
+M: Constantly. In one mountain village, a boy followed me around for a whole afternoon, giving a live commentary to his friends.
+F: How did you end up somewhere so off the beaten track?
+M: I got on the wrong bus. I missed two meetings and stayed for five weeks.
+F: And how did your boss take that?
+M: I told her the connection was bad. Which was true, in a sense. The one with the outside world was terrible, and the other one was excellent.
+? Why does he like the island?|There are few distractions|There is great nightlife|It's near a city
+? How did he find the mountain village?|By taking the wrong bus|A friend told him|He read about it
+? What does he praise about Taipei?|Safety and trains|Beaches|Cheap rent
+@elllo-100|af_heart|bm_fable|Joy|Alistair
+F: Did you see online sales go through the roof again last week?
+M: I did, and I confess I'm partly to blame. I bought a machine that peels eggs.
+F: You don't even like eggs.
+M: It was half price! That's what these invented holidays do to you. You feel obliged to join in.
+F: Is it true that somebody made the whole thing up to sell chocolate?
+M: That one may be an urban myth. But most of them do seem to start in a marketing meeting rather than a village square.
+F: I went to a wedding on one of those dates once. The couple wanted a day that nobody would forget.
+M: And did it work?
+F: Everyone remembered. Every restaurant in town was fully booked, so we had pizza in a car park.
+M: That sounds like the best wedding I've ever heard of.
+F: So are you going to boycott the sales next year?
+M: On principle, absolutely. Unless they bring out something for boiled potatoes.
+? What did Alistair buy?|An egg peeler|A chocolate box|A pizza oven
+? Where does he think these holidays start?|In marketing meetings|In old villages|In churches
+? What happened at the wedding?|They ate pizza in a car park|Nobody came|It was cancelled
+@elllo-101|bf_emma|bm_george|Imogen|Russell
+F: How many unread emails have you got, Russell?
+M: Eleven thousand, give or take.
+F: Eleven thousand! I break out in a sweat if I've got nine.
+M: I just scan the subject lines. If it really matters, they'll write again. Or they'll come and find me.
+F: That's a bad habit, and you know it. What if you miss something important?
+M: I missed a farewell party once. It turned out to be mine.
+F: You're making that up.
+M: I'm afraid not. They had cake without me. I got a rather touching card.
+F: Let me give you a piece of advice. Answer anything that takes under two minutes, and do it straight away.
+M: And the rest?
+F: Put it in a folder called Friday. It's terribly handy. By Friday, half of it has solved itself.
+M: I like the sound of that. Could you send me those tips?
+F: By email?
+M: Ah. Perhaps you'd better write them on a piece of paper.
+? What did Russell miss?|His own farewell party|A job interview|A wedding
+? What does Imogen do with quick emails?|Answers them immediately|Leaves them for Friday|Deletes them
+? Why does he ask for paper at the end?|He wouldn't read the email|His computer is broken|He likes her handwriting
+@elllo-102|af_bella|am_puck|Monique|Kurt
+F: Go on then, Kurt. What's your biggest pet peeve on the bus?
+M: People who play videos out loud. They really get under my skin.
+F: You mean they don't just annoy you, they move in.
+M: And redecorate! Yesterday a man watched an entire football match next to my ear. I didn't even like the teams.
+F: Mine is when nobody stands up for an older person, and everyone suddenly finds the window fascinating.
+M: That's just common courtesy, surely. It shouldn't need a sign.
+F: And yet there's a sign. Three, in fact.
+M: Do you ever say something?
+F: I used to glare. Then I realized that a smile and a simple question work far better. Would you mind giving this lady your seat?
+M: And do they?
+F: Nine times out of ten. They're usually more distracted than rude.
+M: It's funny how one tiny gesture can make or break your whole morning.
+F: Exactly. So tomorrow, ask your football friend who's winning.
+? What annoys Kurt most?|Loud videos|Late buses|Dirty seats
+? What works better than glaring?|Smiling and asking|Calling the driver|Pointing at the sign
+? What does Monique think about most people?|They're distracted, not rude|They're rude|They're afraid
+@elllo-103|bf_isabella|am_michael|Sasha|Brett
+M: I've got to take my in-laws out on Friday. You know a good place?
+F: That depends. Are they adventurous?
+M: Her father thinks black pepper is exotic. And her sister's vegetarian.
+F: Right. Then avoid the Korean barbecue, tempting as it is. There's a little family-run place behind the station.
+M: What sort of food do they do?
+F: They broil fish over charcoal, they do a stir-fry with whatever's in season, soups, dumplings and so on.
+M: Is it noisy? He's a bit hard of hearing.
+F: Ask for the table by the kitchen garden. You could hear a leaf fall out there.
+M: And what's it going to set me back?
+F: Less than you'd fear. The trick is to let the owner order for you. She sizes people up in about ten seconds.
+M: What did she give you, the first time?
+F: Chicken soup. I'd just been dumped. I hadn't said a word.
+? Why not the Korean barbecue?|It doesn't suit the guests|It's too expensive|It's closed on Fridays
+? Which table should he ask for?|The one by the garden|The one near the door|The one upstairs
+? What is the owner good at?|Reading people|Cooking barbecue|Telling jokes
+@elllo-104|af_heart|bm_george|Ngozi|Edmund
+M: You moved here from Lagos ten years ago. What hit you first?
+F: The silence. Right off the bat, I thought something terrible had happened. Nobody was talking on the train.
+M: Ah, yes. We consider that perfectly normal.
+F: Back home, if you sit next to someone for an hour, you'll know their cousins by name. Here, I said good morning, and a man moved seats.
+M: That's shockingly rude, even by our standards.
+F: I found it weird at the time. Later I understood that he was being polite. He was giving me space.
+M: So did you grow accustomed to it?
+F: To a degree. The strange thing is what happened when I went home. My aunt talked for three hours, and I caught myself looking for the quiet carriage.
+M: So now you're foreign in both places.
+F: Or at home in both, depending on the day. I bring a little noise here, and I take a little silence back.
+M: That sounds like a fair trade.
+F: My aunt would disagree. Loudly.
+? What surprised Ngozi first?|The silence on the train|The cold weather|The food
+? Why did the man change seats?|To give her space|He was angry|He wanted the window
+? What happened when she went home?|She missed the quiet|She stopped talking|She felt cold
+@elllo-105|af_sarah|am_fenrir|Amara|Joel
+M: What do you remember about your first winter in Canada?
+F: I was nine, and it was January. We stepped out of the airport, and I honestly thought the air was broken.
+M: Broken in what way?
+F: It hurt to breathe. My brother burst into tears, and his tears froze. For a child, it was quite traumatic.
+M: How did your parents cope?
+F: Initially, they put on a brave face. My father, who'd been an engineer, was washing dishes at night.
+M: That must have been hard to watch.
+F: I only understood it later. In the midst of all that, my mother organized a dinner for every new family in the building. Eleven countries, one tiny kitchen.
+M: And did that change things?
+F: Completely. People swapped coats, jobs, recipes. Half of those families flourished, and I'm convinced it started with that dinner.
+M: Do you still do it?
+F: Every January. We've had to rent a hall. And nobody is allowed to complain about the cold until dessert.
+? What did she think at the airport?|That the air was broken|That they were lost|That it was beautiful
+? What job did her father do at first?|He washed dishes|He was an engineer|He drove a taxi
+? What did her mother organize?|A dinner for new families|A language class|A coat shop
+@elllo-110|bf_emma|bm_fable|Philippa|Gareth
+F: I've been trying to cut my carbon emissions, and it's making me insufferable at dinner parties.
+M: I can well believe it. Where did you begin?
+F: With food. I went strictly seasonal. Do you know what's in season here in February? Cabbage. Cabbage and regret.
+M: Surely the real culprit is travel, though. One long-haul flight undoes a year of cabbage.
+F: Quite. So I took the train to Rome. Eighteen hours, and I arrived feeling morally superior and unable to turn my head.
+M: What I struggle with is the sense that it's a drop in the ocean. A handful of companies produce more in a morning than you will in a lifetime.
+F: Granted, and I used to hide behind that argument. But habits are contagious. My neighbours have started a tool library, so we don't each own a drill we use twice a year.
+M: Now that's rather clever. It tackles the excess rather than the guilt.
+F: Precisely. Guilt fizzles out by March. A shared drill lasts for decades.
+M: So the revolution will be borrowed.
+F: And returned by Sunday, please. There's a waiting list.
+? What does Gareth see as the bigger problem?|Long-distance flights|Imported food|Old houses
+? What did the neighbours create?|A tool library|A vegetable garden|A car club
+? What does Philippa say about guilt?|It doesn't last|It's essential|It changes laws
+@elllo-111|bf_isabella|bm_george|Marianne|Desmond
+M: There were daffodils out in my garden this morning. In the first week of January.
+F: Freakish, isn't it? My grandmother used to say you'd never see one before her birthday, and that was in March.
+M: I'm wary of reading too much into a single warm week, mind you. Weather isn't climate.
+F: No, one early flower proves nothing. But when the gardeners, the fishermen and the insurance companies all tell the same story, it becomes rather indicative.
+M: The insurers are the ones who convinced me. They're hardly romantics.
+F: Quite. They don't price a flood on sentiment. It's all backed up with a century of records.
+M: And yet my brother-in-law still insists it's all a natural cycle.
+F: There are natural cycles, that's the awkward part. It's the speed that's hard to deny.
+M: I've given up debating him with graphs. I asked him to show me where he learned to skate.
+F: And?
+M: He took me to the lake. He looked at it for quite a while. It hasn't frozen since his daughter was born.
+F: Sometimes the evidence has to have your own footprints on it.
+? What does Desmond say about one warm week?|It proves nothing by itself|It's clear proof|It never happened before
+? Who convinced him?|The insurance companies|His brother-in-law|The gardeners
+? What affected the brother-in-law?|Seeing the lake|A graph|A documentary
+@elllo-118|bf_emma|am_michael|Beatrice|Lionel
+F: It's odd how the word welfare changed its clothes. It used to mean well-being. Now it carries a distinctly negative connotation.
+M: Say it at my father's table, and you'll get a lecture about laziness before the soup arrives.
+F: And do you take the bait?
+M: I used to. Then I volunteered at an advice center for a year, and the picture got a good deal messier.
+F: In what sense?
+M: I met a woman who turned down a pay rise. Eighty pounds more a month would have cost her two hundred in support. It's a vicious cycle, and she'd done the maths better than the government had.
+F: So she was punished for climbing.
+M: In effect. People talk as though everyone starts at the same line. Some of them are playing the hand they've been dealt, and it's a dreadful hand.
+F: To be fair to your father, though, there will always be somebody who abuses the system.
+M: There will, and I've met him too. He was one man, and he was exhausting. I must have met three hundred of the others.
+F: Did you tell your father that?
+M: I took him along one Tuesday. He fixed a boy's bicycle and hardly spoke on the way home. Deep down, I suspect he'd been arguing with a cartoon.
+? Why did the woman refuse the raise?|She'd have ended up with less|She disliked her boss|She wanted to move
+? What does Lionel admit?|Some people do abuse the system|The system is perfect|His father is right
+? What seems to have changed his father?|Meeting real people|A lecture|Reading statistics
+@elllo-119|af_heart|bm_fable|Constance|Rupert
+M: Is it true that customs once took your cheese?
+F: It wasn't cheese, it was my dignity. The cheese was merely evidence.
+M: Do go on.
+F: I had a whole wheel of it, wrapped in a cardigan. The officer lifted it out as if it were a sleeping child and said, madam, does this have a name?
+M: He was enjoying himself.
+F: Enormously. I'm convinced he was a stage actor in a previous lifetime. He read out the regulations with pauses.
+M: I suppose there's a reason for the rules. One infected sausage can wipe out a farm.
+F: Oh, I know that now. He showed me a leaflet about pigs. The death rate in one outbreak was close to a hundred percent. I've never felt so guilty about a snack.
+M: So what became of it?
+F: Into a yellow bin, next to a mango and what appeared to be a hedgehog. We observed a short silence.
+M: And the rest of the trip?
+F: It had its moments. All in all, though, nothing quite lived up to the airport.
+M: Would you do it again?
+F: Certainly not. I'd use a much bigger cardigan.
+? How does Constance describe the officer?|Theatrical|Rude|Nervous
+? Why do the rules exist?|To prevent disease in animals|To protect local shops|To raise money
+? What's the joke at the end?|She'd hide it better|She'd eat it first|She'd never fly
+@elllo-120|af_sarah|bm_george|Judith|Warwick
+F: I've just updated my driving licence, and there it was. The little box about organ donation.
+M: Did you tick it?
+F: I did, though I sat with the pen in the air for longer than I'd care to admit. It's one thing to approve of an idea, and another to sign for it.
+M: That's pretty deep for a Tuesday morning at the licensing office.
+F: What troubles me are the controversial aspects. In some countries they assume you agree unless you object. Is that generosity, or is it just silence?
+M: Silence isn't consent, I grant you. But most people never get round to filling in the form, and patients die waiting for a signature nobody was against.
+F: And then there's the family. They can be asked to give permission in the worst hour of their lives.
+M: Which is why I'd put the conversation before the form. Relating back to your pen in the air, have you told your children?
+F: Not yet. How on earth does one bring it up? Pass the potatoes, and by the way?
+M: That's exactly how my mother did it. We were appalled for about a minute, then my sister laughed, and then we all told her what we wanted.
+F: And later, did it help?
+M: When the time came, nobody had to guess. It was the last kind thing she did for us, and she did it over lunch.
+? What does Judith question?|Whether silence counts as agreement|Whether doctors are honest|Whether it's legal
+? What does Warwick recommend first?|Talking to your family|Signing the form|Asking a lawyer
+? Why was his mother's conversation a kindness?|Nobody had to guess later|It made them laugh|She got better
+@elllo-121|bf_isabella|am_michael|Delia|Grant
+M: You run a small bakery, Delia. Where do you stand on the minimum wage?
+F: On both sides of the counter, which is an uncomfortable place to stand. I think people deserve a proper minimum wage, and I also lie awake doing the sums.
+M: In theory, if you pay more, prices go up and customers walk away.
+F: In theory. In practice, I put my wages up two years ago, and something rather unglamorous happened. People stopped leaving.
+M: And training new staff was costing you more than the raise?
+F: Far more. Nobody puts that on a graph, you see. A badly trained baker can burn a week's profit before breakfast.
+M: It must be a different story in industries that can simply move abroad.
+F: That's where it gets ugly. We congratulate ourselves on decent wages here, and then we buy a shirt for four pounds from one of those sweatshops.
+M: Some economists would argue that those jobs still beat the alternative, which is abject poverty.
+F: They may be right, and it's still a miserable standard. Better than starving is a low bar for a shirt.
+M: So what does the honest version look like?
+F: A slightly dearer loaf, I'm afraid. I put a note by the till explaining why. Hardly anyone reads it, but the ones who do tend to buy two.
+? What happened after she raised wages?|Staff stayed longer|Customers disappeared|She closed the shop
+? What does she find hypocritical?|Buying very cheap clothes from abroad|Raising bread prices|Training new bakers
+? What's her honest conclusion?|Fair pay means slightly higher prices|Wages should be frozen|Nobody can afford bread
