@@ -23,12 +23,12 @@ A1:[
 ["v","7STtfJar73c","Likes and Favorites",0,"65","elllo"],
 ["v","xBYASXpstjs","Basic Verbs",0,"6","elllo"],
 ["v","RM4AsIawZ9E","Present Simple - Be Verbs",0,"51","elllo"],
-["p","nova/voz/conversa/a1-first-day.mp3","First Day of Class",1,"51","Conversa"],
-["p","nova/voz/conversa/a1-coffee.mp3","Two Coffees, Please",1,"32","Conversa"],
-["p","nova/voz/conversa/a1-morning.mp3","My Morning",1,"63","Conversa"],
-["p","nova/voz/conversa/a1-family.mp3","This Is My Family",1,"54","Conversa"],
-["p","nova/voz/conversa/a1-where.mp3","Where Is the Station?",1,"47","Conversa"],
-["p","nova/voz/conversa/a1-weather.mp3","Rain on Saturday",1,"07","Conversa"]
+["p","nova/voz/conversa/a1-first-day.mp3?v=2","First Day of Class",1,"51","Conversa"],
+["p","nova/voz/conversa/a1-coffee.mp3?v=2","Two Coffees, Please",1,"32","Conversa"],
+["p","nova/voz/conversa/a1-morning.mp3?v=2","My Morning",1,"63","Conversa"],
+["p","nova/voz/conversa/a1-family.mp3?v=2","This Is My Family",1,"54","Conversa"],
+["p","nova/voz/conversa/a1-where.mp3?v=2","Where Is the Station?",1,"47","Conversa"],
+["p","nova/voz/conversa/a1-weather.mp3?v=2","Rain on Saturday",1,"07","Conversa"]
 ],
 A2:[
 ["s","4XaAE5NRHVM","Budget Cuts",5,"51","VOA Learning English",1],
@@ -168,11 +168,11 @@ C1:[
 ["v","V34Y6Qtznb4","Body Idioms - Part 1",0,"13","elllo"],
 ["v","Z6QZGe0KlQQ","Brain Drain",0,"85","elllo"],
 ["v","onoiAcgxY2c","Out of Country",0,"85","elllo"],
-["p","nova/voz/conversa/c1-shortcut.mp3","The Trouble with Shortcuts",1,"61","Conversa"],
-["p","nova/voz/conversa/c1-open-office.mp3","Whose Idea Was the Open Office?",1,"25","Conversa"],
-["p","nova/voz/conversa/c1-memory.mp3","Can You Trust Your Memory?",1,"86","Conversa"],
-["p","nova/voz/conversa/c1-slow-city.mp3","A City Built for Walking",1,"743","Conversa"],
-["p","nova/voz/conversa/c1-small-talk.mp3","In Defence of Small Talk",1,"50","Conversa"]
+["p","nova/voz/conversa/c1-shortcut.mp3?v=2","The Trouble with Shortcuts",1,"61","Conversa"],
+["p","nova/voz/conversa/c1-open-office.mp3?v=2","Whose Idea Was the Open Office?",1,"25","Conversa"],
+["p","nova/voz/conversa/c1-memory.mp3?v=2","Can You Trust Your Memory?",1,"86","Conversa"],
+["p","nova/voz/conversa/c1-slow-city.mp3?v=2","A City Built for Walking",1,"743","Conversa"],
+["p","nova/voz/conversa/c1-small-talk.mp3?v=2","In Defence of Small Talk",1,"50","Conversa"]
 ],
 C2:[
 ["s","1A_CAkYt3GY","What Is Philosophy?",11,"81","CrashCourse",1],

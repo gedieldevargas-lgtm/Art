@@ -2,7 +2,8 @@
    Uso: node scripts/conteudo.mjs */
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const R = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), le = f => fs.readFileSync(path.join(R, f), 'utf8'), tem = f => fs.existsSync(path.join(R, f));
-const T = JSON.parse(le('nova/conteudo/tempos.json')); const ADIANTA = .08;   // a voz marca o som um pouco depois de ele começar (medido com um segundo alinhador: 0,09 s)
+const T = JSON.parse(le('nova/conteudo/tempos.json')); const VZ = '?v=2';   // a voz fica guardada 30 dias no aparelho: subir este número quando os áudios forem regravados
+const ADIANTA = .08;   // a voz marca o som um pouco depois de ele começar (medido com um segundo alinhador: 0,09 s)
 let n = 0, falta = [], NO_AR = ['historia', 'debate', 'ditado', 'profissao'];   // práticas já liberadas na área nova
 const CENA = {}; if (tem('nova/conteudo/cenas.txt')) le('nova/conteudo/cenas.txt').split('\n').forEach(l => { const m = l.match(/^([abc][12]-\d) (.+)/); if (m) CENA['historia-' + m[1]] = m[2].trim().split(' ').map(x => x.split(':').map(Number)); });
 export function ler(txt) {
@@ -16,8 +17,8 @@ export function ler(txt) {
 }
 function grava(id, d) {
   const t = T[id]; if (!t || t.t.length !== d.f.length || !tem(d.mp3)) { falta.push(id); return; }
-  if (CENA[id]) { const c = CENA[id].filter(x => tem('nova/img/historia/' + x[1] + '.webp')); if (c.length === CENA[id].length) d.c = c.map((x, i) => [i ? t.t[x[0]][0] : 0, x[1]]); else falta.push('cenas ' + id); }
-  d.s = Math.round(t.d); d.f = d.f.map((x, i) => [...x, t.t[i][0], ...(t.w && t.w[i].length === x[1].split(/\s+/).length ? [t.w[i].map(s => +Math.max(t.t[i][0], s - ADIANTA).toFixed(2))] : [])]); fs.writeFileSync(path.join(R, 'nova/listening', id + '.js'), '/* GERADO por scripts/conteudo.mjs. Não editar aqui: mexa em nova/conteudo/. */\n(window.EBG_OV=window.EBG_OV||{})[' + JSON.stringify(id) + ']=' + JSON.stringify(d) + ';\n'); n++;
+  if (CENA[id]) { const c = CENA[id].filter(x => tem('nova/img/historia/' + x[1] + '.webp')); if (c.length) d.c = c.map((x, i) => [i ? t.t[x[0]][0] : 0, x[1]]); else d.c = [[0, /-6$/.test(id) ? 21 : 43]]; if (c.length !== CENA[id].length) falta.push('cenas ' + id); }
+  d.mp3 += VZ; d.s = Math.round(t.d); d.f = d.f.map((x, i) => [...x, t.t[i][0], ...(t.w && t.w[i].length === x[1].split(/\s+/).length ? [t.w[i].map(s => +Math.max(t.t[i][0], s - ADIANTA).toFixed(2))] : [])]); fs.writeFileSync(path.join(R, 'nova/listening', id + '.js'), '/* GERADO por scripts/conteudo.mjs. Não editar aqui: mexa em nova/conteudo/. */\n(window.EBG_OV=window.EBG_OV||{})[' + JSON.stringify(id) + ']=' + JSON.stringify(d) + ';\n'); n++;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
 fs.mkdirSync(path.join(R, 'nova/listening'), { recursive: true });
