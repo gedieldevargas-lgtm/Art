@@ -35,22 +35,42 @@
   // a turma ao vivo do programa já aparece como live: não repete o mesmo encontro embaixo
   function semRepetir() { var nomes = (W.LIVES || []).map(function (l) { return String(l.title).toLowerCase(); }); [].forEach.call(D.querySelectorAll('#pane-lives #mi-mentorias .mm-card'), function (c) { var t = c.querySelector('.mm-t'); c.classList.toggle('au-some', !!t && nomes.indexOf(t.textContent.trim().toLowerCase()) >= 0 && !c.querySelector('button.mm-go')); encurta(c); }); }
 
-  /* ───────── materiais: módulo, quantos já liberou, e os e-books dentro ───────── */
+  /* ───────── materiais: módulo, quantos já liberou, e os e-books dentro ─────────
+     Quem diz qual é o material de cada aula e se o plano abre é a função do material (EBG_MAT.lista, em membros-mat-aulas.js).
+     No aluno: o plano abre e já assistiu = baixar; abre e ainda não assistiu = ir pra aula; a aula tem dia marcado = calendário; ainda não gravada = relógio; o plano não abre = cadeado, que leva pros planos. Professor: tudo aberto. */
   var M = { aba: 'aulas', ab: null, d: null, li: null };
   async function carregaMat() {
-    if (!M.li) M.li = await fetch('livro/aulas/_lista.json?v=1').then(function (r) { return r.json(); }).catch(function () { return []; });
-    var r = await Promise.all([_sb.from('mi_modules').select('id,name,ord').order('ord'), _sb.from('mi_lessons').select('id,module_id,title,ord,published,youtube_url,release_at' + (prof() ? ',description' : '')).order('ord')]);   // o material da aula está escrito na descrição (livro: ...). Só o professor recebe a lista inteira: pros alunos segue como estava
-    var les = r[1].data || []; M.d = (r[0].data || []).map(function (m) { return { m: m, l: les.filter(function (l) { return l.module_id === m.id; }).map(function (l) { var b = W.livroDaAula ? livroDaAula(l) : null; return b && M.li.indexOf(b) >= 0 ? { l: l, b: b } : null; }).filter(Boolean) }; }).filter(function (x) { return x.l.length; });
+    var fe = W.EBG_MAT ? await EBG_MAT.lista(M.d && M.fe).catch(function () { return undefined; }) : null; if (fe === undefined) { M.erro = !M.d; return; }
+    if (!fe && !M.li) M.li = await fetch('livro/aulas/_lista.json?v=1').then(function (r) { return r.json(); }).catch(function () { return []; });
+    var r = await Promise.all([_sb.from('mi_modules').select('id,name,ord,trilha').order('ord'), _sb.from('mi_lessons').select('id,module_id,title,ord,published,release_at' + (fe ? '' : ',description,youtube_url')).order('ord').order('created_at')]); if (r[0].error || r[1].error) { M.erro = !M.d; return; }
+    var les = r[1].data || []; M.fe = !!fe; M.erro = false; M.d = (r[0].data || []).map(function (m) {
+      var abre = quais(m, les.filter(function (l) { return l.module_id === m.id; }), fe); return { m: m, l: abre };
+    }).filter(function (x) { return x.l.length; });
+  }
+  /* aulas do módulo com material: { l: aula, b: material, ok: o plano abre, pdf } */
+  function quais(m, ls, fe) {
+    var n = W.NVR ? NVR.quantas(m) : 0, livre = prof() || !W.NVR || NVR.temPrograma() || (m.trilha || 'programa') !== 'programa';
+    return ls.map(function (l, i) {
+      if (fe) { var f = fe[l.id]; return f ? { l: l, b: f.b, ok: !!f.ok, sai: f.sai, pdf: f.pdf } : null; }
+      var b = W.livroDaAula ? livroDaAula(l) : null; if (!b || M.li.indexOf(b) < 0 || !prof() && !l.published && !l.release_at) return null; return { l: l, b: b, ok: livre || i < n, sai: prof() ? null : new Date(l.release_at || 0) > new Date() ? l.release_at : W.isOpen && !isOpen(l) ? 1 : null, pdf: pdfDe(b) };
+    }).filter(Boolean);
   }
   function prof() { return !!(W.NVLV && NVLV.pode()); }
-  function vista(id) { return prof() || !!seguro(function () { return MI_APP.vista(id); }); }   // professor: todo material aberto
-  function pdfDe(b) { return ((W.EBG_OVL || []).indexOf(b) >= 0 ? 'nova/pdf/' : 'livro/pdf/') + b + '.pdf'; }   // Listening com conversa nossa tem o e-book dela, o mesmo da tela da aula
+  function vista(y) { return prof() || y.ok && !y.sai && !!seguro(function () { return MI_APP.vista(y.l.id); }); }   // professor: todo material aberto
+  function pdfDe(b) { return ((W.EBG_OVL || []).indexOf(b) >= 0 ? 'nova/pdf/' : 'livro/pdf/') + b + '.pdf'; }   // só na cópia de teste sem a função. Listening com conversa nossa tem o e-book dela, o mesmo da tela da aula
+  function linha(x, y) {
+    var k = E(x.m.id + '|' + y.l.id), t = E(limpa(y.l.title)), v = vista(y);
+    return '<div class="li"><button type="button" class="t" data-mtir="' + k + '">' + t + '</button>' + (v && y.pdf ? '<a class="dl" href="' + E(y.pdf) + '" target="_blank" rel="noopener" download aria-label="Baixar e-book: ' + t + '">' + ic('baixar') + '</a>'
+      : y.ok && y.sai ? '<button type="button" class="dl lk" data-mtir="' + k + '" aria-label="' + (y.sai === 1 ? 'Em breve' : 'Libera dia ' + new Date(y.sai).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })) + ': ' + t + '">' + ic(y.sai === 1 ? 'relogio' : 'calendario') + '</button>'
+      : y.ok ? '<button type="button" class="dl lk" data-mtir="' + k + '" aria-label="Assistir à aula pra liberar: ' + t + '">' + ic('play') + '</button>'
+      : '<button type="button" class="dl lk" data-mtir="' + k + '" aria-label="Fora do seu plano: ' + t + '">' + ic('cadeado') + '</button>') + '</div>';
+  }
   function matHtml() {
-    if (!M.d) return '<p class="nv-day">Carregando…</p>';
+    if (!M.d) return M.erro ? '<p class="nv-day">Não carregou. Abra de novo em instantes.</p>' : '<p class="nv-day">Carregando…</p>';
     return M.d.map(function (x, i) {
-      var n = x.l.filter(function (y) { return vista(y.l.id); }).length, on = M.ab === x.m.id;
+      var n = x.l.filter(vista).length, on = M.ab === x.m.id;
       return '<div class="mtx' + (on ? ' on' : '') + '"><button type="button" class="hd" data-mtx="' + E(x.m.id) + '" aria-expanded="' + on + '"><span class="im" style="background-image:url(\'' + E(NV.fotoMod(x.m, i)) + '\')"></span><b>' + E(x.m.name) + '</b><span class="q' + (n ? ' y' : '') + '" aria-label="' + n + ' de ' + x.l.length + ' liberados">' + n + '/' + x.l.length + '</span>' + ic('dir') + '</button>'
-        + (on ? '<div class="ls">' + x.l.map(function (y) { var ok = vista(y.l.id); return '<div class="li"><button type="button" class="t" data-mtir="' + E(x.m.id + '|' + y.l.id) + '">' + E(limpa(y.l.title)) + '</button>' + (ok ? '<a class="dl" href="' + E(pdfDe(y.b)) + '" target="_blank" rel="noopener" download aria-label="Baixar e-book">' + ic('baixar') + '</a>' : '<button type="button" class="dl lk" data-mtir="' + E(x.m.id + '|' + y.l.id) + '" aria-label="Assista à aula pra liberar">' + ic('cadeado') + '</button>') + '</div>'; }).join('') + '</div>' : '') + '</div>';
+        + (on ? '<div class="ls">' + x.l.map(function (y) { return linha(x, y); }).join('') + '</div>' : '') + '</div>';
     }).join('');
   }
   function materiais() {
@@ -63,6 +83,7 @@
     var h = matHtml(), l = w.querySelector('.mtl'); if (l.dataset.h !== h) { l.innerHTML = h; l.dataset.h = h; }
   }
   async function abreMat() { materiais(); await carregaMat(); materiais(); }
+  function irMat(k) { var q = k.split('|'), x = (M.d || []).filter(function (z) { return z.m.id === q[0]; })[0], y = x && x.l.filter(function (z) { return z.l.id === q[1]; })[0]; if (y && !y.ok && !prof() && W.NVR) return NVR.oferta(y.l.title); return irAula(q[0], q[1]); }
   async function irAula(mod, les) {
     goTo('modulos', [].filter.call(D.querySelectorAll('.nav-pill'), function (n) { return /'modulos'/.test(n.getAttribute('onclick') || ''); })[0]);
     for (var i = 0; i < 40 && !((W._stMods || []).some(function (x) { return x.id === mod; })); i++) await new Promise(function (r) { setTimeout(r, 150); });
@@ -126,7 +147,7 @@
 
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-mta],[data-mtx],[data-mtir],[data-cert],[data-certx],[data-certt],[data-certb]'); if (!b) return; var d = b.dataset;
-    if (d.mta) { M.aba = d.mta; return materiais(); } if (d.mtx) { M.ab = M.ab === d.mtx ? null : d.mtx; return materiais(); } if (d.mtir) { var q = d.mtir.split('|'); return irAula(q[0], q[1]); }
+    if (d.mta) { M.aba = d.mta; return materiais(); } if (d.mtx) { M.ab = M.ab === d.mtx ? null : d.mtx; return materiais(); } if (d.mtir) return irMat(d.mtir);
     if (d.cert) return certificado(); var o = b.closest('.nv-cert'); if ('certx' in d) return o.remove(); if ('certt' in d) { o.remove(); var t = D.querySelector('#pane-bussola [data-dg="bussola"]'); if (t) t.click(); return; } if ('certb' in d) baixaCert(o.querySelector('canvas'));
   });
   function olha(id, fn) { var n = $(id); if (!n) return; var t = 0, r = function () { t = 0; fn(); }; new MutationObserver(function () { if (!t) t = setTimeout(r, 30); }).observe(n, { childList: true, subtree: true }); fn(); }

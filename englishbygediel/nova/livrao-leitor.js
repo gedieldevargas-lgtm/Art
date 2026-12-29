@@ -12,12 +12,13 @@
   function texto(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok && !/text\/html/.test(r.headers.get('content-type') || '') ? r.text() : null; }).catch(function () { return null; }); }
   function script(src, tem) { return tem() ? Promise.resolve() : new Promise(function (ok) { var s = D.createElement('script'); s.src = src; s.onload = s.onerror = ok; D.head.appendChild(s); }); }
   async function indice() {
-    var r = await Promise.all([_sb.from('mi_modules').select('id,name,ord').order('ord'), _sb.from('mi_lessons').select('id,module_id,title,description,ord,cover_url').order('ord'), texto('livro/aulas/_lista.json'),
+    var fe = W.EBG_MAT ? await EBG_MAT.lista(1) : null;   // { id da aula: { b: material } }: só existe quem tem material. null = cópia de teste sem a função
+    var r = await Promise.all([_sb.from('mi_modules').select('id,name,ord').order('ord'), _sb.from('mi_lessons').select('id,module_id,title,description,ord,cover_url').order('ord'), fe ? '[]' : texto('livro/aulas/_lista.json'),
       script('livro/dicas.js', function () { return W.LIVRO_DICAS; }), script('livro/imagens.js', function () { return W.LIVRO_IMAGENS; })]);
     if (r[0].error || r[1].error || !r[2]) throw new Error('indice');
     var li = JSON.parse(r[2]), les = r[1].data || [], falta = [];
     /* material novo que ainda não entrou na lista: procura o arquivo pelo nome antes de dizer que falta */
-    await Promise.all(les.map(function (l) { l.livro = livroDaAula(l); l.tem = li.indexOf(l.livro) >= 0; return l.tem || !l.livro ? null : texto('livro/aulas/' + encodeURIComponent(l.livro) + '.js').then(function (t) { l.tem = !!t && t.indexOf('LIVRO_AULAS') >= 0; }); }));
+    await Promise.all(les.map(function (l) { if (fe) { l.tem = !!fe[l.id]; l.livro = l.tem ? fe[l.id].b : null; return null; } l.livro = livroDaAula(l); l.tem = li.indexOf(l.livro) >= 0; return l.tem || !l.livro ? null : texto('livro/aulas/' + encodeURIComponent(l.livro) + '.js').then(function (t) { l.tem = !!t && t.indexOf('LIVRO_AULAS') >= 0; }); }));
     var mods = (r[0].data || []).map(function (m, i) {
       var t = les.filter(function (l) { return l.module_id === m.id; }); t.forEach(function (l, k) { l.n = k + 1; l.mod = m; });   // número da aula: o mesmo da tela da aula
       falta.push({ m: m, l: t.filter(function (l) { return !l.tem; }) }); return { m: m, foto: W.NV.fotoMod(m, i), l: t.filter(function (l) { return l.tem; }) };
@@ -28,7 +29,7 @@
   /* cópia limpa do material, sem o que a tela da aula encurta na hora de mostrar */
   function material(l) {
     var id = l.livro; if (cheia[id]) return cheia[id];
-    return cheia[id] = texto('livro/aulas/' + encodeURIComponent(id) + '.js').then(function (t) {
+    return cheia[id] = (W.EBG_MAT ? EBG_MAT.texto('aulas', id) : texto('livro/aulas/' + encodeURIComponent(id) + '.js')).then(function (t) {
       if (!t) throw new Error(id); var w = {}; Function('window', t)(w); var a = (w.LIVRO_AULAS || {})[id]; if (!a) throw new Error(id);
       return new Promise(function (ok) { W.EBG_OUVIR ? EBG_OUVIR.junta(id, a, ok) : ok(a); }).then(conversa);
     }).catch(function (e) { delete cheia[id]; throw e; });
@@ -179,7 +180,8 @@
     var l = em && acha(em), ms = L.mods, um = esc === 'aula', nome = 'Inglês Inteligente · Livro completo', feito = 0, h = '';
     if (esc !== 'tudo') ms = L.mods.filter(function (x) { return x.m.id === l.module_id; }).map(function (x) { return um ? { m: x.m, n: x.n, foto: x.foto, l: [l] } : x; });
     if (um) nome = limpa(l.title); else if (esc === 'mod') nome = 'Inglês Inteligente · ' + ms[0].m.name;
-    var fila = ms.reduce(function (a, x) { return a.concat(x.l); }, []), tot = fila.length, H = {}, pos = 0, erro = [];
+    var fila = ms.reduce(function (a, x) { return a.concat(x.l); }, []), tot = fila.length, H = {}, pos = 0, erro = [], fal = fila.filter(function (z) { return !cheia[z.livro]; }).map(function (z) { return z.livro; });
+    if (W.EBG_MAT && fal.length > 8) await EBG_MAT.varios(fal);
     async function anda() { while (pos < tot) { var z = fila[pos++]; try { H[z.id] = aula(z, await material(z)).replace('<details class="gab"', '<details open class="gab"'); } catch (e) { erro.push(z); } if (av) av(++feito, tot); } }
     await Promise.all([anda(), anda(), anda(), anda(), anda(), anda()]); if (erro.length) throw new Error('faltou ' + erro.length);
     var L0 = L; if (!um) { L = { mods: ms, falta: [], aulas: fila }; h += rosto(esc === 'mod' ? ms[0].m.name : '') + '<div class="lvr-sp"><h2>Sumário</h2>' + sumario(1) + '</div>'; L = L0; }
