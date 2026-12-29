@@ -62,13 +62,13 @@
       l = escolhe('p', L, 0, Math.max(3, Math.ceil(o._mn / 3))); if (!l.length) return o; sem(o); o.title = 'Ouvir ' + (o._mn <= 5 ? '1 conversa' : Math.round(o._mn / 4) + ' conversas') + ' em inglês'; o.sub = 'Nível ' + L;
       o._g = { t: 'Podcast do seu nível', f: OUV[L], tempo: 0, semLink: 1, b: function () { return corpoAudio(l, L); } };
     } else if (id === 'historia') {
-      var P = W.EBG_PRATICA, ep = P ? P.proximo(L) : 1; o.title = 'Ouvir a história: episódio ' + ep; o.sub = P ? P.HT[ep - 1] : ''; o._g = { t: 'História do seu nível', f: 'Ouça o episódio ' + ep + ', responda 3 perguntas e fale algumas frases.', go: 1 };
+      x = o._n; o.title = 'Ouvir a história: episódio ' + x; o.sub = W.EBG_PRATICA.HT[x - 1]; o.info.links[0].u += ':' + x; o._g = { t: 'História do seu nível', f: 'Ouça o episódio ' + x + ', responda 3 perguntas e fale algumas frases.', go: 1 };
     } else if (id === 'profissao') {
       x = W.EBG_MEUTRAB && EBG_MEUTRAB.nome(); o.sub = x ? x + ' · nível ' + L : 'Escolha a sua área'; o._g = { t: 'Inglês da profissão', f: 'Ouça as frases do seu trabalho e treine falando.', go: 1 };
     } else if (id === 'ditado') {
       o.title = 'Ditado: 5 frases do nível ' + L; o.sub = 'Ouça, escreva e veja na hora onde errou'; o._g = { t: 'Ditado do seu nível', f: 'Ouça a frase, escreva e veja palavra por palavra o que acertou.', go: 1 };
     } else if (id === 'debate') {
-      x = W.EBG_PRATICA && EBG_PRATICA.debate(L); if (x) { o.title = 'Debate: ' + x[0]; o.sub = x[1] || 'Escolha o seu lado e defenda falando'; } o._g = { t: 'Debate do seu nível', f: 'Ouça os dois lados, escolha o seu e defenda falando.', go: 1 };
+      x = W.EBG_PRATICA.DB[L][o._n - 1]; o.info.links[0].u += ':' + o._n; { o.title = 'Debate: ' + x[0]; o.sub = x[1] || 'Escolha o seu lado e defenda falando'; } o._g = { t: 'Debate do seu nível', f: 'Ouça os dois lados, escolha o seu e defenda falando.', go: 1 };
     } else if (id === 'expr') {
       l = ex(L, 3); passos(l, o); o.title = '3 expressões do nível ' + L; o.sub = l.map(function (y) { return y.en; }).join(' · '); o._g = { t: '3 expressões do seu nível', f: 'Ouça, repita e use 1 delas ainda hoje.', x: 1 };
     } else if (id === 'cognatos' || id === 'noticia') {
@@ -104,23 +104,29 @@
   T.CATALOGO.push({ id: 'profissao', kind: 'falar', mn: 3, need: { v: 1 }, not: ['Na igreja', 'Prestes a dormir', 'No carro', 'Vou pro banho'], b: function () { return pratica('profissao', '💼', 'Treinar o inglês da sua profissão', '', 'A frase que você usa no trabalho é a que mais fica.', 'Abrir as frases'); } });
   var CAT = {}, g0 = T.gerar, a0 = T.alternativas; T.CATALOGO.forEach(function (t) { CAT[t.id] = t; });
   var FACIL = 'nomear objetos6 jogoImagem jogoOuvir ouvir30 cognatos0'.split(' ');
-  var PRAT = ['historia', 'debate', 'ditado', 'profissao'];   // uma por dia na frente
+  var PRAT = ['historia', 'debate', 'ditado', 'profissao'];
+  /* a prática entra inteira ou não entra: cabe a partir de 10 minutos (28/12: "quando tiver no tempo certo"); com 60 entram três */
+  function praticas(place, tier, L, T0) {
+    var P = W.EBG_PRATICA, r = {}, on = W.EBG_PRONTO || [], max = tier === 10 ? 8 : T0.max; PRAT.forEach(function (id) { CAT[id].mn = 99; }); if (!P || !P.daVez) return r;
+    P.ordem(L).forEach(function (id) { var m = P.MIN[id][ORD.indexOf(L)], n = on.indexOf(id) >= 0 && m <= max && P.daVez(id, L, place); if (n) { CAT[id].mn = Math.min(m, T0.max); r[id] = { mn: m, n: n }; } }); return r;
+  }
   function candidatas(place, tier, X, excl) {
     var L = nivel(), T0 = T.TIER[place === 'Só 5 minutos' ? Math.min(tier, 5) : tier] || T.TIER[10], j = jeitos(), n = ORD.indexOf(L);
     // o tempo de cada tarefa é o do vídeo ou episódio de verdade
     var s = escolhe('s', L, T0.max, 1)[0], v = escolhe('v', L, T0.max, 1)[0]; if (s) CAT.serie.mn = s[3] || 5; if (v) CAT.video4.mn = v[3] || 4; if (n > 0 || !X.baixo) CAT.serie.adv = false; else CAT.serie.adv = true;
-    CAT.noticia.links = 0; var vez = dia() % 3, ex0 = excl || [];
-    return a0.call(T, place, tier, X, []).map(function (o) {
+    CAT.noticia.links = 0; var vez = dia() % 3, ex0 = excl || [], pr = praticas(place, tier, L, T0), fila = W.EBG_PRATICA && EBG_PRATICA.ordem ? EBG_PRATICA.ordem(L) : [], vagas = tier >= 60 ? 3 : 1;
+    var l0 = a0.call(T, place, tier, X, []), frente = fila.filter(function (id) { return pr[id] && l0.some(function (o) { return o._id === id; }); }).slice(0, vagas);
+    return l0.map(function (o) {
       var sc = o._sc || 0; j.slice(0, 3).forEach(function (k, i) { if ((' ' + (JT[k] || '') + ' ').indexOf(' ' + (o._fam === 'pod' ? 'pod' : o._id) + ' ') >= 0) sc += [5, 2.5, 1.5][i]; });
       if (n >= 3 && FACIL.indexOf(o._id) >= 0) sc -= 6; if (o._id === 'expr') sc += 4;
-      if (o._id === 'video4') sc += vez === 0 ? 7 : 3; if (o._fam === 'pod') sc += vez === 1 ? 7 : 3; if (o._id === 'serie') sc += vez === 2 ? 7 : 3; if (PRAT.indexOf(o._id) >= 0) sc += (W.EBG_PRONTO || [])[dia() % W.EBG_PRONTO.length] === o._id ? 8 : 1;
-      o = adapta(o, place, L, T0.max); if (o._igual || (PRAT.indexOf(o._id) >= 0 && (W.EBG_PRONTO || []).indexOf(o._id) < 0)) return null; o._sc = sc; return o;
-    }).filter(function (o) { return o && o._mn <= T0.max && ex0.indexOf(o.title) < 0; }).sort(function (a, b) { return b._sc - a._sc; });
+      if (o._id === 'video4') sc += vez === 0 ? 7 : 3; if (o._fam === 'pod') sc += vez === 1 ? 7 : 3; if (o._id === 'serie') sc += vez === 2 ? 7 : 3; if (pr[o._id]) { o._n = pr[o._id].n; o._nv = L; o._mn = o.mn = pr[o._id].mn; if (frente.indexOf(o._id) >= 0) sc += 40; }
+      o = adapta(o, place, L, T0.max); if (o._igual) return null; o._sc = sc; return o;
+    }).filter(function (o) { return o && (o._mn <= T0.max || pr[o._id]) && ex0.indexOf(o.title) < 0; }).sort(function (a, b) { return b._sc - a._sc; });
   }
   T.gerar = function (place, tier, X) {
-    if (place === 'Só 5 minutos') tier = Math.min(tier, 5); var T0 = T.TIER[tier] || T.TIER[10], el = candidatas(place, tier, X), out = [], tot = 0, tipos = {}, soc = 0;
+    if (place === 'Só 5 minutos') tier = Math.min(tier, 5); var T0 = T.TIER[tier] || T.TIER[10], el = candidatas(place, tier, X), out = [], tot = 0, tipos = {}, soc = 0, LG = T.LUGARES[place] || {}, sum = T0.sum - (tier >= 5 && LG.v >= 1 && LG.s >= 1 ? 3 : 0);   // 3 minutos ficam pro Treinar falando (nova/fala.js)
     var aula = (g0.apply(this, arguments) || []).filter(function (o) { return o._kind === 'aula'; })[0];
-    function cabe(o) { return out.length < T0.n && tot + o._mn <= T0.sum + 1e-9 && out.every(function (x) { return x.title !== o.title && x._fam !== o._fam; }) && !(o._kind === 'social' && soc); }
+    function cabe(o) { return out.length < T0.n + (tier >= 60 ? 1 : 0) && tot + o._mn <= sum + 1e-9 && out.every(function (x) { return x.title !== o.title && x._fam !== o._fam; }) && !(o._kind === 'social' && soc); }
     function poe(o) { out.push(o); tot += o._mn; tipos[o._kind] = (tipos[o._kind] || 0) + 1; if (o._kind === 'social') soc++; }
     if (aula) poe(aula);
     el.forEach(function (o) { if (cabe(o) && !tipos[o._kind]) poe(o); }); el.forEach(function (o) { if (cabe(o) && (tipos[o._kind] || 0) < 2) poe(o); });

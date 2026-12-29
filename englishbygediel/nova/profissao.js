@@ -41,7 +41,7 @@
     F.modo({ volta: volta }); F.treina(frases(A, L), null, { t: n === 2 ? 'leia' : 'como', k: k(n), p: PASSO[n][2], fim: function () { acabou(n); } });
   }
   function fim() {
-    F.som('vitoria'); P.fez(); F.modo({ volta: volta }); var l = frases(A, L), g = F.ORD.indexOf(L);
+    F.som('vitoria'); P.fez('profissao', null, L); F.modo({ volta: volta }); var l = frases(A, L), g = F.ORD.indexOf(L);
     P.pagina('Pronto!', '<p>Você já sabe dizer isto no trabalho. Toque pra ouvir.</p><div class="fl-li">' + l.map(function (x) { return '<button type="button" class="fl-i" data-fl="w" data-w="' + E(x.en) + '"><i class="fl-d ok"></i><span><b lang="en">' + E(x.en) + '</b><small>' + E(x.pt) + '</small></span>' + ic('som') + '</button>'; }).join('') + '</div>' + (g < 5 ? '<button type="button" class="nv-btn fl-c" data-pt="prof:' + F.ORD[g + 1] + '">Fazer o ' + F.ORD[g + 1] + '</button>' : '') + '<button type="button" class="fl-l" data-fl="sair">Voltar pro caminho</button>');
   }
   function trocar() { F.modo({ volta: function () { area() ? inicio(L) : P.sai(); } }); P.pagina('Qual é a sua área?', '<div class="pt-g pf-g">' + Object.keys(C).map(function (k) { return '<button type="button" data-pf="a:' + k + '" aria-pressed="' + (k === A) + '">' + ic(C[k].i) + '<b>' + E(C[k].n) + '</b></button>'; }).join('') + '</div>'); }
@@ -49,6 +49,6 @@
     var b = e.target.closest('[data-pf]'); if (!b) return; var a = b.dataset.pf; F.som('toque'); if (a === 'trocar') return trocar(); if (a.slice(0, 2) === 'a:') { F.guarda('prof', a.slice(2)); return inicio(L); }
 var q = a.split(':'), n = +q[1]; if (a === 'zera') { var m = F.le('pf') || {}; m[chave()] = 0; F.guarda('pf', m); return passo(0); } if (q[0] === 'passo') return passo(n); if (q[0] === 'ouv') return ouvir(n); if (q[0] === 'op') return responde(b, !!n);
   });
-  W.EBG_MEUTRAB = { area: area, frases: function (l) { var a = area(); return a ? frases(a, l) : []; }, nome: function () { var a = area(); return a ? C[a].n : ''; } };
+  W.EBG_MEUTRAB = { area: area, feito: function (l) { var a = area(); return !!a && ((F.le('pf') || {})[a + '-' + l] || 0) >= 4; }, frases: function (l) { var a = area(); return a ? frases(a, l) : []; }, nome: function () { var a = area(); return a ? C[a].n : ''; } };
   P.poe('profissao', 'maleta', 'Minha profissão', inicio, 'prof');
 })();

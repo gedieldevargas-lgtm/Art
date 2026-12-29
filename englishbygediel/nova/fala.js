@@ -13,7 +13,7 @@
   var admin = function () { return !!(((W.EBG_ACESSO || {}).estado || {}).admin || W._isAdmin); };
 
   /* ───── memória ───── */
-  var M = {}, uid = 'anon', nuvem = false, gT = null;
+  var M = {}, uid = 'anon', nuvem = false, gT = null, PR = null, lido = false;   // PR: a leitura em andamento; lido: a memória da pessoa já chegou
   function gravar() {
     try { localStorage.setItem('fala:v1:' + uid, JSON.stringify(M)); } catch (e) {}
     if (nuvem) { clearTimeout(gT); gT = setTimeout(function () { W._sb.from('mi_fala').upsert({ user_id: uid, dados: M, updated_at: new Date().toISOString() }).then(function () {}, function () {}); }, 2000); }
@@ -21,11 +21,11 @@
   function carregar() {
     if (!W._sb) return Promise.resolve();
     return W._sb.auth.getSession().then(function (r) {
-      var u = r.data && r.data.session && r.data.session.user; if (!u || u.id === uid) return; uid = u.id;
+      var u = r.data && r.data.session && r.data.session.user; if (!u) return; if (u.id === uid) return PR; uid = u.id; lido = false;
       try { M = JSON.parse(localStorage.getItem('fala:v1:' + uid)) || {}; } catch (e) { M = {}; }
-      return W._sb.from('mi_fala').select('dados').eq('user_id', uid).maybeSingle().then(function (q) {
-        if (q.error) return; nuvem = true; var N = (q.data && q.data.dados) || {}; for (var k in N) if (!M[k] || (N[k][2] || 0) > (M[k][2] || 0)) M[k] = N[k]; gravar();
-      }, function () {});
+      return PR = W._sb.from('mi_fala').select('dados').eq('user_id', uid).maybeSingle().then(function (q) {
+        if (q.error) return; nuvem = true; var N = (q.data && q.data.dados) || {}; for (var k in N) if (!M[k] || (N[k][2] || 0) > (M[k][2] || 0)) M[k] = N[k]; lido = true; gravar();
+      }, function () {}).then(function () { lido = true; });
     }).catch(function () {});
   }
   function marcar(x, nota) { var k = K(x.en), e = M[k], b = e ? e[0] : -1, nb = nota >= 85 ? (b < 1 ? 1 : Math.min(6, b + 1)) : nota >= 60 ? Math.max(1, Math.min(b, 2)) : 0; M[k] = [nb, hoje() + INT[nb], Math.floor(Date.now() / 1000), nota, x.en, x.pt || '']; gravar(); }
@@ -229,13 +229,13 @@
   function com(l, ct) { alvo = ''; doCheck = ct || null; alvoBib = null; if (W.EBG_GRAVADA) EBG_GRAVADA.para(); carregar(); B = null; montar(l.slice(0, POR).map(dados)); }
   /* treina o que uma aula ensina (botão dentro da aula) */
   function aula(id) { X = null; alvo = ''; doCheck = null; alvoBib = null; return Promise.all([carregar(), aulasDados()]).then(function () { var l = daAula(id); if (l.length) treinar(l); return l.length; }); }
-  W.EBG_TREINO = { aula: aula, temAula: function (id) { return aulasDados().then(function () { return daAula(id).length; }); }, biblioteca: function (lv, aba) { doCheck = null; alvo = ''; bib(lv, aba); }, com: com, abrir: abrir, fechar: fechar, minhas: minhas, nota: nota, pals: pals, base: { E: E, K: K, tela: tela, topo: topo, som: som, le: le, guarda: guarda, carregar: function () { return Promise.all([carregar(), aulasDados()]); }, inicio: inicio, treina: function (l, ct, op) { B = null; alvoBib = null; doCheck = ct || null; alvo = ''; montar(l.slice(0, POR).map(dados), op); }, dizer: dizer, mistura: mistura, doNivel: doNivel, idsVistas: idsVistas, daAula: daAula, grau: grau, admin: admin, ORD: ORD, SR: SR, gravarVoz: gravarVoz, calar: calar, voz: function () { return minhaVoz; }, rec: function (r) { rec = r; }, marcaTarefa: marcaTarefa, modo: function (x) { X = x; if (x) { R = null; B = null; } }, corpo: function () { return o; } }, aprender: aprender, daTarefa: daTarefa };
+  W.EBG_TREINO = { aula: aula, temAula: function (id) { return aulasDados().then(function () { return daAula(id).length; }); }, biblioteca: function (lv, aba) { doCheck = null; alvo = ''; bib(lv, aba); }, com: com, abrir: abrir, fechar: fechar, minhas: minhas, nota: nota, pals: pals, base: { E: E, K: K, tela: tela, topo: topo, som: som, le: le, guarda: guarda, carregar: function () { return Promise.all([carregar(), aulasDados()]); }, inicio: inicio, treina: function (l, ct, op) { B = null; alvoBib = null; doCheck = ct || null; alvo = ''; montar(l.slice(0, POR).map(dados), op); }, dizer: dizer, mistura: mistura, doNivel: doNivel, idsVistas: idsVistas, daAula: daAula, grau: grau, admin: admin, ORD: ORD, SR: SR, gravarVoz: gravarVoz, calar: calar, voz: function () { return minhaVoz; }, rec: function (r) { rec = r; }, marcaTarefa: marcaTarefa, pronto: function () { return lido; }, refazLista: refazLista, modo: function (x) { X = x; if (x) { R = null; B = null; } }, corpo: function () { return o; } }, aprender: aprender, daTarefa: daTarefa };
 
   /* ───── checklist: aprende com o que foi marcado e ganha a tarefa de fala ───── */
   aulasDados(); var tinha = 0;
   setTimeout(function () { carregar().then(aulasDados).then(function () {   // primeira vez: a lista do dia já estava na tela antes de as frases chegarem
-    if (tinha || minhas().length < 4 || !W.renderMarTasks || (o && o.classList.contains('on'))) return; var k = 'Em Casa'; try { k = JSON.parse(localStorage.getItem('mi_ctx')).k || k; } catch (e) {} renderMarTasks(k); var tt = $('mar-ctx-title'), ch = [].filter.call(D.querySelectorAll('.ctx-chip'), function (c) { return c.dataset.k === k; })[0]; if (tt && ch && !D.body.classList.contains('mi-beg')) tt.textContent = 'Tarefas de hoje · ' + (ch.innerText.trim() || k).replace(/\s+/g, ' ');
-  }); }, 2500);
+    if (tinha || minhas().length < 4 || !W.renderMarTasks || (o && o.classList.contains('on'))) return; refazLista(); }); }, 2500);
+  function refazLista() { var k = 'Em Casa'; try { k = JSON.parse(localStorage.getItem('mi_ctx')).k || k; } catch (e) {} renderMarTasks(k); var tt = $('mar-ctx-title'), ch = [].filter.call(D.querySelectorAll('.ctx-chip'), function (c) { return c.dataset.k === k; })[0]; if (tt && ch && !D.body.classList.contains('mi-beg')) tt.textContent = 'Tarefas de hoje · ' + (ch.innerText.trim() || k).replace(/\s+/g, ' '); }
   var ck = W.chkMarTask; if (ck) { W.chkMarTask = function (el, k, i) { var r = ck.apply(this, arguments); try { if ((_ctxChecked[k] || [])[i]) aprender(CTX_TASKS[k][i]); } catch (e) {} return r; }; W.chkMarTask._gm = ck._gm; }
   var td = W.taskDone; if (td) W.taskDone = function () { var c = W._curTask; try { if (c) aprender((CTX_TASKS[c.key] || [])[c.i]); } catch (e) {} return td.apply(this, arguments); };
   var ml = W.miLink; W.miLink = function (u) { if (u === '#fala') return abrir(W._curTask && W._curTask.key); return ml && ml.apply(this, arguments); };

@@ -8,7 +8,30 @@
   var E = F.E, som = F.som, ORD = F.ORD, CT = null;   // CT: tarefa do checklist que trouxe a pessoa
   var pagina = function (t, h, p) { F.tela(F.topo(p) + '<div class="fl-bb">' + (t ? '<h1>' + t + '</h1>' : '') + h + '</div>'); var o = F.corpo(); if (o) o.scrollTop = 0; };
   var niveis = function (k, L) { return '<div class="fl-nv" role="group" aria-label="Nível">' + ORD.map(function (n) { return '<button type="button" aria-pressed="' + (n === L) + '" data-pt="' + k + ':' + n + '">' + n + '</button>'; }).join('') + '</div>'; };
-  function fez() { if (CT) { var c = CT; CT = null; F.marcaTarefa(c); } else F.marcaTarefa(null); }
+  /* ───── a vez de cada prática no checklist (28/12: "conforme elas forem voltando, elas podem fazer essas atividades ali também") ─────
+     A lista do dia guarda qual episódio ou debate mostrou, pra não trocar debaixo do certinho; no outro dia, ou quando a pessoa muda o tempo, vem o próximo que falta.
+     Marca como feita só o que a pessoa terminou: pelo checklist ou direto no Treinar falando, dá no mesmo. */
+  var MIN = { historia: [7, 7, 6, 6, 6, 6], debate: [5, 5, 5, 5, 6, 7], ditado: [6, 6, 6, 6, 6, 6], profissao: [6, 6, 5, 5, 5, 5] };   // minutos por nível, estimados com o áudio, o texto, as perguntas e a fala de cada uma
+  var ULT = '', dn = function () { return Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5); };
+  function caixa() { var m = 10, c = F.le('chk'); try { m = JSON.parse(localStorage.getItem('mi_tempo')).m || m; } catch (e) {} return c && c.d === dn() && c.m === m ? c : { d: dn(), m: m, i: {}, f: {}, o: {} }; }
+  function acabou(id, L, n) { return id === 'historia' ? hv(L) >= n : id === 'debate' ? !!feitos()[chaveD(L, n)] : id === 'profissao' ? !!(W.EBG_MEUTRAB && EBG_MEUTRAB.feito(L)) : false; }
+  function falta(id, L) { var n = 1, t = { historia: 6, debate: (DB[L] || []).length, ditado: 1, profissao: 1 }[id]; while (n <= t && acabou(id, L, n)) n++; return n <= t ? n : 0; }
+  /* que episódio ou debate esta lista mostra (0: já fez tudo do nível) */
+  function daVez(id, L, lugar) {
+    ULT = lugar; var c = caixa(), k = L + '|' + lugar + '|' + id, n = c.i[k]; if (n && !(acabou(id, L, n) && c.f[k] !== n)) return n;
+    n = falta(id, L); if (n && F.pronto()) { c.i[k] = n; F.guarda('chk', c); } return n;
+  }
+  /* quem vem na frente hoje: história e debate se revezam; a cada três dias, ditado ou profissão */
+  function ordem(L) {
+    var c = caixa(); if (c.o[L]) return c.o[L]; var f = feitos(), n = hv(L) + (DB[L] || []).filter(function (x, i) { return f[chaveD(L, i + 1)]; }).length, o = n % 2 ? ['debate', 'historia'] : ['historia', 'debate'], d = dn() % 6;
+    o = d === 2 ? ['ditado'].concat(o, 'profissao') : d === 5 ? ['profissao'].concat(o, 'ditado') : o.concat('ditado', 'profissao'); if (F.pronto()) { c.o[L] = o; F.guarda('chk', c); } return o;
+  }
+  function fez(id, n, L) {
+    var c = CT, k = c ? c.key : ULT, l = (W.CTX_TASKS || {})[k] || [], vale = function (t) { return t && t._id === id && t._nv === L && (n == null || t._n === n); }, i = c && vale(l[c.i]) ? c.i : l.map(vale).indexOf(true);
+    if (i < 0) return F.marcaTarefa(null); CT = null; var x = caixa(); x.f[L + '|' + k + '|' + id] = l[i]._n; F.guarda('chk', x); F.marcaTarefa({ key: k, i: i });
+  }
+  /* a lista pode ter sido montada antes de a memória da pessoa chegar */
+  setTimeout(function () { F.carregar().then(function () { var o = F.corpo(); if (!ULT || !W.renderMarTasks || (o && o.classList.contains('on'))) return; if (((W.CTX_TASKS || {})[ULT] || []).some(function (t) { return t._n && t._n !== daVez(t._id, t._nv, ULT); }) || !caixa().o[NVN.nivel()]) F.refazLista(); }); }, 2700);
   /* capa de livro: a imagem é o botão, com o título dentro (28/12: "uma capa para cada história, como se fosse um livro que a gente está lendo") */
   var capa = function (ac, img, t, ok, fechada, sub) { return '<button type="button" class="cp" data-pt="' + ac + '"' + (fechada ? ' disabled' : '') + '><span class="cp-i"><img src="nova/img/capas/' + img + '.webp" alt="" loading="lazy" width="480" height="720" onerror="this.remove()"><b lang="en">' + E(t) + '</b>' + (ok ? '<em class="ok">' + ic('check') + '</em>' : fechada ? '<em>' + ic('cadeado', 1) + '</em>' : '') + '</span>' + (sub ? '<small>' + E(sub) + '</small>' : '') + '</button>'; };
   /* perguntas depois de ouvir: uma de cada vez, com som e a certa sempre à mostra */
@@ -38,7 +61,7 @@
     });
   }
   function fimEp(ac) {
-    var L = H.L, n = H.n, m = F.le('hist') || {}; if ((m[L] || 0) < n) { m[L] = n; F.guarda('hist', m); } som(ac === 3 ? 'vitoria' : 'sobe'); fez(); var q = F.corpo().querySelector('.pt-q');
+    var L = H.L, n = H.n, m = F.le('hist') || {}; if ((m[L] || 0) < n) { m[L] = n; F.guarda('hist', m); } som(ac === 3 ? 'vitoria' : 'sobe'); fez('historia', n, L); var q = F.corpo().querySelector('.pt-q');
     q.innerHTML = '<h2 class="fl-bt">' + (ac === 3 ? 'Entendeu tudo!' : ac + ' de 3') + '</h2><button type="button" class="nv-btn fl-c" data-pt="falaep">' + ic('microfone', 1) + 'Falar frases do episódio</button><div class="fl-2">' + (n < 6 ? '<button type="button" data-pt="ep:' + (n + 1) + '">' + ic('play', 1) + 'Próximo episódio</button>' : '') + '<button type="button" data-pt="ouvede">' + ic('repetir') + 'Ouvir de novo</button></div>'; q.scrollIntoView({ block: 'center' });
   }
   /* frases curtas do episódio, primeiro o que as pessoas dizem */
@@ -92,13 +115,13 @@
     r.innerHTML = '<div class="fl-n"><span><b>' + seg + ' s</b>falando</span>' + (dito != null ? '<span><b>' + n + '</b>palavras</span>' : '') + '<span><b>' + F.corpo().querySelectorAll('.pt-i .ok').length + ' de ' + F.corpo().querySelectorAll('.pt-i button').length + '</b>expressões</span></div>' + (dito ? '<p class="pt-d" lang="en">' + E(dito) + '</p>' : '') + (url ? '<audio controls src="' + url + '"></audio>' : '') + '<button type="button" class="nv-btn fl-c" data-pt="' + (G.v === 1 ? 'fala2' : 'fimdeb') + '">' + (G.v === 1 ? 'Responder a provocação' : 'Terminar') + '</button>'; r.scrollIntoView({ block: 'end' });
   }
   function fimDeb() {
-    var f = feitos(), L = G.L, n = G.n, us = Object.keys(G.usou).length; f[chaveD(L, n)] = 1; F.guarda('deb', f); som('vitoria'); fez(); F.modo({ volta: function () { debates(L); } });
+    var f = feitos(), L = G.L, n = G.n, us = Object.keys(G.usou).length; f[chaveD(L, n)] = 1; F.guarda('deb', f); som('vitoria'); fez('debate', n, L); F.modo({ volta: function () { debates(L); } });
     F.tela(F.topo(100) + '<div class="fl-m">' + ic('palmas', 0, 'fl-g') + '<h1>Bom debate!</h1><div class="fl-n"><span><b>' + G.tot + ' s</b>falando</span>' + (G.pal ? '<span><b>' + G.pal + '</b>palavras</span>' : '') + '<span><b>' + us + '</b>' + (us === 1 ? 'expressão usada' : 'expressões usadas') + '</span></div><button type="button" class="nv-btn fl-c" data-pt="deb:' + L + '">Outro debate</button><div class="fl-2"><button type="button" data-pt="lado:' + (3 - G.lado) + '">' + ic('trocar') + 'Defender o outro lado</button></div></div>');
   }
 
   function sai() { H = G = null; CT = null; F.modo(null); F.inicio(); }
   var NIV = {}, AB = { historia: historia, debate: debates };
-  function abre(k, ct) { CT = ct || null; F.modo({ volta: sai }); pagina('', '<p>Abrindo…</p>'); F.carregar().then(function () { AB[k](); }); }
+  function abre(k, ct, n) { CT = ct || null; F.modo({ volta: sai }); pagina('', '<p>Abrindo…</p>'); F.carregar().then(function () { if (n && k === 'historia') { H = { L: NVN.nivel(), n: 0 }; return episodio(n); } if (n && k === 'debate') { G = { L: NVN.nivel() }; return debate(n); } AB[k](); }); }
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-pt]'); if (!b) return; var p = b.dataset.pt.split(':'), k = p[0]; if (k !== 'mic' && k !== 'ini') som('toque'); if (k !== 'perg' && k !== 'mic') try { NVN.parar(); } catch (x) {}
     if (k === 'abre') return abre(p[1]); if (k === 'hist') return historia(p[1]); if (NIV[k]) return NIV[k](p[1]); if (k === 'ep') return episodio(+p[1]); if (k === 'falaep') return falaEp(); if (k === 'ouvede') return episodio(H.n);
@@ -106,8 +129,8 @@
     if (k === 'perg') { NVN.parar(); var q = b.closest('.pt-q'); perguntas(q, H.d.q, fimEp); q.scrollIntoView({ block: 'center' }); }
   });
   var CARD = [['historia', 'livro', 'História'], ['debate', 'conversa', 'Debates']];
-  W.EBG_PRATICA = { sai: sai, fez: fez, pagina: pagina, tarefa: function () { var c = CT; CT = null; return c; }, niveis: niveis, poe: function (id, i, nome, fn, k) { AB[id] = fn; NIV[k] = fn; CARD.push([id, i, nome]); }, abre: abre, cartoes: function () { return '<div class="pt-g">' + CARD.filter(function (c) { return (W.EBG_PRONTO || []).indexOf(c[0]) >= 0; }).map(function (c) { return '<button type="button" data-pt="abre:' + c[0] + '">' + ic(c[1]) + '<b>' + c[2] + '</b></button>'; }).join('') + '</div>'; }, proximo: function (L) { return Math.min(6, hv(L) + 1); }, HT: HT, debate: function (L) { var f = feitos(), l = DB[L] || [], i = 0; while (i < l.length && f[chaveD(L, i + 1)]) i++; return l[i] || l[0]; } };
+  W.EBG_PRATICA = { sai: sai, fez: fez, pagina: pagina, tarefa: function () { var c = CT; CT = null; return c; }, niveis: niveis, poe: function (id, i, nome, fn, k) { AB[id] = fn; NIV[k] = fn; CARD.push([id, i, nome]); }, abre: abre, cartoes: function () { return '<div class="pt-g">' + CARD.filter(function (c) { return (W.EBG_PRONTO || []).indexOf(c[0]) >= 0; }).map(function (c) { return '<button type="button" data-pt="abre:' + c[0] + '">' + ic(c[1]) + '<b>' + c[2] + '</b></button>'; }).join('') + '</div>'; }, HT: HT, DB: DB, MIN: MIN, daVez: daVez, ordem: ordem };
 
   /* ───── no checklist ───── */
-  var ml = W.miLink; W.miLink = function (u) { var m = /^#pratica:(\w+)/.exec(u); if (m) return abre(m[1], W._curTask && { key: W._curTask.key, i: W._curTask.i }); return ml && ml.apply(this, arguments); };
+  var ml = W.miLink; W.miLink = function (u) { var m = /^#pratica:(\w+)(?::(\d+))?/.exec(u); if (m) return abre(m[1], W._curTask && { key: W._curTask.key, i: W._curTask.i }, +m[2]); return ml && ml.apply(this, arguments); };
 })();
