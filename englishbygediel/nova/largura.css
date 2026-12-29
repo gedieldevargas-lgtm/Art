@@ -1,0 +1,65 @@
+/* ÁREA NOVA · largura no computador (28/12, pedido do Gediel). Em tela deitada, cada tela usa toda a largura, como a Home e o English on Mission.
+   O celular não passa por aqui. Vem por último na lista do scripts/nova-area.mjs. */
+@media(min-width:900px){
+.nova body{padding-inline:max(28px,calc(50vw - 900px))}.nova body::before{inset:24px max(28px,calc(50vw - 900px))}
+.nova .content{overflow-x:hidden}.nova .content>.pane{max-width:none!important}
+.nova .fd,.nova .pf,.pr,.mtl,.mrl,.nova .nv-dg,.nova .nv-seg,.nova #pane-mentoria .mt-wrap,.nova #pane-agendar .ag-wrap,.nova .mr-h{max-width:none!important;margin-inline:0!important}
+/* módulos: no máximo 8 por linha, pra a capa não ficar miúda; aulas: 4 por linha */
+.nova .module-grid{grid-template-columns:repeat(auto-fill,minmax(max(168px,calc((100% - 140px)/8)),1fr))!important}
+.nova .nv-aus{grid-template-columns:repeat(auto-fill,minmax(max(270px,calc((100% - 60px)/4)),1fr));gap:18px}
+/* Materiais e Maratonas: duas colunas */
+.mtl,.mrl{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+.nova .nv-seg2{max-width:none}
+/* Comunidade: duas colunas de recados, na ordem (nova/largura.js diz qual vai pra direita) */
+.nova #pane-feed .fd{display:flow-root!important}
+.nova #pane-feed .fd>*{clear:both;margin-bottom:14px}
+.nova #pane-feed .fd>.fd-post{float:left;clear:left;width:calc(50% - 8px);box-sizing:border-box}
+.nova #pane-feed .fd>.fd-post.lg-d{float:right;clear:right}
+/* Mentoria: a sala de um lado, os encontros dela do outro, na mesma altura */
+.nova #pane-mentoria .mt-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px}
+.nova #pane-mentoria .mt-wrap>:not(.mt-sala):not(.mt-box),.nova #pane-mentoria .mt-wrap>.mt-box:not(.mt-sala+.mt-box){grid-column:1/-1}
+.nova #pane-mentoria .mt-wrap>.mt-sala:has(+.mt-box){flex-direction:column;align-items:flex-start;padding:24px!important}
+.nova #pane-mentoria .mt-wrap>.mt-sala:has(+.mt-box) .tt{flex:none;margin-top:auto}
+.nova #pane-mentoria .mt-wrap>.mt-sala:has(+.mt-box) .go{align-self:stretch;text-align:center}
+/* Checklist: as tarefas em duas colunas */
+.nova #mar-tasks-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+/* Viagens e mini cursos: os cards crescem com a tela */
+.nova .uni-grid:not(.uni-std):not(.mat-v){grid-template-columns:repeat(auto-fill,minmax(max(230px,calc((100% - 54px)/4)),1fr))!important}
+.nova .nv-ig{grid-template-columns:repeat(auto-fill,minmax(max(150px,calc((100% - 90px)/6)),1fr))}
+/* Módulo aberto: faixa larga, a foto à direita sumindo pra dentro da faixa */
+.nova .nv-modh{position:relative;display:flex;align-items:flex-end;min-height:clamp(170px,27vh,270px);padding:26px 30px;border-radius:28px;overflow:hidden;background:var(--card);box-sizing:border-box;margin-bottom:20px}
+.nova .nv-modh .im{position:absolute;right:0;top:0;bottom:0;width:min(62%,760px);height:auto;aspect-ratio:auto;border-radius:0;box-shadow:none;background-size:cover;background-position:center 42%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.nova .nv-modh>div{position:relative;max-width:min(60%,720px)}
+/* seção com um card só: ele vira uma faixa, em vez de ficar sozinho no canto */
+.nova .uni-grid:not(.uni-std):not(.mat-v)>.uni-card:is(:only-child,:first-child:has(+.au-some:last-child)){grid-column:1/-1;flex-direction:row!important;align-items:center;gap:22px;background:var(--card)!important;border-radius:22px!important}
+.nova .uni-grid:not(.uni-std):not(.mat-v)>.uni-card:is(:only-child,:first-child:has(+.au-some:last-child)) .th{width:min(38%,440px)!important;flex:none;border-radius:22px!important;box-shadow:none}
+.nova .uni-grid:not(.uni-std):not(.mat-v)>.uni-card:is(:only-child,:first-child:has(+.au-some:last-child)) .bd{padding:0 22px 0 0!important}.nova .uni-grid:not(.uni-std):not(.mat-v)>.uni-card:is(:only-child,:first-child:has(+.au-some:last-child)) .tt{font:700 28px/1.1 Advercase,Georgia,serif!important}
+/* Jogos: a moldura deixa ver o fundo da própria área */
+.nova #pane-jogos iframe{color-scheme:dark!important}
+/* Relatórios e documentos: as três partes lado a lado */
+.nova #pane-relatorios{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;align-items:start}.nova #pane-relatorios.active{display:grid!important}.nova #pane-relatorios>:not(.nv-seg){grid-column:1/-1}
+/* Perfil: nome de um lado, números ou apresentação do outro */
+.nova .pf:has(>.pf-top){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px!important;align-items:center}
+.nova .pf:has(>.pf-top)>*{grid-column:1/-1}.nova .pf>.pf-top{grid-column:1;grid-row:1}.nova .pf>.gp-st,.nova .pf>.gp-so{grid-column:2;grid-row:1;width:100%;margin:0}
+.nova .pf>.gp-st{justify-content:flex-end}.nova .pf>.gp-nc{grid-column:1;grid-row:2}.nova .pf>.gp-ac{grid-column:2;grid-row:2;justify-self:end;width:100%;margin:0}
+.nova .pf .pa.pa-s{max-width:none}.nova .pf>div:has(>.pf-po){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.nova .pf>div:has(>.pf-po)>:not(.pf-po){grid-column:1/-1}.nova .pf .pf-po{margin:0!important}
+/* Administrador */
+.nova #adn .adn-w{max-width:1720px!important;padding-inline:40px}.nova #adn .adn-h{margin-inline:-40px;padding-inline:40px}
+#adn .adn-g{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#adn[data-t="ficha"] .adn-w,#adn[data-t="mentor"] .adn-w,#adn[data-t="links"] .adn-w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 32px;align-items:start}
+#adn[data-t="links"] .adn-w{grid-template-columns:repeat(2,minmax(0,1fr))}
+#adn[data-t="ficha"] .adn-w>.adn-h,#adn[data-t="mentor"] .adn-w>.adn-h,#adn[data-t="links"] .adn-w>.adn-h{grid-column:1/-1}
+#adn[data-t="ficha"] #adn-c .adn-as,#adn[data-t="mentor"] #adn-c .adn-as{grid-template-columns:repeat(3,minmax(0,1fr))}
+#adn[data-t="logins"] #adn-host.lg-link{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}#adn #adn-host.lg-link>.adn-lx{margin-top:0}
+#adn[data-t="respostas"] #adm-duv-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+#adn[data-t="vendas"] .adn-l{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Treinar falando: barra de cima de ponta a ponta; início, biblioteca, capas e profissões abertos na tela. A frase do exercício continua no centro. */
+#nv-fala .fl-t{max-width:1720px!important;padding-inline:22px;box-sizing:border-box}
+#nv-fala .fl-bb{max-width:1500px!important;padding-inline:22px;box-sizing:border-box}
+#nv-fala .fl-m:has(.fl-2){max-width:1180px}#nv-fala .fl-m:has(.fl-2) .fl-n{gap:14px}#nv-fala .fl-m:has(.fl-2) .pt-g{gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}#nv-fala .fl-m:has(.fl-2) .pt-g button{min-height:132px}
+#nv-fala .pf-g{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}#nv-fala .pf-g button{min-height:126px}
+/* modo professor */
+.prp-w{max-width:1720px;padding-inline:40px}
+}
+@media(min-width:1180px){#nv-fala .cp-g{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}#nv-fala .cp-i b{font-size:24px}#nv-fala .cp-g.d .cp-i b{font-size:19.5px}#nv-fala .fl-li.g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1280px){#adn[data-t="alunos"] .adn-l,#adn[data-t="mentorias"] .adn-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
