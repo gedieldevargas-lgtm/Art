@@ -8,6 +8,10 @@
   # e, por último, fecha o material das aulas: ele sai do endereço aberto e só a função "material" entrega, conferindo login e plano
   command = "node scripts/capas-hub.mjs && node scripts/nova-area.mjs && node scripts/material-fechado.mjs"
 
+# só na prévia: a área por dentro com uma aluna de mentira (previa.html). Na publicação ela não existe
+[context.deploy-preview]
+  command = "node scripts/capas-hub.mjs && node scripts/nova-area.mjs && node scripts/previa.mjs"
+
 # cadastra sozinho os devocionais da playlist do YouTube na área de membros
 [functions."devocionais-sync"]
   schedule = "@hourly"

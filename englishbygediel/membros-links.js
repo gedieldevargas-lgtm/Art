@@ -13,7 +13,7 @@
        ['Culture English (entra só no Culture)',b+'cadastro.html?u=culture']]},
      {t:'🔑 Entrar (quem já tem login)',d:'Depois da compra na Kiwify, mande/cadastre este link: o tutorial muda sozinho conforme o que a pessoa comprou.',l:[['Login da plataforma',b+'membros.html']]},
      {t:'🧲 Captadores (geram lead)',d:'Páginas que pegam nome/e-mail e levam pro cadastro.',l:[
-       ['Início / Hub',b+'index.html'],['Catálogo',b+'catalogo.html'],['Bússola (teste de nível)',b+'bussola.html'],['Prisma de Talentos',b+'prisma.html'],
+       ['Landing (entrada)',b],['Hub completo',b+'hub.html'],['Catálogo',b+'catalogo.html'],['Bússola (teste de nível)',b+'bussola.html'],['Prisma de Talentos',b+'prisma.html'],
        ['Maratonas',b+'maratonas.html'],['Entrar na Maratona',b+'maratona-entrar.html'],['Jogos',b+'jogos.html'],['Central de Prompts',b+'central-prompts.html']]}
     ];
     var ck=[];

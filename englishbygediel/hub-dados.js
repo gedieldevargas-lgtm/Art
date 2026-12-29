@@ -52,7 +52,7 @@
     return {
       tema: { fundo: '#0a1426', card: '#13233f', destaque: '#4a5a35', destaqueClaro: '#8fa66a', texto: '#ffffff', suave: '#a7b3c6', gradiente: 'img/gradiente-azul.webp' },
       entrada: { marca: 'englishbygediel', rotulo: 'Escolha o seu caminho', titulo: 'Qual modo você quer', palavra: 'ligar', tituloFim: 'hoje?',
-        dica: 'Toque num card ou arraste pra girar.', foto: 'img/gediel-centro-2.webp', fundo: 'img/gradiente-azul.webp', botao: 'Ligar' },
+        foto: 'img/gediel-centro-2.webp', fundo: 'img/gradiente-azul.webp', botao: 'Ligar' },
       modos: (C.modos || []).map(m => ({ id: m.id, nome: m.nome, img: m.img, marca: m.marca || '', texto: (C.textoModo || {})[m.id] || '',
         recorte: !!m.recorte, tamanho: m.recorte || 100, verde: !!m.verde, ativo: true })),
       topo: { nome: 'Gediel Vargas', verificado: true, cargo: 'Professor · Mentor · Inglês Inteligente',
@@ -106,7 +106,7 @@
         { ativo: true, nome: 'Grátis', sub: 'Pra conhecer o método', icone: '🎁', cor: '#8fa66a', preco: 'R$ 0', promo: '', promoAte: '', promoNome: '', nota: 'pra sempre', selo: '', destaque: false, acao: 'login', botao: 'Entrar na plataforma', link: '', modos: [],
           beneficios: ['Jogos', 'Testes e diagnósticos', 'Lives abertas', 'Prompts', 'E-books gratuitos'].join('\n') },
         { ativo: true, nome: 'Mission', sub: 'Inglês com a Bíblia', icone: '📖', cor: '#3fb27f', preco: 'R$ 25/mês', promo: '', promoAte: '', promoNome: '', nota: 'assinatura mensal', selo: '', destaque: false, acao: 'link', botao: 'Quero o Mission', link: 'https://pay.kiwify.com.br/oIjfTK8', modos: ['fe'],
-          beneficios: ['Tudo do Grátis', 'Devocionais gravados', 'Inglês bíblico na prática', 'Comunidade do English on Mission', 'Materiais do EOM'].join('\n') },
+          beneficios: ['Bíblia bilíngue', 'Tudo do Grátis', 'Devocionais gravados', 'Inglês bíblico na prática', 'Comunidade do English on Mission', 'Materiais do EOM'].join('\n') },
         { ativo: true, nome: 'Inteligente', sub: 'O Programa completo', icone: '🧠', cor: '#7a8cff', preco: '6x R$ 297', promo: '6x R$ 197', promoAte: '2026-11-30', promoNome: 'Black Friday', nota: 'em até 6x', selo: '', destaque: true, acao: 'link', botao: 'Quero o Inteligente', link: 'https://pay.kiwify.com.br/CohRPDI', modos: [],
           beneficios: ['Tudo do Grátis', 'Todas as aulas do Programa', 'Todos os materiais', 'Lives com replay', 'Pode pedir aula particular com o Gediel (paga à parte)'].join('\n') },
         { ativo: true, nome: 'Gênio', sub: 'Tudo liberado', icone: '👑', cor: '#e0b43a', preco: '6x R$ 329', promo: '', promoAte: '', promoNome: '', nota: 'em até 6x', selo: 'Mais completo', destaque: false, acao: 'whatsapp', botao: 'Quero o Gênio', link: '', modos: [],

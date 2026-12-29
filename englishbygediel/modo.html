@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gediel Vargas · Inglês do seu modo</title>
+<meta name="description" content="Escolha o seu modo e aprenda inglês com o professor Gediel Vargas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#040a18">
+<!-- LANDING DE UM MODO (modo.html?m=fe). Quem chega da bio: cards → escolhe o modo → dados rapidinho → esta landing → planos.
+     O conteúdo de cada modo está em landing-modos.js e no painel do Hub. A ordem dados/landing se inverte em landing-modos.js (DADOS_ANTES). -->
+<script src="origem-via.js?v=1"></script>
+<link rel="preload" href="fonts/advercase.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Advercase';src:url('fonts/advercase.woff2') format('woff2'),url('fonts/advercase.otf') format('opentype');font-display:swap}
+:root{--bg:#040a18;--claro:#fff;--dim:#b4bfd1;--azul:#6aa2ff;--linha:rgba(255,255,255,.12);--sobe:cubic-bezier(.2,.8,.2,1);--titulo:'Advercase','Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--dim);background:var(--bg);font-size:16px;line-height:1.5;overflow-x:hidden}
+body.preso{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;color:var(--claro);letter-spacing:-.02em;text-wrap:balance}
+em{font-style:italic;color:var(--azul)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.barra{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:1120px;margin:0 auto;padding:18px 18px 0;color:#fff;position:relative;z-index:3}
+.vidro{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font-size:15px;font-weight:600}
+.vidro:hover{background:rgba(255,255,255,.2)}
+.vidro svg{width:17px;height:17px}
+.cta{display:flex;align-items:center;justify-content:center;gap:12px;width:min(420px,100%);min-height:64px;padding:0 22px;border-radius:99px;background:#fff;color:#0a1426;font-size:19px;font-weight:700;letter-spacing:-.2px;box-shadow:0 18px 44px -14px rgba(4,12,34,.7);transition:transform .25s var(--sobe)}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:scale(.98)}
+.cta svg{width:20px;height:20px}
+
+/* 1 · topo do modo */
+.topo{background:#040a18 url(img/horizonte-azul.webp) center/100% 100% no-repeat;position:relative;padding-bottom:clamp(48px,9vw,96px)}
+.topo::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--bg) 96%);pointer-events:none}
+.capa{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px) 18px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
+.capa h1{font-size:clamp(50px,7.2vw,96px);line-height:.98;text-shadow:0 2px 26px rgba(4,10,24,.7)}
+.capa h1 em{display:block;margin-top:.06em}
+.capa p{font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:#dbe4f5;margin:22px 0 32px;max-width:32ch}
+.foto{aspect-ratio:4/5;max-height:min(74vh,640px);width:100%;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px var(--linha),0 40px 70px -30px #000}
+.foto img{width:100%;height:100%;object-fit:cover}
+
+/* 2 · por dentro e alunos */
+section{max-width:1120px;margin:0 auto;padding:clamp(48px,8vw,92px) 18px 0;scroll-margin-top:0}
+h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,22px);margin-top:clamp(24px,4vw,44px)}
+.peca{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#2360cf,#0c2a66 60%,#081a42);box-shadow:0 0 0 1px var(--linha),0 30px 50px -30px #000}
+.peca>img{width:100%;height:100%;object-fit:cover}
+.peca.solta>img{object-fit:contain;padding:16% 16% 38%}
+.peca::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(4,10,24,.92))}
+.peca h3{position:absolute;inset:auto 18px 18px;z-index:2;font-size:clamp(24px,2.6vw,32px);line-height:1.05}
+.selo{position:absolute;top:14px;left:14px;z-index:2;padding:7px 13px;border-radius:99px;background:#fff;color:#0a1426;font-size:13px;font-weight:700;line-height:1}
+.alunos{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2vw,22px);margin-top:clamp(24px,4vw,44px);--n:3}
+.alunos.n4{--n:4}.alunos.n2{--n:2.6}
+.aluno{position:relative;flex:0 0 calc((100% - (var(--n) - 1)*clamp(12px,2vw,22px))/var(--n));aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:#0c2a66;box-shadow:0 0 0 1px var(--linha);text-align:left;display:block;color:#fff;text-decoration:none}
+.alunos.n1 .aluno{flex-basis:min(400px,100%)}
+.aluno img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .8s var(--sobe)}
+.aluno:hover img{transform:scale(1.03)}
+.aluno::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,rgba(4,10,24,.94))}
+.aluno span{position:absolute;inset:auto 20px 20px;z-index:2;color:#fff}
+.aluno strong{display:block;font:400 clamp(26px,2.9vw,38px)/1.04 var(--titulo);letter-spacing:-.02em}
+.aluno strong.longa{font-size:clamp(22px,2.1vw,28px);line-height:1.12}.alunos.n4 strong{font-size:23px;line-height:1.12}.alunos.n4 .aluno{aspect-ratio:2/3}
+@media(max-width:1080px){.alunos.n4{--n:2}.alunos.n4 .aluno{aspect-ratio:3/4}.alunos.n4 strong{font-size:27px}}
+.aluno small{display:block;margin-top:10px;font-size:15px;color:var(--dim)}
+.play{position:absolute;top:16px;right:16px;z-index:2;width:56px;height:56px;border-radius:50%;background:#fff;color:#0a1426;display:grid;place-items:center}
+.play svg{width:22px;height:22px;fill:currentColor;margin-left:3px}
+
+/* por dentro em lista, com cara de plano (modos com `lista` em landing-modos.js) */
+.lista{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:clamp(14px,2vw,22px);margin-top:clamp(24px,4vw,44px)}
+.quadro{border-radius:28px;padding:clamp(22px,3vw,38px);background:linear-gradient(165deg,rgba(63,127,240,.42),rgba(27,77,180,.3) 45%,rgba(10,26,62,.6));border:1px solid rgba(255,255,255,.2)}
+.quadro ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,28px) clamp(18px,3vw,40px)}
+.quadro li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:center;min-height:54px}
+.quadro .ico{width:54px;height:54px}
+.quadro strong{display:block;color:#fff;font-size:18px;font-weight:700;line-height:1.2}
+.quadro small{display:block;margin-top:3px;font-size:15px;line-height:1.3;color:#c6d2e8}
+.quadro .mais{margin-top:clamp(22px,3vw,34px);padding-top:clamp(20px,2.6vw,28px);border-top:1px solid rgba(255,255,255,.16);text-align:center;font:400 clamp(30px,3.6vw,42px)/1 var(--titulo);color:#fff}
+.apoio{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.apoio figure{position:relative;border-radius:22px;overflow:hidden;min-height:0;box-shadow:0 0 0 1px var(--linha)}
+.apoio img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 3 · planos */
+.planos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,18px);margin-top:clamp(28px,4vw,48px);align-items:stretch}
+.plano{position:relative;display:flex;flex-direction:column;padding:26px 20px 20px;border-radius:26px;background:linear-gradient(165deg,rgba(38,84,170,.34),rgba(10,26,62,.55));border:1px solid var(--linha);color:#fff}
+.plano.ind{background:linear-gradient(165deg,#3f7ff0,#1b4db4 55%,#123a8c);border-color:rgba(255,255,255,.4)}
+.plano .dica{position:absolute;top:-14px;left:20px;padding:8px 14px;border-radius:99px;background:#fff;color:#0a1426;font-size:13px;font-weight:700;line-height:1}
+.ico{width:58px;height:58px;border-radius:28%;display:grid;place-items:center;background:linear-gradient(145deg,#5b97fb,#2360cf 60%,#143c92);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.plano.ind .ico{background:rgba(255,255,255,.2)}
+.ico svg{width:52%;height:52%;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.plano h3{font-size:32px;line-height:1;margin-top:18px}
+.plano b{font:400 27px/1 var(--titulo);color:var(--azul);margin-top:10px;white-space:nowrap}
+.plano.ind b{color:#fff}
+.plano ul{list-style:none;margin:20px 0 24px;display:grid;gap:9px;font-size:15px;line-height:1.35;color:#d5deee}
+.plano li{padding-left:24px;position:relative}
+.plano li::before{content:"";position:absolute;left:2px;top:5px;width:12px;height:6px;border:solid var(--azul);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.plano li.nao{color:#93a1ba}.plano li.nao::before{content:"×";border:0;transform:none;width:auto;height:auto;left:2px;top:0;font-size:19px;line-height:20px;color:#93a1ba}
+.plano.ind li{color:#fff}.plano.ind li::before{border-color:#fff}
+.plano a{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);font-weight:700;font-size:16px;text-align:center}
+.plano a:hover{background:rgba(255,255,255,.24)}
+.plano.ind a,.plano.zero a{background:#fff;color:#0a1426;box-shadow:none}
+.fim{display:flex;flex-direction:column;align-items:center;gap:18px;padding:clamp(40px,6vw,64px) 18px calc(48px + env(safe-area-inset-bottom));text-align:center}
+.fim a.priv,.porta .priv{font-size:14px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+
+/* passo dos dados */
+.porta{position:fixed;inset:0;z-index:50;overflow:auto;background:#040a18 url(img/horizonte-azul.webp) center/cover no-repeat;display:flex;flex-direction:column;transition:transform .7s var(--sobe),opacity .5s}
+.porta.sai{transform:translateY(-100%)}
+.passo{flex:1;width:100%;max-width:920px;margin:0 auto;padding:18px 18px calc(28px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;align-content:center}
+.passo .card{position:relative;width:100%;aspect-ratio:4/5;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 34px 60px -24px #000}
+.passo .card img{width:100%;height:100%;object-fit:cover;transform:scale(1.012);transform-origin:0 100%}
+.passo .card b{position:absolute;inset:auto 0 0;padding:46px 16px 16px;font:400 28px/1.1 var(--titulo);color:#fff;background:linear-gradient(transparent,rgba(5,12,28,.85))}
+.passo h1{font-size:clamp(42px,6vw,68px);line-height:1}
+.passo form{display:grid;gap:14px;margin-top:26px}
+.passo label{display:grid;gap:7px;color:#fff;font-weight:600;font-size:15px}
+.passo input{width:100%;min-height:60px;padding:0 20px;border-radius:18px;border:1.5px solid rgba(255,255,255,.28);background:rgba(4,10,24,.55);color:#fff;font-size:18px;font-weight:500}
+.passo input::placeholder{color:rgba(255,255,255,.45)}
+.passo .cta{width:100%;margin-top:6px}
+.passo .erro{color:#ffd0d0;font-weight:600;font-size:15px;min-height:0}
+.passo .erro:empty{display:none}
+.passo small{color:#c6d2e8;font-size:14px;line-height:1.4}
+.mel{position:absolute;left:-9999px}
+
+/* vídeo do aluno */
+.filme{position:fixed;inset:0;z-index:60;background:rgba(2,6,16,.94);display:grid;place-items:center;padding:18px}
+.filme iframe{width:min(1000px,100%);aspect-ratio:16/9;border:0;border-radius:18px;background:#000}
+.filme .vidro{position:absolute;top:18px;left:18px}
+
+/* tela grande: o mesmo desenho, maior, usando a largura toda */
+@media (min-width:1700px){main,.topo>*,.fim,.porta>*{zoom:1.3}}
+@media (min-width:2200px){main,.topo>*,.fim,.porta>*{zoom:1.75}}
+@media (max-width:959px){.planos{grid-template-columns:1fr 1fr;row-gap:26px}}
+@media (max-width:719px){
+  .capa{grid-template-columns:1fr;gap:24px;text-align:center}
+  .capa h1{font-size:clamp(48px,15vw,72px)}
+  .foto{order:-1;aspect-ratio:1;max-height:44vh}
+  .capa p{margin:16px auto 24px}.capa .cta{margin:0 auto}
+  .lista{grid-template-columns:1fr}.quadro ul{grid-template-columns:1fr;gap:20px}.quadro{order:-1}
+  .apoio{grid-template-rows:none;grid-template-columns:repeat(3,1fr);gap:10px}.apoio figure{aspect-ratio:3/4;border-radius:16px}
+  .tres,.alunos{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:0 18px 6px;scrollbar-width:none;justify-content:flex-start}
+  .tres::-webkit-scrollbar,.alunos::-webkit-scrollbar{display:none}
+  .peca,.aluno,.alunos.n4 .aluno{flex:0 0 72%;scroll-snap-align:center}
+  .alunos.n1 .aluno{flex-basis:100%;aspect-ratio:4/5}
+  .alunos .aluno strong{font-size:26px;line-height:1.08}.alunos .aluno strong.longa{font-size:21px;line-height:1.14}
+  .peca h3{font-size:28px}
+  .planos{grid-template-columns:1fr}
+  .plano{padding:26px 22px 22px}
+  .plano h3{font-size:36px}.plano b{font-size:30px}
+  .plano .ico{position:absolute;top:24px;right:22px}.plano h3{margin-top:0;padding-right:70px}
+  .plano ul{font-size:16px}
+  .passo{grid-template-columns:1fr;gap:20px;max-width:440px;align-content:start}
+  .passo .card{width:min(38vw,20vh);margin:0 auto}
+  .passo .card b{font-size:18px;padding:24px 10px 10px}
+  .passo h1{text-align:center}.passo form{margin-top:18px}
+}
+@media (max-width:719px) and (max-height:640px){.passo .card{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.porta,.cta,.aluno img{transition:none}}
+</style>
+</head>
+<body>
+<header class="topo" id="topo">
+  <div class="barra"><a class="vidro" data-volta href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>Modos</a></div>
+  <div class="capa">
+    <div><h1 id="titulo"></h1><p id="texto"></p><a class="cta" href="#planos" data-item="ver-planos">Ver os planos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="foto"><img id="foto" alt=""></div>
+  </div>
+</header>
+<main>
+  <section id="por-dentro"><h2>Por <em>dentro</em></h2><div class="tres" id="pecas"></div><div class="lista" id="lista" hidden></div></section>
+  <section id="alunos" hidden><h2>Quem já <em>destravou</em></h2><div class="alunos" id="listaAlunos"></div></section>
+  <section id="planos"><h2>Escolha o seu <em>plano</em></h2><div class="planos" id="listaPlanos"></div></section>
+</main>
+<footer class="fim" id="fim">
+  <a class="vidro" data-volta href="./">Trocar de modo</a>
+  <a class="priv" href="privacidade.html">Privacidade</a>
+</footer>
+
+<div class="porta" id="porta" role="dialog" aria-modal="true" aria-labelledby="portaTitulo" hidden>
+  <div class="barra"><a class="vidro" data-volta id="portaVolta" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>Modos</a><!--PREVIA--></div>
+  <div class="passo">
+    <div class="card"><img id="portaFoto" alt=""><b id="portaNome" hidden></b></div>
+    <div><h1 id="portaTitulo">Como eu <em>te chamo?</em></h1>
+      <form id="form" novalidate>
+        <label>Seu nome<input name="nome" autocomplete="name" maxlength="120" placeholder="Nome"></label>
+        <label>WhatsApp com DDD<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(11) 99999-9999"></label>
+        <input class="mel" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="erro" id="erro" role="alert"></p>
+        <button class="cta" id="entrar"><span id="entrarTxt">Continuar</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <small>O Gediel pode te chamar no WhatsApp. <a class="priv" href="privacidade.html" target="_blank" rel="noopener">Privacidade</a></small>
+      </form></div>
+  </div>
+</div>
+<div class="filme" id="filme" hidden><button class="vidro" id="filmeFecha">Voltar</button><div id="filmeTela" style="display:contents"></div></div>
+
+<script src="config.js"></script>
+<script src="content.js"></script>
+<script src="hub-dados.js"></script>
+<script src="hub-capas-locais.js"></script>
+<script src="landing-modos.js?v=5"></script>
+<script src="numeros.js?v=2"></script><!-- antes do resto: é ele que diz se este endereço grava -->
+<script>
+(async () => {
+  const CFG = window.EBG_CONFIG || {}, SB = (CFG.supabaseUrl || '').replace(/\/$/, ''), L = window.LANDING, Q = new URLSearchParams(location.search);
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const quer = (Q.get('m') || '').toLowerCase().replace(/[^\w-]/g, '').slice(0, 40), de = (Q.get('de') || '').replace(/[^\w-]/g, '').slice(0, 30);
+  const volta = './' + (de ? '?de=' + de : ''); $$('[data-volta]').forEach(a => { a.href = volta; });
+  const PRE = SB + '/storage/v1/object/public/capas/', LOC = window.HUB_CAPAS_LOCAIS || {}, img = u => (u || '').startsWith(PRE) && LOC[u.slice(PRE.length)] || u || '';
+
+  const H = await window.HUB_DADOS.carregar(window.EBG, CFG);
+  const M = (H.modos || []).find(m => m.ativo !== false && (L.slug(m) === quer || m.id === quer)) || (L.modos[quer] ? { id: quer, nome: 'Modo ' + ({ fe: 'Fé', intercambio: 'Intercâmbio', filmes: 'Filmes e Séries' }[quer] || quer[0].toUpperCase() + quer.slice(1)), img: L.modos[quer].foto, texto: '' } : null);
+  if (!M) { location.replace(volta); return; }
+  const slug = L.modos[quer] ? quer : L.slug(M), nome = String(M.nome).replace(/^Modo /, ''), X = L.modos[slug] || {};
+  const COD = /^modo\w{6,}/.test(M.id) ? M.nome : M.id;   // o que aparece no painel: modos criados por lá têm um código no lugar do nome
+  window.EBG_MODO = COD;
+  document.title = `${/^Modo /.test(M.nome) ? M.nome : 'Modo ' + nome} · English by Gediel`;
+
+  /* 1 · topo */
+  const [t1, t2] = (X.titulo || `Modo|${nome}`).split('|');
+  $('#titulo').innerHTML = `${esc(t1)} <em>${esc(t2 || '')}</em>`;
+  $('#texto').textContent = X.texto || M.texto || '';
+  const f = $('#foto'); f.src = X.foto || img(M.img); f.style.objectPosition = X.pos || '50% 30%';
+
+  /* 2 · por dentro: cards do Hub (os escolhidos, ou os três primeiros ligados a este modo) */
+  const todos = (H.cards || []).filter(c => c.ativo !== false), serve = c => (c.modos || []).includes(M.id);
+  const pecas = (X.cards ? X.cards.map(id => todos.find(c => c.id === id)) : todos.filter(c => serve(c) && /gratis|membros/.test(c.tipo))).filter(c => c && (c.img || L.fotos[c.id])).slice(0, 3);
+  const curto = t => String(t).split(' · ').pop();
+  $('#pecas').innerHTML = pecas.map(c => { const solta = L.fotos[c.id]; return `<div class="peca${solta ? ' solta' : ''}"><img src="${esc(solta || img(c.img))}" alt="" loading="lazy">${c.tipo === 'gratis' ? '<i class="selo" style="font-style:normal">Grátis</i>' : c.preco ? `<i class="selo" style="font-style:normal">${esc(c.preco)}</i>` : ''}<h3>${esc((L.nomes || {})[c.id] || curto(c.titulo))}</h3></div>`; }).join('');
+  $('#por-dentro').hidden = !pecas.length && !X.lista;
+  if (X.lista) {
+    $('#pecas').hidden = true; $('#lista').hidden = false;
+    $('#lista').innerHTML = `<div class="quadro"><ul>${X.lista.map(([i, n, s]) => `<li><i class="ico"><svg viewBox="0 0 24 24">${L.icones[i]}</svg></i><div><strong>${esc(n)}</strong>${s ? `<small>${esc(s)}</small>` : ''}</div></li>`).join('')}</ul><p class="mais">E muito <em>mais</em></p></div><div class="apoio">${(X.apoio || []).map(([u, p]) => `<figure><img src="${esc(u)}" alt="" loading="lazy" style="object-position:${esc(p)}"></figure>`).join('')}</div>`;
+  }
+
+  /* alunos de verdade, com o vídeo deles: só os que o painel liga a este modo */
+  const cartaz = c => /^English On Mission|em v[ií]deo/i.test(c.sinopse || '') || c.titulo === (c.nome || '').split(' ')[0];
+  const vistos = new Set(), doPainel = todos.filter(c => c.tipo === 'aluno' && c.img);
+  const pronto = c => ({ nome: c.nome, frase: cartaz(c) ? '' : c.titulo, quem: cartaz(c) ? 'Veja o depoimento' : c.nome, img: img(c.img), video: c.video });
+  const meu = id => { const a = (L.alunos || {})[id], c = doPainel.find(x => x.id === (a ? a.de : id)); if (!a || a.de) { if (!c) return null; const b = pronto(c); return a ? { ...b, frase: a.texto, quem: a.quem || b.nome, video: a.post ? '' : b.video, post: a.post } : b; }
+    return { nome: a.nome, frase: a.texto, quem: a.nome + ' · ' + a.quem, img: PRE + 'landing-alunos-' + a.foto, post: a.post }; };
+  const al = [...(X.alunos || []).map(meu), ...doPainel.filter(serve).map(pronto)].filter(c => c && c.img && !vistos.has(c.nome) && vistos.add(c.nome)).slice(0, 6);
+  if (al.length) {
+    const PLAY = '<i class="play"><svg viewBox="0 0 24 24"><path d="M7 4.500v15l12.5-7.500z"/></svg></i>', lista = $('#listaAlunos');
+    const conta = () => { const n = lista.children.length; $('#alunos').hidden = !n; lista.className = 'alunos n' + n; }; 
+    lista.innerHTML = al.map(c => { const dentro = `<img src="${esc(c.img)}" alt="" loading="lazy">${c.video || c.post ? PLAY : ''}<span><strong${(c.frase || '').length > 40 ? ' class="longa"' : ''}>${c.frase ? '“' + esc(c.frase) + '”' : esc(c.nome)}</strong><small>${esc(c.quem)}</small></span>`;
+      return c.video ? `<button class="aluno" data-video="${esc(c.video)}" data-nome="${esc(c.nome)}">${dentro}</button>` : c.post ? `<a class="aluno" href="https://www.instagram.com/p/${esc(c.post)}/" target="_blank" rel="noopener" data-item="aluno-${esc(c.nome)}">${dentro}</a>` : `<div class="aluno">${dentro}</div>`; }).join('');
+    lista.querySelectorAll('.aluno>img').forEach(i => { i.onerror = () => { i.closest('.aluno').remove(); conta(); }; });   // sem foto, sem card
+    conta();
+  }
+  $('#listaAlunos').addEventListener('click', e => { const b = e.target.closest('[data-video]'); if (!b || !/^[\w-]{6,20}$/.test(b.dataset.video)) return;
+    $('#filmeTela').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.video}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Depoimento de ${esc(b.dataset.nome)}"></iframe>`; $('#filme').hidden = false; $('#filmeFecha').focus(); EBG_NUM('clique', 'aluno', b.dataset.nome, 'alunos'); });
+  const fechaFilme = () => { $('#filme').hidden = true; $('#filmeTela').innerHTML = ''; };
+  $('#filmeFecha').addEventListener('click', fechaFilme); $('#filme').addEventListener('click', e => { if (e.target.id === 'filme') fechaFilme(); }); addEventListener('keydown', e => { if (e.key === 'Escape') fechaFilme(); });
+
+  /* 3 · planos: os mesmos do Hub e da plataforma. Indicado: o plano ligado a este modo ou, sem um, o que está em destaque */
+  const ICO = { 'Grátis': '<rect x="3.5" y="9" width="17" height="11.5" rx="2.5"/><path d="M12 9v11.500M2.5 9h19M12 9C9 9 7 7.5 7 5.7 7 4.4 8 3.5 9.2 3.5 11 3.5 12 6 12 9c0-3 1-5.5 2.8-5.500C16 3.5 17 4.4 17 5.7 17 7.5 15 9 12 9"/>',
+    'Mission': '<path d="M12 6.500C10 5 7 4.5 3.5 4.700v13C7 17.5 10 18 12 19.500c2-1.5 5-2 8.5-1.800v-13C17 4.5 14 5 12 6.500zM12 6.500v13"/>',
+    'Inteligente': '<path d="M12 5a3 3 0 0 0-5.8-.9A3.3 3.3 0 0 0 4 9.600a3.6 3.6 0 0 0 .8 6A3.3 3.3 0 0 0 9 19.700a2.8 2.8 0 0 0 3-2.700zM12 5a3 3 0 0 1 5.8-.9A3.3 3.3 0 0 1 20 9.600a3.6 3.6 0 0 1-.8 6A3.3 3.3 0 0 1 15 19.700a2.8 2.8 0 0 1-3-2.7"/>',
+    'Gênio': '<path d="m3.5 8 4.3 4L12 5l4.2 7 4.3-4-1.7 10.500H5.200z"/>' };
+  const pl = (H.planos || []).filter(p => p.ativo !== false && p.nome !== 'Instituição');
+  const ind = pl.find(p => (p.modos || []).includes(M.id)) || pl.find(p => p.destaque);
+  const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+  const link = p => p.acao === 'login' ? 'cadastro.html?u=gratis' + (de ? '&de=' + de : '') : p.acao === 'whatsapp' ? `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(`Oi Gediel! Vim pelo Modo ${nome} e quero o plano ${p.nome}.`)}` : /^https:\/\//.test(p.link || '') ? p.link : '#';
+  $('#listaPlanos').innerHTML = pl.map(p => { const promo = p.promo && p.promoAte && p.promoAte >= hoje ? p.promo : '', gr = p.acao === 'login';
+    return `<div class="plano${p === ind ? ' ind' : ''}${gr ? ' zero' : ''}">${p === ind ? '<i class="dica" style="font-style:normal">Indicado pra você</i>' : ''}<i class="ico"><svg viewBox="0 0 24 24">${ICO[p.nome] || ICO['Inteligente']}</svg></i><h3>${esc(p.nome)}</h3><b>${esc(promo || p.preco)}</b><ul>${String(p.beneficios || '').split('\n').filter(Boolean).slice(0, 5).map(b => /aula particular/i.test(b) ? 'Mentoria individual, paga à parte' : b).map(b => `<li>${esc(b)}</li>`).join('')}${gr ? (X.naoGratis || []).map(b => `<li class="nao" aria-label="Não inclui: ${esc(b)}">${esc(b)}</li>`).join('') : ''}</ul><a href="${esc(link(p))}" data-plano="${esc(p.nome)}" data-item="plano-${esc(p.nome)}">${gr ? 'Começar grátis' : esc(p.botao || 'Quero este')}</a></div>`; }).join('');
+
+  /* dados: nome e WhatsApp vão pro painel (tabela leads: /admin → Contatos e Pessoas), com o modo escolhido e de onde a pessoa veio.
+     No endereço de teste nada é gravado. */
+  const ler = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, guarda = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const uuid = () => crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+  let lead = ler('ebg:lead'), porta = $('#porta'), depois = null;
+  if (!lead || !lead.id || !lead.whatsapp) lead = null;
+  // a fila fica no aparelho até o painel confirmar: queda de rede não perde o contato
+  let corre = null;
+  const manda = () => corre = (corre || Promise.resolve()).then(async () => {
+    if (!window.EBG_VALE) return;
+    let fila = ler('ebg:fila-landing') || [];
+    while (fila.length) {
+      const [t, linha] = fila[0];
+      try { const r = await fetch(`${SB}/rest/v1/${t}`, { method: 'POST', keepalive: true, headers: { apikey: CFG.supabaseAnonKey, Authorization: `Bearer ${CFG.supabaseAnonKey}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(linha) }); if (r.status >= 500 || r.status === 429) return; } catch (e) { return; }
+      fila = (ler('ebg:fila-landing') || []).slice(1); guarda('ebg:fila-landing', fila.length ? fila : null);
+    }
+  });
+  const grava = (t, linha) => { if (!window.EBG_VALE) return; guarda('ebg:fila-landing', [...(ler('ebg:fila-landing') || []), [t, linha]]); manda(); };
+  const fez = (tipo, item, detalhe) => lead && grava('events', { lead_id: lead.id, tipo, item: String(item).slice(0, 80), detalhe: detalhe || null });
+  manda(); addEventListener('online', manda);
+  const origem = () => { const v = window.EBG_VIA && EBG_VIA() || {}; return ['Landing', v.de && 'bio ' + v.de, v.src, v.med, v.camp, v.ref].filter(Boolean).join(' · ').slice(0, 300); };
+
+  const cv = $('#portaFoto'); cv.src = img(M.img) || X.foto; if (!/capas/.test(M.img || '') || /casal/i.test(M.nome)) { $('#portaNome').hidden = false; $('#portaNome').textContent = nome; }
+  const abre = quando => { depois = quando || null; porta.hidden = false; porta.classList.remove('sai'); document.body.classList.add('preso'); $('#entrarTxt').textContent = quando ? 'Continuar' : `Ver o Modo ${nome}`; if (!matchMedia('(pointer: coarse)').matches) $('#form').nome.focus({ preventScroll: true }); };
+  const passa = () => { document.body.classList.remove('preso'); if (depois) { const v = depois; depois = null; location.href = v; return; } scrollTo(0, 0); porta.classList.add('sai'); setTimeout(() => { porta.hidden = true; EBG_VER(); }, 700); };
+  $('#portaVolta').addEventListener('click', e => { if (depois) { e.preventDefault(); depois = null; porta.hidden = true; document.body.classList.remove('preso'); } });
+  const tel = $('#form').whatsapp;
+  tel.addEventListener('input', () => { let d = tel.value.replace(/\D/g, ''); if (tel.value.trim().startsWith('+') || d.length > 11) return; if (d.length > 2) d = `(${d.slice(0, 2)}) ` + (d.length > 6 ? d.slice(2, -4) + '-' + d.slice(-4) : d.slice(2)); tel.value = d; });
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault(); const F = e.target, n = F.nome.value.trim().replace(/\s+/g, ' '), d = tel.value.replace(/\D/g, ''), er = $('#erro'); er.textContent = '';
+    if (n.length < 2) { er.textContent = 'Escreva o seu nome.'; F.nome.focus(); return; }
+    const local = d.length > 11 ? '' : d;   // número do Brasil: DDD de verdade (sem zero) e nada de 99999999
+    if (d.length < 10 || d.length > 13 || (local && (!/^[1-9]{2}/.test(local) || /^(\d)\1{7}$/.test(local.slice(-8))))) { er.textContent = 'Confira o WhatsApp com DDD.'; tel.focus(); return; }
+    const novo = { id: uuid(), nome: n.slice(0, 120), whatsapp: d.length <= 11 ? '55' + d : d, objetivo: X.foco || 'fala', modo: String(COD).slice(0, 40), origem: origem(), dispositivo: navigator.userAgent.slice(0, 300) };
+    try { sessionStorage.setItem('ebg:pre', JSON.stringify({ nome: novo.nome, whatsapp: d })); } catch (x) {}   // o cadastro grátis já abre preenchido
+    if (!F.site.value && window.EBG_VALE) { lead = novo; guarda('ebg:lead', { id: novo.id, nome: novo.nome, whatsapp: novo.whatsapp, objetivo: novo.objetivo }); grava('leads', novo); }
+    EBG_NUM('modo', COD, M.nome, 'dados'); passa();
+  });
+  $('#listaPlanos').addEventListener('click', e => { const a = e.target.closest('[data-plano]'); if (!a) return; fez('clicou', 'plano ' + a.dataset.plano, { modo: COD }); if (!L.DADOS_ANTES && !lead && !window.EBG_PULOU) { e.preventDefault(); abre(a.href); } });
+  window.EBG_PASSA = passa;
+  if (lead) { fez('abriu', 'Modo ' + nome); EBG_VER(); } else if (L.DADOS_ANTES) abre();
+})();
+</script>
+</body>
+</html>
