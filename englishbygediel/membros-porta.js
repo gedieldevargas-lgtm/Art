@@ -36,7 +36,7 @@
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Escolha onde entrar');
   ov.innerHTML = '<div class="pt-box"><div class="pt-grid">' +
     '<button class="pt-btn" id="pt-area"><span class="pt-ic">' + AREA + '</span><span class="pt-t">Área de membros</span></button>' +
-    '<button class="pt-btn" id="pt-bib"><span class="pt-ic">' + BOOK + '</span><span class="pt-t">Linear Bible</span></button>' +
+    '<button class="pt-btn" id="pt-bib"><span class="pt-ic">' + BOOK + '</span><span class="pt-t">Bíblia Linear</span></button>' +
     '</div></div>';
   document.body.appendChild(ov);
 

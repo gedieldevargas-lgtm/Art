@@ -15,7 +15,7 @@
     if(!h){if(b)b.remove();return;}
     if(!b||b.parentNode!==pn){
       if(b)b.remove();
-      b=document.createElement('button');b.id='eom-bib';b.type='button';b.setAttribute('data-notr','1');b.setAttribute('aria-label','Linear Bible');
+      b=document.createElement('button');b.id='eom-bib';b.type='button';b.setAttribute('data-notr','1');b.setAttribute('aria-label','Bíblia Linear');
       b.innerHTML='<img src="img/biblia-linear.png" alt="">';
       b.onclick=function(){if(window.EBG_PORTA&&EBG_PORTA.biblia)EBG_PORTA.biblia();else location.href='https://biblia-bilingue-eom.netlify.app/';};
       pn.appendChild(b);}

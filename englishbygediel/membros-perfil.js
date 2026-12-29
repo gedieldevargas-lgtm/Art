@@ -148,7 +148,7 @@
     else if (x.midia_url) m = '<video src="' + esc(x.midia_url) + '" controls playsinline></video>';
     var n = curt[x.id] || 0, dt = x.criado ? new Date(x.criado).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
     var l = document.createElement('div'); l.id = 'pf-lb';
-    l.innerHTML = '<button type="button" class="x" aria-label="Close">✕</button><div class="bx">' + m + '<div class="tx">' + esc(x.texto || '') + '</div><div class="mt">' + (n ? '❤️ ' + n : '🤍 0') + (dt ? ' · ' + dt : '') + '</div></div>';
+    l.innerHTML = '<button type="button" class="x" aria-label="Fechar">✕</button><div class="bx">' + m + '<div class="tx">' + esc(x.texto || '') + '</div><div class="mt">' + (n ? '❤️ ' + n : '🤍 0') + (dt ? ' · ' + dt : '') + '</div></div>';
     l.addEventListener('click', function (e) { if (e.target === l || e.target.closest('.x')) fechaLb(); });
     document.body.appendChild(l);
   }

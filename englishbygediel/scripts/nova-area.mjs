@@ -62,6 +62,8 @@ try {
   trocaA("eu:function(){return {nivel:ST.nivel,prisma:ST.prisma,", "eu:function(){return {nivel:meuNivel(),prisma:ST.prisma,prismaTop:(ST.prismaRes||{}).top||[],"); trocaA("seq:sequencia(),aulas:(ST.vistas||[]).length,", "seq:sequencia(),aulas:nAulas(),");
   trocaA("vista:function(id){return (ST.vistas||[]).indexOf(id)>=0;}", "vista:function(id){return jaViu(id);}");
   trocaA("alternarVista:function(id){", "alternarVista:function(id){if(souAdmin()){var pn=profNao();if(pn[id])delete pn[id];else pn[id]=1;LS.set('nv_prof_nao',pn);pubJogos();return !pn[id];}");
+  app3 = app3.replace(/var CTX_EN=\{[^}]*\}/g, 'var CTX_EN={}');   // os lugares do checklist ficam no idioma escolhido (antes: inglês depois de alguns acessos)
+  trocaA("'<div class=\"th-sau\" data-notr=\"1\"><span>Welcome, <b>'+E(nm0||'friend')+'</b> 🙏</span>'", "'<div class=\"th-sau\"><span>Que bom te ver'+(nm0?', <b data-notr=\"fixo\">'+E(nm0)+'</b>':'')+'</span>'");
   trocaA("  function festa(k){", "  function festa(k){if(window.NVVIT)return NVVIT.dia(k);");   // checklist completo: a tela nova (nova/vitoria.js)
   // o checklist diário começa no Inteligente e não faz parte do Grátis: vale só na hora de mostrar, venha a lista do padrão ou do banco (a edição dos planos não muda)
   const reCk = '/^\\s*checklist di[aá]rio\\s*$/i';

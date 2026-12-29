@@ -52,7 +52,7 @@
   try{if(localStorage.getItem('ai_fab_x')){var f0=document.getElementById('ai-fab');if(f0)f0.classList.add('oculto');}}catch(_){}
   setInterval(function(){var f=document.getElementById('ai-fab'),l=document.getElementById('login-screen');if(f&&!f.classList.contains('oculto')&&l&&getComputedStyle(l).display==='none'&&!f.classList.contains('show'))f.classList.add('show');},2000);
   window.__iconesTopo=iconesTopo;var ttOrig=window.toggleTheme;if(ttOrig)window.toggleTheme=function(){ttOrig();iconesTopo();};
-  var CTX_EN={'Em Casa':'At home','Acabei de acordar':'Just woke up','Vou pro banho':'Shower time','Prestes a dormir':'About to sleep','No carro':'In the car','No Transporte':'On the go','No Trabalho':'At work','Intervalo do almoço':'Lunch break','Lavando a louça':'Doing the dishes','Limpando a casa':'Cleaning up','Cozinhando':'Cooking','Caminhando':'Out walking','Na Academia':'At the gym','Na fila':'Waiting in line','No sofá':'Chilling on the couch','Só 5 minutos':'Just 5 minutes','Focado pra estudar':'Ready to study','Viajando':'Traveling','No mercado':'At the store','Na igreja':'At church','Com a família':'With family'};
+  var CTX_EN={};
   function acessos(){try{return parseInt(localStorage.getItem('mi_acessos')||'0',10)||0;}catch(e){return 0;}}
   function contaAcesso(){try{if(sessionStorage.getItem('mi_sess_ok'))return;sessionStorage.setItem('mi_sess_ok','1');localStorage.setItem('mi_acessos',String(acessos()+1));}catch(e){}}
   var CTX=[
@@ -834,7 +834,7 @@
     ctxIdioma();
   }
   /* depois de 1 mês de uso da plataforma, os nomes dos lugares passam a aparecer em inglês */
-  var CTX_EN={'Em Casa':'At home','Acabei de acordar':'Just woke up','Vou pro banho':'Shower time','Prestes a dormir':'About to sleep','No carro':'In the car','No Transporte':'Bus, subway, Uber','No Trabalho':'At work','Intervalo do almoço':'Lunch break','Lavando a louça':'Washing dishes','Limpando a casa':'Cleaning the house','Cozinhando':'Cooking','Caminhando':'Walking','Na Academia':'At the gym','Na fila':'Waiting in line','No sofá':'Chilling on the couch','Só 5 minutos':'Only 5 minutes','Focado pra estudar':'Ready to study','Viajando':'Traveling','No mercado':'At the store','Na igreja':'At church','Com a família':'With family'};
+  var CTX_EN={};
   function umMes(){try{var d=U&&U.created_at?new Date(U.created_at):null;if(!d||isNaN(d))return false;return Date.now()-d.getTime()>=30*864e5;}catch(e){return false;}}
   function ctxIdioma(){var en=umMes();[].forEach.call(document.querySelectorAll('.ctx-chip .ct'),function(s){var t=en?s.dataset.en:s.dataset.pt;if(s.textContent!==t)s.textContent=t;});}
   setInterval(ctxIdioma,3000);
@@ -1378,7 +1378,7 @@
       var VERH='<svg class="th-selo" viewBox="0 0 24 24" aria-label="Membro verificado"><path d="M12 1.8l2.6 1.9 3.2-.1 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.1L12 22.2l-2.6-1.9-3.2.1-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.1z" fill="#d4b25c"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#14261c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       var sau=ehM?'<div class="th-sau"><span>Graça e paz, <b>'+E(nm0||'amigo(a)')+'</b></span>'+VERH+'<small>Que bom ter você nessa missão. 🙏</small></div>':'';
       membro=ehM;
-      var sau2=ehM?'<div class="th-sau" data-notr="1"><span>Welcome, <b>'+E(nm0||'friend')+'</b> 🙏</span>'+VERH+'</div>':'';
+      var sau2=ehM?'<div class="th-sau"><span>Que bom te ver'+(nm0?', <b data-notr="fixo">'+E(nm0)+'</b>':'')+'</span>'+VERH+'</div>':'';
       return '<div class="th-hero th-eom" style="padding:18px 20px;min-height:0"><span class="mi-logo th-marca" aria-hidden="true"></span>'+sau2
         +(membro?'':(cf.checkoutEom?'<div class="th-cta"><a class="th-b1" target="_blank" rel="noopener" href="'+E(cf.checkoutEom)+'">Assinar o English on Mission</a></div>':''))
         +(EDIT?'<button class="admin-btn admin-btn-ghost admin-btn-sm" style="margin-top:12px" data-ed="menu-ed" data-k="eom">✏️ Nome, frase e acesso do menu</button>':'')
