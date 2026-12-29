@@ -9,6 +9,8 @@
   var pagina = function (t, h, p) { F.tela(F.topo(p) + '<div class="fl-bb">' + (t ? '<h1>' + t + '</h1>' : '') + h + '</div>'); var o = F.corpo(); if (o) o.scrollTop = 0; };
   var niveis = function (k, L) { return '<div class="fl-nv" role="group" aria-label="Nível">' + ORD.map(function (n) { return '<button type="button" aria-pressed="' + (n === L) + '" data-pt="' + k + ':' + n + '">' + n + '</button>'; }).join('') + '</div>'; };
   function fez() { if (CT) { var c = CT; CT = null; F.marcaTarefa(c); } else F.marcaTarefa(null); }
+  /* capa de livro: a imagem é o botão, com o título dentro (28/12: "uma capa para cada história, como se fosse um livro que a gente está lendo") */
+  var capa = function (ac, img, t, ok, fechada, sub) { return '<button type="button" class="cp" data-pt="' + ac + '"' + (fechada ? ' disabled' : '') + '><span class="cp-i"><img src="nova/img/capas/' + img + '.webp" alt="" loading="lazy" width="480" height="720" onerror="this.remove()"><b lang="en">' + E(t) + '</b>' + (ok ? '<em class="ok">' + ic('check') + '</em>' : fechada ? '<em>' + ic('cadeado', 1) + '</em>' : '') + '</span>' + (sub ? '<small>' + E(sub) + '</small>' : '') + '</button>'; };
   /* perguntas depois de ouvir: uma de cada vez, com som e a certa sempre à mostra */
   function perguntas(el, q, fim) {
     var i = 0, ac = 0; (function uma() {
@@ -25,7 +27,7 @@
   var hv = function (L) { return ((F.le('hist') || {})[L]) || 0; };   // quantos episódios a pessoa terminou nesse nível
   function historia(L) {
     H = { L: L || (H && H.L) || NVN.nivel(), n: 0 }; L = H.L; F.modo({ volta: sai }); var n = hv(L), livre = F.admin();
-    pagina('Ten Past Four', '<p>Leo chega de mochila trocada numa cidade em que o relógio parou.</p>' + niveis('hist', L) + '<div class="fl-li">' + HT.map(function (t, i) { var ab = livre || i <= n; return '<button type="button" class="fl-i" data-pt="ep:' + (i + 1) + '"' + (ab ? '' : ' disabled') + '><em class="pt-n">' + (i < n ? ic('check') : i + 1) + '</em><span><b lang="en">' + t + '</b></span>' + ic(ab ? 'play' : 'cadeado', ab) + '</button>'; }).join('') + '</div>');
+    pagina('Ten Past Four', '<p>Leo chega de mochila trocada numa cidade em que o relógio parou.</p>' + niveis('hist', L) + '<div class="cp-g">' + HT.map(function (t, i) { var ab = livre || i <= n; return capa('ep:' + (i + 1), 'h' + (i + 1), t, i < n, !ab); }).join('') + '</div>');
   }
   function episodio(n) {
     var L = H.L; H.n = n; F.modo({ volta: function () { historia(L); } }); pagina('', '<p>Abrindo o episódio…</p>');
@@ -53,7 +55,7 @@
   var feitos = function () { return F.le('deb') || {}; }, chaveD = function (L, n) { return L + n; };
   function debates(L) {
     G = { L: L || (G && G.L) || NVN.nivel() }; L = G.L; F.modo({ volta: sai }); var f = feitos();
-    pagina('Debates', '<p>Escolha uma pergunta e defenda o seu lado falando.</p>' + niveis('deb', L) + '<div class="fl-li">' + (DB[L] || []).map(function (x, i) { return '<button type="button" class="fl-i" data-pt="dn:' + (i + 1) + '"><i class="fl-d ' + (f[chaveD(L, i + 1)] ? 'ok' : '') + '"></i><span><b lang="en">' + E(x[0]) + '</b>' + (x[1] ? '<small>' + E(x[1]) + '</small>' : '') + '</span>' + ic('dir') + '</button>'; }).join('') + '</div>');
+    pagina('Debates', '<p>Escolha uma pergunta e defenda o seu lado falando.</p>' + niveis('deb', L) + '<div class="cp-g d">' + (DB[L] || []).map(function (x, i) { return capa('dn:' + (i + 1), 'd-' + L.toLowerCase() + '-' + (i + 1), x[0], f[chaveD(L, i + 1)], 0, x[1]); }).join('') + '</div>');
   }
   function debate(n) {
     var L = G.L, x = DB[L][n - 1]; G = { L: L, n: n, tot: 0, pal: 0, usou: {} }; F.modo({ volta: function () { debates(L); } }); pagina('', '<p>Abrindo o debate…</p>');
