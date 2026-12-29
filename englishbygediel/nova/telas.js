@@ -39,16 +39,18 @@
   var M = { aba: 'aulas', ab: null, d: null, li: null };
   async function carregaMat() {
     if (!M.li) M.li = await fetch('livro/aulas/_lista.json?v=1').then(function (r) { return r.json(); }).catch(function () { return []; });
-    var r = await Promise.all([_sb.from('mi_modules').select('id,name,ord').order('ord'), _sb.from('mi_lessons').select('id,module_id,title,ord,published,youtube_url,release_at').order('ord')]);
+    var r = await Promise.all([_sb.from('mi_modules').select('id,name,ord').order('ord'), _sb.from('mi_lessons').select('id,module_id,title,ord,published,youtube_url,release_at' + (prof() ? ',description' : '')).order('ord')]);   // o material da aula está escrito na descrição (livro: ...). Só o professor recebe a lista inteira: pros alunos segue como estava
     var les = r[1].data || []; M.d = (r[0].data || []).map(function (m) { return { m: m, l: les.filter(function (l) { return l.module_id === m.id; }).map(function (l) { var b = W.livroDaAula ? livroDaAula(l) : null; return b && M.li.indexOf(b) >= 0 ? { l: l, b: b } : null; }).filter(Boolean) }; }).filter(function (x) { return x.l.length; });
   }
-  function vista(id) { return !!seguro(function () { return MI_APP.vista(id); }); }
+  function prof() { return !!(W.NVLV && NVLV.pode()); }
+  function vista(id) { return prof() || !!seguro(function () { return MI_APP.vista(id); }); }   // professor: todo material aberto
+  function pdfDe(b) { return ((W.EBG_OVL || []).indexOf(b) >= 0 ? 'nova/pdf/' : 'livro/pdf/') + b + '.pdf'; }   // Listening com conversa nossa tem o e-book dela, o mesmo da tela da aula
   function matHtml() {
     if (!M.d) return '<p class="nv-day">Carregando…</p>';
     return M.d.map(function (x, i) {
       var n = x.l.filter(function (y) { return vista(y.l.id); }).length, on = M.ab === x.m.id;
       return '<div class="mtx' + (on ? ' on' : '') + '"><button type="button" class="hd" data-mtx="' + E(x.m.id) + '" aria-expanded="' + on + '"><span class="im" style="background-image:url(\'' + E(NV.fotoMod(x.m, i)) + '\')"></span><b>' + E(x.m.name) + '</b><span class="q' + (n ? ' y' : '') + '" aria-label="' + n + ' de ' + x.l.length + ' liberados">' + n + '/' + x.l.length + '</span>' + ic('dir') + '</button>'
-        + (on ? '<div class="ls">' + x.l.map(function (y) { var ok = vista(y.l.id); return '<div class="li"><button type="button" class="t" data-mtir="' + E(x.m.id + '|' + y.l.id) + '">' + E(limpa(y.l.title)) + '</button>' + (ok ? '<a class="dl" href="livro/pdf/' + E(y.b) + '.pdf" target="_blank" rel="noopener" download aria-label="Baixar e-book">' + ic('baixar') + '</a>' : '<button type="button" class="dl lk" data-mtir="' + E(x.m.id + '|' + y.l.id) + '" aria-label="Assista à aula pra liberar">' + ic('cadeado') + '</button>') + '</div>'; }).join('') + '</div>' : '') + '</div>';
+        + (on ? '<div class="ls">' + x.l.map(function (y) { var ok = vista(y.l.id); return '<div class="li"><button type="button" class="t" data-mtir="' + E(x.m.id + '|' + y.l.id) + '">' + E(limpa(y.l.title)) + '</button>' + (ok ? '<a class="dl" href="' + E(pdfDe(y.b)) + '" target="_blank" rel="noopener" download aria-label="Baixar e-book">' + ic('baixar') + '</a>' : '<button type="button" class="dl lk" data-mtir="' + E(x.m.id + '|' + y.l.id) + '" aria-label="Assista à aula pra liberar">' + ic('cadeado') + '</button>') + '</div>'; }).join('') + '</div>' : '') + '</div>';
     }).join('');
   }
   function materiais() {
@@ -56,6 +58,7 @@
     if (!w) {
       w = D.createElement('div'); w.id = 'nv-mat'; w.innerHTML = '<div class="nv-seg2" role="tablist"><button type="button" role="tab" data-mta="aulas">Das aulas</button><button type="button" role="tab" data-mta="livros">E-books</button></div><div class="mtl"></div>'; g.parentNode.insertBefore(w, g);
     }
+    if (W.NVLV) NVLV.cartao(w, M.d ? M.d.reduce(function (n, x) { return n + x.l.length; }, 0) : 0);
     p.dataset.aba = M.aba; [].forEach.call(w.querySelectorAll('[data-mta]'), function (b) { b.setAttribute('aria-selected', b.dataset.mta === M.aba); });
     var h = matHtml(), l = w.querySelector('.mtl'); if (l.dataset.h !== h) { l.innerHTML = h; l.dataset.h = h; }
   }
