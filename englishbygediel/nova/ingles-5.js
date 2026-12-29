@@ -1,5 +1,7 @@
 /* ÁREA NOVA · dicionário português : inglês, parte 5. # é um número ou um nome (#1, #2 quando a ordem muda). Texto novo na tela: uma linha aqui. */
 window.EBG_DIC24={
+"✅ Bem-vindo/a!":"✅ Welcome!",
+"✅ Bíblia linear: #, # e # João":"✅ Bíblia Linear: #, # and # John",
 "✅ Checklist pronto:":"✅ Checklist ready:",
 "✅ Confirmado":"✅ Confirmed",
 "✅ Confirmar":"✅ Confirm",

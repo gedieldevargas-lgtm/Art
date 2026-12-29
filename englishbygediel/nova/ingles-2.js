@@ -1,5 +1,7 @@
 /* ÁREA NOVA · dicionário português : inglês, parte 2. # é um número ou um nome (#1, #2 quando a ordem muda). Texto novo na tela: uma linha aqui. */
 window.EBG_DIC21={
+"Deu problema na viagem":"Something went wrong on the trip",
+"Deu trabalho. Deu certo.":"It took work. It paid off.",
 "Devagar":"Slow",
 "Devocionais":"Devotionals",
 "Devocionais gravados":"Recorded devotionals",
@@ -1297,7 +1299,5 @@ window.EBG_DIC21={
 "Na dúvida sobre comida, declare.":"If in doubt about food, declare it.",
 "Na igreja":"At church",
 "Na igreja ou devocional":"At church or devotional",
-"Na janela que abrir, escolha a impressora ou Salvar como PDF.":"In the window that opens, choose the printer or Save as PDF.",
-"Na metade do caminho":"Halfway there",
-"Na sala agora":"In the room now"
+"Na janela que abrir, escolha a impressora ou Salvar como PDF.":"In the window that opens, choose the printer or Save as PDF."
 };

@@ -1,5 +1,7 @@
 /* ÁREA NOVA · dicionário português : inglês, parte 3. # é um número ou um nome (#1, #2 quando a ordem muda). Texto novo na tela: uma linha aqui. */
 window.EBG_DIC22={
+"Na metade do caminho":"Halfway there",
+"Na sala agora":"In the room now",
 "Na sala de espera":"In the waiting room",
 "Na vida real":"In real life",
 "Na última rodada, tente sem olhar":"In the last round, try without looking",
@@ -1297,7 +1299,5 @@ window.EBG_DIC22={
 "Sua língua acompanha o que você sabe. Isso é raro.":"Your tongue keeps up with what you know. That's rare.",
 "Sua mentoria está sendo preparada.":"Your mentoring is being prepared.",
 "Sua mentoria termina em":"Your mentoring ends on",
-"Sua mentoria terminou em":"Your mentoring ended on",
-"Sua nota":"Your rating",
-"Sua nota pra conversação de hoje entra no relatório de":"Your score for today's conversation goes into the report for"
+"Sua mentoria terminou em":"Your mentoring ended on"
 };

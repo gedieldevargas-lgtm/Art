@@ -940,6 +940,7 @@ window.EBG_DIC20={
 "Com tempo pra refletir e orar":"With time to reflect and pray",
 "Com um parceiro de responsabilidade":"With an accountability partner",
 "Combinado nos encontros":"Agreed in the sessions",
+"Combinar pelo WhatsApp":"Arrange on WhatsApp",
 "Combine horários fixos com parceiros ou lives. Sozinho e sem hora marcada tende a render menos.":"Set fixed times with partners or livestreams. Studying alone with no set time tends to be less productive.",
 "Comece a história":"Start the story",
 "Comece com:":"Start with:",
@@ -1012,6 +1013,7 @@ window.EBG_DIC20={
 "Como você está hoje?":"How are you today?",
 "Comparado com #":"Compared with #",
 "Comparado com a mentoria de":"Compared with the mentoring from",
+"Comparado com a mentoria de #":"Compared with the mentoring session of #",
 "Comparando padrões entre frases":"Comparing patterns between sentences",
 "Comparar todos os planos":"Compare all plans",
 "Compare pares confusos (make/do, say/tell).":"Compare confusing pairs (make/do, say/tell).",
@@ -1297,7 +1299,5 @@ window.EBG_DIC20={
 "Destravar a boca":"Loosening up your speech",
 "Detalhes":"Details",
 "Deu certo":"It worked",
-"Deu certo?":"Did it work?",
-"Deu problema na viagem":"Something went wrong on the trip",
-"Deu trabalho. Deu certo.":"It took work. It paid off."
+"Deu certo?":"Did it work?"
 };
