@@ -519,7 +519,7 @@ b,strong,th,h1,h2,h3,h4,h5{font-weight:500}button,input,select,textarea{font-wei
 .on-b{flex:0 0 calc(184px*var(--te));scroll-snap-align:center;border:0;background:none;color:#fff;padding:0;display:grid;justify-items:center;gap:calc(16px*var(--te));cursor:pointer;-webkit-user-select:none;user-select:none;transform:scale(var(--z,.7));opacity:var(--o,.6)}
 .on-b .ph{width:calc(168px*var(--te));height:calc(168px*var(--te));border-radius:50%;background:#12265f center/cover;box-shadow:0 24px 50px -18px rgba(0,0,0,.65),0 0 0 4px rgba(255,255,255,.16);transition:transform .5s cubic-bezier(.3,1.5,.5,1),box-shadow .4s}
 .on-b b{font-size:max(12px,calc(20px*var(--tl)));font-weight:450;white-space:nowrap}
-.on-p{border:0;background:none;color:rgba(255,255,255,.82);font-size:max(12px,calc(16px*var(--tl)));font-weight:500;padding:calc(12px*var(--te)) calc(20px*var(--te));cursor:pointer}
+.on-p{position:relative;z-index:2;border:0;background:none;color:rgba(255,255,255,.82);font-size:max(12px,calc(16px*var(--tl)));font-weight:500;padding:calc(12px*var(--te)) calc(20px*var(--te));cursor:pointer}
 .nv-on.foi .on-est{-webkit-mask:none;mask:none}
 .nv-on.foi h1,.nv-on.foi .on-p,.nv-on.foi .on-b:not(.eu){opacity:0!important;transition:opacity .25s}
 .nv-on.foi .eu .ph{transform:scale(1.22);box-shadow:0 0 0 5px #fff,0 0 0 18px rgba(91,149,255,.5),0 0 90px 30px rgba(91,149,255,.55)}
