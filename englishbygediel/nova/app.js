@@ -875,6 +875,7 @@
   }
 
   /* ───────────────────────── aulas do Programa (pra home) ───────────────────────── */
+  window.NV_BENEF=function(x){var l=(x.beneficios||[]).slice(),tem=function(b){return /^\s*checklist di[aá]rio\s*$/i.test(b);};if(x.k==='gratis')return l.filter(function(b){return !tem(b);});if(x.k==='inteligente'&&!l.some(tem)){var i=l.findIndex(function(b){return /aulas do programa/i.test(b);});l.splice(i<0?l.length:i+1,0,'Checklist diário');}return l;};
   var FLAT=null,hmIdx=-1,TODAS_AULAS=null;
   function profNao(){return LS.get('nv_prof_nao',{});}
   function jaViu(id){return souAdmin()?!profNao()[id]:(ST.vistas||[]).indexOf(id)>=0;}
@@ -2866,7 +2867,7 @@
     if(!p)p=pl.filter(function(x){return x.k==='inteligente';})[0];
     if(cd&&cd.acesso==='produto'&&!p)return {t:cd.titulo,sub:'',img:cd.capa_url,preco:cd.tag,itens:[cd.descricao],url:u};
     var hoje=new Date().toISOString().slice(0,10),pr=p.promo&&p.promoAte&&hoje<=p.promoAte;
-    return {t:'Plano '+p.nome,sub:nome?'Pra liberar '+nome:p.sub,preco:pr?p.promo:p.preco,de:pr?p.preco:'',tag:pr?(p.promoNome||'Promoção'):'',itens:p.beneficios||[],url:u||p.checkout,cor:p.cor,planos:true};
+    return {t:'Plano '+p.nome,sub:nome?'Pra liberar '+nome:p.sub,preco:pr?p.promo:p.preco,de:pr?p.preco:'',tag:pr?(p.promoNome||'Promoção'):'',itens:NV_BENEF(p),url:u||p.checkout,cor:p.cor,planos:true};
   }
   var irOrig=window.irCheckout;
   window.irCheckout=function(url,oque){
@@ -3250,7 +3251,7 @@
   function planosPadrao(){
     var cf=AS().cfg||{};
     return [
-      {k:'gratis',nome:'Grátis',preco:'R$ 0',sub:'Pra conhecer o método',cor:'#64748b',beneficios:['Jogos liberados','Materiais gratuitos','Lives abertas','Bússola de nível'],checkout:'',produtos:[]},
+      {k:'gratis',nome:'Grátis',preco:'R$ 0',sub:'Pra conhecer o método',cor:'#64748b',beneficios:['Checklist diário','Jogos liberados','Materiais gratuitos','Lives abertas','Bússola de nível'],checkout:'',produtos:[]},
       {k:'mission',nome:'Mission',preco:'R$ 25/mês',sub:'Inglês com a Bíblia',cor:'#1f6b4a',beneficios:['Tudo do Grátis','Devocionais gravados','Inglês bíblico na prática','Comunidade do English on Mission','Materiais do EOM'],checkout:cf.checkoutEom||'',produtos:(cf.eom&&cf.eom.length?cf.eom:['English on Mission'])},
       {k:'inteligente',nome:'Inteligente',preco:'6x R$ 297',promo:'6x R$ 197',promoAte:'2026-11-30',promoNome:'Black Friday',sub:'O Programa completo',cor:'#4f6ef7',beneficios:['Tudo do Grátis','Todas as aulas do Programa','Todos os materiais','Lives com replay','Pode pedir aula particular com o Gediel (paga à parte)'],checkout:cf.checkout||'',produtos:(cf.programa||[]).slice()},
       {k:'genio',nome:'Gênio',preco:'6x R$ 329',sub:'Tudo liberado',cor:'#d4a017',destaque:true,tudo:true,beneficios:['Tudo do Inteligente + Mission','Todos os e-books e mini-cursos','Tudo que for lançado, sem pagar de novo','Pode pedir aula particular com o Gediel (paga à parte)'],checkout:'',produtos:['Plano Gênio']},
@@ -3276,7 +3277,7 @@
         +(function(){var hoje=new Date().toISOString().slice(0,10),pr=x.promo&&x.promoAte&&hoje<=x.promoAte;
           if(pr)return '<div class="pl-promo">'+E(x.promoNome||'Promoção')+' · até '+x.promoAte.split('-').reverse().slice(0,2).join('/')+'</div><div class="pl-de">de '+E(x.preco)+'</div><div class="pl-pr">'+E(x.promo)+'</div>';
           return '<div class="pl-pr'+(x.preco?'':' vazio')+'">'+E(x.preco||'Valor sob consulta')+'</div>';})()
-        +'<ul>'+(x.beneficios||[]).filter(function(b){return x.k!=='gratis'||!/^\s*checklist di[aá]rio\s*$/i.test(b);}).map(function(b){return '<li>'+E(b)+'</li>';}).join('')+'</ul>';
+        +'<ul>'+NV_BENEF(x).map(function(b){return '<li>'+E(b)+'</li>';}).join('')+'</ul>';
       if(atual)h+='<div class="pl-ok">✓ Seu plano atual</div>';
       else if(inst)h+='<div class="pl-inst"><label>Quantas pessoas?</label><input type="number" min="2" value="10" id="pl-qtd"></div><button class="pl-btn" data-pl="inst">'+IC('wa-real')+' Combinar pelo WhatsApp</button>';
       else if(x.k==='gratis')h+='<div class="pl-ok sub">Incluído no seu login</div>';

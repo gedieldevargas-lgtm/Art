@@ -56,9 +56,12 @@ try {
   trocaA("eu:function(){return {nivel:ST.nivel,prisma:ST.prisma,", "eu:function(){return {nivel:meuNivel(),prisma:ST.prisma,prismaTop:(ST.prismaRes||{}).top||[],"); trocaA("seq:sequencia(),aulas:(ST.vistas||[]).length,", "seq:sequencia(),aulas:nAulas(),");
   trocaA("vista:function(id){return (ST.vistas||[]).indexOf(id)>=0;}", "vista:function(id){return jaViu(id);}");
   trocaA("alternarVista:function(id){", "alternarVista:function(id){if(souAdmin()){var pn=profNao();if(pn[id])delete pn[id];else pn[id]=1;LS.set('nv_prof_nao',pn);pubJogos();return !pn[id];}");
-  // o checklist diário não faz parte do Grátis: a linha sai do card, venha ela da lista padrão ou da que está salva no banco
-  trocaA("beneficios:['Checklist diário','Jogos liberados'", "beneficios:['Jogos liberados'");
-  trocaA("'<ul>'+(x.beneficios||[]).map(", "'<ul>'+(x.beneficios||[]).filter(function(b){return x.k!=='gratis'||!/^\\s*checklist di[aá]rio\\s*$/i.test(b);}).map(");
+  // o checklist diário começa no Inteligente e não faz parte do Grátis: vale só na hora de mostrar, venha a lista do padrão ou do banco (a edição dos planos não muda)
+  const reCk = '/^\\s*checklist di[aá]rio\\s*$/i';
+  trocaA("  var FLAT=null,hmIdx=-1,TODAS_AULAS=null;", `  window.NV_BENEF=function(x){var l=(x.beneficios||[]).slice(),tem=function(b){return ${reCk}.test(b);};if(x.k==='gratis')return l.filter(function(b){return !tem(b);});if(x.k==='inteligente'&&!l.some(tem)){var i=l.findIndex(function(b){return /aulas do programa/i.test(b);});l.splice(i<0?l.length:i+1,0,'Checklist diário');}return l;};
+  var FLAT=null,hmIdx=-1,TODAS_AULAS=null;`);
+  trocaA("'<ul>'+(x.beneficios||[]).map(", "'<ul>'+NV_BENEF(x).map(");
+  trocaA("itens:p.beneficios||[],", "itens:NV_BENEF(p),");
   fs.writeFileSync(path.join(raiz, 'nova/app.js'), '/* GERADO por scripts/nova-area.mjs a partir de membros-app.js. Não editar aqui. */\n' + app3);
   troca(/membros-app\.js\?v=\d+/, v('nova/app.js'), 'o membros-app.js');
   troca(/<script src="sb-fallback\.js[^>]*><\/script>/, h.match(/<script src="sb-fallback\.js[^>]*><\/script>/)[0] + '\n' + js('nova/leve.js'), 'o sb-fallback.js');
