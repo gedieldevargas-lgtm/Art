@@ -7,10 +7,10 @@
   /* frequência: texto, encontros por mês, e em que colunas da semana ele aparece (o dia de verdade é sempre a combinar) */
   var FR = { mes: ['1x por mês', 1, [1]], quinz: ['A cada 15 dias', 2, [1]], x1: ['1x por semana', 4, [1]], x2: ['2x por semana', 8, [0, 2]], x3: ['3x por semana', 12, [0, 2, 4]], x4: ['4x por semana', 16, [0, 1, 2, 4]], int: ['Todos os dias', 30, [0, 1, 2, 3, 4, 5, 6]], hora: ['Nos dias que você escolher', 4, [1]], livre: ['No ritmo de cada mês', 0, [1]] };
   var MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'], SEMANA = { 1: [0], 2: [0, 2], 3: [0, 2, 4], 4: [0, 1, 2, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 4, 5, 6] };
-  var TIPO = { ind: ['Individual', 'Encontros só seus'], casal: ['Casal', 'Encontros só de vocês dois'], grupo: ['Grupo', 'Encontros só do seu grupo'], pres: ['Presencial', 'Encontros frente a frente'] };
+  var TIPO = { ind: ['Individual', 'Mentorias individuais'], casal: ['Casal', 'Mentorias só de vocês dois'], grupo: ['Grupo', 'Mentorias só do seu grupo'], pres: ['Presencial', 'Mentorias frente a frente'] };
   /* lives que entram na semana. cor e ícone são os da página; o dia é o da plataforma (telas de Lives). Interação e conversação são na quinta.
      CULTURE: 'mes' = 1x por mês (2ª terça), não soma na semana; 'sem' = toda terça, soma 1 hora. Só o Gediel decide isso */
-  var CULTURE = 'mes', LIVE = { cul: { n: 'Culture English', dia: 1, m: 60, mes: CULTURE === 'mes' }, viv: { n: 'Conversação em grupo', dia: 3 }, dev: { n: 'Devocional em inglês', dia: 5, m: 60 } };
+  var CULTURE = 'mes', /* opc: o Gediel está ao vivo naquele horário e vai quem quiser (pedido dele, 28/12 21h41). Aparece na semana, mas não soma no tempo */ LIVE = { cul: { dia: 1, m: 60, mes: CULTURE === 'mes', opc: 1 }, viv: { dia: 3 }, dev: { dia: 5, m: 60, opc: 1 } };
   var pl = function (n, a, b) { return n + ' ' + (n === 1 ? a : b); }, hm = function (m) { var h = Math.floor(m / 60), r = m % 60; return h ? h + 'h' + (r ? String(r).padStart(2, '0') : '') : r + ' min'; };
   var rs = function (n) { n = +n || 0; return 'R$\u00a0' + n.toLocaleString('pt-BR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
   var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); }, rep = function (n, k) { var l = []; while (k-- > 0) l.push(n); return l; }, soma = function (l) { return l.reduce(function (a, b) { return a + b; }, 0); }, junta = function (l) { return / e /.test(l.join('')) ? l.join(', ') : l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1]; };
@@ -27,16 +27,16 @@
   var ritmo = function (p) { return p.f !== 'livre' ? FR[p.f][0] : igual(p) ? cap(vezes(p.ms[0])) : trechos(p.ms).length < 4 && frase(p).length < 61 ? cap(frase(p)) : FR.livre[0]; };
   /* entregáveis prontos. v = a cena que ele desenha na página. Tudo pode ser reescrito na tela de preenchimento */
   var LIB = {
-    enc: function (p) { return { t: TIPO[p.t][1], d: 'Ao vivo com o Gediel, com correção na hora.', f: ritmo(p), q: pl(p.ec, 'encontro', 'encontros') + ' de ' + hm(p.du), c: p.t === 'pres' ? 'Presencial' : 'Sala de vídeo da plataforma', v: p.t === 'pres' ? 'foto' : 'sala', im: 'mesa' }; },
+    enc: function (p) { return { t: TIPO[p.t][1], d: 'Ao vivo com o Gediel, com correção na hora.', f: ritmo(p), q: pl(p.ec, 'mentoria', 'mentorias') + ' de ' + hm(p.du), c: p.t === 'pres' ? 'Presencial' : 'Sala de vídeo da plataforma', v: p.t === 'pres' ? 'foto' : 'sala', im: 'mesa' }; },
     diag: function () { return { t: 'Diagnóstico completo', d: 'Seu nível de hoje e o seu jeito de aprender.', f: 'Na primeira semana', q: '2 testes', c: 'Celular ou computador', v: 'nivel', im: 'digital' }; },
     plat: function (p) { return { t: 'Plataforma completa', d: 'Aulas, exercícios e jogos num lugar só.', f: 'Quando você quiser', q: pl(p.me, 'mês', 'meses') + ' de acesso', c: 'Celular ou computador', v: 'capas', im: 'tela' }; },
     pra: function (p) { return { t: 'Prática de todo dia', d: 'Um checklist curto, que cabe na sua rotina.', f: pl(p.dd, 'dia', 'dias') + ' por semana', q: hm(p.pd) + ' por dia', c: 'Checklist da plataforma', v: 'lista', im: 'mapa' }; },
     voz: function () { return { t: 'Treino de fala', d: 'Conversa por voz com IA, pra errar sem plateia.', f: 'Junto da prática do dia', q: 'Livre', c: 'Por voz, no celular', v: 'onda', im: 'som' }; },
-    viv: function (p) { return { t: 'Conversação em grupo', d: 'Ao vivo, com gente do seu nível.', f: 'Quinta', q: hm(p.vi), c: 'Ao vivo, na plataforma', v: 'grupo', im: 'mesa' }; },
-    rel: function () { return { t: 'Relatório da sua evolução', d: 'O que melhorou e o próximo passo, gerado sempre depois de cada encontro.', f: 'Depois de cada encontro', q: 'Um por encontro', c: 'Na plataforma', v: 'ficha', im: 'degrau' }; },
+    viv: function (p) { return { t: 'Interação em grupo', d: 'Jogos, quizzes e aulas ao vivo, com gente do seu nível.', f: 'Quinta', q: hm(p.vi), c: 'Ao vivo, na plataforma', v: 'grupo', im: 'mesa' }; },
+    rel: function () { return { t: 'Relatório da sua evolução', d: 'O que melhorou e o próximo passo, gerado sempre depois de cada mentoria.', f: 'Depois de cada mentoria', q: 'Um por mentoria', c: 'Na plataforma', v: 'ficha', im: 'degrau' }; },
     duv: function () { return { t: 'Dúvidas com o Gediel', d: 'Travou no meio da semana? Pergunte e ele responde.', f: 'Quando precisar', q: 'Direto com ele', c: 'Na plataforma', v: 'papo', im: 'fone' }; },
-    cul: function () { return { t: 'Culture English', d: 'Inglês com séries e filmes, ao vivo.', f: CULTURE === 'mes' ? 'Terça, 1x por mês' : 'Toda terça', q: '1h', c: 'Ao vivo, na plataforma', v: 'live', im: 'tela' }; },
-    dev: function () { return { t: 'Devocional em inglês', d: 'Leitura e conversa em inglês, ao vivo.', f: 'Sábado de manhã', q: '1h', c: 'Ao vivo, na plataforma', v: 'live', im: 'livro' }; }
+    cul: function () { return { t: 'Culture English', d: 'Inglês com séries, filmes e música.', f: CULTURE === 'mes' ? 'Terça, 1x por mês' : 'Toda terça', q: '1h, opcional', c: 'Ao vivo, na plataforma', v: 'live', im: 'tela' }; },
+    dev: function () { return { t: 'Devocional em inglês', d: 'Inglês com a Bíblia, música e oração.', f: 'Sábado de manhã', q: '1h, opcional', c: 'Ao vivo, na plataforma', v: 'live', im: 'livro' }; }
   };
   /* pacote que o cliente monta: no 1º mês escolhe por semana, nos outros por mês. Cada opção é [encontros no mês, valor do mês], sempre com o valor que o Gediel digitou. Sem valor, a opção não aparece */
   var MOA = [4, 8, 12], MOB = [1, 2, 4, 8], MOT = { a: { 4: ['1x', 'por semana'], 8: ['2x', 'por semana'], 12: ['3x', 'por semana'] }, b: { 1: ['1', 'por mês'], 2: ['2', 'por mês'], 4: ['4', 'por mês'], 8: ['8', 'por mês'] } };
@@ -83,11 +83,11 @@
   function semana(p) {
     var d = [0, 1, 2, 3, 4, 5, 6].map(function () { return {}; }), l = [], t = 0, enc = tem(p, 'enc'), n = p.f === 'int' ? 7 : p.f === 'hora' ? 1 : Math.max(1, Math.min(7, Math.ceil(Math.max.apply(null, p.ms) / 4)));
     if (tem(p, 'pra')) { for (var i = 0; i < p.dd; i++) d[i].pra = p.pd; t += p.pd * p.dd; l.push({ k: 'pra', t: 'Prática do dia', s: hm(p.pd) + ' por dia, ' + (p.dd === 7 ? 'todo dia' : pl(p.dd, 'dia', 'dias') + ' por semana'), tot: t }); }
-    ['cul', 'viv', 'dev'].forEach(function (k) { if (!tem(p, k)) return; var v = LIVE[k], m = v.m || p.vi; d[v.dia][k] = m; if (!v.mes) t += m; l.push({ k: k, t: v.n, s: ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado de manhã', 'Domingo'][v.dia] + ', ' + hm(m) + (v.mes ? ', 1x por mês' : ''), mes: v.mes, tot: t }); });
+    ['cul', 'viv', 'dev'].forEach(function (k) { if (!tem(p, k)) return; var v = LIVE[k], m = v.m || p.vi, e = p.en.filter(function (x) { return x.k === k; })[0]; d[v.dia][k] = m; if (!v.mes && !v.opc) t += m; l.push({ k: k, t: e.t, d: e.d, s: (v.opc ? ['Opcional: ao vivo na segunda', 'Opcional: ao vivo na terça', 'Opcional: ao vivo na quarta', 'Opcional: ao vivo na quinta', 'Opcional: ao vivo na sexta', 'Opcional: ao vivo no sábado de manhã', 'Opcional: ao vivo no domingo'] : ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado de manhã', 'Domingo'])[v.dia] + ', ' + hm(m) + (v.mes ? ', 1x por mês' : ''), mes: v.mes, tot: t }); });
     if (enc) l.push({ k: 'enc', t: TIPO[p.t][1], n: n, op: n > 4 ? [n] : [1, 2, 3, 4], tot: t + n * p.du });
     var mx = 60; d.forEach(function (x) { var z = enc ? p.du : 0; for (var k in x) z += x[k]; mx = Math.max(mx, z); }); /* quando é que a semana fica assim: ritmo que muda ao longo do plano diz o mês mais cheio */
     var top = Math.max.apply(null, p.ms), ms = p.ms.map(function (x, k) { return x === top ? k : -1; }).filter(function (k) { return k >= 0; }), a = ms[0], b = ms[ms.length - 1];
-    return { d: d, l: l, mx: mx, base: t, n: n, q: top < 4 ? 'na semana de encontro' : igual(p) || p.f === 'hora' ? 'por semana' : 'por semana ' + (b - a === ms.length - 1 ? quando(p, a, b + 1) : 'nos meses mais cheios') };
+    return { d: d, l: l, mx: mx, base: t, n: n, q: top < 4 ? 'na semana de mentoria' : igual(p) || p.f === 'hora' ? 'por semana' : 'por semana ' + (b - a === ms.length - 1 ? quando(p, a, b + 1) : 'nos meses mais cheios') };
   }
   /* o plano inteiro: encontros em cada mês (ou por semana, em plano curto de ritmo igual) e que etapa cobre cada coluna */
   function caminho(p) {
@@ -95,7 +95,7 @@
     var fa = p.fa.slice(0, Math.min(p.fa.length, u)), n = fa.length;
     return { c: c, lb: c.map(function (z, k) { return sem ? 'Semana ' + (k + 1) : p.mi ? cap(mes(p, k)) : 'Mês ' + (k + 1); }), sem: sem, fa: fa.map(function (f, k) { var a = Math.floor(k * u / n), b = Math.floor((k + 1) * u / n), z = 0; for (i = 0; i < b; i++) z += c[i]; return { a: a, b: b, t: f[0], d: f[1], q: cap(sem ? (b - a === 1 ? 'semana ' + b : 'semanas ' + (a + 1) + ' a ' + b) : periodo(p, a, b)), z: z }; }) };
   }
-  var plano = function (p) { var d = p.f === 'int' ? '30 dias' : pl(p.me, 'mês', 'meses'); return TIPO[p.t][0] + ', ' + (p.f === 'hora' ? pl(p.ec, 'encontro', 'encontros') + ', ' + d : igual(p) ? ritmo(p).toLowerCase() + ', ' + d : p.ec + ' encontros em ' + d + (trechos(p.ms).length < 4 ? ': ' + frase(p) : '')); };
+  var plano = function (p) { var d = p.f === 'int' ? '30 dias' : pl(p.me, 'mês', 'meses'); return TIPO[p.t][0] + ', ' + (p.f === 'hora' ? pl(p.ec, 'mentoria', 'mentorias') + ', ' + d : igual(p) ? ritmo(p).toLowerCase() + ', ' + d : p.ec + ' mentorias em ' + d + (trechos(p.ms).length < 4 ? ': ' + frase(p) : '')); };
   /* o valor é sempre o que o Gediel digitou. vt: por mês, no total, ou um valor em cada mês (aí o total é a soma) */
   function valor(x, me, p) {
     if (x.vt === 'meses') { var s = Math.round(soma(x.vs) * 100) / 100, f = trechos(x.vs).filter(function (y) { return y.n; }); return { g: rs(s), ao: 'no total', l: '', t: s, fx: f.map(function (y) { return [cap(periodo(p || x, y.a, y.b)), rs(y.n) + (y.b - y.a > 1 ? ' por mês' : '')]; }), z: junta(f.map(function (y) { return rs(y.n) + (y.b - y.a > 1 ? ' por mês ' : ' ') + quando(p || x, y.a, y.b); })) }; }
