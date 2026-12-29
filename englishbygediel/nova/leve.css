@@ -1,0 +1,14 @@
+/* ÁREA NOVA · leveza. Mesmo visual, menos trabalho pro aparelho.
+   1. O vidro do painel: o desfoque de 34px era refeito a cada quadro na tela inteira, atrás de um painel 93% opaco e sobre uma foto parada.
+      Agora a foto já vem desfocada (img/silk-*-vidro.webp, 2 a 4 KB). Trocou a foto de fundo? Gere o par desfocado também. */
+@font-face{font-family:'Albert Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(../fonts/albert-sans-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Albert Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(../fonts/albert-sans.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.nova body{--vidro:url(img/silk-azul-vidro.webp)}
+.nova body:not(.prp-on):not(.theme-eom){--vidro:url(img/silk-marinho-vidro.webp)}
+.nova body.theme-eom{--vidro:url(img/silk-verde-vidro.webp)}
+.nova body::before,.nova body:not(.prp-on):not(.theme-eom)::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(var(--panel),var(--panel)),var(--vidro) center/cover fixed}
+@media(max-width:680px){.nova body::before,.nova body:not(.prp-on):not(.theme-eom)::before{background-attachment:scroll}}
+/* 2. janelas fechadas ficavam na frente da tela toda pedindo desfoque de 0px: só desfoca a que está aberta */
+.nova :is(.modal-overlay,.sheet-overlay,.admin-pass-modal):not(.open){-webkit-backdrop-filter:none;backdrop-filter:none}
+/* 3. enquanto a página monta, atrás do login, não baixa os ícones antigos que a área nova troca pelos de linha */
+.nova:not(.nv-ok) .ic3d{display:none!important}

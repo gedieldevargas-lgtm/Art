@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conferir vídeos e podcasts</title>
+<style>body{font:16px/1.5 system-ui;margin:24px;max-width:760px}h1{font-size:26px}li.no{color:#b3261e;font-weight:600}#q{position:fixed;right:12px;bottom:12px;width:240px;height:135px}pre{white-space:pre-wrap;word-break:break-all;font-size:11px}</style></head><body>
+<h1>Conferir vídeos e podcasts</h1><p id="r">Preparando…</p><ul id="l"></ul><pre id="j"></pre><div id="q"><div id="y"></div></div>
+<script src="nivel-midia.js"></script><script>
+/* toca cada vídeo (mudo, no próprio site) e abre cada mp3; mostra só o que falhou. ?so=B1 confere um nível; ?ids=a,b confere só esses; ?de=0&ate=40 confere um pedaço */
+(function(){var q=new URLSearchParams(location.search),A=[],J={},f=0;Object.keys(NVM.M).forEach(function(n){if(!q.get('so')||q.get('so')===n)NVM.M[n].forEach(function(m){A.push([n].concat(m));});});if(q.get('ids')){var so=q.get('ids').split(',');A=A.filter(function(x){return so.indexOf(x[2])>=0;});}if(q.get('ate'))A=A.slice(+q.get('de')||0,+q.get('ate'));
+var V=A.filter(function(x){return x[1]!=='p';}),P=A.filter(function(x){return x[1]==='p';}),i=0,falta=A.length,Y,tm,ok=false;
+function fim(x,bom,d,m){J[x[2]]=[bom?1:0,Math.round(d||0)].concat(m?[m]:[]);if(!bom){f++;var e=document.createElement('li');e.className='no';e.textContent=x[0]+' · '+x[3]+' · '+m;document.getElementById('l').appendChild(e);}falta--;document.getElementById('r').textContent=falta?'Faltam '+falta+' de '+A.length:'Pronto: '+(A.length-f)+' funcionam, '+f+' com problema.';if(!falta)document.getElementById('j').textContent=JSON.stringify(J);}
+P.forEach(function(x){var a=new Audio(),d=false,s=function(b,m){if(d)return;d=true;fim(x,b,a.duration,m);a.src='';};a.preload='metadata';a.onloadedmetadata=function(){s(true);};a.onerror=function(){s(false,'áudio não abre');};setTimeout(function(){s(false,'áudio demorou');},45000);a.src=x[2];});
+function prox(){clearTimeout(tm);ok=false;if(i>=V.length)return;Y.mute();Y.loadVideoById(V[i][2]);tm=setTimeout(function(){pronto(false,'não tocou');},40000);}
+function pronto(b,m){if(ok)return;ok=true;fim(V[i],b,b?Y.getDuration():0,m);i++;setTimeout(prox,150);}
+window.onYouTubeIframeAPIReady=function(){Y=new YT.Player('y',{width:240,height:135,host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{onReady:prox,onStateChange:function(e){if(e.data===1&&Y.getVideoData().video_id===(V[i]||[])[2])pronto(true);},onError:function(e){pronto(false,'erro '+e.data);}}});};
+if(V.length){var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);}})();
+</script></body></html>

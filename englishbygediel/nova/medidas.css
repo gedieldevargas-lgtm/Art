@@ -1,0 +1,10 @@
+/* ÁREA NOVA · medidas da tela (28/12). Explicação em nova/tamanho.js. Vale também dentro dos jogos. */
+:root{--tk:1;--tm:0px;--tl:calc(.9*var(--tk));--te:calc(.84*var(--tk))}
+:root[data-tam="compacto"]{--tl:calc(.82*var(--tk));--te:calc(.72*var(--tk))}
+:root[data-tam="grande"]{--tl:calc(1.04*var(--tk));--te:calc(1*var(--tk))}
+@media(min-width:1700px) and (min-height:850px){:root{--tk:1.08}}
+@media(min-width:681px) and (max-width:1000px),(min-width:681px) and (max-height:620px){:root{--tk:.94}}
+@media(max-width:680px){:root{--tl:.94;--te:.9}:root[data-tam="compacto"]{--tl:.87;--te:.8}:root[data-tam="grande"]{--tl:1.06;--te:1}}
+@media(max-width:680px) and (pointer:fine){:root{--tl:.9;--te:.82}:root[data-tam="compacto"]{--tl:.83;--te:.72}:root[data-tam="grande"]{--tl:1.02;--te:.96}}
+@media(pointer:coarse){:root{--tm:44px}input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select{font-size:max(16px,calc(17px*var(--tl)))!important}}
+b,strong,th,h1,h2,h3,h4,h5{font-weight:500}button,input,select,textarea{font-weight:400}
