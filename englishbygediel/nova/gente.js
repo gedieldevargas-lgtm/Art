@@ -72,7 +72,8 @@
   function est(id) { if (souProf() || ehProf(id)) return { st: 'colega', fixo: 1 }; return (P.col || []).filter(function (x) { return x.u === id; })[0] || { st: 'nada' }; }
   function botao(id, g) {
     var s = est(id).st, c = g ? 'nv-btn' : 'gp-b'; if (/professor/.test(((P.nomes || {})[id] || {}).plano || '')) return '<button type="button" class="' + c + ' m" data-gp="prof">' + ic('conversa') + 'Conversar</button>';
-    if (s === 'colega' && !podeConv(id)) return '';
+    var ch = NV.chat && NV.chat.ligado(); if (ch && s === 'colega' && !NV.chat.pode(id)) return ''; if (ch && g && s !== 'colega' && NV.chat.pode(id)) return '<span class="cht-du"><button type="button" class="' + c + '" data-gp="conv" data-u="' + E(id) + '">' + ic('conversa') + 'Conversar</button>' + '<button type="button" class="' + c + ' m2" data-gp="' + (s === 'pedi' ? 'desf' : s === 'pediu' ? 'ok' : 'add') + '" data-u="' + E(id) + '">' + (s === 'pedi' ? 'Pedido enviado' : s === 'pediu' ? 'Aceitar' : 'Adicionar') + '</button></span>';   // no chat (nova/chat.js) quem está no Programa conversa sem ser colega
+    if (s === 'colega' && !ch && !podeConv(id)) return '';
     return s === 'colega' ? '<button type="button" class="' + c + ' m" data-gp="conv" data-u="' + E(id) + '">' + ic('conversa') + 'Conversar</button>' : s === 'pedi' ? '<button type="button" class="' + c + ' q" data-gp="desf" data-u="' + E(id) + '">Pedido enviado</button>' : s === 'pediu' ? '<button type="button" class="' + c + '" data-gp="ok" data-u="' + E(id) + '">Aceitar</button>' : '<button type="button" class="' + c + '" data-gp="add" data-u="' + E(id) + '">' + ic('novo-usuario') + 'Adicionar</button>';
   }
   async function mexe(a, id) {
@@ -97,7 +98,7 @@
   async function pessoa(id, nome, volta) {
     if (!id) return; var ja = D.querySelector('.fol .gp-pe'); if (!volta) { if (!ja) trilha = []; else if (ja.dataset.u && ja.dataset.u !== id) trilha.push(ja.dataset.u); } await eu(); if (P.eu && id === P.eu.id) { NV.fechaFolha(); return NV.go ? NV.go('perfil') : goTo('perfil'); }
     var o = NV.folha('<div class="gp-pe" data-u="' + E(id) + '"><p class="gp-z">Carregando</p></div>', 'fo-gp', 'Perfil');
-    var r = await Promise.all([nomes(), colegas(), q(_sb.from('mi_perfil_pub').select('nivel,ofensiva,vistas').eq('user_id', id).limit(1)), q(_sb.from('mi_conquistas').select('badge').eq('user_id', id)), q(_sb.from('mi_feed_posts').select('texto,criado,tipo').eq('user_id', id).order('criado', { ascending: false }).limit(12)), q(_sb.from('mi_colegas').select('id,para,aceito_em').eq('de', id)), q(_sb.from('mi_colegas').select('id,de,aceito_em').eq('para', id)), regra(), ment()]);
+    var r = await Promise.all([nomes(), colegas(), q(_sb.from('mi_perfil_pub').select('nivel,ofensiva,vistas').eq('user_id', id).limit(1)), q(_sb.from('mi_conquistas').select('badge').eq('user_id', id)), q(_sb.from('mi_feed_posts').select('texto,criado,tipo').eq('user_id', id).order('criado', { ascending: false }).limit(12)), q(_sb.from('mi_colegas').select('id,para,aceito_em').eq('de', id)), q(_sb.from('mi_colegas').select('id,de,aceito_em').eq('para', id)), regra(), ment(), NV.chat ? NV.chat.pessoas() : 0]);
     var n = (r[0][id] || {}).nome || nome || (prof() ? 'Aluno' : 'Colega'), pub = (r[2] || [])[0] || {}, cq = r[3] || [], po = (r[4] || []).filter(function (x) { return x.texto && !x.tipo; }).slice(0, 4), pr = /professor/.test((r[0][id] || {}).plano || ''), nc = (r[5] || []).concat(r[6] || []).filter(function (x) { return x.aceito_em && !ehProf(x.para || x.de); }).length + 1;   // o professor conta como colega de todos
     if (pr) nc = Object.keys(r[0]).filter(function (i) { return i !== id && !ehProf(i); }).length;
     /* quem são os colegas desta pessoa: foto e nome, e o toque abre o perfil de cada um (29/12). O professor é colega de todos */
@@ -143,7 +144,7 @@
   }
   /* mensagens novas e pedidos de colega: um pontinho no perfil e no Menu */
   async function conta() {
-    var u = await eu(); if (!u || D.hidden) return; var a = await Promise.all([q(_sb.from('mi_conversas').select('id').eq('para', u.id).is('lido_em', null).limit(99)), colegas(true)]); P.novas = (a[0] || []).length; var pd = souProf() ? 0 : (P.col || []).filter(function (x) { return x.st === 'pediu'; }).length;
+    var u = await eu(); if (!u || D.hidden) return; var a = await Promise.all([NV.chat && NV.chat.ligado() ? [] : q(_sb.from('mi_conversas').select('id').eq('para', u.id).is('lido_em', null).limit(99)), colegas(true)]); P.novas = NV.chat && NV.chat.ligado() ? NV.chat.novas() : (a[0] || []).length; var pd = souProf() ? 0 : (P.col || []).filter(function (x) { return x.st === 'pediu'; }).length;
     D.body.classList.toggle('gp-novo', P.novas + pd > 0); var b = $('gp-nv'); if (b) { b.textContent = P.novas; b.hidden = !P.novas; }
   }
   setTimeout(conta, 6000); setInterval(conta, 90000);
@@ -209,7 +210,7 @@
     if (f) { var p = f.closest('[data-p]'), r = await q(_sb.from('mi_feed_posts').select('user_id,nome').eq('id', p.dataset.p).limit(1)); if (r && r[0]) pessoa(r[0].user_id, r[0].nome); }
   }, true);
 
-  NV.pessoa = pessoa; NV.colegas = lista; NV.eu = eu;
+  NV.pessoa = pessoa; NV.colegas = lista; NV.eu = eu; NV.av = av; NV.fotos = fotos; NV.nomes = nomes;
   function olha() { var n = $('pane-perfil'); if (!n) return setTimeout(olha, 500); new MutationObserver(function () { perfil(n); }).observe(n, { childList: true }); perfil(n); }
   olha(); setTimeout(function () { [].forEach.call(D.querySelectorAll('#nav-suporte span:last-child'), function (s) { s.textContent = 'Fale com o professor'; }); }, 0);
 })();

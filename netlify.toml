@@ -10,7 +10,7 @@
 
 # só na prévia: a área por dentro com uma aluna de mentira (previa.html). Na publicação ela não existe
 [context.deploy-preview]
-  command = "node scripts/capas-hub.mjs && node scripts/nova-area.mjs && node scripts/previa.mjs"
+  command = "node scripts/capas-hub.mjs && node scripts/nova-area.mjs && node scripts/previa.mjs && node scripts/material-fechado.mjs"
 
 # cadastra sozinho os devocionais da playlist do YouTube na área de membros
 [functions."devocionais-sync"]
