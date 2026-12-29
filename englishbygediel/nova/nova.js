@@ -102,7 +102,7 @@
     var p = $('pane-mais'); if (!p) return; var h = '', cel = celular();
     var it = function (k, t, trava) { h += '<button type="button" data-nvgo="' + k + '">' + ic(icDe(k) || 'brilho') + (trava ? '<i class="nv-sel">' + svg('cadeado', 1) + '</i>' : '') + '<span>' + E(t) + '</span></button>'; };
     it('perfil', 'Meu perfil');
-    it('biblia', 'Bíblia Linear', !!(window.NVR && NVR.biblia && !NVR.biblia()));
+    if (!cel) it('biblia', 'Bíblia Linear', !!(window.NVR && NVR.biblia && !NVR.biblia()));   // no celular ela mora só dentro do English on Mission (29/12)
     var vis = [].filter.call(D.querySelectorAll('.sidebar .nav-pill'), function (n) { var k = chave(n); if (!k || k === 'mais' || JUNTO.indexOf(k) >= 0 || !visivel(n)) return false; return cel ? ['home', 'maratona', 'lives', 'modulos'].indexOf(k) < 0 : GUARDADO.indexOf(k) >= 0; });
     var ordem = function (n) { return n.dataset.nvo ? 100 + +n.dataset.nvo : chave(n) === 'mentoria' ? 39 : +n.style.order || 99; }; vis.sort(function (a, b) { return ordem(a) - ordem(b); });
     var feito = {}, novos = 0, junto = function () { if (novos) return; novos = 1; it('diagnostico', 'Diagnóstico'); it('relatorios', 'Relatórios e documentos'); };
