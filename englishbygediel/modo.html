@@ -43,7 +43,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .topo::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--bg) 96%);pointer-events:none}
 .capa{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px) 18px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
 .capa h1{font-size:clamp(50px,7.2vw,96px);line-height:.98;text-shadow:0 2px 26px rgba(4,10,24,.7)}
-.capa h1 em{display:block}
+.capa h1 em{display:block;margin-top:.06em}
 .capa p{font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:#dbe4f5;margin:22px 0 32px;max-width:32ch}
 .foto{aspect-ratio:4/5;max-height:min(74vh,640px);width:100%;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px var(--linha),0 40px 70px -30px #000}
 .foto img{width:100%;height:100%;object-fit:cover}
@@ -130,6 +130,9 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
 .filme iframe{width:min(1000px,100%);aspect-ratio:16/9;border:0;border-radius:18px;background:#000}
 .filme .vidro{position:absolute;top:18px;left:18px}
 
+/* tela grande: o mesmo desenho, maior, usando a largura toda */
+@media (min-width:1700px){main,.topo>*,.fim,.porta>*{zoom:1.3}}
+@media (min-width:2200px){main,.topo>*,.fim,.porta>*{zoom:1.75}}
 @media (max-width:959px){.planos{grid-template-columns:1fr 1fr;row-gap:26px}}
 @media (max-width:719px){
   .capa{grid-template-columns:1fr;gap:24px;text-align:center}
@@ -198,6 +201,7 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
 <script src="hub-dados.js"></script>
 <script src="hub-capas-locais.js"></script>
 <script src="landing-modos.js?v=5"></script>
+<script src="numeros.js?v=2"></script><!-- antes do resto: é ele que diz se este endereço grava -->
 <script>
 (async () => {
   const CFG = window.EBG_CONFIG || {}, SB = (CFG.supabaseUrl || '').replace(/\/$/, ''), L = window.LANDING, Q = new URLSearchParams(location.search);
@@ -288,14 +292,15 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
 
   const cv = $('#portaFoto'); cv.src = img(M.img) || X.foto; if (!/capas/.test(M.img || '') || /casal/i.test(M.nome)) { $('#portaNome').hidden = false; $('#portaNome').textContent = nome; }
   const abre = quando => { depois = quando || null; porta.hidden = false; porta.classList.remove('sai'); document.body.classList.add('preso'); $('#entrarTxt').textContent = quando ? 'Continuar' : `Ver o Modo ${nome}`; if (!matchMedia('(pointer: coarse)').matches) $('#form').nome.focus({ preventScroll: true }); };
-  const passa = () => { document.body.classList.remove('preso'); if (depois) { const v = depois; depois = null; location.href = v; return; } scrollTo(0, 0); porta.classList.add('sai'); setTimeout(() => { porta.hidden = true; }, 700); };
+  const passa = () => { document.body.classList.remove('preso'); if (depois) { const v = depois; depois = null; location.href = v; return; } scrollTo(0, 0); porta.classList.add('sai'); setTimeout(() => { porta.hidden = true; EBG_VER(); }, 700); };
   $('#portaVolta').addEventListener('click', e => { if (depois) { e.preventDefault(); depois = null; porta.hidden = true; document.body.classList.remove('preso'); } });
   const tel = $('#form').whatsapp;
   tel.addEventListener('input', () => { let d = tel.value.replace(/\D/g, ''); if (tel.value.trim().startsWith('+') || d.length > 11) return; if (d.length > 2) d = `(${d.slice(0, 2)}) ` + (d.length > 6 ? d.slice(2, -4) + '-' + d.slice(-4) : d.slice(2)); tel.value = d; });
   $('#form').addEventListener('submit', e => {
     e.preventDefault(); const F = e.target, n = F.nome.value.trim().replace(/\s+/g, ' '), d = tel.value.replace(/\D/g, ''), er = $('#erro'); er.textContent = '';
     if (n.length < 2) { er.textContent = 'Escreva o seu nome.'; F.nome.focus(); return; }
-    if (d.length < 10 || d.length > 13) { er.textContent = 'Confira o WhatsApp com DDD.'; tel.focus(); return; }
+    const local = d.length > 11 ? '' : d;   // número do Brasil: DDD de verdade (sem zero) e nada de 99999999
+    if (d.length < 10 || d.length > 13 || (local && (!/^[1-9]{2}/.test(local) || /^(\d)\1{7}$/.test(local.slice(-8))))) { er.textContent = 'Confira o WhatsApp com DDD.'; tel.focus(); return; }
     const novo = { id: uuid(), nome: n.slice(0, 120), whatsapp: d.length <= 11 ? '55' + d : d, objetivo: X.foco || 'fala', modo: String(COD).slice(0, 40), origem: origem(), dispositivo: navigator.userAgent.slice(0, 300) };
     try { sessionStorage.setItem('ebg:pre', JSON.stringify({ nome: novo.nome, whatsapp: d })); } catch (x) {}   // o cadastro grátis já abre preenchido
     if (!F.site.value && window.EBG_VALE) { lead = novo; guarda('ebg:lead', { id: novo.id, nome: novo.nome, whatsapp: novo.whatsapp, objetivo: novo.objetivo }); grava('leads', novo); }
@@ -303,9 +308,8 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
   });
   $('#listaPlanos').addEventListener('click', e => { const a = e.target.closest('[data-plano]'); if (!a) return; fez('clicou', 'plano ' + a.dataset.plano, { modo: COD }); if (!L.DADOS_ANTES && !lead && !window.EBG_PULOU) { e.preventDefault(); abre(a.href); } });
   window.EBG_PASSA = passa;
-  if (lead) fez('abriu', 'Modo ' + nome); else if (L.DADOS_ANTES) abre();
+  if (lead) { fez('abriu', 'Modo ' + nome); EBG_VER(); } else if (L.DADOS_ANTES) abre();
 })();
 </script>
-<script src="numeros.js?v=1"></script>
 </body>
 </html>

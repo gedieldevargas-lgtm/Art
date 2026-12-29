@@ -75,7 +75,7 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 .entrar svg{width:17px;height:17px}
 .topo h1{font-size:clamp(46px,8.6vw,92px);line-height:.98;text-align:center;padding:0 18px;margin-top:clamp(18px,3.6vh,40px);position:relative;z-index:3;text-shadow:0 2px 26px rgba(4,10,24,.8)}
 .topo h1 span{white-space:nowrap}
-.topo h1 em{display:block}
+.topo h1 em{display:block;margin-top:.07em}
 .anel{position:relative;z-index:2;flex:1;width:100%;min-height:300px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .7s}
 .anel.ok{opacity:1}
 .anel:active{cursor:grabbing}
@@ -98,6 +98,8 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 .redes a:hover{background:rgba(255,255,255,.18)}
 .redes svg{width:20px;height:20px;fill:#fff;color:#fff}
 
+/* tela grande: a entrada cresce junto, sem sobrar vazio dos lados */
+@media (min-width:1700px){.barra{max-width:86vw;padding-top:28px}.topo h1{font-size:min(5.6vw,12vh)}.entrar{min-height:54px;font-size:18px;padding:0 24px}.barra span{font-size:19px}.modo b{font-size:36px}.topo{min-height:calc(100svh - 108px)}.redes a{width:58px;height:58px}.redes svg{width:25px;height:25px}}
 @media (max-width:719px){.topo h1{font-size:clamp(38px,11.9vw,58px)}}
 @media (max-height:700px) and (max-width:719px){.anel{min-height:240px}}
 @media (max-height:820px) and (min-width:720px){.topo h1{font-size:min(8.6vw,68px);margin-top:12px}.anel{min-height:290px}}
@@ -127,7 +129,7 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 <script src="config.js"></script>
 <script src="hub-capas-locais.js"></script>
 <script src="landing-modos.js?v=5"></script>
-<script src="numeros.js?v=1"></script>
+<script src="numeros.js?v=2"></script>
 <script>
 (async () => {
   const CFG = window.EBG_CONFIG || {}, SB = (CFG.supabaseUrl || '').replace(/\/$/, ''), CH = { apikey: CFG.supabaseAnonKey, Authorization: `Bearer ${CFG.supabaseAnonKey}` };
@@ -162,7 +164,7 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
   /* tamanho: os cards ocupam a altura que sobra entre a frase e as redes, quase encostados um no outro */
   let r = 0, h = 0;
   function medir() {
-    const H = anel.clientHeight, w = Math.round(Math.min(innerWidth < 720 ? innerWidth * .74 : Math.min(400, innerWidth * .5), H * .64));
+    const H = anel.clientHeight, w = Math.round(Math.min(innerWidth < 720 ? innerWidth * .74 : Math.min(Math.max(400, innerWidth * .23), innerWidth * .5), H * .64));
     r = w * (innerWidth < 720 ? 1.2 : 1.26); h = Math.min(H * .12, 58);
     anel.style.setProperty('--w', w + 'px'); anel.style.setProperty('--c', (H / 2 + h - w * .1667).toFixed(1) + 'px');
     posicionar();

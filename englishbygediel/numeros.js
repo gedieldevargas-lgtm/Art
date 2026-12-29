@@ -4,7 +4,7 @@
   const CFG = window.EBG_CONFIG || {}, SB = (CFG.supabaseUrl || '').replace(/\/$/, ''), CH = { apikey: CFG.supabaseAnonKey, Authorization: `Bearer ${CFG.supabaseAnonKey}` };
   const $$ = s => [...document.querySelectorAll(s)];
   window.EBG_VALE = /^(www\.)?gedielvargas\.com$|^englishbygediel\.netlify\.app$/.test(location.hostname);
-  window.EBG_NUM = () => {};
+  window.EBG_NUM = () => {}; window.EBG_VER = () => {};
   if (!SB || !CFG.supabaseAnonKey || !window.EBG_VALE) return;
   const id = () => crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
   let visitante = null, nova = false;
@@ -19,7 +19,10 @@
     tela: `${screen.width}x${screen.height}`, idioma: corta(navigator.language, 30), fuso: corta(Intl.DateTimeFormat().resolvedOptions().timeZone, 60) }]);
   document.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.defaultPrevented) return; const s = a.closest('section,header,footer');
     evento(a.dataset.item === 'login' ? 'login' : 'link', a.dataset.item || a.href, (a.getAttribute('aria-label') || a.innerText || '').replace(/\s+/g, ' ').trim(), s ? s.id : ''); });
-  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); evento('secao', x.target.id, '', x.target.id); } }), { threshold: .35 }); $$('section[id],footer[id]').forEach(s => io.observe(s)); }
+  /* seções vistas: na landing do modo só contam depois que a pessoa passa pelos dados (antes elas estão atrás da porta) */
+  let vendo = false; const ver = () => { if (vendo) return; vendo = true;
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); evento('secao', x.target.id, '', x.target.id); } }), { threshold: .35 }); $$('section[id],footer[id]').forEach(s => io.observe(s)); } };
+  if (document.getElementById('porta')) window.EBG_VER = ver; else ver();
   addEventListener('pagehide', () => evento('tempo', 'pagina', null, null, performance.now() / 1000));
   window.EBG_NUM = evento;
 })();

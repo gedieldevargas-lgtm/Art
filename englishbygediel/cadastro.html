@@ -31,10 +31,13 @@ button:disabled{opacity:.5}
 a.go.sec{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);margin-top:10px}
 p.ja{text-align:center;font-size:13px;opacity:.75;margin-top:14px}p.ja a{color:#fff;font-weight:800}
 a.go{display:block;text-decoration:none;text-align:center;margin-top:20px;background:#fff;color:#1b1f4b;border-radius:16px;padding:16px;font-weight:800}
+.volta{position:absolute;top:calc(16px + env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:15px;text-decoration:none}.volta svg{width:17px;height:17px}
+@media(max-width:900px){body{padding-top:76px}}
 </style>
 </head>
 <body>
 <div class="bg"><i></i><i></i></div>
+<a class="volta" href="./" onclick="if(document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>Voltar</a>
 <main class="card" id="box"><p class="s">Conferindo o seu convite…</p></main>
 <script src="origem-via.js?v=1"></script>
 <script src="sb-fallback.js?v=1"></script>
