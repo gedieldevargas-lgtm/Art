@@ -32,7 +32,7 @@
     const mc = await sb.from('crm_marcas').select('chave,chamado,chamado_em').like('chave', 'tel:%').limit(20000);
     marcas = Object.fromEntries(((mc && mc.data) || []).map(m => [m.chave, m]));
     const [prog, ment, cat, vend, evs, mara] = await Promise.all([
-      ler('leads_programa'), ler('leads_mentoria'), ler('leads', 'id,created_at,nome,whatsapp,instagram,email,objetivo,origem'),
+      ler('leads_programa'), ler('leads_mentoria'), ler('leads', 'id,created_at,nome,whatsapp,instagram,email,objetivo,modo,origem'),
       ler('vendas', 'created_at,pedido,status,evento,produto,valor,nome,email,whatsapp,instagram,utm_source,pago_em'),
       ler('hub_eventos', 'created_at,visitante,tipo,item,rotulo,modo', 50000),
       ler('maratonas_inscricoes', 'created_at,maratona,nome,whatsapp,email,instagram,nivel,objetivo,visitante')

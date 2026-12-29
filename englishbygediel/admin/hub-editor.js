@@ -20,7 +20,7 @@
       ['gradiente', 'Imagem de gradiente', 'img']] },
     { k: 'entrada', t: 'Abertura (escolher o modo)', d: 'A primeira tela, com os modos girando em volta de você.', campos: [
       ['marca', 'Marca no topo'], ['rotulo', 'Linha pequena'], ['titulo', 'Título, antes da palavra destacada'], ['palavra', 'Palavra destacada'],
-      ['tituloFim', 'Final do título'], ['dica', 'Dica embaixo do título'], ['botao', 'Botão (vem antes do nome do modo)'],
+      ['tituloFim', 'Final do título'], ['botao', 'Botão (vem antes do nome do modo)'],
       ['foto', 'Sua foto no centro (de preferência sem fundo)', 'img'], ['fundo', 'Fundo da abertura', 'img']] },
     { k: 'modos', t: 'Modos', d: 'Os cards do anel. A ordem aqui é a ordem no anel. O texto aparece no topo quando a pessoa liga o modo.', lista: true,
       titulo: 'nome', foto: 'img', novo: () => ({ id: 'modo' + Date.now().toString(36), nome: 'Modo Novo', img: '', marca: '', texto: '', recorte: false, tamanho: 100, verde: false, ativo: true }),
@@ -271,7 +271,7 @@
 
   function previa() {
     try { localStorage.setItem('ebg:hubrascunho', JSON.stringify(H)); } catch (e) { aviso('O navegador não deixou guardar a prévia.'); return; }
-    window.open('../?rascunho=1', '_blank', 'noopener');
+    window.open('../hub.html?rascunho=1', '_blank', 'noopener');
   }
 
   async function restaurar() {
@@ -291,7 +291,7 @@
         $('#hubPrevia').addEventListener('click', previa);
         $('#hubRestaurar').addEventListener('click', restaurar);
         $('#hubDesfazer').addEventListener('click', () => { if (!sujo || confirm('Descartar o que você mudou desde o último salvar?')) carregar(); });
-        const ed = $('#hubEditarPagina'); if (ed) ed.addEventListener('click', () => window.open('../?editar', '_blank'));
+        const ed = $('#hubEditarPagina'); if (ed) ed.addEventListener('click', () => window.open('../hub.html?editar', '_blank'));
       }
       if (!H) carregar();
     }
