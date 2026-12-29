@@ -60,6 +60,8 @@
       '.md-ag .d{width:46px;flex:none;text-align:center;border-radius:10px;background:var(--surface2);padding:5px 0;line-height:1.1}.md-ag .d b{display:block;font-size:17px}.md-ag .d span{font-size:10.5px;color:var(--fg2);font-weight:700;text-transform:uppercase}' +
       '.md-ag .t{flex:1;min-width:0}.md-ag .t b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.md-ag .t small{color:var(--fg2);font-size:12px}' +
       '.md-ag.hoje .d{background:var(--accent);color:#fff}.md-ag.hoje .d span{color:#fff}' +
+      '.md-in{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:38px;height:38px;border-radius:50%;border:0;background:var(--accent);color:#fff;cursor:pointer;transition:transform .15s,box-shadow .15s}.md-in:hover{transform:scale(1.08);box-shadow:0 6px 16px rgba(17,24,39,.18)}.md-in svg{width:18px;height:18px}' +
+      '.md-in.b{width:auto;height:auto;padding:7px 14px;border-radius:999px;font:600 12.5px inherit;margin-top:2px}' +
       '.md-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}@media(max-width:700px){.md-kpis{grid-template-columns:repeat(2,1fr)}}' +
       '.md-kpi{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px}.md-kpi b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}.md-kpi span{color:var(--fg2);font-size:12.5px;font-weight:600}' +
       '.md-busca{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 12px;color:var(--fg2);flex:1;max-width:320px}.md-busca input{border:0;outline:0;background:transparent;color:var(--fg);font-size:14px;width:100%}' +
@@ -183,13 +185,15 @@
       '<div class="md-grid"><aside><div class="md-cx"><h2>' + IC.cal + 'Próximos encontros<small>' + px.length + '</small></h2>' +
       (px.length ? px.map(function (x) {
         return '<div class="md-ag' + (ymd(x.t) === hoje ? ' hoje' : '') + '" data-md="aluno" data-id="' + x.a.id + '"><div class="d"><span>' + esc(x.t.toLocaleDateString('en-US', { weekday: 'short' })) + '</span><b>' + x.t.getDate() + '</b></div>' +
-          av(x.a, 'p') + '<div class="t"><b>' + esc(x.a.nome) + '</b><small>' + esc(x.t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })) + ' · ' + esc(x.tipo) + '</small></div></div>';
+          av(x.a, 'p') + '<div class="t"><b>' + esc(x.a.nome) + '</b><small>' + esc(x.t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })) + ' · ' + esc(x.tipo) + '</small></div>' +
+          (F().entrar ? '<button type="button" class="md-in" data-md="entrar-dir" data-id="' + x.a.id + '" title="Entrar na sala" aria-label="Entrar na sala de ' + esc(x.a.nome) + '">' + IC.video + '</button>' : '') + '</div>';
       }).join('') : '<div class="md-vz">Nenhum encontro marcado.</div>') + '</div></aside>' +
       '<main><div class="md-kpis"><div class="md-kpi"><b>' + ativos.length + '</b><span>Alunos ativos</span></div><div class="md-kpi"><b>' + semana + '</b><span>Encontros em 7 dias</span></div><div class="md-kpi"><b>' + ped + '</b><span>Pedidos</span></div><div class="md-kpi"><b>' + acaba + '</b><span>Acabam em 30 dias</span></div></div>' +
       '<div class="md-bols">' + (vis.length ? vis.map(function (a) {
         var f = fimDoPlano(a, []).mentoria, n = diasAte(f);
         return '<div class="md-bol" data-md="aluno" data-id="' + a.id + '" style="' + (a.ativo === false ? 'opacity:.55' : '') + '">' + (F().on && F().on(a) ? '<i class="md-dot" title="Na sala agora"></i>' : '') + av(a) +
-          '<b>' + esc(a.nome) + '</b><small>' + esc(a.nivel || a.tipo || '') + (n != null && n >= 0 && n <= 30 ? ' · acaba em ' + n + 'd' : '') + '</small></div>';
+          '<b>' + esc(a.nome) + '</b><small>' + esc(a.nivel || a.tipo || '') + (n != null && n >= 0 && n <= 30 ? ' · acaba em ' + n + 'd' : '') + '</small>' +
+          (F().entrar && a.ativo !== false ? '<button type="button" class="md-in b" data-md="entrar-dir" data-id="' + a.id + '">' + IC.video + 'Entrar</button>' : '') + '</div>';
       }).join('') : '<div class="md-vz">' + (D.ok === false ? 'Os dados ligam depois que o SQL das mentorias for rodado.' : 'Nenhum aluno encontrado.') + '</div>') + '</div></main></div>';
   }
 
@@ -782,6 +786,8 @@
     if (k === 'aba') { E.aba = t.dataset.t; return pintarAluno(); }
     if (k === 'filtro') { E.filtro = t.dataset.f; return pintarAluno(); }
     if (k === 'entrar' && a) return F().entrar(a);
+    // um clique direto na sala do aluno (sem abrir a ficha)
+    if (k === 'entrar-dir') { var ad = (F().dados().alunos || []).filter(function (x) { return x.id === t.dataset.id; })[0]; if (ad) return F().entrar(ad); return; }
     if (k === 'link' && a) return F().link(a);
     if (k === 'gerar') return gerar();
     if (k === 'ver') { var g = ((E.cache[a.id] || {}).gerados || []).filter(function (x) { return String(x.id) === t.dataset.g; })[0]; if (g) mostrarRelatorio(g.dados, g.nota_prof, g); return; }
