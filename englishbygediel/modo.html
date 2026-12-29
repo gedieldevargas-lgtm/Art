@@ -107,6 +107,12 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
 .fim{display:flex;flex-direction:column;align-items:center;gap:18px;padding:clamp(40px,6vw,64px) 18px calc(48px + env(safe-area-inset-bottom));text-align:center}
 .fim a.priv,.porta .priv{font-size:14px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
 
+/* AMOSTRA 2: a carta escolhida chega aqui */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+::view-transition-group(carta){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+.porta .card{view-transition-name:carta}
 /* passo dos dados */
 .porta{position:fixed;inset:0;z-index:50;overflow:auto;background:#040a18 url(img/horizonte-azul.webp) center/cover no-repeat;display:flex;flex-direction:column;transition:transform .7s var(--sobe),opacity .5s}
 .porta.sai{transform:translateY(-100%)}
@@ -194,6 +200,7 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
       </form></div>
   </div>
 </div>
+<script>try{var ct=JSON.parse(sessionStorage.getItem("ebg:carta")||"null"),tem=JSON.parse(localStorage.getItem("ebg:lead")||"null");sessionStorage.removeItem("ebg:carta");if(ct&&!tem){document.getElementById("portaFoto").src=ct.img;if(ct.nome){var pn=document.getElementById("portaNome");pn.hidden=false;pn.textContent=ct.nome}document.getElementById("porta").hidden=false;document.body.classList.add("preso")}}catch(e){}</script>
 <div class="filme" id="filme" hidden><button class="vidro" id="filmeFecha">Voltar</button><div id="filmeTela" style="display:contents"></div></div>
 
 <script src="config.js"></script>
@@ -290,7 +297,7 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
   manda(); addEventListener('online', manda);
   const origem = () => { const v = window.EBG_VIA && EBG_VIA() || {}; return ['Landing', v.de && 'bio ' + v.de, v.src, v.med, v.camp, v.ref].filter(Boolean).join(' · ').slice(0, 300); };
 
-  const cv = $('#portaFoto'); cv.src = img(M.img) || X.foto; if (!/capas/.test(M.img || '') || /casal/i.test(M.nome)) { $('#portaNome').hidden = false; $('#portaNome').textContent = nome; }
+  const cv = $('#portaFoto'); if (!cv.getAttribute('src')) cv.src = img(M.img) || X.foto; if (!/capas/.test(M.img || '') || /casal/i.test(M.nome)) { $('#portaNome').hidden = false; $('#portaNome').textContent = nome; }
   const abre = quando => { depois = quando || null; porta.hidden = false; porta.classList.remove('sai'); document.body.classList.add('preso'); $('#entrarTxt').textContent = quando ? 'Continuar' : `Ver o Modo ${nome}`; if (!matchMedia('(pointer: coarse)').matches) $('#form').nome.focus({ preventScroll: true }); };
   const passa = () => { document.body.classList.remove('preso'); if (depois) { const v = depois; depois = null; location.href = v; return; } scrollTo(0, 0); porta.classList.add('sai'); setTimeout(() => { porta.hidden = true; EBG_VER(); }, 700); };
   $('#portaVolta').addEventListener('click', e => { if (depois) { e.preventDefault(); depois = null; porta.hidden = true; document.body.classList.remove('preso'); } });

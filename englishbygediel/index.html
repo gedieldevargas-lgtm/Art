@@ -85,6 +85,16 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 /* um tico mais perto: algumas artes do painel trazem um filete branco na borda */
 .modo img{width:100%;height:100%;object-fit:cover;transform:scale(1.012);transform-origin:50% 100%;-webkit-user-drag:none}
 .modo b{position:absolute;inset:auto 0 0;padding:46px 16px 16px;font:400 26px/1.1 var(--titulo);color:#fff;background:linear-gradient(transparent,rgba(5,12,28,.85))}
+/* AMOSTRA 1: o card da frente para, acende e mostra a seta. AMOSTRA 2: ele viaja até a tela dos dados */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+::view-transition-group(carta){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+.ir{position:absolute;right:16px;bottom:16px;width:60px;height:60px;border-radius:50%;background:#fff;color:#0a1426;display:grid;place-items:center;opacity:0;transform:scale(.7);transition:opacity .35s,transform .45s var(--sobe)}
+.ir svg{width:26px;height:26px}
+.modo.frente .ir{opacity:1;transform:none}
+.modo.frente{box-shadow:0 0 0 2px rgba(255,255,255,.7),0 30px 60px -18px rgba(20,70,190,.9)}
+@media (prefers-reduced-motion:reduce){.ir{transition:none}}
 /* setas: só pra quem pediu menos movimento no aparelho (aí os cards não giram sozinhos) */
 .setas{display:flex;gap:14px;position:relative;z-index:3;margin-bottom:10px}
 .setas[hidden]{display:none}
@@ -153,7 +163,7 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
   modos = (modos || await buscar || []).filter(m => m && m.ativo !== false && !m.recorte && m.img && !FORA.includes(m.id));
   if (modos.length < 4) modos = PADRAO;
   const img = u => u.startsWith(PRE) && LOC[u.slice(PRE.length)] || u, capa = m => /capas/.test(m.img) && !/casal/i.test(m.nome);   // as capas do painel já têm o título escrito (menos a de casal)
-  const cartao = m => { const n = m.nome.replace(/^Modo /, ''); return `<a class="modo" draggable="false" data-item="card-${esc(m.id)}" href="modo.html?m=${encodeURIComponent(LANDING.slug(m))}${DE ? '&de=' + DE : ''}" aria-label="Modo ${esc(n)}"><img src="${esc(img(m.img))}" alt="" draggable="false">${capa(m) ? '' : `<b>${esc(n)}</b>`}</a>`; };
+  const cartao = m => { const n = m.nome.replace(/^Modo /, ''); return `<a class="modo" draggable="false" data-item="card-${esc(m.id)}" href="modo.html?m=${encodeURIComponent(LANDING.slug(m))}${DE ? '&de=' + DE : ''}" aria-label="Modo ${esc(n)}"><img src="${esc(img(m.img))}" alt="" draggable="false">${capa(m) ? '' : `<b>${esc(n)}</b>`}<i class="ir" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>`; };
   $('#giro').innerHTML = modos.map(cartao).join('');
 
   /* giro: sempre no mesmo sentido, na mesma velocidade. Arrastar gira na mão; tocar abre a landing do modo. */
@@ -178,10 +188,13 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
       if (v.f !== f) c.style.filter = v.f = f;
     });
   }
+  /* um card de cada vez: chega na frente, para o tempo de ler e aí passa a vez */
+  const PARADO = 2600; let auto = false, indo = false;
+  const acende = sim => { const f = daFrente(); cards.forEach((c, i) => c.classList.toggle('frente', sim && i === f)); };
   function girar(t) {
     const dt = Math.min((t - ultimo) / 1000 || 0, .05); ultimo = t;
-    if (alvo != null) { const d = alvo - ang; if (CALMO.matches || Math.abs(d) < .2) { ang = alvo; alvo = null; } else ang += d * Math.min(1, dt * 7); posicionar(); }
-    else if (!puxa && visivel && !foco && !CALMO.matches && t > espera) { embalo += (1 - embalo) * Math.min(1, dt * 1.6); ang -= 360 / VOLTA * embalo * dt; posicionar(); }
+    if (alvo != null) { const d = alvo - ang; if (CALMO.matches || Math.abs(d) < .2) { ang = alvo; alvo = null; } else ang += d * Math.min(1, dt * (auto ? 3.4 : 7)); posicionar(); acende(alvo == null); }
+    else if (!puxa && visivel && !foco && !CALMO.matches && !indo && t > espera) { auto = true; acende(false); praFrente(vizinho(daFrente(), 1)); espera = t + PARADO + 1500; }
     requestAnimationFrame(girar);
   }
   /* teclado: Tab ou setas trazem o card pra frente e o giro para enquanto ele está escolhido */
@@ -189,22 +202,25 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
   const praFrente = i => { let d = ((-i * passo - ang) % 360 + 540) % 360 - 180; if (d < -180) d += 360; alvo = ang + d; };
   const daFrente = () => ((Math.round(-(alvo ?? ang) / passo) % cards.length) + cards.length) % cards.length, vizinho = (i, n) => (i + n + cards.length) % cards.length;
   cards.forEach((c, i) => {
-    c.addEventListener('focus', () => { if (!c.matches(':focus-visible')) return; foco = true; praFrente(i); });
+    c.addEventListener('focus', () => { if (!c.matches(':focus-visible')) return; foco = true; auto = false; praFrente(i); });
     c.addEventListener('blur', () => { foco = false; });
     c.addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); cards[vizinho(i, n)].focus(); } });
   });
   const setas = $('#setas'), mostraSetas = () => { setas.hidden = !CALMO.matches; medir(); };
   setas.addEventListener('click', e => { const b = e.target.closest('[data-vira]'); if (b) praFrente(vizinho(daFrente(), +b.dataset.vira)); });
   CALMO.addEventListener && CALMO.addEventListener('change', mostraSetas);
-  anel.addEventListener('pointerdown', e => { alvo = null; moveu = false; puxa = { x: e.clientX, a: ang }; });
-  addEventListener('pointermove', e => { if (!puxa) return; const dx = e.clientX - puxa.x; if (Math.abs(dx) > 7) moveu = true; if (moveu) { ang = puxa.a + dx * .35; posicionar(); } });
-  const solta = () => { if (!puxa) return; puxa = null; embalo = 0; espera = performance.now() + 700; };
+  anel.addEventListener('pointerdown', e => { alvo = null; auto = false; moveu = false; puxa = { x: e.clientX, a: ang }; });
+  addEventListener('pointermove', e => { if (!puxa) return; const dx = e.clientX - puxa.x; if (Math.abs(dx) > 7) moveu = true; if (moveu) { acende(false); ang = puxa.a + dx * .35; posicionar(); } });
+  const solta = () => { if (!puxa) return; puxa = null; auto = false; praFrente(daFrente()); espera = performance.now() + PARADO + 900; };
   addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
+  /* a carta tocada segue pra próxima tela no mesmo lugar */
+  cards.forEach(c => c.addEventListener('click', () => { if (moveu) return; indo = true; c.style.viewTransitionName = 'carta'; try { const b = c.querySelector('b'); sessionStorage.setItem('ebg:carta', JSON.stringify({ img: c.querySelector('img').src, nome: b ? b.textContent : '' })); } catch (e) {} }));
+  addEventListener('pageshow', () => { indo = false; cards.forEach(c => { c.style.viewTransitionName = ''; }); });
   anel.addEventListener('dragstart', e => e.preventDefault());
   anel.addEventListener('click', e => { if (moveu) { e.preventDefault(); e.stopPropagation(); } }, true);
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { visivel = es[0].isIntersecting; }).observe(anel);   // fora da tela, descansa
   addEventListener('resize', medir); if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
-  mostraSetas(); anel.classList.add('ok'); requestAnimationFrame(girar);
+  mostraSetas(); acende(true); espera = performance.now() + PARADO; anel.classList.add('ok'); requestAnimationFrame(girar);
 })();
 </script>
 </body>
