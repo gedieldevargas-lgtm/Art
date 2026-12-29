@@ -62,6 +62,12 @@ try {
   var FLAT=null,hmIdx=-1,TODAS_AULAS=null;`);
   trocaA("'<ul>'+(x.beneficios||[]).map(", "'<ul>'+NV_BENEF(x).map(");
   trocaA("itens:p.beneficios||[],", "itens:NV_BENEF(p),");
+  // a mesma conta em várias telas: antes de gravar o progresso, lê e junta o que as outras telas fizeram (nova/app-sincronia.js)
+  trocaA("ST.checks={d:dia(),v:JSON.parse(JSON.stringify(window._ctxChecked||{}))};", "ST.checks=carimbaChecks();");
+  trocaA("if(ST.vistas.indexOf(l.id)<0)ST.vistas.push(l.id);marcarDia();}", "if(ST.vistas.indexOf(l.id)<0){ST.vistas.push(l.id);mudouVista(l.id);}marcarDia();}");
+  trocaA("else{ST.vistas.push(id);marcarDia();}salvar();return i<0;}", "else{ST.vistas.push(id);marcarDia();}mudouVista(id);salvar();return i<0;}");
+  trocaA("ST.vistas=uni(m.vistas,l.vistas);", "ST.vm=l.vm||{};ST.vistas=uni(m.vistas,l.vistas).filter(function(x){return !(ST.vm[x]<0);});");
+  { const i = app3.indexOf('  var SYNC={ok:false,'), f = app3.indexOf('  /* limpeza: apaga caches antigos'); if (i < 0 || f < i || f - i > 9000) throw new Error('membros-app.js mudou de forma (sincronia)'); app3 = app3.slice(0, i) + le('nova/app-sincronia.js') + app3.slice(f); }
   fs.writeFileSync(path.join(raiz, 'nova/app.js'), '/* GERADO por scripts/nova-area.mjs a partir de membros-app.js. Não editar aqui. */\n' + app3);
   troca(/membros-app\.js\?v=\d+/, v('nova/app.js'), 'o membros-app.js');
   troca(/<script src="sb-fallback\.js[^>]*><\/script>/, h.match(/<script src="sb-fallback\.js[^>]*><\/script>/)[0] + '\n' + js('nova/leve.js'), 'o sb-fallback.js');

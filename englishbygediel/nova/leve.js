@@ -2,7 +2,7 @@
    Aqui perguntas iguais, feitas juntas ou logo em seguida, usam uma resposta só. Nada é guardado de um acesso pro outro.
    - Só leitura (GET e as funções de "quem sou eu"). Gravar numa tabela esquece na hora o que foi lido dela.
    - Passada a entrada (20 s), só junta as que saem no mesmo instante.
-   - Conversas e presença ficam de fora: precisam ser sempre a última. */
+   - Conversas, presença e progresso ficam de fora: precisam ser sempre a última. */
 (function () {
   'use strict';
   var base = window.EBG_SB_FETCH; if (!base || !window.Map || !window.Response) return;
@@ -14,7 +14,7 @@
       fetch('https://jzdxcefnlwjgimymgsux.supabase.co/auth/v1/health', { mode: 'no-cors', cache: 'no-store', signal: cc ? cc.signal : undefined }).then(function () { localStorage.removeItem('mi_sbproxy'); }, function () {});
     }
   } catch (e) {}
-  var G = new Map(), FORA = /mi_conversas|mi_presencas|\/storage\/|\/realtime\//, RPC = /\/rpc\/(sou_admin|prof_eu|meus_professores|devocionais_livre)(\?|$)/;
+  var G = new Map(), FORA = /mi_conversas|mi_presencas|mi_estado\b|\/storage\/|\/realtime\//, RPC = /\/rpc\/(sou_admin|prof_eu|meus_professores|devocionais_livre)(\?|$)/;
   var cab = function (h, n) { if (!h) return ''; if (h.get) return h.get(n) || ''; for (var k in h) if (k.toLowerCase() === n) return h[k]; return ''; };
   function esquece(url) {
     var m = url.match(/\/rest\/v1\/(\w+)/), t = m && m[1] !== 'rpc' ? m[1] : null;
