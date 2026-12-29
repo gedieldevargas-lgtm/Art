@@ -80,10 +80,10 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 .anel.ok{opacity:1}
 .anel:active{cursor:grabbing}
 .giro{position:absolute;left:50%;top:var(--c,54%);width:0;height:0}
-.modo{position:absolute;display:block;width:var(--w);aspect-ratio:3/4;margin-left:calc(var(--w)/-2);margin-top:calc(var(--w)*-.667);border-radius:20px;overflow:hidden;background:#13233f;
+.modo{position:absolute;display:block;width:var(--w);aspect-ratio:4/5;margin-left:calc(var(--w)/-2);margin-top:calc(var(--w)*-.625);border-radius:20px;overflow:hidden;background:#13233f;
   box-shadow:0 0 0 1px rgba(255,255,255,.14),0 26px 44px -18px rgba(0,0,0,.75);will-change:transform;-webkit-tap-highlight-color:transparent}
-/* um tico mais perto: algumas artes do painel trazem um filete branco na borda */
-.modo img{width:100%;height:100%;object-fit:cover;transform:scale(1.012);transform-origin:50% 100%;-webkit-user-drag:none}
+/* 4:5 é o tamanho das artes do painel (em 3:4 cortava o título escrito nelas). Um tico mais perto: a do Zero traz um filete branco em cima e na direita */
+.modo img{width:100%;height:100%;object-fit:cover;transform:scale(1.012);transform-origin:0 100%;-webkit-user-drag:none}
 .modo b{position:absolute;inset:auto 0 0;padding:46px 16px 16px;font:400 26px/1.1 var(--titulo);color:#fff;background:linear-gradient(transparent,rgba(5,12,28,.85))}
 /* AMOSTRA 1: o card da frente para, acende e mostra a seta. AMOSTRA 2: ele viaja até a tela dos dados */
 @view-transition{navigation:auto}
@@ -174,9 +174,9 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
   /* tamanho: os cards ocupam a altura que sobra entre a frase e as redes, quase encostados um no outro */
   let r = 0, h = 0;
   function medir() {
-    const H = anel.clientHeight, w = Math.round(Math.min(innerWidth < 720 ? innerWidth * .74 : Math.min(Math.max(400, innerWidth * .23), innerWidth * .5), H * .64));
+    const H = anel.clientHeight, w = Math.round(Math.min(innerWidth < 720 ? innerWidth * .74 : Math.min(Math.max(426, innerWidth * .245), innerWidth * .5), H * .683));
     r = w * (innerWidth < 720 ? 1.2 : 1.26); h = Math.min(H * .12, 58);
-    anel.style.setProperty('--w', w + 'px'); anel.style.setProperty('--c', (H / 2 + h - w * .1667).toFixed(1) + 'px');
+    anel.style.setProperty('--w', w + 'px'); anel.style.setProperty('--c', (H / 2 + h - w * .1563).toFixed(1) + 'px');
     posicionar();
   }
   function posicionar() {
