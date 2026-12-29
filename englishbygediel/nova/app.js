@@ -2929,7 +2929,7 @@
     var md=(MODS_ALL||[]).filter(function(m){return m.name===nome||(u&&m.checkout&&u.indexOf(m.checkout)>=0);})[0];
     if(md&&md.trilha==='mini')return {t:md.name,sub:'Mini curso',img:md.cover_url||md.capa_url,preco:cd&&/^R\$/.test(cd.tag||'')?cd.tag:'',itens:[md.sub||'Todas as aulas do mini curso','Aulas em vídeo no seu ritmo','Acesso no mesmo login'],url:u};
     var p=pl.filter(function(x){return x.checkout&&u&&(u===x.checkout||u.indexOf(x.checkout)>=0||x.checkout.indexOf(u)>=0);})[0];
-    if(!p&&((u&&u===cf.checkoutEom)||/devocion/i.test(nome)))p=pl.filter(function(x){return x.k==='mission';})[0];
+    if(!p&&((u&&u===cf.checkoutEom)||/devocion/i.test(nome)||window.EBG_OFEOM))p=pl.filter(function(x){return x.k==='mission';})[0];
     if(!p)p=pl.filter(function(x){return x.k==='inteligente';})[0];
     if(cd&&cd.acesso==='produto'&&!p)return {t:cd.titulo,sub:'',img:cd.capa_url,preco:cd.tag,itens:[cd.descricao],url:u};
     var hoje=new Date().toISOString().slice(0,10),pr=p.promo&&p.promoAte&&hoje<=p.promoAte;

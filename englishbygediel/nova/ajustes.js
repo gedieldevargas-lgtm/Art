@@ -10,8 +10,9 @@
   /* ───────── planos: Inteligente é o recomendado, Gênio é o premium ───────── */
   function planos(p) {
     [].forEach.call(p.querySelectorAll('.pl-card:not([data-pk])'), function (c) {
-      var n = ((c.querySelector('.pl-nm') || {}).textContent || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), k = (n.match(/inteligente|genio|mission|gratis|instituicao/) || [''])[0]; c.dataset.pk = k; var r = c.querySelector('.pl-rib');
+      var n = ((c.querySelector('.pl-nm') || {}).textContent || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), k = (n.match(/inteligente|genio|mission|gratis|institui?cao|institution/) || [''])[0]; if (/^instit/.test(k)) k = 'instituicao'; c.dataset.pk = k; var r = c.querySelector('.pl-rib');
       if (k === 'inteligente' || k === 'genio') { if (!r) { r = D.createElement('div'); r.className = 'pl-rib'; c.insertBefore(r, c.firstChild); } r.innerHTML = ic(k === 'genio' ? 'planos' : 'estrela') + (k === 'genio' ? 'Premium' : 'Recomendado'); }
+      [].forEach.call(c.querySelectorAll('.pl-btn[data-pl] .ic3d'), function (m) { var w = D.createElement('span'); w.className = 'wz'; w.setAttribute('aria-hidden', 'true'); w.innerHTML = '<img src="img/icons/wa-real.svg" alt="" width="22" height="22">'; m.replaceWith(w); });
       var s = c.querySelector('.pl-nm'); if (s) troca(s, /^\s*Plano /, '');
       [].forEach.call(c.querySelectorAll('li'), function (l) { if (/^Pode pedir aula particular/.test(l.textContent)) l.textContent = 'Pedir aula particular'; });
     });
