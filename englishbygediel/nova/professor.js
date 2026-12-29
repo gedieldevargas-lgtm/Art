@@ -168,8 +168,19 @@
   D.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-mt]'); if (!t) return; var k = t.dataset.mt; if (k === 'prof') SL = t.dataset.id; else if (k === 'minha' || k === 'entrar') SL = null;
     if (k !== 'fechar' || saiu || !SL || !t.closest('#mt-ov')) return; var a = aluno(SL) || (M() ? M().dados().alunos : []).filter(function (x) { return x.id === SL; })[0], F = W.EBG_MDASH_FONTE; if (!a || !F || !W.EBG_MDASH) return;
-    e.stopImmediatePropagation(); e.preventDefault(); if (!F.prs) { F.prs = 1; var c = F.concluir; F.concluir = async function () { var r = await c.apply(F, arguments); fechaSala(); return r; }; F.sairSala = fechaSala; } EBG_MDASH.sair(a);
+    e.stopImmediatePropagation(); e.preventDefault(); if (!F.prs) { F.prs = 1; var c = F.concluir; F.concluir = async function () { var r = await c.apply(F, arguments); fechaSala(); return r; }; F.sairSala = fechaSala; }
+    /* Ponte: pede o Sair da própria sala (nota, relatório no meio da tela e envio pro aluno); se a sala não responder, usa o Concluir daqui */
+    var fr = D.querySelector('#mt-ov iframe'), resp = 0; PONTE = function () { resp = 1; };
+    try { fr.contentWindow.postMessage({ ponte: 'sair' }, CEN); } catch (x) {}
+    setTimeout(function () { if (!resp && PONTE) { PONTE = null; EBG_MDASH.sair(a); } }, 2500);
   }, true);
+  /* a sala avisa: abriu o relatório (fica nela) ou já saiu (fecha a moldura) */
+  var PONTE = null;
+  W.addEventListener('message', function (e) {
+    if (e.origin !== CEN || !e.data || !e.data.ponte) return;
+    if (PONTE) { PONTE(); PONTE = null; }
+    if (e.data.ponte === 'ponte:saiu') fechaSala();
+  });
   async function sala(a) {
     if (!a) return; if (a.live_id) return M().entrarLive(a.live_id);
     if (EU.admin) { var b = D.createElement('button'); b.dataset.mt = 'prof'; b.dataset.id = a.id; b.hidden = true; b.className = 'mt-al'; P.appendChild(b); b.click(); b.remove(); return; }
