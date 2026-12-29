@@ -62,7 +62,7 @@ exports.handler = async (event) => {
     if (!u.ok) return resp(401, { erro: 'Sessão expirada. Entre de novo.' });
     const email = String((await u.json()).email || '').toLowerCase();
     const a = await fetch(`${URL_MEMBROS}/rest/v1/admins?select=email&email=ilike.${encodeURIComponent(email)}`, { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` } });
-    if (!email || !a.ok || !(await a.json()).length) return resp(403, { erro: 'Só o admin pode usar isto.' });
+    if (!email || !a.ok || !(await a.json()).some(x => String(x.email || '').toLowerCase() === email)) return resp(403, { erro: 'Só o admin pode usar isto.' });
   }
   try { return resp(200, await sincronizar(KEY)); } catch (e) { return resp(500, { erro: String(e.message || e) }); }
 };

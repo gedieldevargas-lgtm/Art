@@ -18,7 +18,7 @@ exports.handler = async (event) => {
   if (!u.ok) return resp(401, { erro: 'Sessão expirada. Entre de novo.' });
   const email = String((await u.json()).email || '').toLowerCase();
   const a = await fetch(`${URL_MEMBROS}/rest/v1/admins?select=email&email=ilike.${encodeURIComponent(email)}`, { headers: sk });
-  const lista = a.ok ? await a.json() : [];
+  const lista = (a.ok ? await a.json() : []).filter(x => String(x.email || '').toLowerCase() === email);   // e-mail igualzinho
   if (!email || !lista.length) return resp(403, { erro: 'Só o admin pode usar isto.' });
 
   let p; try { p = JSON.parse(event.body || '{}'); } catch (e) { return resp(400, { erro: 'pedido inválido' }); }
@@ -44,7 +44,7 @@ exports.handler = async (event) => {
     if (!alvo.ok) return resp(404, { erro: 'Aluno não encontrado.' });
     const alvoEmail = String((await alvo.json()).email || '').toLowerCase();
     const ad = await fetch(`${URL_MEMBROS}/rest/v1/admins?select=email&email=ilike.${encodeURIComponent(alvoEmail)}`, { headers: sk });
-    if (ad.ok && (await ad.json()).length) return resp(400, { erro: 'Essa é uma conta de admin, não dá pra apagar por aqui.' });
+    if (!ad.ok || (await ad.json()).some(x => String(x.email || '').toLowerCase() === alvoEmail)) return resp(400, { erro: 'Essa é uma conta de admin, não dá pra apagar por aqui.' });
   }
   const r = await fetch(URL_MEMBROS + path, { method, headers: sk, body: method === 'GET' ? undefined : JSON.stringify(p.body || {}) });
   return { statusCode: r.status, headers: { 'Content-Type': 'application/json' }, body: await r.text() };
