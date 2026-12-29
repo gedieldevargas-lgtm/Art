@@ -10,7 +10,7 @@
     var e = D.elementFromPoint(W.innerWidth / 2, W.innerHeight / 2), c = null;
     for (; e && e !== D.body; e = e.parentElement) if (getComputedStyle(e).position === 'fixed') c = e;
     if (!c || c.closest('.main') || c.id === 'login-screen' || c.id === 'nv-ab' || c.id === 'mi-entry') return null;
-    var b = [].filter.call(c.querySelectorAll('button,[role=button]'), function (x) { return x.offsetWidth && x.classList.contains('modal-close') || x.offsetWidth && /^(voltar|fechar|agora não|depois)/i.test((x.getAttribute('aria-label') || x.textContent || '').trim()); })[0]; return b ? { b: b } : null;
+    var b = [].filter.call(c.querySelectorAll('button,[role=button]'), function (x) { return x.offsetWidth && /(^|[\s-])(x|close)(\s|$)/.test(x.className) || x.offsetWidth && /^(voltar|fechar|agora não|depois)/i.test((x.getAttribute('aria-label') || x.textContent || '').trim()); })[0]; return b ? { b: b } : null;
   }
   function longe() { return !proprio() && D.body.dataset.pg && ((W.currentPage || 'home') !== 'home' || !!camada()); }
   function arma() { if (!armado && longe()) { try { H.pushState({ nv: 1 }, ''); armado = true; } catch (e) {} } }
