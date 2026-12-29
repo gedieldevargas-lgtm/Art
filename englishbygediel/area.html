@@ -527,7 +527,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
 .login-footer{text-align:center;font-size:11px;color:var(--fg3);margin-top:20px}
 .mat-ds{font-size:12.5px!important;line-height:1.4;color:var(--fg2,#5b5b66);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}.mat-ds b{font-weight:700;color:var(--fg,#1a1a22)}
 </style>
-<link rel="stylesheet" href="nova/estilo.css?v=475b27e6">
+<link rel="stylesheet" href="nova/estilo.css?v=6cc60ee0">
 <script src="nova/tamanho.js?v=3c68ec44"></script>
 <script>document.documentElement.classList.add('nova')</script>
 
@@ -686,7 +686,7 @@ button:active,.mat-card:active,.game-app-icon:active,.module-card:active{transfo
           <div class="ctx-chip" onclick="selCtx(this)"><span class="ce">💼</span>No Trabalho</div>
           <div class="ctx-chip" onclick="selCtx(this)"><span class="ce">🏋️</span>Na Academia</div>
         </div>
-        <div class="sec-hd" id="mar-ctx-title">Tarefas de hoje · Em Casa</div>
+        <div class="sec-hd" id="mar-ctx-title">Tarefas</div>
         <div id="mar-tasks-list"></div>
       </div>
 
@@ -1593,7 +1593,7 @@ function selCtx(el){
   document.querySelectorAll('.ctx-chip').forEach(function(c){c.classList.remove('active');});
   el.classList.add('active');
   var label=el.textContent.replace(/[^A-Za-zÀ-ÿ ]/g,'').trim();
-  document.getElementById('mar-ctx-title').textContent='Tarefas de hoje · '+label;
+  document.getElementById('mar-ctx-title').textContent='Tarefas';
   renderMarTasks(label);
 }
 function renderMarTasks(label){
@@ -3013,7 +3013,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="voz.js?v=2"></script>
 <script src="vocab/motor.js?v=1"></script>
 <button class="ai-fab" id="ai-fab" onclick="aiToggle()" title="Dúvidas com o professor">🙋</button>
-<script src="nova/app.js?v=81395bdc"></script>
+<script src="nova/app.js?v=649c34a3"></script>
 <script src="membros-editar.js?v=3"></script>
 <script src="playlist.js?v=2"></script>
 <script src="fx.js?v=2"></script>
@@ -3028,15 +3028,15 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="nova/capas.js?v=ad7e0da7"></script>
 <script src="nova/capas-aulas.js?v=ec7d2a10"></script>
 <script src="nova/aulas.js?v=12a4ead9"></script>
-<script src="nova/nova.js?v=14ce6460"></script>
+<script src="nova/nova.js?v=29c382da"></script>
 <script src="nova/paginas.js?v=80cc1145"></script>
 <script src="nova/nivel-frases.js?v=f0c01185"></script>
 <script src="nova/nivel-midia.js?v=0c856d38"></script>
-<script src="nova/nivel.js?v=ee5f20d7"></script>
+<script src="nova/nivel.js?v=42541c27"></script>
 <script src="nova/conversas.js?v=533194d8"></script>
 <script src="nova/ouvir.js?v=5db53517"></script>
 <script src="nova/jogos/som.js?v=8c4dbf6e"></script>
-<script src="nova/fala.js?v=06bb7451"></script>
+<script src="nova/fala.js?v=0a287d1e"></script>
 <script src="nova/pratica.js?v=3146d559"></script>
 <script src="nova/ditado.js?v=0c7c2f4c"></script>
 <script src="nova/profissao-frases.js?v=2d9d6658"></script>
@@ -3056,6 +3056,7 @@ document.getElementById('adm-les-modal').addEventListener('click',function(e){if
 <script src="nova/professor.js?v=4cbaf52c"></script>
 <script src="nova/setas.js?v=98f5edd5"></script>
 <script src="nova/largura.js?v=bcacd5a3"></script>
+<script src="nova/curto.js?v=9f37abe8"></script>
 <script>document.documentElement.classList.add('nv-ok')</script>
 </body>
 </html>

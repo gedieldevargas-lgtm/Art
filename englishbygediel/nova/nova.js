@@ -294,7 +294,8 @@
 
   /* ───────── 7. detalhes de cada tela ───────── */
   function telas(n) {
-    [].forEach.call((n.querySelectorAll ? n : D).querySelectorAll('.ctx-chip:not([data-nvf])'), function (c) { var f = C.lugares[c.dataset.k], s = c.querySelector('.ce'); if (!f || !s) return; c.dataset.nvf = 1; c.tabIndex = 0; s.innerHTML = ''; s.style.backgroundImage = 'url(nova/img/' + f + '.webp)'; });
+    var bl = [].slice.call((n.querySelectorAll ? n : D).querySelectorAll('.ctx-chip:not([data-nvf])')); if (n.matches && n.matches('.ctx-chip:not([data-nvf])')) bl.push(n);   // a própria bolinha pode ser o que acabou de entrar
+    bl.forEach(function (c) { var f = C.lugares[c.dataset.k], s = c.querySelector('.ce'); if (!f || !s) return; c.dataset.nvf = 1; c.tabIndex = 0; s.innerHTML = ''; s.style.backgroundImage = 'url(nova/img/' + f + '.webp)'; });
   }
   /* o nome de verdade da tela é o título grande; frase de enfeite sai */
   var TIT = { planos: ['.pl-top h1', 'Planos'], indicar: ['.in-hero h1', 'Indique e ganhe'], culture: ['.th-cult h1', 'Culture English'], feed: ['.fd h2', 'Comunidade'], viagens: [':scope>[style*="font-size:21px"]', 'Viagens'], plano: ['.pl h2', 'Meu plano'], devocionais: [':scope>[style*="font-size:21px"]', 'Devocionais'] };

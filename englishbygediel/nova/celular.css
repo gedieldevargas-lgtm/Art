@@ -1,0 +1,58 @@
+/* ÁREA NOVA · ajustes de alinhamento (28/12): medidas em px normal, como nos outros .css desta pasta */
+
+/* bolinhas do checklist: enquanto a foto não chega, o ícone fica no centro */
+.nova #pane-maratona .ctx-chip .ce{display:grid!important;place-items:center!important;line-height:0!important;--s:26px}
+.nova #pane-maratona .ctx-chip .ce>*{margin:0!important;position:static!important}
+
+/* tarefa: ícone numa coluna, nome em cima, tempo e frase embaixo, sempre no mesmo lugar */
+.nova .mar-task-title{display:grid!important;grid-template-columns:28px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center}
+.nova .mar-task-title .ti{grid-column:1;grid-row:1/span 2;display:grid;place-items:center;width:28px;height:28px;line-height:0;color:var(--fg2);--s:28px}
+.nova .mar-task-title .ti .nvi{width:28px!important;height:28px!important;margin:0!important;vertical-align:0!important}
+.nova .mar-task-title .tt{grid-column:2;min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.nova .mar-task-title .tt:last-child{grid-row:1/span 2}
+.nova .mar-task-title .ts{grid-column:2;display:flex;gap:7px;min-width:0;font-size:13.5px;font-weight:500;line-height:1.35;color:var(--fg2)}
+.nova .mar-task-title .ts q{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;quotes:none}.nova .mar-task-title .ts .mi-mn{flex:none}
+.nova .mar-task-title .ts .mi-mn+q::before{content:"·";margin-right:7px}
+.nova .mar-task.done .tt,.nova .mar-task:has(.mar-chk.chk) .tt{opacity:.62}
+
+/* nome da lista e nível na mesma linha */
+.nova #mar-ctx-title{margin-bottom:10px!important}
+
+@media(max-width:680px){
+ /* faixa "vendo como o aluno": a tela começa embaixo dela */
+ .nova body.nv-vendo{padding-top:calc(52px + env(safe-area-inset-top,0px))!important;box-sizing:border-box}
+ .nova #mm-volta{padding-block:max(5px,env(safe-area-inset-top,0px)) 5px!important;min-height:42px}
+ .nova #pane-maratona>div:first-child{padding-right:62px}
+ .nova #nv-ck{top:-2px!important;width:48px!important;height:48px!important;font-size:14px!important}
+ .nova #pane-maratona .ctx-grid{padding-top:10px!important;padding-bottom:6px!important;margin-bottom:0!important}
+ .nova .mi-tm{margin:10px 0 14px!important}
+ .nova .mar-task{min-height:64px;gap:10px;padding:10px 12px!important}
+ .nova .mar-task .mi-troca{width:36px;height:40px;--s:20px}
+ .nova #mar-tasks-list{gap:9px}
+}
+@media(max-width:680px){
+ .nova .mi-ini{padding:12px 14px!important;row-gap:10px!important}
+ .nova .mi-ini .bt{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:100%}.nova .mi-ini .bt button{justify-content:center;height:42px}
+}
+/* Prisma: título das caixas legível no fundo escuro */
+.nova .pf-b h4{color:var(--fg)!important;filter:none!important;letter-spacing:0!important;text-transform:none!important;font-size:15px!important}
+.nova .pf-b em{color:color-mix(in srgb,var(--c) 45%,var(--fg))!important}
+.nova #pane-prisma .sec-hd,.nova #pane-prisma h3{margin-top:22px!important}
+.nova #pane-filmes section[data-n]>h2{line-height:1.1!important}
+
+@media(max-width:680px){
+ /* respiro igual entre o Voltar e o título, em todas as telas */
+ .nova .content>.pane{padding-top:10px}.nova .content>#pane-home{padding-top:4px}
+ .nova .content>:is(#pane-jogos,#pane-eom,#pane-plano){padding-top:6px}.nova .content>:is(#pane-prompts,#pane-perfil){padding-top:8px}.nova .content>#pane-planos{padding-top:3px}
+ .nova #pane-jogos .gf-btn{display:none!important}
+ .nova body.theme-eom #mi-bnav{background:rgba(12,38,28,.96)!important}
+ /* números do perfil: os cinco cabem na linha */
+ .nova .gp-st{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important;overflow:visible!important;margin-inline:0!important;padding-inline:0!important;-webkit-mask:none!important;mask:none!important}
+ .nova .gp-st>div{min-width:0!important;width:auto!important;padding:10px 4px 9px!important;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;--s:20px}
+ .nova .gp-st>div b{font-size:17px!important;white-space:nowrap;line-height:1.2}.nova .gp-st>div span{font-size:12px!important;line-height:1.2;white-space:normal!important}
+ /* nada aparece por baixo da barra do rodapé */
+ .nova #mi-bnav::before{content:"";position:absolute;left:-14px;right:-14px;top:calc(100% - 22px);height:calc(24px + max(14px,env(safe-area-inset-bottom)));background:var(--panel);z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 20px);mask:linear-gradient(transparent,#000 20px)}
+}
+.nova #pane-filmes .ff{margin-bottom:20px!important}
+.nova #pane-feed :is(.fd-post,.fd-comp)>.mf{align-self:flex-start!important;margin-top:2px}
+.nova .uni-card.lock .mv-lk{display:none!important}   /* um cadeado só */

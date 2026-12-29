@@ -235,7 +235,7 @@
   aulasDados(); var tinha = 0;
   setTimeout(function () { carregar().then(aulasDados).then(function () {   // primeira vez: a lista do dia já estava na tela antes de as frases chegarem
     if (tinha || minhas().length < 4 || !W.renderMarTasks || (o && o.classList.contains('on'))) return; refazLista(); }); }, 2500);
-  function refazLista() { var k = 'Em Casa'; try { k = JSON.parse(localStorage.getItem('mi_ctx')).k || k; } catch (e) {} renderMarTasks(k); var tt = $('mar-ctx-title'), ch = [].filter.call(D.querySelectorAll('.ctx-chip'), function (c) { return c.dataset.k === k; })[0]; if (tt && ch && !D.body.classList.contains('mi-beg')) tt.textContent = 'Tarefas de hoje · ' + (ch.innerText.trim() || k).replace(/\s+/g, ' '); }
+  function refazLista() { var k = 'Em Casa'; try { k = JSON.parse(localStorage.getItem('mi_ctx')).k || k; } catch (e) {} renderMarTasks(k); }
   var ck = W.chkMarTask; if (ck) { W.chkMarTask = function (el, k, i) { var r = ck.apply(this, arguments); try { if ((_ctxChecked[k] || [])[i]) aprender(CTX_TASKS[k][i]); } catch (e) {} return r; }; W.chkMarTask._gm = ck._gm; }
   var td = W.taskDone; if (td) W.taskDone = function () { var c = W._curTask; try { if (c) aprender((CTX_TASKS[c.key] || [])[c.i]); } catch (e) {} return td.apply(this, arguments); };
   var ml = W.miLink; W.miLink = function (u) { if (u === '#fala') return abrir(W._curTask && W._curTask.key); return ml && ml.apply(this, arguments); };

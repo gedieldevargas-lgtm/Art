@@ -842,7 +842,7 @@
     var k=el.dataset.k;if(!k)return;
     [].forEach.call(document.querySelectorAll('.ctx-chip'),function(c){c.classList.toggle('active',c===el);});
     var c=CTX.filter(function(x){return x.k===k;})[0];
-    $('mar-ctx-title').textContent='Tarefas de hoje · '+(c?c.lb:k);
+    $('mar-ctx-title').textContent='Tarefas';
     window.renderMarTasks(k);LS.set('mi_ctx',{d:dia(),k:k});
   };
   function escolherCtxNaMaratona(k){
@@ -995,7 +995,7 @@
     var frase='',ndias=Math.round((hoje-de)/864e5)+1,iniTot=Math.round((hoje-ini)/864e5)+1;
     function comp(nome,a1,b1,a2,b2){var x=mediaPeriodo(a1,b1),y=mediaPeriodo(a2,b2);if(y<=0&&x<=0)return '';
       if(y<=0)return 'Bom começo: mais tarefas feitas que '+nome+'.';var dif=Math.round((x-y)/y*100);
-      return dif>0?'Você está '+dif+'% mais comprometido que '+nome+'.':dif<0?'Você está '+(-dif)+'% menos comprometido que '+nome+'. Bora recuperar?':'Mesmo ritmo que '+nome+'.';}
+      return dif>0?'Você está '+dif+'% mais comprometido que '+nome+'.':dif<0?'5 minutos hoje já mantêm o ritmo.':'Mesmo ritmo que '+nome+'.';}
     function menos(dt,n){var r=new Date(dt);r.setDate(r.getDate()-n);return r;}
     if(iniTot>=ndias+ndias)frase=comp('no mês passado',de,hoje,menos(de,ndias),menos(hoje,ndias));
     if(!frase&&iniTot>=14)frase=comp('na semana passada',menos(hoje,6),hoje,menos(hoje,13),menos(hoje,7));
@@ -3240,16 +3240,16 @@
     if(!box){box=document.createElement('div');box.id='mi-inicio';t.insertAdjacentElement('beforebegin',box);}
     var h=tempoBarra(),v=aulasVistas();
     if(tempoUso()<30)h+='<div class="mi-ini beg"><div class="tx"><b>📚 Aula fica pra quando tiver 30 min</b><span>Com '+tempoUso()+' min o checklist traz só tarefas curtas e leves. Tem 30 min ou mais? Escolha acima e a aula da vez entra.</span></div></div>';
-    if(!ST.idioma)h+='<div class="mi-ini idi"><div class="ic">'+IC('idioma','xl')+'</div><div class="tx"><b>Missão de início: deixe seus aparelhos em inglês</b><span>Celular, Instagram, YouTube e Netflix. Você vai ler inglês o dia inteiro sem perceber.</span></div>'
+    if(!ST.idioma)h+='<div class="mi-ini idi"><div class="ic">'+IC('idioma','xl')+'</div><div class="tx"><b>Deixe o celular em inglês</b><span>Leva 1 minuto e você lê inglês o dia inteiro.</span></div>'
       +'<div class="bt"><button data-ini="como">Como fazer</button><button class="ok" data-ini="feito">Já troquei ✓</button></div></div>';
     if(iniciante()){
-      h+='<div class="mi-ini beg"><div class="tx"><b>🌱 Primeiros passos · '+v+'/'+LIB_REVISAR+' aulas</b><span>Agora é fase de aprender: aula, jogos de figura e som, música. Nada de escrever ou revisar o que você ainda não viu. Com '+LIB_REVISAR+' aulas, liberam os checklists por lugar.</span></div><div class="bar"><i style="width:'+(v/LIB_REVISAR*100)+'%"></i></div></div>';
+      h+='<div class="mi-ini beg"><div class="tx"><b>🌱 Primeiros passos · '+v+'/'+LIB_REVISAR+' aulas</b><span>Veja '+LIB_REVISAR+' aulas pra abrir as tarefas de cada lugar.</span></div><div class="bar"><i style="width:'+(v/LIB_REVISAR*100)+'%"></i></div></div>';
     }else if(nivelBaixo()&&v<LIB_PRODUZIR){
       h+='<div class="mi-ini beg"><div class="tx"><b>🌿 Seu checklist cresce com você · '+v+'/'+LIB_PRODUZIR+' aulas</b><span>Revisar palavras já liberou. Escrever, falar e orar em inglês liberam com '+LIB_PRODUZIR+' aulas. Até lá, essas tarefas viram tarefas de aprender.</span></div><div class="bar"><i style="width:'+(v/LIB_PRODUZIR*100)+'%"></i></div></div>';
     }
     box.innerHTML=h;
     var beg=iniciante();document.body.classList.toggle('mi-beg',beg);
-    if(beg)t.textContent='Tarefas de hoje · Primeiros passos';
+    if(beg)t.textContent='Tarefas';
   }
   /* trocar tarefa: cada tarefa tem 2 variações do mesmo nível; o botão gira original → variação 1 → variação 2 → original */
   var ORIG=null;

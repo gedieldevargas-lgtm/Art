@@ -1191,3 +1191,62 @@ body.adn-on #mi-entry,body.mm-ed #mi-entry{display:none!important}.sem-ch #adm-p
 }
 @media(min-width:1180px){#nv-fala .cp-g{grid-template-columns:repeat(auto-fit,minmax(calc(200px*var(--te)),1fr));gap:calc(22px*var(--te))}#nv-fala .cp-i b{font-size:max(12px,calc(24px*var(--tl)))}#nv-fala .cp-g.d .cp-i b{font-size:max(12px,calc(19.5px*var(--tl)))}#nv-fala .fl-li.g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1280px){#adn[data-t="alunos"] .adn-l,#adn[data-t="mentorias"] .adn-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ÁREA NOVA · ajustes de alinhamento (28/12): medidas em px normal, como nos outros .css desta pasta */
+
+/* bolinhas do checklist: enquanto a foto não chega, o ícone fica no centro */
+.nova #pane-maratona .ctx-chip .ce{display:grid!important;place-items:center!important;line-height:0!important;--s:calc(26px*var(--te))}
+.nova #pane-maratona .ctx-chip .ce>*{margin:0!important;position:static!important}
+
+/* tarefa: ícone numa coluna, nome em cima, tempo e frase embaixo, sempre no mesmo lugar */
+.nova .mar-task-title{display:grid!important;grid-template-columns:calc(28px*var(--te)) minmax(0,1fr);column-gap:calc(12px*var(--te));row-gap:2px;align-items:center}
+.nova .mar-task-title .ti{grid-column:1;grid-row:1/span 2;display:grid;place-items:center;width:calc(28px*var(--te));height:calc(28px*var(--te));line-height:0;color:var(--fg2);--s:calc(28px*var(--te))}
+.nova .mar-task-title .ti .nvi{width:calc(28px*var(--te))!important;height:calc(28px*var(--te))!important;margin:0!important;vertical-align:0!important}
+.nova .mar-task-title .tt{grid-column:2;min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.nova .mar-task-title .tt:last-child{grid-row:1/span 2}
+.nova .mar-task-title .ts{grid-column:2;display:flex;gap:calc(7px*var(--te));min-width:0;font-size:max(12px,calc(13.5px*var(--tl)));font-weight:500;line-height:1.35;color:var(--fg2)}
+.nova .mar-task-title .ts q{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;quotes:none}.nova .mar-task-title .ts .mi-mn{flex:none}
+.nova .mar-task-title .ts .mi-mn+q::before{content:"·";margin-right:calc(7px*var(--te))}
+.nova .mar-task.done .tt,.nova .mar-task:has(.mar-chk.chk) .tt{opacity:.62}
+
+/* nome da lista e nível na mesma linha */
+.nova #mar-ctx-title{margin-bottom:calc(10px*var(--te))!important}
+
+@media(max-width:680px){
+ /* faixa "vendo como o aluno": a tela começa embaixo dela */
+ .nova body.nv-vendo{padding-top:calc(calc(52px*var(--te)) + env(safe-area-inset-top,0px))!important;box-sizing:border-box}
+ .nova #mm-volta{padding-block:max(calc(5px*var(--te)),env(safe-area-inset-top,0px)) calc(5px*var(--te))!important;min-height:max(min(42px,var(--tm)),calc(42px*var(--te)))}
+ .nova #pane-maratona>div:first-child{padding-right:calc(62px*var(--te))}
+ .nova #nv-ck{top:-2px!important;width:max(min(48px,var(--tm)),calc(48px*var(--te)))!important;height:max(min(48px,var(--tm)),calc(48px*var(--te)))!important;font-size:max(12px,calc(14px*var(--tl)))!important}
+ .nova #pane-maratona .ctx-grid{padding-top:calc(10px*var(--te))!important;padding-bottom:calc(6px*var(--te))!important;margin-bottom:0!important}
+ .nova .mi-tm{margin:calc(10px*var(--te)) 0 calc(14px*var(--te))!important}
+ .nova .mar-task{min-height:calc(64px*var(--te));gap:calc(10px*var(--te));padding:calc(10px*var(--te)) calc(12px*var(--te))!important}
+ .nova .mar-task .mi-troca{width:max(min(36px,var(--tm)),calc(36px*var(--te)));height:max(min(40px,var(--tm)),calc(40px*var(--te)));--s:calc(20px*var(--te))}
+ .nova #mar-tasks-list{gap:calc(9px*var(--te))}
+}
+@media(max-width:680px){
+ .nova .mi-ini{padding:calc(12px*var(--te)) calc(14px*var(--te))!important;row-gap:calc(10px*var(--te))!important}
+ .nova .mi-ini .bt{display:grid!important;grid-template-columns:1fr 1fr;gap:calc(8px*var(--te));width:100%}.nova .mi-ini .bt button{justify-content:center;height:max(min(42px,var(--tm)),calc(42px*var(--te)))}
+}
+/* Prisma: título das caixas legível no fundo escuro */
+.nova .pf-b h4{color:var(--fg)!important;filter:none!important;letter-spacing:0!important;text-transform:none!important;font-size:max(12px,calc(15px*var(--tl)))!important}
+.nova .pf-b em{color:color-mix(in srgb,var(--c) 45%,var(--fg))!important}
+.nova #pane-prisma .sec-hd,.nova #pane-prisma h3{margin-top:calc(22px*var(--te))!important}
+.nova #pane-filmes section[data-n]>h2{line-height:1.1!important}
+
+@media(max-width:680px){
+ /* respiro igual entre o Voltar e o título, em todas as telas */
+ .nova .content>.pane{padding-top:calc(10px*var(--te))}.nova .content>#pane-home{padding-top:calc(4px*var(--te))}
+ .nova .content>:is(#pane-jogos,#pane-eom,#pane-plano){padding-top:calc(6px*var(--te))}.nova .content>:is(#pane-prompts,#pane-perfil){padding-top:calc(8px*var(--te))}.nova .content>#pane-planos{padding-top:calc(3px*var(--te))}
+ .nova #pane-jogos .gf-btn{display:none!important}
+ .nova body.theme-eom #mi-bnav{background:rgba(12,38,28,.96)!important}
+ /* números do perfil: os cinco cabem na linha */
+ .nova .gp-st{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:calc(7px*var(--te))!important;overflow:visible!important;margin-inline:0!important;padding-inline:0!important;-webkit-mask:none!important;mask:none!important}
+ .nova .gp-st>div{min-width:0!important;width:auto!important;padding:calc(10px*var(--te)) calc(4px*var(--te)) calc(9px*var(--te))!important;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:calc(3px*var(--te));--s:calc(20px*var(--te))}
+ .nova .gp-st>div b{font-size:max(12px,calc(17px*var(--tl)))!important;white-space:nowrap;line-height:1.2}.nova .gp-st>div span{font-size:max(12px,calc(12px*var(--tl)))!important;line-height:1.2;white-space:normal!important}
+ /* nada aparece por baixo da barra do rodapé */
+ .nova #mi-bnav::before{content:"";position:absolute;left:calc(-14px*var(--te));right:calc(-14px*var(--te));top:calc(100% - calc(22px*var(--te)));height:calc(calc(24px*var(--te)) + max(calc(14px*var(--te)),env(safe-area-inset-bottom)));background:var(--panel);z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 20px);mask:linear-gradient(transparent,#000 20px)}
+}
+.nova #pane-filmes .ff{margin-bottom:calc(20px*var(--te))!important}
+.nova #pane-feed :is(.fd-post,.fd-comp)>.mf{align-self:flex-start!important;margin-top:2px}
+.nova .uni-card.lock .mv-lk{display:none!important}   /* um cadeado só */

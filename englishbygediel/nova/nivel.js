@@ -143,6 +143,7 @@
   }
   function refaz() { var c = LS.get('mi_ctx', {}).k, v = D.querySelector('.ctx-chip.active'); if (W.renderMarTasks) W.renderMarTasks(v && v.dataset.k || c || 'Em Casa'); var ls = D.querySelector('#nv-nivel .nv-ls'); if (ls) ls.hidden = false; }
   var rm = W.renderMarTasks; if (rm) W.renderMarTasks = function () { var r = rm.apply(this, arguments); try { selo(); } catch (e) {} return r; };
+  var ir = W.goTo; if (ir) W.goTo = function (k) { var r = ir.apply(this, arguments); if (k === 'maratona') try { selo(); } catch (e) {} return r; };   // o nível chega depois do login
   setTimeout(function () { try { selo(); } catch (e) {} }, 1200);
 
   /* ───── tocadores ───── */
