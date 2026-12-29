@@ -56,3 +56,26 @@
 .nova #pane-filmes .ff{margin-bottom:20px!important}
 .nova #pane-feed :is(.fd-post,.fd-comp)>.mf{align-self:flex-start!important;margin-top:2px}
 .nova .uni-card.lock .mv-lk{display:none!important}   /* um cadeado só */
+
+/* primeira entrada: mesmo azul-marinho, letra e botões das telas de perfil que vêm no meio dela */
+.nova #mi-onb{background:radial-gradient(ellipse at 85% 0%,#1f4378 0%,#122a50 38%,#0a1526 100%)!important}
+.nova #mi-onb h2{font-family:Advercase,Georgia,serif!important;font-weight:700!important;font-size:clamp(28px,7.6vw,38px)!important;line-height:1.05!important;letter-spacing:-.005em!important;word-spacing:.07em!important;margin-bottom:14px!important}
+.nova #mi-onb .k{color:rgba(255,255,255,.62)!important;font-size:12px!important;margin:6px 0 8px!important}
+.nova #mi-onb .ob-bar i{background:#fff!important}
+.nova #mi-onb .ob-voltar{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1)!important;color:#fff!important;font-size:20px!important;padding:0!important;display:grid;place-items:center}
+.nova #mi-onb .ob-voltar:empty,.nova #mi-onb .ob-voltar[style*="hidden"]{background:none!important}
+.nova #mi-onb .ob-l{display:grid!important;gap:12px!important}.nova #mi-onb .ob-l span{display:grid!important;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center;font-size:15px;--s:22px}
+.nova #mi-onb .portas{display:grid!important;grid-template-columns:repeat(9,1fr);max-width:420px;gap:5px!important;margin-inline:auto!important}.nova #mi-onb .portas span{width:auto!important;height:auto!important;aspect-ratio:1;border-radius:9px!important;--s:18px}
+.nova #mi-tour .tip .d{font-size:14px}.nova #mi-tour .spot{outline-width:2px}
+@media(min-width:700px){
+ .nova #mi-onb .ob-body{display:grid;align-items:center}.nova #mi-onb .ob-in{width:100%;max-width:720px;padding-bottom:7vh}
+ .nova #mi-onb h2{font-size:42px!important}.nova #mi-onb .op{font-size:17px;padding:18px 20px}.nova #mi-onb .s{font-size:17px}
+ .nova #mi-onb .ops:not(.g3):not([style]){grid-template-columns:1fr 1fr}.nova #mi-onb .cta{max-width:360px;display:block;margin-inline:auto}.nova #mi-onb .cta2{max-width:360px;display:block;margin-inline:auto}
+ .nova #mi-onb .ob-top{max-width:760px;width:100%;margin-inline:auto;box-sizing:border-box}
+ .nova #mi-entry .mi-steps{grid-template-columns:1fr 1fr;gap:12px}.nova #mi-entry .mi-steps div{padding:16px 18px;font-size:15px}
+}
+.nova #mi-entry .mi-ent-q{line-height:1.06!important;margin-bottom:18px!important}
+@media(min-width:700px){.nova #mi-entry .mi-ent-box{max-width:760px;margin-inline:auto}.nova #mi-entry .mi-ent-box>.mi-cta{max-width:360px;display:block;margin-inline:auto}}
+@media(max-width:680px){.nova #mi-entry .mi-ent-q{font-size:34px!important}.nova #mi-entry .mi-steps div{font-size:15px;padding:13px 14px}}
+.nova #mi-tour .tip:not([style]){visibility:hidden}
+.nova #mi-onb h2+.ops,.nova #mi-onb h2+.card,.nova #mi-onb h2+.resumo{margin-top:20px}

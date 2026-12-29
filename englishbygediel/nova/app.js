@@ -1198,14 +1198,14 @@
     await lerCfg();
     var id=window.ytId?ytId(CFG.videoBoasVindas||''):null;
     abrirEntrada('<span class="mi-logo mi-lg-ent"></span><div class="mi-ent-kicker">'+(rever?'Como usar o app':'Primeiro acesso')+'</div>'
-      +'<div class="mi-ent-q">'+(rever?'Seu inglês, todo dia, em 4 passos':'Bem-vindo(a)'+(nomeCurto()?', '+E(nomeCurto()):'')+'! 🎉')+'</div>'
-      +'<div class="mi-ent-s">Assista esse vídeo rapidinho: ele mostra tudo o que tem aqui dentro e como usar o app no seu dia.</div>'
-      +'<div class="mi-video">'+(id?'<iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':'<div class="ph"><div style="font-size:40px">🎬</div>O vídeo de boas-vindas do Gediel entra aqui<div style="font-size:12px;font-weight:600;opacity:.85">Enquanto isso, o resumo está logo abaixo 👇</div></div>')+'</div>'
+      +'<div class="mi-ent-q">'+(rever?'Seu inglês, todo dia, em 4 passos':'Por onde começar'+(nomeCurto()?', '+E(nomeCurto()):''))+'</div>'
+      +(id?'<div class="mi-ent-s">Um vídeo rápido mostra tudo o que tem aqui dentro.</div>':'')
+      +(id?'<div class="mi-video"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>':'')
       +'<div class="mi-steps">'
-      +'<div><b>📍</b><span><strong>Ao abrir o app</strong>, diga onde você está. Eu monto o checklist pro seu momento.</span></div>'
-      +'<div><b>✅</b><span><strong>Checklist de hoje</strong>: o botão verde na tela inicial. Cada tarefa tem o passo a passo, o conteúdo e uma provinha.</span></div>'
-      +'<div><b>🎬</b><span><strong>Sua aula</strong>: 2 aulas novas por semana. Use ◀ ▶ pra voltar ou avançar. Toda aula tem quiz e comentários.</span></div>'
-      +'<div><b>📺</b><span><strong>Lives e dúvidas</strong>: entre ao vivo na sua turma e mande dúvidas no botão 🙋 a qualquer hora.</span></div>'
+      +(semPrograma()?'<div><b>🎬</b><span><strong>Aulas</strong>: 4 de pronúncia abertas pra você.</span></div>':'<div><b>✅</b><span><strong>Checklist</strong>: diga onde você está e eu monto as tarefas do momento.</span></div><div><b>🎬</b><span><strong>Aulas</strong>: assista, pratique e leia o e-book de cada uma.</span></div>')
+      +'<div><b>🎙️</b><span><strong>Treinar falando</strong>: ouça, repita e veja a sua nota.</span></div>'
+      +'<div><b>🎮</b><span><strong>Jogos</strong>: no seu nível, sozinho ou com amigos pelo link.</span></div>'
+      +(semPrograma()?'<div><b>📺</b><span><strong>Lives</strong>: o Devocional e o Culture são abertos.</span></div>':'')
       +'</div>'
       +(rever?'<button class="mi-cta" data-ent="tour" style="margin-bottom:10px;background:linear-gradient(135deg,#4f6ef7,#8b5cf6);color:#fff">🧭 Fazer o tour pelos menus</button>':'')
       +'<button class="mi-cta" data-ent="bv-ok"'+(rever?' style="position:static;box-shadow:none;background:rgba(255,255,255,.12);color:#fff"':'')+'>'+(rever?'Fechar':'Entendi, bora começar →')+'</button>');
@@ -1234,6 +1234,7 @@
   }
   function perguntarContexto(){
     // iniciante: sem tela cheia na frente (atrapalhava a navegação). O checklist 'Primeiros passos' já fica valendo.
+    if(faltaDiagnostico())return fecharEntrada(function(){go('home');renderHome();pintarRail();setTimeout(tourAuto,700);});
     if(iniciante()){LS.set('mi_ctx',{d:dia(),k:'Primeiros passos'});return perguntarTempo(function(){try{window.renderMarTasks('Primeiros passos');}catch(x){}fecharEntrada(function(){go('home');renderHome();pintarRail();setTimeout(tourAuto,700);});});}
     abrirEntrada('<span class="mi-logo mi-lg-ent"></span><div class="mi-ent-kicker">'+E(saudacao())+(nomeCurto()?', '+E(nomeCurto()):'')+'</div>'
       +'<div class="mi-ent-q">Onde você está agora?</div>'
@@ -1924,7 +1925,8 @@
     visual:{ic:'🎨',nome:'Visual-Espacial',desc:'Você aprende melhor com imagens, cores e o que consegue ver.',est:['Séries com legenda em inglês','Mapas mentais de vocabulário','Flashcards com imagem','Cores diferentes pra cada tempo verbal']},
     interpessoal:{ic:'🤝',nome:'Interpessoal',desc:'Você aprende melhor com outras pessoas, conversando e trocando.',est:['Entre nas lives e fale','Estude em dupla','Comente nas aulas e responda colegas','Ensine o que aprendeu pra alguém']},
     intrapessoal:{ic:'🧘',nome:'Intrapessoal',desc:'Você aprende melhor refletindo, no seu ritmo e com objetivos claros.',est:['Diário de metas em inglês','Autoavaliação toda semana','Estude sozinho no seu horário fixo','Ligue cada aula ao seu objetivo de vida']},
-    naturalista:{ic:'🌿',nome:'Naturalista',desc:'Você aprende melhor observando, classificando e organizando.',est:['Organize o vocabulário por categorias','Estude ao ar livre','Descreva em inglês o que você vê','Assista documentários em inglês']}
+    naturalista:{ic:'🌿',nome:'Naturalista',desc:'Você aprende melhor observando, classificando e organizando.',est:['Organize o vocabulário por categorias','Estude ao ar livre','Descreva em inglês o que você vê','Assista documentários em inglês']},
+    existencial:{ic:'🌙',nome:'Existencial',desc:'Você aprende melhor quando sabe o porquê e a razão maior.',est:['Escreva em inglês por que você quer falar inglês','Leia ou ouça textos que façam pensar','Debata uma ideia grande por semana','Ligue cada aula ao seu propósito']}
   };
   function pintarPerfil(){
     var t=document.querySelector('.sidebar .level-tag'),l=document.querySelectorAll('.sidebar .level-row .level-lbl')[0],box=document.querySelector('.sidebar-level');
@@ -2012,6 +2014,7 @@
   // o Prisma avisa sozinho o resultado (prisma.html?membro=1): salva e mostra o retorno, sem a pessoa precisar marcar
   window.addEventListener('message',function(e){
     var d=e.data||{};if(e.origin!==location.origin||!tq.classList.contains('on'))return;
+    if(d.tipo==='prisma-resultado'&&d.original&&INTEL[d.original])d.k=d.original;
     if(d.tipo==='prisma-resultado'&&INTEL[d.k]){
       ST.prismaRes={k:d.k,top:(d.top||[]).slice(0,3),todas:(d.todas||[]).slice(0,9),canal:d.canal||null,taticas:(d.taticas||[]).slice(0,5),aprende:d.aprende||'',armadilha:d.armadilha||'',despertar:d.despertar||'',em:new Date().toISOString()};
       setPrisma(d.k);
@@ -2037,8 +2040,8 @@
     home:'Sua tela do dia: o checklist, as lives e a aula da vez. Comece sempre por aqui.',
     maratona:'O checklist de hoje, montado pro lugar onde você está. Toque em cada tarefa: tem o passo a passo, o conteúdo pra usar e uma provinha rápida.',
     lives:'A agenda das aulas ao vivo. Quando uma estiver no ar, aparece "AO VIVO" e é só tocar pra entrar.',
-    modulos:'As aulas gravadas do Programa, liberadas 2 por semana. Cada aula tem quiz e comentários. Nas que ainda vão sair, vote em "estou esperando".',
-    jogos:'Treine vocabulário e frases jogando. Os que têm o selo JOGAR já funcionam; os outros estão chegando.',
+    modulos:'As aulas gravadas, por assunto. Cada uma tem prática, e-book e comentários.',
+    jogos:'31 jogos e 6 simulações no seu nível. Dá pra jogar sozinho ou chamar amigos pelo link.',
     materiais:'Seus PDFs e e-books: o que é gratuito e o que você já comprou ficam aqui.',
     agendar:'Marque aula comigo: conversação, grupo, casal, intensivo ou preparação pra entrevista, viagem, prova. Escolha o tipo, o dia e o horário que eu deixei livre.',
     prompts:'Prompts prontos pra praticar inglês com ChatGPT ou Claude. Personalize, copie e cole.',
@@ -2048,10 +2051,12 @@
     viagens:'Viagens e intercâmbio: Toronto, e-book de viagem, seguro, vlogs e um botão pra eu te ajudar a planejar sua viagem.',
     bussola:'Descubra seu nível de inglês, do A1 ao C2.',
     prisma:'Descubra como você aprende melhor. Isso deixa seu estudo do seu jeito.',
-    config:'Seu nome e foto. Aqui também dá pra rever o vídeo de boas-vindas e este tour.',
+    config:'Seu nome, foto e letra maior. Aqui dá pra rever este tour.',
+    feed:'Conte suas vitórias e converse com os colegas.',
+    mais:'Perfil, diagnóstico, planos, relatórios e configurações.',
     '#check':'O seu checklist de hoje. A barra mostra quanto falta pra fechar o dia.',
     '#lives':'A próxima live. Quando estiver acontecendo, fica vermelho com AO VIVO.',
-    '#aula':'A sua aula da vez. Use ◀ ▶ pra voltar ou avançar entre as aulas.',
+    '#aula':'A sua próxima aula. Toque em Assistir, ou use as setas pra ver as outras.',
     '#duvida':'Ficou com dúvida? Toque aqui e mande pro professor a qualquer hora. A resposta chega aqui mesmo.',
     '#bnav':'Os atalhos do dia a dia ficam aqui embaixo. Em "Menu" estão todas as outras áreas.'
   };
@@ -2082,15 +2087,16 @@
   function celular(){return window.matchMedia('(max-width:680px)').matches;}
   function passosTour(modo){
     var menus=menusAtuais(),p=[];
+    if(modo==='novos'&&celular())return [];
     if(modo==='novos'){
       menus.filter(function(m){return ST.tour.indexOf(m.k)<0;}).forEach(function(m){p.push({k:m.k,t:m.lb,d:tourTexto(m.k,m.lb),el:m.el,menu:true,kick:'Novidade no app ✨'});});
       return p;
     }
     var home=[['#check','.hm-check','Checklist de hoje'],['#lives','.hm-live','Lives'],['#aula','#hm-aula','Sua aula']];
-    home.forEach(function(h){var el=document.querySelector(h[1]);if(el&&el.offsetParent!==null||(el&&h[0]==='#duvida'))p.push({k:h[0],t:h[2],d:tourTexto(h[0],h[2]),el:el,kick:'Tela inicial'});});
+    home.forEach(function(h){var el=document.querySelector(h[1]);if(el&&el.offsetParent!==null||(el&&h[0]==='#duvida'))p.push({k:h[0],t:h[2],d:tourTexto(h[0],h[2]),el:el,q:h[1],kick:'Tela inicial'});});
     if(celular()&&$('mi-bnav'))p.push({k:'#bnav',t:'Barra de atalhos',d:tourTexto('#bnav','Barra de atalhos'),el:$('mi-bnav'),kick:'Navegação'});
-    menus.forEach(function(m){p.push({k:m.k,t:m.lb,d:tourTexto(m.k,m.lb),el:m.el,menu:true,kick:'Menu'});});
-    var lg=$('lang-btn');if(lg)p.push({k:'#idioma',t:'Idioma',d:'Aqui você troca o idioma da plataforma entre português e inglês. Quando terminar este tutorial, ela já fica toda em inglês pra você treinar. Dá pra voltar pro português quando quiser.',el:lg,kick:'Novidade'});
+    if(!celular())menus.filter(function(m){return ['maratona','feed','modulos','jogos','mais'].indexOf(m.k)>=0&&!(window.NVR&&NVR.trancado(m.k));}).forEach(function(m){p.push({k:m.k,t:m.lb,d:tourTexto(m.k,m.lb),el:m.el,menu:true,kick:'Menu'});});
+    var lg=$('lang-btn');if(lg&&lg.offsetParent&&!(window.NVR&&NVR.gratis()))p.push({k:'#idioma',t:'Idioma',d:'Aqui você troca o idioma da plataforma entre português e inglês. Quando terminar este tutorial, ela já fica toda em inglês pra você treinar. Dá pra voltar pro português quando quiser.',el:lg,kick:'Novidade'});
     return p;
   }
   // usados pela largada da maratona (membros-maratonas.js)
@@ -2102,7 +2108,7 @@
     tourPasso();
   }
   function tourPasso(){
-    var s=T.p[T.i],el=s.el;
+    var s=T.p[T.i],el=tourAlvo(s);
     gaveta(!!(s.menu&&celular()));
     setTimeout(function(){
       if(!T)return;
@@ -2114,8 +2120,9 @@
       +'<div class="b"><button class="pular" data-tr="pular">'+(fim?'':'Pular tour')+'</button>'+(T.i?'<button class="vol" data-tr="vol">Voltar</button>':'')+'<button class="prx" data-tr="prx">'+(fim?'Bora! 🚀':'Próximo →')+'</button></div>'
       +(T.p.length>1&&T.p.length<=20?'<div class="dots">'+T.p.map(function(x,i){return '<i class="'+(i===T.i?'on':'')+'"></i>';}).join('')+'</div>':'');
   }
+  function tourAlvo(s){if(s.q&&(!s.el||!s.el.isConnected))s.el=document.querySelector(s.q);if(s.el&&!s.el.getClientRects().length)return null;return s.el;}
   function tourPos(){
-    var s=T.p[T.i],el=s.el,spot=tv.querySelector('.spot'),tip=tv.querySelector('.tip');
+    var s=T.p[T.i],el=tourAlvo(s),spot=tv.querySelector('.spot'),tip=tv.querySelector('.tip');
     var W=innerWidth,H=innerHeight,tw=Math.min(310,W-24),th=tip.offsetHeight||170;
     if(!el){spot.style.cssText='left:50%;top:50%;width:0;height:0';tip.style.left=(W-tw)/2+'px';tip.style.top=(H-th)/2+'px';return;}
     var r=el.getBoundingClientRect(),pd=6;
@@ -2143,6 +2150,7 @@
   document.addEventListener('keydown',function(e){if(!T)return;if(e.key==='Escape')tourFim();if(e.key==='ArrowRight'){if(T.i>=T.p.length-1)tourFim();else{T.i++;tourPasso();}}if(e.key==='ArrowLeft'&&T.i>0){T.i--;tourPasso();}});
   async function tourAuto(){
     if(T||!U)return;
+    if(document.querySelector('#pw-ov.open,#mi-entry.on,#mi-onb.on'))return setTimeout(tourAuto,1500);
     await lerCfg();
     if(!ST.tour.length){tour('todos');return;}
     var novos=menusAtuais().filter(function(m){return ST.tour.indexOf(m.k)<0;});
@@ -2232,6 +2240,7 @@
   document.head.appendChild(obc);
 
   var OB=null,obFim=null;
+  function semPrograma(){var S=AS();return !!S.ok&&!S.programa&&!S.tudo&&!souAdmin();}
   var OB_PASSOS=['intro','tempo','travas','porque','gostos','sonho','objetivo','nivel','minutos','dados','maratona','testes','manual','fim'];
   function conhecer(cb){
     obFim=cb||function(){};
@@ -2247,15 +2256,15 @@
     var passo=OB_PASSOS[OB.i],r=OB.r,h='',nome=nomeCurto();
     var pct=Math.round(OB.i/(OB_PASSOS.length-1)*100);
     if(passo==='intro'){
-      h='<span class="mi-logo mi-lg-ent" style="margin:6px 0 4px"></span><div class="k">Primeiro acesso</div><h2>'+(nome?E(nome)+', bem-vindo(a)':'Bem-vindo(a)')+'! Me deixa te conhecer 😊</h2>'
-        +'<p class="s">Umas perguntas rápidas, 2 minutinhos. Assim eu monto o app com a sua cara: seus interesses, seu objetivo e o tempo que cabe no seu dia.</p>'
-        +'<div class="card" style="font-size:14px;line-height:1.7">💬 Perguntas curtas, só tocar<br>🎯 No fim você vê o seu plano<br>🧭 E eu te mostro o próximo passo pra liberar o checklist e as aulas</div>'
+      h='<span class="mi-logo mi-lg-ent" style="margin:6px 0 4px"></span><div class="k">Primeiro acesso</div><h2>'+(nome?E(nome)+', que bom ter você aqui':'Que bom ter você aqui')+'!</h2>'
+        +'<p class="s">São 2 minutos, e eu monto tudo pro seu objetivo.</p>'
+        +'<div class="card ob-l"><span>💬 Só tocar nas respostas</span><span>🎯 No fim, o seu plano</span><span>'+(semPrograma()?'▶️ E por onde começar hoje':'🧭 E o passo que abre as suas aulas')+'</span></div>'
         +obBtn('Bora →','data-ob="prox"');
     }else if(passo==='tempo'){
       h='<div class="k">Sua história</div><h2>Há quanto tempo você tenta aprender inglês?</h2><div class="ops">'
         +[['🐣','Nunca tentei de verdade'],['🌱','Menos de 1 ano'],['📆','De 1 a 3 anos'],['⌛','De 3 a 5 anos'],['🏔️','Mais de 5 anos']].map(function(o,i){return obOp(r.tempo===o[1],'data-ob-one="tempo" data-v="'+E(o[1])+'"',i,o[0],o[1]);}).join('')+'</div>';
     }else if(passo==='travas'){
-      h='<div class="k">Sua história</div><h2>O que mais te travou até hoje?</h2><p class="s">Pode marcar mais de uma. Sem vergonha: todo mundo tem.</p><div class="ops g2">'
+      h='<div class="k">Sua história</div><h2>O que mais te travou até hoje?</h2><p class="s">Pode marcar mais de uma.</p><div class="ops g2">'
         +OB_TRAVAS.map(function(o,i){return obOp(r.travas.indexOf(o.k)>=0,'data-ob-multi="travas" data-v="'+o.k+'"',i,o.ic,o.t);}).join('')+'</div>'
         +obBtn('Continuar →','data-ob="prox"',!r.travas.length);
     }else if(passo==='porque'){
@@ -2263,10 +2272,10 @@
       h='<div class="k">Respira</div><h2>Não é falta de capacidade. É o jeito que te ensinaram.</h2>'
         +'<div class="card">'+esc.map(function(o){return '<div class="causa"><span style="font-size:20px">'+o.ic+'</span><div><b>'+E(o.t)+'</b>'+E(o.c)+'</div></div>';}).join('')+'</div>'
         +'<div class="card" style="text-align:center"><div class="portas">'+Object.keys(INTEL).map(function(k,i){return '<span style="animation-delay:'+(i*0.06)+'s">'+IC('i-'+k)+'</span>';}).join('')+'</div>'
-        +'<div style="font-weight:800;margin:10px 0 4px">Cada pessoa aprende por uma porta diferente</div><div class="leg" style="margin:0">Uns pela música, outros pelas imagens, pela conversa, pela lógica… A maioria dos cursos usa uma porta só. Daqui a pouco eu te mostro como descobrir a sua.</div></div>'
+        +'<div style="font-weight:800;margin:10px 0 4px">Cada pessoa aprende por uma porta diferente</div><div class="leg" style="margin:0">Música, imagem, conversa, lógica… Já já você descobre a sua.</div></div>'
         +obBtn('Faz sentido →','data-ob="prox"');
     }else if(passo==='gostos'){
-      h='<div class="k">Sobre você</div><h2>O que você mais curte?</h2><p class="s">Escolha quantos quiser. Eu uso isso pra trazer exemplos e conteúdos com a sua cara.</p><div class="ops g3">'
+      h='<div class="k">Sobre você</div><h2>O que você mais curte?</h2><p class="s">Marque quantos quiser.</p><div class="ops g3">'
         +OB_GOSTOS.map(function(o,i){return '<button class="op'+(r.gostos.indexOf(o[1])>=0?' on':'')+'" data-ob-multi="gostos" data-v="'+E(o[1])+'" style="animation-delay:'+(i*0.035)+'s"><span class="e">'+o[0]+'</span>'+E(o[1])+'</button>';}).join('')+'</div>'
         +obBtn('Continuar →','data-ob="prox"',!r.gostos.length);
     }else if(passo==='sonho'){
@@ -2281,7 +2290,7 @@
         +OB_NIV.map(function(o,i){return obOp(r.nivel===o[1],'data-ob-one="nivel" data-v="'+E(o[1])+'"',i,o[0],o[1],o[2]);}).join('')+'</div>';
     }else if(passo==='minutos'){
       var m=r.minutos||null,hh=m?obHoras(m):null;
-      h='<div class="k">Sua rotina</div><h2>Quanto tempo por dia você quer praticar?</h2><p class="s">O que cabe de verdade no seu dia. Pouco todo dia vence muito de vez em quando.</p><div class="ops" style="grid-template-columns:repeat(3,1fr)">'
+      h='<div class="k">Sua rotina</div><h2>Quanto tempo por dia você quer praticar?</h2><p class="s">Só o que cabe de verdade no seu dia.</p><div class="ops" style="grid-template-columns:repeat(3,1fr)">'
         +OB_MIN.map(function(x,i){return '<button class="op'+(m===x?' on':'')+'" data-ob-min="'+x+'" style="justify-content:center;animation-delay:'+(i*0.04)+'s">'+x+' min</button>';}).join('')+'</div>'
         +(hh?'<div class="card" style="margin-top:16px"><div style="font-weight:800;margin-bottom:14px">Com '+m+' min por dia, você soma:</div><div class="proj"><div><div class="num" data-cnt="'+hh.mes+'">0</div><small>horas por mês</small></div><div><div class="num" data-cnt="'+hh.ano+'">0</div><small>horas no ano</small></div><div><div class="num" data-cnt="'+Math.round(hh.ano/1.5)+'">0</div><small>aulas de 1h30 no ano</small></div></div></div>':'')
         +obBtn('Continuar →','data-ob="prox"',!m);
@@ -2295,31 +2304,31 @@
         +obBtn('Continuar →','data-ob="dados"');
     }else if(passo==='maratona'){
       h='<div class="k">Quase lá</div><h2>Você está entrando por alguma maratona ou desafio?</h2><div class="ops">'
-        +[['🏁','Sim, uma maratona do Gediel'],['🎯','Sim, outro desafio'],['🙅','Não, vim pelo programa']].map(function(o,i){return obOp(r.maratona===o[1],'data-ob-mar="'+E(o[1])+'"',i,o[0],o[1]);}).join('')+'</div>'
+        +[['🏁','Sim, uma maratona do Gediel'],['🎯','Sim, outro desafio'],['🙅','Não']].map(function(o,i){return obOp(r.maratona===o[1],'data-ob-mar="'+E(o[1])+'"',i,o[0],o[1]);}).join('')+'</div>'
         +(r.maratona&&/^Sim/.test(r.maratona)?'<div style="margin-top:14px"><label class="lb">Qual?</label><input id="ob-marq" maxlength="80" placeholder="Ex.: O Inglês de Cada Dia" value="'+E(r.maratonaQual||'')+'"></div>':'')
         +obBtn('Continuar →','data-ob="mar"',!r.maratona);
     }else if(passo==='testes'){
-      h='<div class="k">O passo mais importante</div><h2>Agora, o seu diagnóstico 🧭</h2>'
-        +'<p class="s">O <b>checklist de hoje</b> e as <b>aulas</b> são montados pra você a partir de 2 testes. Por isso eles só liberam depois que você fizer os dois:</p>'
+      h='<div class="k">O passo mais importante</div><h2>Agora, o seu diagnóstico</h2>'
+        +'<p class="s">'+(semPrograma()?'Dois testes grátis. Eles escolhem os jogos, os filmes e as frases do seu nível.':'O <b>checklist</b> e as <b>aulas</b> abrem quando você faz um dos dois testes. Com os dois, fica ainda mais com a sua cara.')+'</p>'
         +'<div class="card teste"><span class="ic">'+IC('prisma')+'</span><div><b>Prisma de Talentos</b><div class="leg" style="margin:2px 0 0">Descobre por qual porta o inglês entra em você.</div></div><span class="min">± '+MIN_PRISMA+' min</span></div>'
         +'<div class="card teste"><span class="ic">'+IC('bussola')+'</span><div><b>Bússola</b><div class="leg" style="margin:2px 0 0">Mostra seu nível real, do A1 ao C2.</div></div><span class="min">± '+MIN_BUSSOLA+' min</span></div>'
-        +'<p class="leg">Ao todo, uns '+(MIN_PRISMA+MIN_BUSSOLA)+' minutos. Faça num lugar tranquilo, com fone.</p>'
+        +'<p class="leg">Os dois juntos: uns '+(MIN_PRISMA+MIN_BUSSOLA)+' minutos, com fone.</p>'
         +obBtn('Fazer os 2 testes agora →','data-ob="t-agora"')+'<button class="cta2" data-ob="t-prisma">Fazer só o Prisma agora</button>'
-        +'<button class="cta2" data-ob="t-manual">Já sei meu nível e meu jeito: escolher manualmente</button>'
+        +'<button class="cta2" data-ob="t-manual">Já sei meu nível: escolher</button>'
         +'<button class="cta2" data-ob="t-depois">Deixar pra depois</button>';
     }else if(passo==='manual'){
-      h='<div class="k">Escolha manual</div><h2>Me conta onde você está</h2><p class="s">Se depois quiser confirmar, os testes ficam no menu Perfil.</p>'
+      h='<div class="k">Escolha manual</div><h2>Me conta onde você está</h2><p class="s">Os testes ficam em Menu, Diagnóstico.</p>'
         +'<label class="lb">Seu nível</label><div class="chips" style="margin-bottom:18px">'+NIVEIS.map(function(n){return '<button class="chip'+(r.mNivel===n?' on':'')+'" data-ob-mn="'+n+'">'+n+'</button>';}).join('')+'</div>'
         +'<label class="lb">Seu jeito de aprender</label><div class="chips">'+Object.keys(INTEL).map(function(k){return '<button class="chip'+(r.mIntel===k?' on':'')+'" data-ob-mi="'+k+'">'+IC('i-'+k)+' '+E(INTEL[k].nome)+'</button>';}).join('')+'</div>'
         +obBtn('Salvar e continuar →','data-ob="m-ok"',!(r.mNivel&&r.mIntel));
     }else if(passo==='fim'){
       var tAg=OB.testes==='agora',tDep=OB.testes==='depois';
-      h='<div class="k">Pronto'+(nome?', '+E(nome):'')+'!</div><h2>Seu plano está montado 🎉</h2>'
+      h='<div class="k">Pronto'+(nome?', '+E(nome):'')+'!</div><h2>Seu plano está montado</h2>'
         +'<div class="resumo"><div class="card"><small>Meta por dia</small><b>⏱️ '+(r.minutos||'—')+' min</b></div><div class="card"><small>Seu sonho</small><b>'+E(r.sonho||'—')+'</b></div>'
         +'<div class="card"><small>Objetivo</small><b>'+E(r.obj.join(', ')||'—')+'</b></div><div class="card"><small>Você curte</small><b>'+E(r.gostos.slice(0,4).join(', ')||'—')+'</b></div></div>'
-        +(tAg?'<div class="card" style="margin-top:12px">🧭 Agora vêm os 2 testes (uns '+(MIN_PRISMA+MIN_BUSSOLA)+' min). Quando terminar cada um, toque no seu resultado. Aí o checklist e as aulas liberam.</div>'
-          :tDep?'<div class="card" style="margin-top:12px">🔒 O checklist e as aulas ficam esperando os seus 2 testes. Quando quiser, é só tocar em <b>Checklist</b> ou em <b>Perfil → Bússola / Prisma</b>.</div>'
-          :'<div class="card" style="margin-top:12px">✅ Nível e jeito de aprender salvos. Seu checklist e suas aulas já estão liberados.</div>')
+        +(tAg?'<div class="card" style="margin-top:12px">🧭 Agora vêm os 2 testes, uns '+(MIN_PRISMA+MIN_BUSSOLA)+' min.'+(semPrograma()?'':' No fim deles, o checklist e as aulas abrem.')+'</div>'
+          :tDep?'<div class="card" style="margin-top:12px">'+(semPrograma()?'▶️ Você já pode começar: 4 aulas de pronúncia, os jogos e o Treinar falando estão abertos.':'🔒 O checklist e as aulas abrem quando você fizer um dos testes. É só tocar em <b>Checklist</b>.')+'</div>'
+          :'<div class="card" style="margin-top:12px">✅ Nível e jeito de aprender salvos. '+(semPrograma()?'Comece pelas 4 aulas de pronúncia e pelos jogos.':'Seu checklist e suas aulas já estão abertos.')+'</div>')
         +obBtn(tAg?'Começar pelo Prisma →':'Entrar no app →','data-ob="fim"');
     }
     obEl.innerHTML='<div class="ob-top">'+(OB.i>0?'<button class="ob-voltar" data-ob="voltar" aria-label="Voltar">←</button>':'<span style="min-width:44px"></span>')

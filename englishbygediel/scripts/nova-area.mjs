@@ -72,6 +72,58 @@ try {
   trocaA("Agora é fase de aprender: aula, jogos de figura e som, música. Nada de escrever ou revisar o que você ainda não viu. Com '+LIB_REVISAR+' aulas, liberam os checklists por lugar.", "Veja '+LIB_REVISAR+' aulas pra abrir as tarefas de cada lugar.");
   trocaA("'Tarefas de hoje · '+(c?c.lb:k)", "'Tarefas'"); trocaA("'Tarefas de hoje · Primeiros passos'", "'Tarefas'"); h = h.replace('>Tarefas de hoje · Em Casa<', '>Tarefas<').replace("'Tarefas de hoje · '+label", "'Tarefas'");   // o lugar já está marcado na bolinha
   trocaA("'Você está '+(-dif)+'% menos comprometido que '+nome+'. Bora recuperar?'", "'5 minutos hoje já mantêm o ritmo.'");   // sem cobrança: a pessoa volta pelo passo pequeno
+  // primeira entrada: textos curtos e verdadeiros pra cada plano (quem não tem o Programa não recebe promessa de checklist e aulas)
+  trocaA("  var OB=null,obFim=null;", "  var OB=null,obFim=null;\n  function semPrograma(){var S=AS();return !!S.ok&&!S.programa&&!S.tudo&&!souAdmin();}");
+  trocaA("(nome?E(nome)+', bem-vindo(a)':'Bem-vindo(a)')+'! Me deixa te conhecer 😊</h2>'", "(nome?E(nome)+', que bom ter você aqui':'Que bom ter você aqui')+'!</h2>'");
+  trocaA("Umas perguntas rápidas, 2 minutinhos. Assim eu monto o app com a sua cara: seus interesses, seu objetivo e o tempo que cabe no seu dia.", "São 2 minutos. Assim eu monto tudo pro seu objetivo e pro tempo que cabe no seu dia.");
+  trocaA("<div class=\"card\" style=\"font-size:14px;line-height:1.7\">💬 Perguntas curtas, só tocar<br>🎯 No fim você vê o seu plano<br>🧭 E eu te mostro o próximo passo pra liberar o checklist e as aulas</div>", "<div class=\"card ob-l\"><span>💬 Só tocar nas respostas</span><span>🎯 No fim, o seu plano</span><span>'+(semPrograma()?'▶️ E por onde começar hoje':'🧭 E o passo que abre as suas aulas')+'</span></div>");
+  trocaA("<h2>Agora, o seu diagnóstico 🧭</h2>'", "<h2>Agora, o seu diagnóstico</h2>'");
+  trocaA("'<p class=\"s\">O <b>checklist de hoje</b> e as <b>aulas</b> são montados pra você a partir de 2 testes. Por isso eles só liberam depois que você fizer os dois:</p>'", "'<p class=\"s\">'+(semPrograma()?'Dois testes grátis. Eles escolhem os jogos, os filmes e as frases do seu nível.':'O <b>checklist</b> e as <b>aulas</b> abrem quando você faz um dos dois testes. Com os dois, fica ainda mais com a sua cara.')+'</p>'");
+  trocaA("Ao todo, uns '+(MIN_PRISMA+MIN_BUSSOLA)+' minutos. Faça num lugar tranquilo, com fone.", "Os dois juntos: uns '+(MIN_PRISMA+MIN_BUSSOLA)+' minutos, com fone.");
+  trocaA("<h2>Seu plano está montado 🎉</h2>'", "<h2>Seu plano está montado</h2>'");
+  trocaA("🧭 Agora vêm os 2 testes (uns '+(MIN_PRISMA+MIN_BUSSOLA)+' min). Quando terminar cada um, toque no seu resultado. Aí o checklist e as aulas liberam.", "🧭 Agora vêm os 2 testes, uns '+(MIN_PRISMA+MIN_BUSSOLA)+' min.'+(semPrograma()?'':' No fim deles, o checklist e as aulas abrem.')+'");
+  trocaA("🔒 O checklist e as aulas ficam esperando os seus 2 testes. Quando quiser, é só tocar em <b>Checklist</b> ou em <b>Perfil → Bússola / Prisma</b>.", "'+(semPrograma()?'▶️ Você já pode começar: 4 aulas de pronúncia, os jogos e o Treinar falando estão abertos.':'🔒 O checklist e as aulas abrem quando você fizer um dos testes. É só tocar em <b>Checklist</b>.')+'");
+  trocaA("✅ Nível e jeito de aprender salvos. Seu checklist e suas aulas já estão liberados.", "✅ Nível e jeito de aprender salvos. '+(semPrograma()?'Comece pelas 4 aulas de pronúncia e pelos jogos.':'Seu checklist e suas aulas já estão abertos.')+'");
+  trocaA("Se depois quiser confirmar, os testes ficam no menu Perfil.", "Os testes ficam em Menu, Diagnóstico.");
+  // a inteligência existencial também é do método: entra na lista e no resultado do Prisma
+  trocaA("'Descreva em inglês o que você vê','Assista documentários em inglês']}\n  };", "'Descreva em inglês o que você vê','Assista documentários em inglês']},\n    existencial:{ic:'🌙',nome:'Existencial',desc:'Você aprende melhor quando sabe o porquê e a razão maior.',est:['Escreva em inglês por que você quer falar inglês','Leia ou ouça textos que façam pensar','Debata uma ideia grande por semana','Ligue cada aula ao seu propósito']}\n  };");
+  trocaA("if(d.tipo==='prisma-resultado'&&INTEL[d.k]){", "if(d.tipo==='prisma-resultado'&&d.original&&INTEL[d.original])d.k=d.original;\n    if(d.tipo==='prisma-resultado'&&INTEL[d.k]){");
+  // boas-vindas: sem o quadro vazio do vídeo e com o que a área nova tem de verdade
+  trocaA("(rever?'Seu inglês, todo dia, em 4 passos':'Bem-vindo(a)'+(nomeCurto()?', '+E(nomeCurto()):'')+'! 🎉')", "(rever?'Seu inglês, todo dia, em 4 passos':'Por onde começar'+(nomeCurto()?', '+E(nomeCurto()):''))");
+  trocaA("'<div class=\"mi-ent-s\">Assista esse vídeo rapidinho: ele mostra tudo o que tem aqui dentro e como usar o app no seu dia.</div>'", "(id?'<div class=\"mi-ent-s\">Um vídeo rápido mostra tudo o que tem aqui dentro.</div>':'')");
+  { const i = app3.indexOf("      +'<div class=\"mi-video\">'+(id?"), f = app3.indexOf("      +(rever?'<button class=\"mi-cta\" data-ent=\"tour\""); if (i < 0 || f < i || f - i > 3000) throw new Error('membros-app.js mudou de forma (boas-vindas)');
+    app3 = app3.slice(0, i) + `      +(id?'<div class="mi-video"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>':'')
+      +'<div class="mi-steps">'
+      +(semPrograma()?'<div><b>🎬</b><span><strong>Aulas</strong>: 4 de pronúncia abertas pra você.</span></div>':'<div><b>✅</b><span><strong>Checklist</strong>: diga onde você está e eu monto as tarefas do momento.</span></div><div><b>🎬</b><span><strong>Aulas</strong>: assista, pratique e leia o e-book de cada uma.</span></div>')
+      +'<div><b>🎙️</b><span><strong>Treinar falando</strong>: ouça, repita e veja a sua nota.</span></div>'
+      +'<div><b>🎮</b><span><strong>Jogos</strong>: no seu nível, sozinho ou com amigos pelo link.</span></div>'
+      +(semPrograma()?'<div><b>📺</b><span><strong>Lives</strong>: o Devocional e o Culture são abertos.</span></div>':'')
+      +'</div>'
+` + app3.slice(f); }
+  // tour: só aponta pro que está na tela. No celular não existe o menu lateral, então ele termina na barra de baixo
+  trocaA("    menus.forEach(function(m){p.push({k:m.k,t:m.lb,d:tourTexto(m.k,m.lb),el:m.el,menu:true,kick:'Menu'});});\n    var lg=$('lang-btn');if(lg)p.push(", "    if(!celular())menus.forEach(function(m){p.push({k:m.k,t:m.lb,d:tourTexto(m.k,m.lb),el:m.el,menu:true,kick:'Menu'});});\n    var lg=$('lang-btn');if(lg&&lg.offsetParent)p.push(");
+  trocaA("    if(modo==='novos'){\n", "    if(modo==='novos'&&celular())return [];\n    if(modo==='novos'){\n");
+  trocaA("Treine vocabulário e frases jogando. Os que têm o selo JOGAR já funcionam; os outros estão chegando.", "31 jogos e 6 simulações no seu nível. Dá pra jogar sozinho ou chamar amigos pelo link.");
+  trocaA("As aulas gravadas do Programa, liberadas 2 por semana. Cada aula tem quiz e comentários. Nas que ainda vão sair, vote em \"estou esperando\".", "As aulas gravadas, por assunto. Cada uma tem prática, e-book e comentários.");
+  trocaA("A sua aula da vez. Use ◀ ▶ pra voltar ou avançar entre as aulas.", "A sua próxima aula. Toque em Assistir, ou use as setas pra ver as outras.");
+  trocaA("    config:'Seu nome e foto. Aqui também dá pra rever o vídeo de boas-vindas e este tour.',", "    config:'Seu nome, foto e letra maior. Aqui dá pra rever este tour.',\n    feed:'Conte suas vitórias e converse com os colegas.',\n    mais:'Perfil, diagnóstico, planos, relatórios e configurações.',");
+  trocaA('Pode marcar mais de uma. Sem vergonha: todo mundo tem.', 'Pode marcar mais de uma.');   // primeira entrada: frases mais curtas
+  trocaA('Escolha quantos quiser. Eu uso isso pra trazer exemplos e conteúdos com a sua cara.', 'Marque quantos quiser.');
+  trocaA('O que cabe de verdade no seu dia. Pouco todo dia vence muito de vez em quando.', 'Só o que cabe de verdade no seu dia.');
+  trocaA("['🙅','Não, vim pelo programa']", "['🙅','Não']");
+  trocaA('Uns pela música, outros pelas imagens, pela conversa, pela lógica… A maioria dos cursos usa uma porta só. Daqui a pouco eu te mostro como descobrir a sua.', 'Música, imagem, conversa, lógica… Já já você descobre a sua.');
+  trocaA('São 2 minutos. Assim eu monto tudo pro seu objetivo e pro tempo que cabe no seu dia.', 'São 2 minutos, e eu monto tudo pro seu objetivo.');
+  trocaA('Já sei meu nível e meu jeito: escolher manualmente', 'Já sei meu nível: escolher');
+  /* passeio: o Início se redesenha e o alvo antigo sai da página; procura de novo antes de apontar */
+  trocaA("d:tourTexto(h[0],h[2]),el:el,kick:'Tela inicial'}", "d:tourTexto(h[0],h[2]),el:el,q:h[1],kick:'Tela inicial'}");
+  trocaA("    var s=T.p[T.i],el=s.el;\n    gaveta(", "    var s=T.p[T.i],el=tourAlvo(s);\n    gaveta(");
+  trocaA("  function tourPos(){\n    var s=T.p[T.i],el=s.el,", "  function tourAlvo(s){if(s.q&&(!s.el||!s.el.isConnected))s.el=document.querySelector(s.q);if(s.el&&!s.el.getClientRects().length)return null;return s.el;}\n  function tourPos(){\n    var s=T.p[T.i],el=tourAlvo(s),");
+  trocaA("if(lg&&lg.offsetParent)p.push(", "if(lg&&lg.offsetParent&&!(window.NVR&&NVR.gratis()))p.push(");
+  /* quem deixou os testes pra depois vai direto pro Início: sem escolher minutos nem ver o portão do checklist na cara */
+  trocaA("    if(iniciante()){LS.set('mi_ctx'", "    if(faltaDiagnostico())return fecharEntrada(function(){go('home');renderHome();pintarRail();setTimeout(tourAuto,700);});\n    if(iniciante()){LS.set('mi_ctx'");
+  trocaA("  async function tourAuto(){\n    if(T||!U)return;", "  async function tourAuto(){\n    if(T||!U)return;\n    if(document.querySelector('#pw-ov.open,#mi-entry.on,#mi-onb.on'))return setTimeout(tourAuto,1500);");
+  /* passeio curto: só os menus do dia a dia, e nenhum que o plano ainda não abre */
+  trocaA("if(!celular())menus.forEach(function(m){p.push(", "if(!celular())menus.filter(function(m){return ['maratona','feed','modulos','jogos','mais'].indexOf(m.k)>=0&&!(window.NVR&&NVR.trancado(m.k));}).forEach(function(m){p.push(");
   { const i = app3.indexOf('  var SYNC={ok:false,'), f = app3.indexOf('  /* limpeza: apaga caches antigos'); if (i < 0 || f < i || f - i > 9000) throw new Error('membros-app.js mudou de forma (sincronia)'); app3 = app3.slice(0, i) + le('nova/app-sincronia.js') + app3.slice(f); }
   fs.writeFileSync(path.join(raiz, 'nova/app.js'), '/* GERADO por scripts/nova-area.mjs a partir de membros-app.js. Não editar aqui. */\n' + app3);
   troca(/membros-app\.js\?v=\d+/, v('nova/app.js'), 'o membros-app.js');

@@ -16,7 +16,7 @@ exports.handler = async (event) => {
   if (!UNIVERSOS.includes(u)) return resp(400, { erro: 'Link inválido.' });
   if (p.site) return resp(200, { ok: true });           // isca de robô
   const email = corta(p.email, 160).toLowerCase(), nome = corta(p.nome, 120), senha = String(p.senha || '');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return resp(400, { erro: 'Confira o e-mail.' });
+  if (!/^[^\s@%*]+@[^\s@%*]+\.[^\s@%*]+$/.test(email)) return resp(400, { erro: 'Confira o e-mail.' });
   if (nome.length < 2) return resp(400, { erro: 'Escreva o seu nome.' });
   if (senha.length < 6) return resp(400, { erro: 'A senha precisa ter pelo menos 6 caracteres.' });
   const whatsapp = corta(p.whatsapp, 40);

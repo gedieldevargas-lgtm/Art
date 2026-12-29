@@ -15,7 +15,7 @@ async function ehAdmin(token) {
   const email = ((await u.json()).email || '').toLowerCase();
   if (!email) return false;
   const r = await fetch(`${url}/rest/v1/admins?select=email&email=ilike.${encodeURIComponent(email)}`, { headers: { apikey: chave, Authorization: `Bearer ${chave}` } });
-  return r.ok && (await r.json()).length > 0;
+  return r.ok && (await r.json()).some(x => String(x.email || '').toLowerCase() === email);
 }
 
 async function tokenKiwify() {
