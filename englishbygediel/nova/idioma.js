@@ -50,15 +50,24 @@
   function tr(s) { var c = chave(s); if (c.length < 2 || !/\p{L}/u.test(c)) return null; var r = traz(c); if (r == null || r === c) return null; return s.match(/^\s*/)[0] + r + s.match(/\s*$/)[0]; }
   W.EBG_LANG.t = function (s) { var r = tr(String(s)); return r == null ? s : r; };
 
-  var FIXO = 'script,style,textarea,noscript,[data-notr="fixo"],[translate="no"],[contenteditable="true"]' + (W.EBG_FIXO ? ',' + W.EBG_FIXO : ''), ATTR = ['placeholder', 'title', 'aria-label', 'alt'], feitos = new WeakMap();
-  function no(n) { var p = n.parentNode; if (!p || (p.closest && p.closest(FIXO))) return; var v = n.nodeValue; if (feitos.get(n) === v) return; var r = tr(v); if (r != null) { feitos.set(n, r); n.nodeValue = r; } }
+  var FIXO = 'script,style,textarea,noscript,[data-notr="fixo"],[translate="no"],[contenteditable="true"]' + (W.EBG_FIXO ? ',' + W.EBG_FIXO : ''), ATTR = ['placeholder', 'title', 'aria-label', 'alt'], feitos = new WeakMap(), PTS = new WeakMap();
+  function no(n) { var p = n.parentNode; if (!p || (p.closest && p.closest(FIXO))) return; var v = n.nodeValue; if (feitos.get(n) === v) return; var r = tr(v); if (r != null) { feitos.set(n, r); PTS.set(n, v); n.nodeValue = r; } }
   function atr(e) { if (!e.getAttribute || (e.closest && e.closest(FIXO))) return; for (var i = 0; i < 4; i++) { var v = e.getAttribute(ATTR[i]); if (!v) continue; var r = tr(v); if (r != null) e.setAttribute(ATTR[i], r); } if (e.tagName === 'INPUT' && /^(button|submit|reset)$/.test(e.type) && e.value) { var z = tr(e.value); if (z) e.value = z; } }
   function varre(r) {
     if (!r) return; if (r.nodeType === 3) return no(r); if (r.nodeType !== 1 && r.nodeType !== 11) return;
     if (r.closest && r.closest(FIXO)) return; if (r.nodeType === 1) atr(r);
     var w = (r.ownerDocument || D).createTreeWalker(r, 5), n; while ((n = w.nextNode())) { if (n.nodeType === 3) no(n); else atr(n); }
   }
+  /* o código da plataforma reconhece menus e botões pelo texto em português. Quando ele LÊ um texto (textContent), recebe o original; na tela fica o inglês */
+  function leitura(w) {
+    var P = w.Node.prototype, d = Object.getOwnPropertyDescriptor(P, 'textContent'), pt = function (n) { var v = n.nodeValue; return feitos.get(n) === v && PTS.has(n) ? PTS.get(n) : v; };
+    Object.defineProperty(P, 'textContent', { configurable: true, enumerable: true, set: d.set, get: function () {
+      if (this.nodeType === 3) return pt(this); if (this.nodeType !== 1 && this.nodeType !== 11) return d.get.call(this); var f = this.firstChild; if (!f) return ''; if (f === this.lastChild && f.nodeType === 3) return pt(f);
+      if (this.nodeName === 'STYLE' || this.nodeName === 'SCRIPT') return d.get.call(this); var o = '', t = (this.ownerDocument || D).createTreeWalker(this, 4), n; while ((n = t.nextNode())) o += pt(n); return o;
+    } });
+  }
   function liga(d) {
+    leitura(d.defaultView);
     new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var m = ms[i]; if (m.type === 'characterData') no(m.target); else if (m.type === 'attributes') atr(m.target); else for (var j = 0; j < m.addedNodes.length; j++) varre(m.addedNodes[j]); } })
       .observe(d.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
     varre(d.body);
