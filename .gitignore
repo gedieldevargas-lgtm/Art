@@ -8,3 +8,7 @@ central-repo/
 
 # gerado na publicação por englishbygediel/scripts/nova-area.mjs
 englishbygediel/nova/versoes.json
+
+# montado na publicação por englishbygediel/scripts/material-fechado.mjs
+englishbygediel/netlify/functions/material/dados.json
+englishbygediel/m/

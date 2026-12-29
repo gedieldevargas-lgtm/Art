@@ -24,7 +24,7 @@
     if ((c._n || 0) === n) return; c._n = n; var a = c.lastElementChild, b = a.cloneNode(); b.src = 'nova/img/historia/' + l[n][1] + '.webp'; b.className = 'nova'; c.appendChild(b); (b.decode ? b.decode() : Promise.resolve()).catch(function () {}).then(function () { b.className = ''; setTimeout(function () { while (c.firstElementChild !== b && c.contains(b)) c.firstElementChild.remove(); }, 500); });
   }
   function html(d) { return '<div class="nm ov' + (d.c ? ' ov-h' : '') + '">' + cena(d) + '<div class="nm-l au">' + tocador(d) + '</div>' + botoes(d.f.some(function (l) { return l[2]; })) + '<div class="ov-t" hidden>' + falas(d) + '</div></div>'; }
-  function carrega(id) { return OV[id] ? Promise.resolve(OV[id]) : new Promise(function (ok) { var s = D.createElement('script'); s.src = 'nova/listening/' + id + '.js?v=2'; s.onload = s.onerror = function () { ok(OV[id]); }; D.head.appendChild(s); }); }
+  function carrega(id) { return OV[id] ? Promise.resolve(OV[id]) : /^elllo-/.test(id) && W.EBG_MAT ? EBG_MAT.roda('ouvir', id).then(function () { return OV[id]; }) : new Promise(function (ok) { var s = D.createElement('script'); s.src = 'nova/listening/' + id + '.js?v=2'; s.onload = s.onerror = function () { ok(OV[id]); }; D.head.appendChild(s); }); }
 
   /* podcast do checklist: o texto é o da conversa que está escolhida */
   function podcast(ov) {

@@ -601,6 +601,7 @@
     s.src = BASE + 'aulas/' + encodeURIComponent(id) + '.js';
     s.onload = function () { if (window.EBG_OUVIR) EBG_OUVIR.junta(id, AULAS[id] || null, cb); else cb(AULAS[id] || null); };
     s.onerror = function () { cb(null); };
+    if (window.EBG_MAT) { EBG_MAT.roda('aulas', id).then(function () { s.onload(); }); return; }   // na área: só com login e plano (membros-mat-aulas.js)
     document.head.appendChild(s);
   }
 
