@@ -58,14 +58,17 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
 .peca::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(4,10,24,.92))}
 .peca h3{position:absolute;inset:auto 18px 18px;z-index:2;font-size:clamp(24px,2.6vw,32px);line-height:1.05}
 .selo{position:absolute;top:14px;left:14px;z-index:2;padding:7px 13px;border-radius:99px;background:#fff;color:#0a1426;font-size:13px;font-weight:700;line-height:1}
-.alunos{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:clamp(12px,2vw,22px);margin-top:clamp(24px,4vw,44px);justify-content:center}
-.aluno{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:#0c2a66;box-shadow:0 0 0 1px var(--linha);text-align:left;display:block;width:100%}
-.alunos.um{max-width:400px;margin-inline:auto}
+.alunos{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2vw,22px);margin-top:clamp(24px,4vw,44px);--n:3}
+.alunos.n4{--n:4}.alunos.n2{--n:2.6}
+.aluno{position:relative;flex:0 0 calc((100% - (var(--n) - 1)*clamp(12px,2vw,22px))/var(--n));aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:#0c2a66;box-shadow:0 0 0 1px var(--linha);text-align:left;display:block;color:#fff;text-decoration:none}
+.alunos.n1 .aluno{flex-basis:min(400px,100%)}
 .aluno img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .8s var(--sobe)}
 .aluno:hover img{transform:scale(1.03)}
 .aluno::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,rgba(4,10,24,.94))}
 .aluno span{position:absolute;inset:auto 20px 20px;z-index:2;color:#fff}
 .aluno strong{display:block;font:400 clamp(26px,2.9vw,38px)/1.04 var(--titulo);letter-spacing:-.02em}
+.aluno strong.longa{font-size:clamp(22px,2.1vw,28px);line-height:1.12}.alunos.n4 strong{font-size:23px;line-height:1.12}.alunos.n4 .aluno{aspect-ratio:2/3}
+@media(max-width:1080px){.alunos.n4{--n:2}.alunos.n4 .aluno{aspect-ratio:3/4}.alunos.n4 strong{font-size:27px}}
 .aluno small{display:block;margin-top:10px;font-size:15px;color:var(--dim)}
 .play{position:absolute;top:16px;right:16px;z-index:2;width:56px;height:56px;border-radius:50%;background:#fff;color:#0a1426;display:grid;place-items:center}
 .play svg{width:22px;height:22px;fill:currentColor;margin-left:3px}
@@ -135,10 +138,11 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
   .capa p{margin:16px auto 24px}.capa .cta{margin:0 auto}
   .lista{grid-template-columns:1fr}.quadro ul{grid-template-columns:1fr;gap:20px}.quadro{order:-1}
   .apoio{grid-template-rows:none;grid-template-columns:repeat(3,1fr);gap:10px}.apoio figure{aspect-ratio:3/4;border-radius:16px}
-  .tres,.alunos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:0 18px 6px;scrollbar-width:none;justify-content:flex-start}
+  .tres,.alunos{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:0 18px 6px;scrollbar-width:none;justify-content:flex-start}
   .tres::-webkit-scrollbar,.alunos::-webkit-scrollbar{display:none}
-  .peca,.aluno{flex:0 0 72%;scroll-snap-align:center}
-  .alunos.um .aluno{flex-basis:100%;aspect-ratio:4/5}
+  .peca,.aluno,.alunos.n4 .aluno{flex:0 0 72%;scroll-snap-align:center}
+  .alunos.n1 .aluno{flex-basis:100%;aspect-ratio:4/5}
+  .alunos .aluno strong{font-size:26px;line-height:1.08}.alunos .aluno strong.longa{font-size:21px;line-height:1.14}
   .peca h3{font-size:28px}
   .planos{grid-template-columns:1fr}
   .plano{padding:26px 22px 22px}
@@ -193,7 +197,7 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
 <script src="content.js"></script>
 <script src="hub-dados.js"></script>
 <script src="hub-capas-locais.js"></script>
-<script src="landing-modos.js?v=4"></script>
+<script src="landing-modos.js?v=5"></script>
 <script>
 (async () => {
   const CFG = window.EBG_CONFIG || {}, SB = (CFG.supabaseUrl || '').replace(/\/$/, ''), L = window.LANDING, Q = new URLSearchParams(location.search);
@@ -230,10 +234,18 @@ h2{font-size:clamp(40px,6.4vw,66px);line-height:1;text-align:center}
 
   /* alunos de verdade, com o vídeo deles: só os que o painel liga a este modo */
   const cartaz = c => /^English On Mission|em v[ií]deo/i.test(c.sinopse || '') || c.titulo === (c.nome || '').split(' ')[0];
-  const vistos = new Set(), al = todos.filter(c => c.tipo === 'aluno' && serve(c) && c.img).filter(c => !vistos.has(c.nome) && vistos.add(c.nome)).slice(0, 3);
+  const vistos = new Set(), doPainel = todos.filter(c => c.tipo === 'aluno' && c.img);
+  const pronto = c => ({ nome: c.nome, frase: cartaz(c) ? '' : c.titulo, quem: cartaz(c) ? 'Veja o depoimento' : c.nome, img: img(c.img), video: c.video });
+  const meu = id => { const a = (L.alunos || {})[id], c = doPainel.find(x => x.id === (a ? a.de : id)); if (!a || a.de) { if (!c) return null; const b = pronto(c); return a ? { ...b, frase: a.texto, quem: a.quem || b.nome, video: a.post ? '' : b.video, post: a.post } : b; }
+    return { nome: a.nome, frase: a.texto, quem: a.nome + ' · ' + a.quem, img: PRE + 'landing-alunos-' + a.foto, post: a.post }; };
+  const al = [...(X.alunos || []).map(meu), ...doPainel.filter(serve).map(pronto)].filter(c => c && c.img && !vistos.has(c.nome) && vistos.add(c.nome)).slice(0, 6);
   if (al.length) {
-    $('#alunos').hidden = false; $('#listaAlunos').classList.toggle('um', al.length === 1);
-    $('#listaAlunos').innerHTML = al.map(c => `<button class="aluno" data-video="${esc(c.video)}" data-nome="${esc(c.nome)}" ${c.video ? '' : 'disabled'}><img src="${esc(img(c.img))}" alt="" loading="lazy">${c.video ? '<i class="play"><svg viewBox="0 0 24 24"><path d="M7 4.500v15l12.5-7.500z"/></svg></i>' : ''}<span><strong>${cartaz(c) ? esc(c.nome) : '“' + esc(c.titulo) + '”'}</strong><small>${cartaz(c) ? 'Veja o depoimento' : esc(c.nome)}</small></span></button>`).join('');
+    const PLAY = '<i class="play"><svg viewBox="0 0 24 24"><path d="M7 4.500v15l12.5-7.500z"/></svg></i>', lista = $('#listaAlunos');
+    const conta = () => { const n = lista.children.length; $('#alunos').hidden = !n; lista.className = 'alunos n' + n; }; 
+    lista.innerHTML = al.map(c => { const dentro = `<img src="${esc(c.img)}" alt="" loading="lazy">${c.video || c.post ? PLAY : ''}<span><strong${(c.frase || '').length > 40 ? ' class="longa"' : ''}>${c.frase ? '“' + esc(c.frase) + '”' : esc(c.nome)}</strong><small>${esc(c.quem)}</small></span>`;
+      return c.video ? `<button class="aluno" data-video="${esc(c.video)}" data-nome="${esc(c.nome)}">${dentro}</button>` : c.post ? `<a class="aluno" href="https://www.instagram.com/p/${esc(c.post)}/" target="_blank" rel="noopener" data-item="aluno-${esc(c.nome)}">${dentro}</a>` : `<div class="aluno">${dentro}</div>`; }).join('');
+    lista.querySelectorAll('.aluno>img').forEach(i => { i.onerror = () => { i.closest('.aluno').remove(); conta(); }; });   // sem foto, sem card
+    conta();
   }
   $('#listaAlunos').addEventListener('click', e => { const b = e.target.closest('[data-video]'); if (!b || !/^[\w-]{6,20}$/.test(b.dataset.video)) return;
     $('#filmeTela').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.video}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Depoimento de ${esc(b.dataset.nome)}"></iframe>`; $('#filme').hidden = false; $('#filmeFecha').focus(); EBG_NUM('clique', 'aluno', b.dataset.nome, 'alunos'); });

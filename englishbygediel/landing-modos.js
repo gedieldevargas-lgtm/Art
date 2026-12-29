@@ -13,7 +13,8 @@ window.LANDING = {
   DADOS_ANTES: true,
   // titulo: 'branco|azul' · foto: topo da landing · cards: ids dos cards do Hub · foco: objetivo que vai pro painel
   modos: {
-    fe:          { titulo: 'Inglês com|a Bíblia',        foto: 'img/gediel-reading.webp', pos: '62% 30%', cards: ['biblia', 'eom', 'devocionais'], foco: 'fe',
+    fe:          { alunos: ['alycia', 'eomgabriel', 'eomguilherme', 'gabriela'],
+                   titulo: 'Inglês com|a Bíblia',        foto: 'img/gediel-reading.webp', pos: '62% 30%', cards: ['biblia', 'eom', 'devocionais'], foco: 'fe',
                    texto: 'Devocionais, versículos e o vocabulário da fé, do jeito que você vive.',
                    lista: [
                      ['livro',    'Bíblia bilíngue',          'Português e inglês juntos'],
@@ -29,7 +30,8 @@ window.LANDING = {
                      NIVEL, MENTORIA
                    ],
                    apoio: [['img/landing/devocionais.webp', '50% 45%'], ['img/landing/aovivo.webp', '50% 20%'], ['img/landing/aulas.webp', '50% 60%']], naoGratis: ['Bíblia bilíngue', 'Devocionais gravados', 'Inglês bíblico na prática'] },
-    carreira:    { titulo: 'Fale na reunião,|em inglês', foto: 'img/landing/topo-carreira.webp', pos: '50% 22%', cards: ['salas', 'cronograma', 'teste'], foco: 'trabalho',
+    carreira:    { alunos: ['luiz', 'levi', 'thaiur', 'braga', 'thiago', 'bruno'],
+                   titulo: 'Fale na reunião,|em inglês', foto: 'img/landing/topo-carreira.webp', pos: '50% 22%', cards: ['salas', 'cronograma', 'teste'], foco: 'trabalho',
                    lista: [
                      ['alvo',     'Simulações',               'Entrevista e vaga remota'],
                      ['jogo',     'Elevator Pitch',           'Convença em 45 segundos'],
@@ -41,7 +43,8 @@ window.LANDING = {
                      NIVEL, MENTORIA
                    ],
                    apoio: [CRONO, TURMA, TESTE], naoGratis: PROGRAMA },
-    viagem:      { titulo: 'Viaje|sem travar',           foto: 'img/card-viagem-ingles.webp', pos: '50% 70%', cards: ['inglesviagem', 'salas', 'toronto'], foco: 'viagem',
+    viagem:      { alunos: ['laura', 'elissajoao', 'daiane', 'thiagoviagem'],
+                   titulo: 'Viaje|sem travar',           foto: 'img/card-viagem-ingles.webp', pos: '50% 70%', cards: ['inglesviagem', 'salas', 'toronto'], foco: 'viagem',
                    lista: [
                      ['alvo',     'Simulações',               'Imigração, hotel e visto'],
                      ['fala',     'Prompts de viagem',        'Aeroporto, restaurante, imprevisto'],
@@ -54,7 +57,8 @@ window.LANDING = {
                      NIVEL, MENTORIA
                    ],
                    apoio: [['img/landing/toronto.webp', '50% 45%'], ['img/landing/infly-viagens.webp', '50% 30%'], TURMA], naoGratis: PROGRAMA },
-    zero:        { titulo: 'O começo|certo',             foto: 'img/perfil-zero.webp', pos: '50% 25%', cards: ['teste', 'aulas', 'cronograma'], foco: 'zero',
+    zero:        { alunos: ['levi', 'mateus', 'marcela', 'miguel', 'alycia', 'bruno'],
+                   titulo: 'O começo|certo',             foto: 'img/perfil-zero.webp', pos: '50% 25%', cards: ['teste', 'aulas', 'cronograma'], foco: 'zero',
                    lista: [
                      NIVEL,
                      ['alvo',     'Prisma',                   'Descubra como você aprende'],
@@ -70,7 +74,8 @@ window.LANDING = {
                      MENTORIA
                    ],
                    apoio: [CRONO, TESTE, TURMA], naoGratis: PROGRAMA },
-    intercambio: { titulo: 'Chegue lá|preparado',        foto: 'img/card-europa.webp', pos: '50% 60%', cards: ['toronto', 'viagens', 'inglesviagem'], foco: 'viagem',
+    intercambio: { alunos: ['brunony', 'isabela', 'lauraindia', 'leticia'],
+                   titulo: 'Chegue lá|preparado',        foto: 'img/card-europa.webp', pos: '50% 60%', cards: ['toronto', 'viagens', 'inglesviagem'], foco: 'viagem',
                    lista: [
                      ['alvo',     'Simulações',               'Visto de estudante e imigração'],
                      ['fala',     'Prompts',                  'Entrevista de intercâmbio e visto'],
@@ -82,7 +87,8 @@ window.LANDING = {
                      VIDEO, CHECK, SALAS, NIVEL, MENTORIA
                    ],
                    apoio: [['img/landing/infly-viagens.webp', '50% 30%'], ['img/landing/toronto.webp', '50% 45%'], TESTE], naoGratis: PROGRAMA },
-    filmes:      { titulo: 'Aprenda com o que|você já assiste', foto: 'img/card-filmes.webp', pos: '50% 45%', cards: ['seriesingles', 'filmes', 'musica'], foco: 'fala',
+    filmes:      { alunos: ['brunonetflix', 'mateusjogos', 'bragamusica'],
+                   titulo: 'Aprenda com o que|você já assiste', foto: 'img/card-filmes.webp', pos: '50% 45%', cards: ['seriesingles', 'filmes', 'musica'], foco: 'fala',
                    texto: 'Séries, filmes e músicas virando aula: expressões, sotaques e o inglês que não está no livro.',
                    lista: [
                      ['aovivo',   'Culture English ao vivo',  'Séries e filmes, todo mês'],
@@ -98,7 +104,8 @@ window.LANDING = {
                      CHECK, MENTORIA
                    ],
                    apoio: [['img/landing/series.webp', '50% 30%'], ['img/landing/musica.webp', '50% 50%'], TURMA], naoGratis: ['Aulas do Programa', 'Checklist diário', 'E-books de séries'] },
-    casal:       { titulo: 'Inglês|a dois',              foto: 'img/maratona-casal.webp', pos: '50% 25%', cards: ['particular', 'aulas', 'cronograma'], foco: 'fala',
+    casal:       { alunos: ['elissajoao'],
+                   titulo: 'Inglês|a dois',              foto: 'img/maratona-casal.webp', pos: '50% 25%', cards: ['particular', 'aulas', 'cronograma'], foco: 'fala',
                    texto: 'Pra viajar juntos, criar os filhos num lar bilíngue e aproveitar as oportunidades que aparecerem.',
                    lista: [
                      ['coracao',  'Casal em inglês',          'Perguntas pra conversar a dois'],
@@ -132,6 +139,28 @@ window.LANDING = {
     livro: '<path d="M12 6.500C10 5 7 4.500 3.500 4.700v13C7 17.500 10 18 12 19.500c2-1.500 5-2 8.500-1.800v-13C17 4.500 14 5 12 6.500zM12 6.500v13"/>',
     nivel: '<path d="M5 19v-5M12 19V9.500M19 19V5"/>',
     pessoa: '<circle cx="12" cy="8" r="3.700"/><path d="M4.800 20c.6-4 3.400-6.200 7.200-6.200s6.600 2.200 7.200 6.200"/>'
+  },
+  /* DEPOIMENTOS NOVOS. texto: o que o próprio aluno diz no vídeo dele (legenda do vídeo) ou escreveu no story, sem mudar palavra.
+     quem: a linha pequena · post: o vídeo no Instagram · foto: fica no banco (bucket capas, arquivos landing-alunos-…), nunca neste repositório.
+     Um id do painel (levi, laura…) usa o card que já existe lá; `de` puxa foto e vídeo desse card e troca só a frase. */
+  alunos: {
+    thaiur:      { nome: 'Thaiur', quem: 'Cientista e professor universitário', texto: 'Eu já me sentia destravado completamente', post: 'DQK_4QpjOmo', foto: 'thaiur.jpg' },
+    braga:       { nome: 'Gabriel Braga', quem: 'Músico profissional', texto: 'Estou muito, muito orgulhoso de mim mesmo pelo resultado que tenho obtido', post: 'DTyLLULEVcY', foto: 'braga.jpg' },
+    thiago:      { nome: 'Thiago', quem: 'Agrônomo, nos Estados Unidos', texto: 'Pra chegar aqui nos Estados Unidos você realmente precisa se virar com o inglês', post: 'CcnhjNxjJRO', foto: 'thiago.jpg' },
+    thiagoviagem:{ nome: 'Thiago', quem: 'Agrônomo, nos Estados Unidos', texto: 'Pra chegar aqui nos Estados Unidos você realmente precisa se virar com o inglês', post: 'CcnhjNxjJRO', foto: 'thiago-viagem.jpg' },
+    daiane:      { nome: 'Daiane', quem: 'Em Nova York', texto: 'Em apenas 7 aulas desbloqueou meu inglês', post: 'CsjgC8NJCsw', foto: 'daiane.jpg' },
+    elissajoao:  { nome: 'Elissa e João Vitor', quem: 'Viajando pela Europa', texto: 'Estar aqui na Europa tem sido uma experiência incrível', post: 'DN9HsxdEStM', foto: 'elissa-joao.jpg' },
+    leticia:     { nome: 'Letícia', quem: 'Intercâmbio na Irlanda', texto: 'Hoje eu estou vendo os resultados da dedicação', post: 'CrYpRDHMvM3', foto: 'leticia.jpg' },
+    isabela:     { nome: 'Isabella', quem: 'Estudando em Londres', texto: 'Essas aulas me ajudaram muito', post: 'C7H8gd0BjRS', foto: 'isabela.jpg' },
+    lauraindia:  { nome: 'Laura Zanella Gomes', quem: 'Dentista, voluntária na Índia', texto: 'Me sinto mais confiante com o meu inglês', post: 'Cn7FB2NP8Je', foto: 'laura.jpg' },
+    mateus:      { nome: 'Mateus', quem: 'Depois de 8 meses de aula', texto: 'A aula é muito prática, imersa e divertida', post: 'CwRAQDYJMvZ', foto: 'mateus.jpg' },
+    mateusjogos: { nome: 'Mateus', quem: 'Começou pelos jogos', texto: 'Estudar com o professor Gediel foi maravilhoso', post: 'CwRAQDYJMvZ', foto: 'mateus.jpg' },
+    marcela:     { nome: 'Marcela', quem: 'Com dois meses de aula', texto: 'Tenho evoluído muito muito rápido', foto: 'marcela.jpg' },
+    miguel:      { nome: 'Miguel', quem: 'Já no nível avançado', texto: 'Agora eu falo e estou aprendendo muito bem', post: 'Cp2jDKrjpIA', foto: 'miguel.jpg' },
+    gabriela:    { nome: 'Gabriela', quem: 'Quase um ano de aula', texto: 'Foi uma experiência única para mim', post: 'Cpu8vBNrTMk', foto: 'gabriela.jpg' },
+    bragamusica: { nome: 'Gabriel Braga', quem: 'Músico profissional', texto: 'Estou muito, muito orgulhoso de mim mesmo pelo resultado que tenho obtido', post: 'DTyLLULEVcY', foto: 'braga-musica.jpg' },
+    brunonetflix:{ de: 'bruno', texto: 'Assisto Netflix sem legendas e explico memes pros amigos', post: 'DQhFBLKkenT' },
+    brunony:     { de: 'bruno', texto: 'Em poucos meses, já falava sobre vários temas', quem: 'Bruno Gastaldo', post: 'DQhFBLKkenT' }
   },
   // cards do Hub sem foto própria
   fotos: { biblia: 'img/biblia-linear.png' },
