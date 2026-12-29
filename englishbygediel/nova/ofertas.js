@@ -63,7 +63,7 @@
     { k: 'guia', n: 'Guia A1 a B2', v: 'R$ 29,90', img: 'img/ebooks/guia.webp', s: ['zero', 'livro'], l: 'https://guia-a1-b2' + N, p: P + 'XDP7hfQ', m: 'o mapa do que estudar em cada nível, do A1 ao B2' },
     { k: 'dois', n: 'Inglês a Dois', v: 'R$ 37', img: 'img/ebooks/dois.webp', s: ['casal', 'livro'], l: 'https://inglesadois' + N, m: 'um plano de 15 meses pra casal aprender junto' },
     { k: 'biblia', n: 'Bíblia Linear', v: 'R$ 37', img: 'nova/img/biblia.webp', s: ['fe', 'livro'], p: P + 'M3SRe7s', m: 'as cartas de João em inglês e português, linha por linha' },
-    { k: 'bussola', n: 'Teste de nível', v: 'Grátis', img: 'nova/img/m-orientacao.webp', s: ['gratis', 'zero'], l: 'https://nivelamentogediel' + N, m: 'descobre o seu nível de inglês, é grátis' },
+    { k: 'bussola', n: 'Teste de nível', v: 'Grátis', img: 'nova/img/m-orientacao.webp', s: ['gratis', 'zero'], l: 'https://englishbygediel' + N + 'nivel.html', m: 'descobre o seu nível de inglês, é grátis' },
     { k: 'prisma', n: 'Teste de inteligências', v: 'Grátis', img: 'nova/img/m-diagnostico.webp', s: ['gratis'], l: 'https://englishbygediel' + N + 'prisma.html', m: 'descobre o jeito que você aprende melhor, é grátis' },
     { k: 'cadastro', n: 'Área gratuita', v: 'Grátis', img: 'nova/img/cu-hero.webp', s: ['gratis', 'zero'], l: 'https://englishbygediel' + N + 'cadastro.html?u=gratis', m: 'entra na área de alunos sem pagar nada: jogos, testes e lives abertas' }
   ];
