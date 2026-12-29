@@ -92,7 +92,7 @@
       if (OM && OM.length && !EXTRA[k] && k !== 'admin' && k !== 'mais' && FIXO.indexOf(k) < 0) { if (p >= 0) { var r0 = OM.filter(function (x) { return LADO.indexOf(x) >= 0 && !EXTRA[x] && FIXO.indexOf(x) < 0; }).indexOf(k); o = r0 < 0 ? 15 : 4 + r0; } else o = 100 + +n.dataset.nvo; }
       n.style.order = o;
       var l = n.querySelectorAll(':scope>span')[1]; if (l && CURTO[k] && !l.dataset.nvok && /Checklist de hoje|English On Mission/i.test(l.textContent)) { l.dataset.nvok = 1; l.textContent = CURTO[k]; }
-      if (k === 'home' && l) { var hm = window.NVR && NVR.gratis() ? 'Início' : 'Home'; if (l.textContent !== hm) l.textContent = hm; }
+      if (k === 'home' && l) { if (!/^(Início|Home)$/.test(l.textContent)) l.textContent = 'Início'; }
       var t = window.NVR && NVR.trancado(k) || (n.classList.contains('trancado') && k !== 'modulos'), cd = n.querySelector('.nv-cad');
       if (t && !cd) n.insertAdjacentHTML('beforeend', ic('cadeado', 1, 'nv-cad')); else if (!t && cd) cd.remove();
     });
@@ -181,22 +181,21 @@
 
   /* ───────── 5. início ───────── */
   var seta = function (id) { return '<span class="nv-ars"><button type="button" data-nvsl="' + id + ':-1" aria-label="Anterior">' + ic('esq') + '</button><button type="button" data-nvsl="' + id + ':1" aria-label="Próximo">' + ic('dir') + '</button></span>'; };
-  /* saudação: sempre em inglês, muda a cada visita e nas datas que o Gediel quer (sem Halloween) */
+  /* saudação: no idioma escolhido, muda a cada visita e nas datas que o Gediel quer (sem Halloween) */
   var OLA = ['Hello, #!', "What's up, #?", "How's it going, #?", 'Hey, #!', 'Good to see you, #!', 'How are you doing, #?', 'Welcome back, #!', 'Hi there, #!', 'Ready to learn, #?', 'Nice to see you, #!', "How's your day, #?"], olaDe = '';
-  function festa(d) {
+  var OLAP = ['Oi, #!', 'Que bom te ver, #!', 'Boas-vindas, #!', 'Bora treinar, #?', 'Como vai, #?', 'E aí, #?', 'Que bom que voltou, #!', 'Tudo pronto, #?'];
+  function festa(d, pt) {
     var m = d.getMonth() + 1, x = d.getDate(), y = d.getFullYear();
-    if (m === 12 && (x === 24 || x === 25)) return ['Merry Christmas, #!', 'Hi, #! Merry Christmas!', 'Have a blessed Christmas, #!'];
-    if ((m === 12 && x === 31) || (m === 1 && x === 1)) return ['Happy New Year, #!', 'Hi, #! Happy New Year!'];
+    if (m === 12 && (x === 24 || x === 25)) return pt ? ['Feliz Natal, #!', 'Oi, #! Feliz Natal!'] : ['Merry Christmas, #!', 'Hi, #! Merry Christmas!', 'Have a blessed Christmas, #!'];
+    if ((m === 12 && x === 31) || (m === 1 && x === 1)) return pt ? ['Feliz Ano Novo, #!', 'Oi, #! Feliz Ano Novo!'] : ['Happy New Year, #!', 'Hi, #! Happy New Year!'];
     var a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30, l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, k = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * k + 114;
-    if (m === Math.floor(n / 31) && x === n % 31 + 1) return ['Happy Easter, #!', 'Hi, #! Happy Easter!'];
-    if (m === 11 && d.getDay() === 4 && x > 21 && x < 29) return ['Happy Thanksgiving, #!', 'Hi, #! Happy Thanksgiving!'];
+    if (m === Math.floor(n / 31) && x === n % 31 + 1) return pt ? ['Feliz Páscoa, #!', 'Oi, #! Feliz Páscoa!'] : ['Happy Easter, #!', 'Hi, #! Happy Easter!'];
+    if (!pt && m === 11 && d.getDay() === 4 && x > 21 && x < 29) return ['Happy Thanksgiving, #!', 'Hi, #! Happy Thanksgiving!'];
     return null;
   }
-  function W0() { try { return !!(window.NVR && NVR.gratis && NVR.gratis()); } catch (e) { return false; } }   // no grátis, tudo em português
-  var olaPt = null;
   function saudar(nm) {
-    var pt = W0(); if (olaPt !== pt) { olaPt = pt; olaDe = ''; }   // o plano chega depois da primeira pintura
-    if (!olaDe) { var L = (pt ? ['Oi, #!', 'Que bom te ver, #!', 'Boas-vindas, #!', 'Bora treinar, #?'] : festa(new Date()) || OLA), u = ''; try { u = localStorage.getItem('nv_ola') || ''; } catch (e) {} var R = L.filter(function (x) { return x !== u; }); olaDe = R[Math.floor(Math.random() * R.length)]; try { localStorage.setItem('nv_ola', olaDe); } catch (e) {} }
+    var pt = !window.EBG_LANG || EBG_LANG.get() !== 'en';
+    if (!olaDe) { var L = festa(new Date(), pt) || (pt ? OLAP : OLA), u = ''; try { u = localStorage.getItem('nv_ola') || ''; } catch (e) {} var R = L.filter(function (x) { return x !== u; }); olaDe = R[Math.floor(Math.random() * R.length)]; try { localStorage.setItem('nv_ola', olaDe); } catch (e) {} }
     if (!nm) return E(olaDe.replace(', #', ''));
     var q = olaDe.split('#'); return E(q[0]) + '<span role="button" tabindex="0" class="nv-nome" data-nvap="abrir" title="Trocar apelido">' + E(nm) + '</span>' + E(q[1]);
   }
@@ -242,7 +241,7 @@
     var p = $('pane-home'), g = p && p.querySelector('.hm-greet'); if (!g || p.querySelector('.nv-home')) return;
     var nm = (g.textContent.split(',')[1] || '').replace(/[^\p{L}\p{M}\s'-]/gu, '').trim(), ck = p.querySelector('.hm-check .pg'), ck1 = ck ? ck.textContent.trim() : '', bar = p.querySelector('.hm-check .bar i'), pct = bar ? bar.style.width : '0%', tr = window.NVR && NVR.trancado('maratona');
     var falta = !/^\d+\/\d+$/.test(ck1), w = D.createElement('div'); w.className = 'nv-home';
-    w.innerHTML = '<h1 class="nv-h1 nv-ola" data-notr="1" lang="en">' + saudar(AP.nome || nm) + '</h1>' + caixaApelido()
+    w.innerHTML = '<h1 class="nv-h1 nv-ola" data-notr="fixo">' + saudar(AP.nome || nm) + '</h1>' + caixaApelido()
       + '<section aria-label="Suas aulas"><div class="nv-row" id="nv-r1">' + modulosLinha() + '</div></section>'
       + '<section class="nv-seg"><div class="nv-hd"><h2 id="nv-cont">Continue de onde parou</h2></div><div class="nv-cont"><div class="nv-slot"></div><div class="nv-st">'
       + '<button type="button" class="nv-li nv-gx" data-nvgo="maratona"><span class="nv-ring" style="--p:' + (tr || falta ? 0 : pct) + '">' + (tr || falta ? svg('check') : E(ck1)) + '</span><span class="tx"><b>Checklist de hoje</b></span><span class="nv-play">' + svg(tr || falta ? 'cadeado' : 'play', 1) + '</span></button>'

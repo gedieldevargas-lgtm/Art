@@ -931,7 +931,7 @@
   }
 
   /* ───────────────────────── aulas do Programa (pra home) ───────────────────────── */
-  window.NV_BENEF=function(x){var l=(x.beneficios||[]).slice(),tem=function(b){return /^\s*checklist di[aá]rio\s*$/i.test(b);};if(x.k==='gratis')return l.filter(function(b){return !tem(b);});if(x.k==='inteligente'&&!l.some(tem)){var i=l.findIndex(function(b){return /aulas do programa/i.test(b);});l.splice(i<0?l.length:i+1,0,'Checklist diário');}return l;};
+  window.NV_BENEF=function(x){var l=(x.beneficios||[]).slice(),tem=function(b){return /^\s*checklist di[aá]rio\s*$/i.test(b);};if(x.k==='gratis')return l.filter(function(b){return !tem(b);}).map(function(b){return /^\s*jogos( liberados)?\s*$/i.test(b)?'10 jogos e 2 simulações':b;});if(x.k==='inteligente'&&!l.some(tem)){var i=l.findIndex(function(b){return /aulas do programa/i.test(b);});l.splice(i<0?l.length:i+1,0,'Checklist diário');}return l;};
   function irDepois(){var d=window.NVIR;window.NVIR='';return d&&document.getElementById('pane-'+d)?d:'home';}
   var FLAT=null,hmIdx=-1,TODAS_AULAS=null;
   function profNao(){return LS.get('nv_prof_nao',{});}
@@ -2042,7 +2042,7 @@
     maratona:'O checklist de hoje, montado pro lugar onde você está. Toque em cada tarefa: tem o passo a passo, o conteúdo pra usar e uma provinha rápida.',
     lives:'A agenda das aulas ao vivo. Quando uma estiver no ar, aparece "AO VIVO" e é só tocar pra entrar.',
     modulos:'As aulas gravadas, por assunto. Cada uma tem prática, e-book e comentários.',
-    jogos:'31 jogos e 6 simulações no seu nível. Dá pra jogar sozinho ou chamar amigos pelo link.',
+    jogos:'Jogos e simulações no seu nível. Dá pra jogar sozinho ou chamar amigos pelo link.',
     materiais:'Seus PDFs e e-books: o que é gratuito e o que você já comprou ficam aqui.',
     agendar:'Marque aula comigo: conversação, grupo, casal, intensivo ou preparação pra entrevista, viagem, prova. Escolha o tipo, o dia e o horário que eu deixei livre.',
     prompts:'Prompts prontos pra praticar inglês com ChatGPT ou Claude. Personalize, copie e cole.',

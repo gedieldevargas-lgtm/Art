@@ -11,7 +11,7 @@
   var temEom = function () { var p = A().planos && A().planos(); return !!p && p.indexOf('eom') >= 0; };
   var dvg = function () { return !!(window.EBG_DV && EBG_DV.livre && EBG_DV.livre()); };
   var gratis = function () { return D.body.classList.contains('nv-gratis'); };
-  var data = function (d) { d = new Date(String(d).length === 10 ? d + 'T12:00:00' : d); return isNaN(d) ? '' : d.toLocaleDateString(gratis() ? 'pt-BR' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  var data = function (d) { d = new Date(String(d).length === 10 ? d + 'T12:00:00' : d); return isNaN(d) ? '' : d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' }); };
   ['diagnostico', 'relatorios'].forEach(function (k) { if ($('pane-' + k)) return; var p = D.createElement('div'); p.className = 'pane'; p.id = 'pane-' + k; $('pane-home').parentNode.appendChild(p); });
   if (window.TITLES) { TITLES.diagnostico = 'Diagnóstico'; TITLES.relatorios = 'Relatórios e documentos'; }
 
