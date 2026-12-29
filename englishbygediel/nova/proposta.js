@@ -157,6 +157,8 @@
     anda.tiro = function (i) { var s = $$('[data-en]').filter(function (x) { return x.dataset.en.split(' ').indexOf(String(i)) >= 0; })[0] || $('#c-tab'); if (s) scrollTo(0, s.offsetTop + (s === sd ? s.offsetHeight - innerHeight : 0)); };
   }
 
+  /* se um print do banco não abrir, a montagem volta pras fotos do Gediel no site: nunca fica quadro vazio */
+  D.addEventListener('error', function (e) { var g = e.target.closest && e.target.closest('.mt.al'), a = g && g.querySelectorAll('figure'); if (!a || a.length < 5) return; g.classList.remove('al'); a[1].className = 'h'; a[1].querySelector('img').src = 'img/vitrine-gediel.webp'; a[2].style.display = a[3].style.display = 'none'; a[4].className = 'l1'; }, true);
   function vazio() { m.innerHTML = '<div class="nada"><h1>Este link não abriu</h1><p>Peça o link de novo pro Gediel.</p></div>'; }
   function desenha(x) { var p = G.confere(x); if (!p) return vazio(); monta(p, x); }
   if (PREVIA) { D.documentElement.classList.add('previa'); addEventListener('message', function (e) { if (e.origin !== location.origin || !e.data || !e.data.prop) return; var y = scrollY, mesma = !e.data.ir || e.data.ir + e.data.tiro === PREVIA; if (e.data.ir) PREVIA = e.data.ir + e.data.tiro; B.classList.toggle('quieto', mesma); setTimeout(function () { B.classList.remove('quieto'); }, 90); desenha(e.data.prop); scrollTo(0, y); if (e.data.tiro != null) anda.tiro(e.data.tiro); else if (e.data.ir) anda.vai(e.data.ir); }); parent.postMessage({ previa: 1 }, location.origin); return; }
