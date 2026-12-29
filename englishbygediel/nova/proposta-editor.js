@@ -26,7 +26,8 @@
     var l = ld('nv_propostas', []); if (subindo || !l.length) return; subindo = true;
     try { while (l.length) { var y = l[l.length - 1], c = G.confere(y.p); if (c && c.n && !c.ex) { var r = await _sb.from('propostas').insert({ dados: G.enxuga(y.p) }).select('id').single(); if (r.error) break; L.unshift({ k: r.data.id, id: r.data.id, p: y.p }); } l.pop(); sv('nv_propostas', l); } } finally { subindo = false; }
   }
-  var link = function (x) { var b = location.origin + location.pathname.replace(/[^/]*$/, '') + 'proposta.html'; return x.id && BD ? b + '?p=' + x.id : b + '#p=' + G.codifica(x.p); };
+  /* o link que vai pro cliente sai sempre no endereço oficial, mesmo gerado no teste (a página está no ar desde 28/12). O Ver abre daqui mesmo, com o login do Gediel, pra não marcar Abriu */
+  var SITE = 'https://gedielvargas.com/', link = function (x, b) { b = (b || SITE) + 'proposta.html'; return x.id && BD ? b + '?p=' + x.id : b + '#p=' + G.codifica(x.p); };
   async function guarda(x) {
     if (BD) { var r = x.id ? await _sb.from('propostas').update({ dados: G.enxuga(x.p) }).eq('id', x.id).select('id').single() : await _sb.from('propostas').insert({ dados: G.enxuga(x.p) }).select('id').single(); if (r.error) throw r.error; x.id = x.k = r.data.id; } x.k = x.k || chave();
     L = L.filter(function (y) { return y !== x && y.k !== x.k; }); L.unshift(x); if (!BD) sv('nv_propostas', L.slice(0, 60));
@@ -52,7 +53,7 @@
   }
   function abre(k) {
     var x = acha(k), p = x && G.confere(x.p); if (!p) return; var v = G.valor(p, p.me), bt = function (a, i, t, c) { return '<button type="button" class="prp-b2' + (c || '') + '" data-px="' + a + '" data-v="' + k + '">' + ic(i) + t + '</button>'; };
-    NV.folha('<div class="prp-ph"><div><h2>' + E(p.n) + '</h2><p>' + (p.mo ? 'O cliente monta o pacote, ' + G.pl(p.me, 'mês', 'meses') + '<br><b>De ' + G.rs(G.faixa(p)[0]) + ' a ' + G.rs(G.faixa(p)[1]) + '</b>' : E(G.plano(p)) + '<br><b>' + v.g + '</b> ' + v.ao) + ', até ' + G.vence(p).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }) + '</p></div></div><button type="button" class="nv-btn wa" data-px="zap" data-v="' + k + '">' + NV.marca('whatsapp') + 'Mandar no WhatsApp</button><div class="prp-2"><a class="prp-b2" href="' + E(link(x)) + '" target="_blank" rel="noopener">' + ic('olho') + 'Ver</a>' + bt('cop', 'link', 'Copiar link') + bt('edita', 'lapis', 'Mudar') + bt('dupl', 'repetir', 'Duplicar') + '</div><div class="prp-2 px-1">' + bt('apaga', 'lixo', 'Apagar', ' r') + '</div>', 'fo-prp', 'Proposta');
+    NV.folha('<div class="prp-ph"><div><h2>' + E(p.n) + '</h2><p>' + (p.mo ? 'O cliente monta o pacote, ' + G.pl(p.me, 'mês', 'meses') + '<br><b>De ' + G.rs(G.faixa(p)[0]) + ' a ' + G.rs(G.faixa(p)[1]) + '</b>' : E(G.plano(p)) + '<br><b>' + v.g + '</b> ' + v.ao) + ', até ' + G.vence(p).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }) + '</p></div></div><button type="button" class="nv-btn wa" data-px="zap" data-v="' + k + '">' + NV.marca('whatsapp') + 'Mandar no WhatsApp</button><div class="prp-2"><a class="prp-b2" href="' + E(link(x, location.origin + location.pathname.replace(/[^/]*$/, ''))) + '" target="_blank" rel="noopener">' + ic('olho') + 'Ver</a>' + bt('cop', 'link', 'Copiar link') + bt('edita', 'lapis', 'Mudar') + bt('dupl', 'repetir', 'Duplicar') + '</div><div class="prp-2 px-1">' + bt('apaga', 'lixo', 'Apagar', ' r') + '</div>', 'fo-prp', 'Proposta');
   }
 
   /* ───────── preencher ───────── */
