@@ -233,7 +233,8 @@ window.EBG_DIC22={
 "Números":"Numbers",
 "Números e quantidades":"Numbers and quantities",
 "Números e quantidades (#)":"Numbers and quantities (#)",
-"O #º lugar geral leva um prêmio surpresa. É mistério.":"Overall #st place wins a surprise prize. It's a mystery.",
+"O #º lugar geral leva um prêmio surpresa. É mistério":"Overall place # wins a surprise prize. It's a mystery",
+"O #º lugar geral leva um prêmio surpresa. É mistério.":"Overall place # wins a surprise prize. It's a mystery.",
 "O 1º lugar geral leva um prêmio surpresa. É mistério.":"Overall 1st place wins a surprise prize. It's a mystery.",
 "O ChatGPT pergunta, você responde. Cinco rodadas e pronto.":"ChatGPT asks, you answer. Five rounds and you're done.",
 "O ChatGPT vira seu parceiro de conversa. Ele pergunta, você responde em inglês e ele corrige em uma linha. É prática de verdade, no seu ritmo.":"ChatGPT becomes your conversation partner. It asks, you answer in English and it corrects you in one line. It's real practice, at your own pace.",
@@ -891,6 +892,7 @@ window.EBG_DIC22={
 "Quem abrir cria a própria conta já no Plano Inteligente e já dentro da Maratona # meses. Quem já tem conta só ganha a maratona (a senha continua a mesma).":"Whoever opens it creates their own account already on the Inteligente Plan and already in the #-month marathon. Anyone who already has an account just gets the marathon (the password stays the same).",
 "Quem abrir cria a própria conta já no Plano Inteligente e já dentro da Maratona 10 meses. Quem já tem conta só ganha a maratona (a senha continua a mesma).":"Whoever opens it creates their own account already on the Inteligente Plan and already inside the 10-month Marathon. Those who already have an account just get the marathon (the password stays the same).",
 "Quem acessa":"Who has access",
+"Quem concluir a maratona ganha acesso vitalício ao Plano Gênio":"Whoever completes the marathon gets lifetime access to the Gênio Plan",
 "Quem concluir a maratona ganha acesso vitalício ao Plano Gênio.":"Whoever completes the marathon gets lifetime access to the Gênio Plan.",
 "Quem fala":"Who's speaking",
 "Quem me viu travar ainda vai me ouvir falar.":"Those who saw me freeze will still hear me speak.",
@@ -1297,7 +1299,5 @@ window.EBG_DIC22={
 "Sua descrição da imagem":"Your description of the image",
 "Sua dúvida foi respondida":"Your question was answered",
 "Sua fala":"Your speaking",
-"Sua frase em inglês":"Your sentence in English",
-"Sua língua acompanha o que você sabe. Isso é raro.":"Your tongue keeps up with what you know. That's rare.",
-"Sua mentoria está sendo preparada.":"Your mentoring is being prepared."
+"Sua frase em inglês":"Your sentence in English"
 };

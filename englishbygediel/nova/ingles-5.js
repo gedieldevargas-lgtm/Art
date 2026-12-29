@@ -1,5 +1,7 @@
 /* ÁREA NOVA · dicionário português : inglês, parte 5. # é um número ou um nome (#1, #2 quando a ordem muda). Texto novo na tela: uma linha aqui. */
 window.EBG_DIC24={
+"✅ # salvo no seu perfil":"✅ # saved to your profile",
+"✅ #. Vale quando abrir o app de novo.":"✅ #. Takes effect the next time they open the app.",
 "✅ Acertou":"✅ Got it",
 "✅ Acesso criado! Login: # · Senha: #":"✅ Login created! Username: # · Password: #",
 "✅ Bem-vindo/a!":"✅ Welcome!",
