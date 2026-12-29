@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;450;500&display=swap"><link rel="stylesheet" href="nova/estilo.css"><style>@font-face{font-family:'Advercase';src:url('fonts/advercase.woff2') format('woff2');font-weight:400;font-display:swap}html,body{margin:0;min-height:100%;background:#0d1a2d}</style></head><body>
 <script src="nova/tamanho.js"></script><script src="nova/icones.js"></script><script src="filmes-dados.js"></script><script src="nova/missoes-dados.js"></script>
 <script>
-(function(){var F={},A='back-to-the-future-1985';
+(function(){var F={},A=(location.search.match(/[?&]f=([a-z0-9-]+)/)||[])[1]||'back-to-the-future-1985';
 NV={fechaFolha:function(){},ic:function(n,f,c){var x=NVI[n]||['',''];return '<i class="nvi'+(c?' '+c:'')+'" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor">'+(x[f?1:0]||x[0])+'</svg></i>';}};
 EBG_FILMES_UI={est:function(i){return F[i]||{};},marca:function(i,k,v){(F[i]=F[i]||{})[k]=v;},ficha:function(){alert('Na área de membros, aqui abre a ficha com status, nota e comentário.');},atualiza:function(){setTimeout(function(){NVMIS.abre(A);},220);}};
 addEventListener('DOMContentLoaded',function(){NVMIS.abre(A);});})();

@@ -19,7 +19,7 @@
   function total() { return ['cenas', 'quem', 'historia', 'frases'].reduce(function (a, k) { return [a[0] + certas(k), a[1] + m[k].length]; }, [0, 0]); }
   /* ordem das opções: sempre a mesma pra cada pergunta, sem a certa ficar em primeiro */
   function ordem(q) { var h = 7, s = q.q, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; var a = q.o.map(function (_, k) { return k; }); for (i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; var j = (h >>> 16) % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function hora(c) { return c.min == null ? c.quando : c.min < 60 ? c.min + ' min' : Math.floor(c.min / 60) + 'h' + ('0' + c.min % 60).slice(-2); }
+  function hora(c) { return c.min == null ? c.quando : '~' + (c.min < 60 ? c.min + ' min' : Math.floor(c.min / 60) + 'h' + ('0' + c.min % 60).slice(-2)); }
   function filme() { return (W.EBG_FILMES || []).filter(function (f) { return f.id === id; })[0] || {}; }
   function capa() { return '<span class="ms-cp"><b>' + E(filme().t) + '</b><img alt="" src="img/cinema/' + E(id) + '.jpg"></span>'; }
 
@@ -42,14 +42,14 @@
   var PG = {
     onde: function () {
       var w = m.onde; return '<div class="ms-pg"><h1>Onde assistir</h1>' + (m.br ? '<p class="ms-n"><span>No Brasil o nome é</span> <b data-notr>' + E(m.br) + '</b></p>' : '') + '<div class="ms-ls">' + w.lista.map(function (x) { return '<div class="ms-w">' + ic('tv') + '<span><b data-notr>' + E(x[0]) + '</b><small>' + E(x[1]) + '</small></span><em>' + E(x[2]) + '</em></div>'; }).join('') + '</div>'
-        + '<p class="ms-d">' + ic('som') + '<span>Escolha o áudio e a legenda em inglês.</span></p><p class="ms-n"><span>Conferido em</span> <span data-notr>' + E(w.em) + '.</span> <a href="' + E(w.link) + '" target="_blank" rel="noopener">Ver no JustWatch</a></p></div><footer><button type="button" class="ms-b" data-ms="vou"><span>Vou assistir</span></button></footer>';
+        + '<p class="ms-d">' + ic('som') + '<span>Escolha o áudio e a legenda em inglês.</span></p><p class="ms-n"><span>Conferido em</span> <span data-notr>' + E(w.em) + '.</span> <a href="' + E(w.link) + '" target="_blank" rel="noopener">Ver no ' + (/justwatch/.test(w.link) ? 'JustWatch' : 'AdoroCinema') + '</a></p></div><footer><button type="button" class="ms-b" data-ms="vou"><span>Vou assistir</span></button></footer>';
     },
     pessoas: function () {
       return '<div class="ms-pg"><h1>Personagens</h1><div class="ms-pe" data-notr>' + m.pessoas.map(function (x) { return '<div>' + ic(x[0]) + '<span lang="en"><b>' + E(x[1]) + '</b>' + E(x[2]) + '</span></div>'; }).join('') + '</div></div><footer><button type="button" class="ms-b" data-ms="viu"><span>Próxima etapa</span></button></footer>';
     },
     cenas: function () {
-      var r = resp('cenas'), p = pronta('cenas'); return '<div class="ms-pg"><h1>Guia de cenas</h1><p class="ms-n">Abra o guia na hora da cena. O minuto pode variar um pouco.</p><div class="ms-ce">' + m.cenas.map(function (c, i) {
-        var x = r[i], ab = aberta === i; return '<div class="ms-c' + (ab ? ' on' : '') + '"><button type="button" data-ms="cena:' + i + '" aria-expanded="' + ab + '"><time data-notr>' + E(hora(c)) + '</time><b lang="en" data-notr>' + E(c.t) + '</b>' + (x == null ? ic('baixo') : ic(x === 0 ? 'okc' : 'x', x === 0 ? 1 : 0, x === 0 ? 'ok' : 'no')) + '</button>' + (ab ? '<div class="ms-q"><p lang="en" data-notr>' + E(c.q) + '</p>' + opcoes('cenas', i) + '</div>' : '') + '</div>';
+      var r = resp('cenas'), p = pronta('cenas'); return '<div class="ms-pg"><h1>Guia de cenas</h1><p class="ms-n">Abra o guia na hora da cena. Os minutos são aproximados.</p><div class="ms-ce">' + m.cenas.map(function (c, i) {
+        var x = r[i], ab = aberta === i; return '<div class="ms-c' + (ab ? ' on' : '') + '"><button type="button" data-ms="cena:' + i + '" aria-expanded="' + ab + '"><time' + (c.min == null ? '' : ' data-notr') + '>' + E(hora(c)) + '</time><b lang="en" data-notr>' + E(c.t) + '</b>' + (x == null ? ic('baixo') : ic(x === 0 ? 'okc' : 'x', x === 0 ? 1 : 0, x === 0 ? 'ok' : 'no')) + '</button>' + (ab ? '<div class="ms-q"><p lang="en" data-notr>' + E(c.q) + '</p>' + opcoes('cenas', i) + '</div>' : '') + '</div>';
       }).join('') + '</div></div>' + (p ? '<footer><button type="button" class="ms-b" data-ms="' + segue('cenas') + '"><span>Próxima etapa</span></button></footer>' : '');
     },
     conte: function () {
