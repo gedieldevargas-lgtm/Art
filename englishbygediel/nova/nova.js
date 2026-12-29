@@ -332,13 +332,22 @@
     w.classList.toggle('menu', menu); if (muda && c) { var y = menu ? jgY : 0; c.scrollTop = y; if (y) setTimeout(function () { if (jgMenu) c.scrollTop = y; }, 120); } jgMenu = menu;
   }
   var jgY = 0;
+  /* fora da tela dos jogos nenhum jogo fica aberto: senão a tela cheia dele cobre a barra de baixo (era o que o gesto de voltar do iPhone fazia no Início) */
+  function fechaJogo(f, d) {
+    f.parentNode.classList.remove('nv-palco'); D.documentElement.classList.remove('nv-jogando');
+    if ((d.querySelector('.kq') || d.documentElement.classList.contains('kpalco')) && f.contentWindow.EBG_FECHA) f.contentWindow.EBG_FECHA();
+  }
+  /* os jogos são uma página à parte e pesada: começam a carregar quando o Menu abre, antes do toque em Jogos */
+  function preJogos() { var f = $('games-frame'); if (!f || f.src || navigator.onLine === false) return; f.loading = 'eager'; f.src = f.getAttribute('data-src'); }
   function jogos() {
     var f = $('games-frame'), d; try { d = f && f.contentDocument; } catch (e) { return; } if (!d || !d.head || !d.body || d.URL === 'about:blank') return;
+    if (window.currentPage !== 'jogos') return fechaJogo(f, d);
     var esc = getComputedStyle(D.documentElement).getPropertyValue('--rcx').trim() === '1'; d.documentElement.classList.toggle('esc', esc);
     vozNo(d);
     if (!d.getElementById('nvj')) { d.documentElement.classList.add('nvj'); var ap = d.getElementById('app'); if (ap && f.contentWindow.MutationObserver) new f.contentWindow.MutationObserver(function () { jogos(); }).observe(ap, { childList: true }); var kj = d.documentElement.classList.contains('kj'), l = d.createElement('link'); l.id = 'nvj'; if (kj) l.media = 'not all'; l.rel = 'stylesheet'; l.href = 'nova/jogos-estilo.css?v=' + (window.NVV || 1); d.head.appendChild(l); var g = d.createElement('link'); g.rel = 'stylesheet'; g.href = 'https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300..700&display=swap'; d.head.appendChild(g); [].forEach.call(d.querySelectorAll('style'), function (s) { s.textContent = NVT.tok(s.textContent); }); d.documentElement.setAttribute('data-tam', D.documentElement.getAttribute('data-tam')); }
     [].forEach.call(d.querySelectorAll('.cv:not([data-nvc])'), function (c) { c.dataset.nvc = 1; var m = (c.getAttribute('onclick') || '').match(/'[gs]\/(\w+)'/), i = c.querySelector('.ce'); if (!i) { i = d.createElement('div'); i.className = 'ce'; c.insertBefore(i, c.firstChild); } var k = m && (JG[m[1]] || ARQ['jogo-' + m[1]]); if (m && JGIMG.indexOf(' ' + m[1] + ' ') >= 0) { i.className = 'ce nv3'; i.innerHTML = '<img src="nova/img/jogos/' + m[1] + '.webp?v=1" alt="" width="112" height="112" draggable="false">'; } else i.innerHTML = svg(k || 'jogos'); c.classList.remove('art'); if (c.title) { c.setAttribute('aria-description', c.title); c.removeAttribute('title'); } });
     [].forEach.call(d.querySelectorAll('.ttl:not([data-nvc])'), function (t) { t.dataset.nvc = 1; t.style.display = 'none'; });
+    f.parentNode.classList.toggle('nv-pr', !!d.querySelector('.covers,.kq') || d.documentElement.classList.contains('kpalco'));   // pronto: sai o aviso de carregando
     var palco = !!d.querySelector('.kq') || d.documentElement.classList.contains('kpalco'); if (f.parentNode.classList.contains('nv-palco') !== palco) { f.parentNode.classList.toggle('nv-palco', palco); D.documentElement.classList.toggle('nv-jogando', palco); }   // jogo no visual novo ocupa a tela toda
     var menuJ = d.querySelector('.covers'); d.documentElement.classList.toggle('nvm', !!menuJ); alturaJogos(f, d, !!menuJ);
     if (menuJ) {
@@ -373,7 +382,7 @@
     window.goTo = function (p, el) {
       if (p === 'mais') mais();
       if (p === 'modulos' && window.currentPage === 'modulos' && window.modShow && !window.__voltando) { modShow('grid'); topoRolagem(); }
-      var r = g.apply(this, arguments); pagina(); setTimeout(topoRolagem, 160); return r;
+      var r = g.apply(this, arguments); pagina(); if (window.currentPage === 'mais') setTimeout(preJogos, 350); jogos(); setTimeout(topoRolagem, 160); return r;
     };
     // voltar de um mini curso leva pro universo de onde a pessoa veio
     D.addEventListener('click', function (e) { if (!e.target.closest('#mi-voltar')) return; var b = window._miniBack; if (b && window.currentPage === 'modulos' && $('mod-view-lessons').style.display === 'block') { e.stopPropagation(); e.preventDefault(); goTo(b.uni, b.pill); } }, true);

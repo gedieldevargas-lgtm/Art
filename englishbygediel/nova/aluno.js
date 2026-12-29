@@ -37,10 +37,17 @@
       if (r.dataset.arr) return;
       if (ev.target.closest('.on-p')) { LS.set('nv_onde', Date.now()); passo = null; vai = 0; LS.set('nv_pulou', 1); o.remove(); e.classList.add('nv-pula'); return toque(e, '[data-ent="ctx"][data-k=""]'); }
       var b = ev.target.closest('.on-b'); if (!b || o.dataset.foi) return; o.dataset.foi = 1; b.setAttribute('aria-selected', 'true');
-      var s = b.querySelector('.ph').getBoundingClientRect(); passo = { k: b.dataset.k, x: s.left + s.width / 2, y: s.top + s.height / 2, w: s.width }; o.classList.add('foi'); b.classList.add('eu');
+      var s = b.querySelector('.ph').getBoundingClientRect(); passo = { k: b.dataset.k, x: s.left + s.width / 2, y: s.top + s.height / 2, w: s.width }; o.classList.add('foi'); b.classList.add('eu'); abre(o, b, s);
       try { navigator.vibrate && navigator.vibrate(12); } catch (x) {}
       setTimeout(function () { toque(e, '[data-ent="ctx"][data-k="' + passo.k.replace(/"/g, '\\"') + '"]'); }, calmo ? 60 : 620);
     });
+  }
+  /* o círculo da escolha abre fora da fileira (que rola e cortava as bordas dele): a foto vai pro meio da tela e o anel cresce até onde cabe inteiro */
+  function abre(o, b, s) {
+    var c = o.getBoundingClientRect(), w = b.querySelector('.ph').offsetWidth, x = c.width / 2, y = Math.max(w * .8, Math.min(c.height - w * .8, s.top - c.top + s.height / 2)), R = Math.min(x, y, c.height - y, w * 1.7) - 6, k = Math.min(1.22, (R - 26) / (w / 2)), g = Math.max(20, Math.min(120, R / k - w / 2)), v = D.createElement('span'), px = function (n) { return n.toFixed(1) + 'px'; };
+    v.className = 'on-v'; v.setAttribute('aria-hidden', 'true');
+    v.style.cssText = 'left:' + px(x) + ';top:' + px(y) + ';--dx:' + px(s.left - c.left + s.width / 2 - x) + ';--dy:' + px(s.top - c.top + s.height / 2 - y) + ';--w:' + px(w) + ';--r:' + px(R) + ';--k:' + k.toFixed(3) + ';--k0:' + (s.width / w).toFixed(3) + ';--a0:' + (w / 2 / R).toFixed(3) + ';--gb:' + px(g * .74) + ';--gs:' + px(g * .26);
+    v.innerHTML = '<i></i><span style="background-image:url(' + foto(b.dataset.k) + ')"></span>'; o.appendChild(v);
   }
   function toque(e, q) { var b = e.querySelector('.mi-ent-box ' + q) || e.querySelector(q); if (b) b.click(); }
   /* no computador a fileira também anda arrastando com o mouse */
@@ -164,24 +171,4 @@
       tT = setInterval(function () { if (!b.isConnected) { clearInterval(tT); tT = null; return; } var r = Math.max(0, Math.round((f - Date.now()) / 1000)); a.style.setProperty('--p', (100 - r / tot * 100) + '%'); m.textContent = Math.floor(r / 60) + ':' + ('0' + r % 60).slice(-2); if (!r) { clearInterval(tT); tT = null; b.classList.add('ok'); b.querySelector('b').textContent = 'Tempo feito'; } }, 250);
     }
   });
-})();
-
-/* o convite pra mandar foto ou GIF aparece uma vez, quando a lista inteira fica pronta (e não a cada tarefa marcada) */
-(function () {
-  var W = window, D = document, FIM = { classList: { contains: function () { return true; } } };
-  function hoje() { return new Date().toISOString().slice(0, 10); }
-  function guarda(k) { try { localStorage.setItem(k, '1'); } catch (e) {} }
-  function calar(k, i) { try { _sb.auth.getSession().then(function (r) { var s = r.data.session; if (s) guarda('gm_pv_' + s.user.id + '_' + hoje() + '_' + k + '_' + i); }); } catch (e) {} }
-  function completa(k) { var t = (W.CTX_TASKS || {})[k] || [], c = (W._ctxChecked || {})[k] || []; return t.length > 0 && t.every(function (x, i) { return c[i]; }); }
-  function aberto(id) { var e = D.getElementById(id); return !!(e && (e.classList.contains('on') || e.classList.contains('open'))); }
-  function pedir(k) {
-    if (!k || !completa(k)) return; var f = 'nv_prova_' + hoje() + '_' + k, nk = '_fim ' + k; try { if (localStorage.getItem(f)) return; } catch (e) {} guarda(f);
-    if (!CTX_TASKS[nk]) Object.defineProperty(CTX_TASKS, nk, { value: [{ icon: '✅', title: 'Checklist concluído' }], enumerable: false });
-    var n = 0; setTimeout(function vez() { if (!completa(k)) { try { localStorage.removeItem(f); } catch (e) {} return; } if ((aberto('mi-festa') || aberto('mi-story') || D.querySelector('.gm-ov') || !W.chkMarTask._gm) && n++ < 1200) return setTimeout(vez, 500); W.chkMarTask(FIM, nk, 0); }, 1100);
-  }
-  (function instala() {
-    var ant = W.chkMarTask, feita = W.taskDone; if (!ant) return setTimeout(instala, 200);
-    W.chkMarTask = function (el, k, i) { if (el === FIM) return; calar(k, i); var r = ant.apply(this, arguments); pedir(k); return r; };
-    if (feita) W.taskDone = function () { var q = W._curTask, r = feita.apply(this, arguments); if (q) pedir(q.key); return r; };
-  })();
 })();

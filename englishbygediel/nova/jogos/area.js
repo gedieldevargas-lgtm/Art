@@ -18,7 +18,7 @@
   head = function (g, extra) { return '<div class="top kt"><button type="button" class="kico" data-volta aria-label="Voltar">' + ic('esq') + '</button><div class="mono"><span class="lvp">' + EBG_NV() + '</span><span class="ktn">' + esc(g.n) + '</span></div>' + (extra || '') + mudoBot() + '</div>'; };
   D.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-volta],[data-mudo]'); if (!t) return;
-    if (t.hasAttribute('data-volta')) { if (location.hash) location.hash = ''; else menu(); return; }
+    if (t.hasAttribute('data-volta')) { EBG_SAI(); return; }
     ST.mute = !ST.mute; save(); S.mudo(!!ST.mute); t.innerHTML = ic(ST.mute ? 'mudo' : 'som'); t.setAttribute('aria-label', ST.mute ? 'Ligar o som' : 'Desligar o som'); if (!ST.mute) S.toca('toque');
   });
 
@@ -49,10 +49,14 @@
       (sim ? '' : '<div class="kfil">' + FILTRO.map(function (f) { return '<button type="button" data-f1="' + f[0] + '" class="' + (f[0] === fil ? 'on' : '') + '">' + ic(f[2]) + '<span>' + f[1] + '</span></button>'; }).join('') + '</div>') +
       '<div class="covers kgrade">' + (sim ? SIMS.map(function (x) { return carta(x, 's'); }) : G.filter(passa).map(function (x) { return carta(x, 'g'); })).join('') + '</div></div>';
     var T = function (s, f) { A().querySelectorAll(s).forEach(function (b) { b.onclick = function () { f(b); }; }); };
-    T('[data-ir]', function (b) { S.mudo(!!ST.mute); S.toca('escolhe'); location.hash = b.dataset.ir; }); T('[data-aba]', function (b) { ST.tab = b.dataset.aba; save(); menu(); }); T('[data-n]', function (b) { salvaNv(b.dataset.n); menu(); }); T('[data-f1]', function (b) { fil = b.dataset.f1; try { localStorage.setItem('jogos:fil', fil); } catch (e) {} var x = b.parentNode.scrollLeft; menu(); var f = A().querySelector('.kfil'); if (f) f.scrollLeft = x; });
+    T('[data-ir]', function (b) { S.mudo(!!ST.mute); S.toca('escolhe'); location.hash = b.dataset.ir; try { history.replaceState({ jg: 1 }, ''); } catch (e) {} }); T('[data-aba]', function (b) { ST.tab = b.dataset.aba; save(); menu(); }); T('[data-n]', function (b) { salvaNv(b.dataset.n); menu(); }); T('[data-f1]', function (b) { fil = b.dataset.f1; try { localStorage.setItem('jogos:fil', fil); } catch (e) {} var x = b.parentNode.scrollLeft; menu(); var f = A().querySelector('.kfil'); if (f) f.scrollLeft = x; });
     T('#kgt', function () { gente = !gente; menu(); if (gente) A().querySelector('#kpn').focus({ preventScroll: true }); }); T('[data-pt1]', function (b) { var n = ST.players.splice(+b.dataset.pt1, 1)[0]; delete ST.night[n]; save(); menu(); });
     var pf = A().querySelector('#kpf'); if (pf) { A().querySelector('#kpa').type = 'submit'; pf.onsubmit = function (e) { e.preventDefault(); var i = A().querySelector('#kpn'), v = i.value.trim(); if (!v || ST.players.indexOf(v) >= 0) return; ST.players.push(v); save(); menu(); A().querySelector('#kpn').focus({ preventScroll: true }); }; }
   };
+  /* sair de um jogo: gasta a entrada que ele abriu no histórico, em vez de criar outra. Assim o gesto de voltar do celular fecha o jogo aberto e nunca reabre um antigo */
+  function semHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} menu(); }
+  window.EBG_SAI = function () { if (!location.hash) return menu(); if (history.state && history.state.jg) history.back(); else semHash(); };
+  window.EBG_FECHA = semHash;   // a área saiu da tela dos jogos: fecha o que ficou aberto, sem mexer no histórico
   var _abre = openG, _sim = openSim; openG = function (id) { H.classList.add('kpalco'); return _abre(id); }; openSim = function (id) { H.classList.add('kpalco'); return _sim(id); };
   try { applyLevel(); } catch (e) {} route();
 })();

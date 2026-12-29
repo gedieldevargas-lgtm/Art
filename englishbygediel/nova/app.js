@@ -3538,7 +3538,7 @@
     '#mi-festa button{width:100%;border:none;border-radius:16px;padding:15px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;margin-top:8px}#mi-festa .p{background:#fff;color:#4f2ab0}#mi-festa .g{background:rgba(255,255,255,.18);color:#fff}',
     '#mi-festa i.cf{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;z-index:1;animation:feCai linear forwards}@keyframes feCai{to{transform:translateY(110vh) rotate(720deg)}}'
   ].join('');document.head.appendChild(fec);
-  function festa(k){
+  function festa(k){if(window.NVVIT)return NVVIT.dia(k);
     var c=CTX.filter(function(x){return x.k===k;})[0]||{ic:'✅',lb:k},lista=(IRONIA[k]||[]).concat(GERAL);
     var pr=(IRONIA[k]&&Math.random()<.8)?IRONIA[k]:lista,fr=pr[Math.floor(Math.random()*pr.length)],seq=sequencia();
     var cores=['#ffd166','#7ee2a8','#7dd3fc','#f472b6','#a78bfa','#fff'],conf='';

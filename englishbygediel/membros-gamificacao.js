@@ -204,5 +204,5 @@
   setInterval(encaixar, 1000);
   setTimeout(checarOfensiva, 6000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) checarOfensiva(); });
-  window.EBG_GAME = { aposVoto: aposVoto, feedbackAula: feedbackAula, ganhar: ganhar, voa: voa, dentro: dentro };
+  window.EBG_GAME = { postar: postarAuto, comprimir: comprimir, usuario: usuario, aposVoto: aposVoto, feedbackAula: feedbackAula, ganhar: ganhar, voa: voa, dentro: dentro };
 })();
