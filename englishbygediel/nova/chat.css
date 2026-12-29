@@ -1,5 +1,6 @@
 /* ÁREA NOVA · chat (nova/chat.js). Lista de um lado e conversa do outro no computador; uma tela de cada vez no celular. */
 .nova .topbar .cht-bt{position:relative;order:7;--s:25px}
+.prp-h .cht-bt{position:relative;flex:none;width:46px;height:46px;display:grid;place-items:center;padding:0;border:0;border-radius:15px;background:none;color:var(--fg);cursor:pointer;--s:26px}.prp-h .cht-bt:hover{background:var(--card,var(--surface))}
 .cht-bt .n,.cht-bt .cd{position:absolute;top:3px;right:1px;box-sizing:border-box;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;font:600 11.5px/1 "Albert Sans",sans-serif}
 .cht-bt .n{padding:0 5px;background:#d93a40;color:#fff}.cht-bt .cd{background:var(--surface);color:var(--fg);--s:12px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .cht{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);z-index:9400;display:flex;background:var(--surface);color:var(--fg);font-family:"Albert Sans",sans-serif;opacity:0;transition:opacity .16s}.cht.on{opacity:1}

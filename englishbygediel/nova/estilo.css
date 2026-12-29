@@ -1161,6 +1161,7 @@ body.adn-on #mi-entry,body.mm-ed #mi-entry{display:none!important}.sem-ch #adm-p
 
 /* ÁREA NOVA · chat (nova/chat.js). Lista de um lado e conversa do outro no computador; uma tela de cada vez no celular. */
 .nova .topbar .cht-bt{position:relative;order:7;--s:calc(25px*var(--te))}
+.prp-h .cht-bt{position:relative;flex:none;width:max(min(46px,var(--tm)),calc(46px*var(--te)));height:max(min(46px,var(--tm)),calc(46px*var(--te)));display:grid;place-items:center;padding:0;border:0;border-radius:calc(15px*var(--te));background:none;color:var(--fg);cursor:pointer;--s:calc(26px*var(--te))}.prp-h .cht-bt:hover{background:var(--card,var(--surface))}
 .cht-bt .n,.cht-bt .cd{position:absolute;top:calc(3px*var(--te));right:1px;box-sizing:border-box;min-width:calc(19px*var(--te));height:calc(19px*var(--te));border-radius:calc(10px*var(--te));display:grid;place-items:center;font:450 max(11.5px,calc(11.5px*var(--tl)))/1 "Albert Sans",sans-serif}
 .cht-bt .n{padding:0 calc(5px*var(--te));background:#d93a40;color:#fff}.cht-bt .cd{background:var(--surface);color:var(--fg);--s:calc(12px*var(--te));box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .cht{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);z-index:9400;display:flex;background:var(--surface);color:var(--fg);font-family:"Albert Sans",sans-serif;opacity:0;transition:opacity .16s}.cht.on{opacity:1}
