@@ -16,6 +16,8 @@
   var gratis = function () { var s = S(); return !!s.pronto && !temPrograma() && !temEom(); };             // sem Programa e sem Mission
   var dv = function () { return !!(window.EBG_DV && EBG_DV.livre && EBG_DV.livre()); };                    // grátis que veio pelo link do devocional
 
+  try { window.NVIR = (new URLSearchParams(location.search).get('ir') || sessionStorage.getItem('ebg_ir') || '').replace(/[^\w-]/g, ''); } catch (e) {}   // destino pedido no link (lido antes de o acesso gastar)
+
   // a área nova não tem "menu enxuto" por universo: o menu é um só
   window.EBG_MODO = { rapido: function () { return ''; }, modo: function () { return 'full'; }, irPara: function () {}, aplicar: function () {} };
 
@@ -62,10 +64,10 @@
     };
   }
 
-  /* Marcar aula no grátis: conversa direta com o Gediel */
+  /* Marcar aula sem o Programa (Grátis e Mission): conversa direta com o Gediel */
   var ob = null, pintando = false;
   function pintarAg() {
-    var p = $('pane-agendar'); if (!p || !gratis() || pintando || p.querySelector('.nv-ag')) return;
+    var p = $('pane-agendar'); if (!p || !S().pronto || temPrograma() || pintando || p.querySelector('.nv-ag')) return;
     pintando = true;
     p.innerHTML = '<h1 class="nv-h1">Marcar aula</h1><div class="nv-ag nv-gx"><b>Aula experimental</b><p>Fale direto com o Gediel e combine o horário.</p><button type="button" class="nv-btn" data-nvg="zap"><img src="img/icons/wa-real.svg" alt="" width="24" height="24"> Chamar no WhatsApp</button></div>';
     pintando = false;
@@ -91,7 +93,7 @@
       if (LS.g('mi_lang') === 'en') { LS.s('mi_lang', 'pt'); try { if (!sessionStorage.getItem('nv_pt')) { sessionStorage.setItem('nv_pt', '1'); location.reload(); return; } } catch (e) {} }
     }
     var p = $('pane-agendar'); if (p && !ob) { ob = new MutationObserver(pintarAg); ob.observe(p, { childList: true }); }
-    if (f && window.currentPage === 'agendar') pintarAg();
+    if (!temPrograma() && window.currentPage === 'agendar') pintarAg();
     if (d && !fd && $('pane-feed')) { fd = document.createElement('div'); fd.className = 'nv-feedlk nv-gx'; fd.innerHTML = '<span data-nvi="cadeado"></span><b>A partir do plano Inteligente</b><button type="button" class="nv-btn" data-nvg="planos">Ver os planos</button>'; $('pane-feed').insertAdjacentElement('afterbegin', fd); if (window.NV) NV.pintar(fd); }
     if (fd && !fd.isConnected && d) $('pane-feed').insertAdjacentElement('afterbegin', fd);
   }, 400);

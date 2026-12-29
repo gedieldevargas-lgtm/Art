@@ -2,11 +2,11 @@
    Páginas, scripts, imagens, jogos e e-books que a pessoa já abriu ficam guardados no aparelho.
    Com internet: sempre pega a versão nova. Sem internet: usa o que está guardado.
    Nunca guarda login, banco de dados nem funções (Supabase/Netlify functions). */
-var V = 'ebg-offline-v1';   // /sb/ (plano B do Supabase) nunca é guardado
-/* ── Área nova (area.html): abre do próprio aparelho o que não mudou ──
-   A publicação gera nova/versoes.json (arquivo: versão). A cada entrada só essa lista vem da internet; arquivo com a mesma versão sai direto do aparelho,
-   e o que mudou baixa na hora. Sem a lista (sem internet, falha) vale o jeito de sempre, abaixo. A área atual não passa por aqui. */
-var VA = 'ebg-offline-area-v1', AREA = /\/(area|jogos-area)(\.html)?$/, mapas = {};
+var V = 'ebg-offline-v2';   // /sb/ (plano B do Supabase) nunca é guardado
+/* ── Área nova: abre do próprio aparelho o que não mudou ──
+   Ela mora em area.html e abre em /membros.html (regra na netlify.toml). A publicação gera nova/versoes.json (arquivo: versão). A cada entrada só essa lista vem da internet;
+   arquivo com a mesma versão sai direto do aparelho, e o que mudou baixa na hora. Sem a lista (sem internet, falha) vale o jeito de sempre, abaixo. */
+var VA = 'ebg-offline-area-v1', AREA = /\/(membros|area|jogos-area)(\.html)?$/, mapas = {};
 function lerMapa() {
   return new Promise(function (ok) {
     var t = setTimeout(function () { ok(null); }, 3000);

@@ -28,6 +28,20 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 
+# TROCA DA ÁREA (29/12/2026): o endereço de sempre abre a área nova. O endereço não muda na tela, então links, app instalado e e-mails seguem valendo.
+# Pra voltar pra antiga: trocar os dois "/area.html" abaixo por "/area-antiga.html" e publicar.
+[[redirects]]
+  from = "/membros.html"
+  to = "/area.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/membros"
+  to = "/area.html"
+  status = 200
+  force = true
+
 # plano B de conexão: se o aparelho não consegue falar direto com o Supabase, passa por aqui
 [[redirects]]
   from = "/sb/*"

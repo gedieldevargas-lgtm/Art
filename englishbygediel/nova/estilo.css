@@ -1186,6 +1186,8 @@ body.adn-on #mi-entry,body.mm-ed #mi-entry{display:none!important}.sem-ch #adm-p
 #nv-fala .fl-bb{max-width:1500px!important;padding-inline:calc(22px*var(--te));box-sizing:border-box}
 #nv-fala .fl-m:has(.fl-2){max-width:1180px}#nv-fala .fl-m:has(.fl-2) .fl-n{gap:calc(14px*var(--te))}#nv-fala .fl-m:has(.fl-2) .pt-g{gap:calc(14px*var(--te));grid-template-columns:repeat(4,minmax(0,1fr))}#nv-fala .fl-m:has(.fl-2) .pt-g button{min-height:calc(132px*var(--te))}
 #nv-fala .pf-g{grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(14px*var(--te))}#nv-fala .pf-g button{min-height:calc(126px*var(--te))}
+/* marcar aula sem o Programa: de ponta a ponta, texto de um lado e botão do outro */
+.nova .nv-ag{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:calc(24px*var(--te));align-items:center;padding:calc(28px*var(--te)) calc(30px*var(--te))}.nova .nv-ag p{margin:calc(6px*var(--te)) 0 0;grid-column:1}.nova .nv-ag .nv-btn{grid-column:2;grid-row:1/3}
 /* modo professor */
 .prp-w{max-width:1720px;padding-inline:calc(40px*var(--te))}
 }

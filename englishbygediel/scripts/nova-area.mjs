@@ -132,6 +132,10 @@ try {
   trocaA("if(b.dataset.of==='planos'){ov.remove();go('planos');}", "if(b.dataset.of==='ja'){ov.remove();semCompra(o.mt,'');}if(b.dataset.of==='planos'){ov.remove();go('planos');}");
   trocaA("Se comprou <b>'+E(m.nome||'este e-book')+'</b> com outro e-mail, é só avisar: a liberação é na hora.</p>'", "Se a compra foi com outro e-mail, é só avisar.</p>'");
   { const i = app3.indexOf('  var SYNC={ok:false,'), f = app3.indexOf('  /* limpeza: apaga caches antigos'); if (i < 0 || f < i || f - i > 9000) throw new Error('membros-app.js mudou de forma (sincronia)'); app3 = app3.slice(0, i) + le('nova/app-sincronia.js') + app3.slice(f); }
+  // quem chega por um link que já diz pra onde ir (?ir=materiais, o da página de obrigado) vai pra lá depois da entrada, não pro Início
+  app3 = app3.replace(/go\('home'\);renderHome\(\);pintarRail\(\);setTimeout\(tourAuto,700\)/g, "go(irDepois());renderHome();pintarRail();setTimeout(tourAuto,700)");
+  if (app3.split('go(irDepois())').length < 4) throw new Error('membros-app.js mudou de forma: entrada');
+  trocaA("  var FLAT=null,hmIdx=-1,TODAS_AULAS=null;", "  function irDepois(){var d=window.NVIR;window.NVIR='';return d&&document.getElementById('pane-'+d)?d:'home';}\n  var FLAT=null,hmIdx=-1,TODAS_AULAS=null;");
   fs.writeFileSync(path.join(raiz, 'nova/app.js'), '/* GERADO por scripts/nova-area.mjs a partir de membros-app.js. Não editar aqui. */\n' + app3);
   troca(/membros-app\.js\?v=\d+/, v('nova/app.js'), 'o membros-app.js');
   troca(/<script src="sb-fallback\.js[^>]*><\/script>/, h.match(/<script src="sb-fallback\.js[^>]*><\/script>/)[0] + '\n' + js('nova/leve.js'), 'o sb-fallback.js');
@@ -169,6 +173,8 @@ try {
   trocaJ(/<head>/, () => '<head>\n' + js('nova/jogos/nivel.js'), 'o começo da página');
   fs.writeFileSync(path.join(raiz, 'jogos-area.html'), jg.replace(/<!doctype html>/i, m => m + '\n<!-- GERADA por scripts/nova-area.mjs a partir da jogos.html. Não editar aqui: mexa na pasta nova/jogos/. -->'));
   troca(/data-src="jogos\.html"/, 'data-src="jogos-area.html"', 'a tela dos jogos'); troca(/<a href="jogos\.html" target="_blank"/, '<a href="jogos-area.html" target="_blank"', 'os jogos em tela cheia');
+  // cópia da área antiga: /membros.html abre a nova (regra na netlify.toml), e esta fica guardada pra voltar atrás
+  fs.writeFileSync(path.join(raiz, 'area-antiga.html'), le('membros.html').replace(/<meta charset[^>]*>/i, m => m + '\n<!-- GERADA por scripts/nova-area.mjs. É a membros.html (área antiga), guardada. -->\n<meta name="robots" content="noindex">'));
   // página de quem foi convidado pra uma partida: sem cadastro e sem nada do banco
   fs.writeFileSync(path.join(raiz, 'jogar.html'), le('nova/jogos/jogar.modelo.html').replace('<!--CSS-->', () => cssJ).replace('<!--JS-->', () => [...baseJ, js('nova/jogos/tipos.js'), js('nova/jogos/convidado.js')].join('\n')));
   // jogos do professor (28 jogos do Gediel) no modo professor: página própria, com o link que o aluno abre no celular dele

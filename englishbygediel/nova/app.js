@@ -932,6 +932,7 @@
 
   /* ───────────────────────── aulas do Programa (pra home) ───────────────────────── */
   window.NV_BENEF=function(x){var l=(x.beneficios||[]).slice(),tem=function(b){return /^\s*checklist di[aá]rio\s*$/i.test(b);};if(x.k==='gratis')return l.filter(function(b){return !tem(b);});if(x.k==='inteligente'&&!l.some(tem)){var i=l.findIndex(function(b){return /aulas do programa/i.test(b);});l.splice(i<0?l.length:i+1,0,'Checklist diário');}return l;};
+  function irDepois(){var d=window.NVIR;window.NVIR='';return d&&document.getElementById('pane-'+d)?d:'home';}
   var FLAT=null,hmIdx=-1,TODAS_AULAS=null;
   function profNao(){return LS.get('nv_prof_nao',{});}
   function jaViu(id){return souAdmin()?!profNao()[id]:(ST.vistas||[]).indexOf(id)>=0;}
@@ -1234,8 +1235,8 @@
   }
   function perguntarContexto(){
     // iniciante: sem tela cheia na frente (atrapalhava a navegação). O checklist 'Primeiros passos' já fica valendo.
-    if(faltaDiagnostico())return fecharEntrada(function(){go('home');renderHome();pintarRail();setTimeout(tourAuto,700);});
-    if(iniciante()){LS.set('mi_ctx',{d:dia(),k:'Primeiros passos'});return perguntarTempo(function(){try{window.renderMarTasks('Primeiros passos');}catch(x){}fecharEntrada(function(){go('home');renderHome();pintarRail();setTimeout(tourAuto,700);});});}
+    if(faltaDiagnostico())return fecharEntrada(function(){go(irDepois());renderHome();pintarRail();setTimeout(tourAuto,700);});
+    if(iniciante()){LS.set('mi_ctx',{d:dia(),k:'Primeiros passos'});return perguntarTempo(function(){try{window.renderMarTasks('Primeiros passos');}catch(x){}fecharEntrada(function(){go(irDepois());renderHome();pintarRail();setTimeout(tourAuto,700);});});}
     abrirEntrada('<span class="mi-logo mi-lg-ent"></span><div class="mi-ent-kicker">'+E(saudacao())+(nomeCurto()?', '+E(nomeCurto()):'')+'</div>'
       +'<div class="mi-ent-q">Onde você está agora?</div>'
       +'<div class="mi-ent-s">Escolha o mais parecido com onde você está ou o que está fazendo. Eu monto o checklist de hoje pra esse momento.</div>'
@@ -1247,7 +1248,7 @@
       var b=e.target.closest('[data-ent="ctx"]');if(!b||ent.dataset.indo)return;
       var k=b.dataset.k;
       if(k)LS.set('mi_ctx',{d:dia(),k:k});if(k==='Na igreja')LS.set('mi_fe',true);
-      var ir=function(){ent.dataset.indo='';var ap=function(){var kk=k||ctxAtual();if(kk)escolherCtxNaMaratona(kk);fecharEntrada(function(){go('home');renderHome();pintarRail();setTimeout(tourAuto,700);if(k)toast('✅ Checklist pronto: '+(CTX.filter(function(x){return x.k===k;})[0].lb)+' · '+tempoUso()+' min','#10b981');});};if(k==='Só 5 minutos'){guardarTempo(5);ap();}else perguntarTempo(ap);};
+      var ir=function(){ent.dataset.indo='';var ap=function(){var kk=k||ctxAtual();if(kk)escolherCtxNaMaratona(kk);fecharEntrada(function(){go(irDepois());renderHome();pintarRail();setTimeout(tourAuto,700);if(k)toast('✅ Checklist pronto: '+(CTX.filter(function(x){return x.k===k;})[0].lb)+' · '+tempoUso()+' min','#10b981');});};if(k==='Só 5 minutos'){guardarTempo(5);ap();}else perguntarTempo(ap);};
       ent.dataset.indo='1';
       ir();
     };
