@@ -1,6 +1,6 @@
 /* PROPOSTA PREMIUM · desenho (29/12, quinta versão, pedido dele: azul bem escuro, nada de amarelo, a foto do arco de luz no fundo se desfazendo até o preto)
    Cores   preto #04060b · grafite #0f131b · branco #f5f7fb · cinza #aeb7c6 · marinho #0f2348 (só no recomendado e no que está marcado)
-   Letra   Albert Sans em tudo, 14px de base, nunca menor que 13px. As fotos ficam em preto e branco */
+   Letra   Albert Sans em tudo, 14px de base, nunca menor que 13px. As fotos dos itens ficam com metade da cor */
 @font-face{font-family:"Albert Sans";src:url(../fonts/albert-sans.woff2) format('woff2');font-weight:300 700;font-display:swap}
 :root{--preto:#04060b;--luz:#f5f7fb;--cinza:#aeb7c6;--mar:#0f2348;--ceu:#dbe3f2;--fio:rgba(245,247,251,.14);--m:clamp(20px,6vw,104px);--v:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}html{scrollbar-color:#333b4b #04060b;background:var(--preto);-webkit-text-size-adjust:100%}
@@ -20,7 +20,7 @@ main>*>*{opacity:0;transform:translateY(14px);transition:opacity .5s var(--v),tr
 .cam small{display:block;font-size:13px;color:#c6cedb}.cam b{display:block;margin-top:1px;font-weight:500;font-size:clamp(16px,1.2vw,19px);line-height:1.3;letter-spacing:-.01em}
 /* 2. o que está incluso */
 .inc ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.2vw,32px) clamp(16px,1.8vw,28px);margin-top:clamp(18px,2.6vh,26px)}
-.inc li{position:relative}.inc li img{width:100%;aspect-ratio:16/7.6;object-fit:cover;border-radius:10px;background:#0f131b;filter:grayscale(1) brightness(.86)}.inc b{display:block;margin-top:10px;font-weight:600;line-height:1.3}.inc span{display:block;color:var(--cinza);font-size:13px}.inc>p{margin-top:20px;font-size:13px;color:var(--cinza)}
+.inc li{position:relative}.inc li img{width:100%;aspect-ratio:16/7.6;object-fit:cover;border-radius:10px;background:#0f131b;filter:saturate(.5) brightness(.88)}.inc b{display:block;margin-top:10px;font-weight:600;line-height:1.3}.inc span{display:block;color:var(--cinza);font-size:13px}.inc>p{margin-top:20px;font-size:13px;color:var(--cinza)}
 .i-rel::before{content:attr(data-ex);position:absolute;z-index:1;right:8px;top:8px;padding:1px 8px;border-radius:8px;background:rgba(6,8,13,.86);color:#fff;font-size:13px}.i-rel img,.i-plat img{object-position:0 0}.i-diag img{object-position:50% 40%}.i-duv img{object-position:50% 34%}.i-enc img{object-position:50% 45%}
 /* 3. o pacote recomendado e o monte o seu. O mesmo arco volta, mais fraco, atrás do final */
 .val{position:relative;overflow:hidden}.val::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--preto),transparent 30%,transparent 70%,var(--preto)),url(img/proposta/fundo.webp) 0 60%/max(64%,620px) auto no-repeat;transform:scaleX(-1);opacity:.5}.val>*{position:relative}
