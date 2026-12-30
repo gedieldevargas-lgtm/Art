@@ -43,6 +43,21 @@
   function fotos() { return FO || (FO = _sb.storage.from('propostas-fotos').list('', { limit: 20, sortBy: { column: 'created_at', order: 'asc' } }).then(function (r) { return (r.data || []).map(function (x) { return x.name.replace(/\.webp$/, ''); }).filter(function (x) { return /^[0-9a-f]{20}$/.test(x); }).slice(0, 4); }, function () { return []; })); }
   function poeFotos() { fotos().then(function (l) { if (P && l.length && !P.fo) { P.fo = l; previa(); } }); }
 
+  /* foto do cliente, opcional: recorte quadrado de 320px, só da proposta dele. O nome começa com cli- pra nunca entrar sozinha na proposta de outra pessoa */
+  var urlFoto = function (c) { return _sb.storage.from('propostas-fotos').getPublicUrl('cli-' + c + '.webp').data.publicUrl; };
+  async function poeFoto(a) {
+    var alvo = P, u = URL.createObjectURL(a), i = new Image(), c = D.createElement('canvas'), x;
+    try {
+      i.src = u; await i.decode(); var l = Math.min(i.naturalWidth, i.naturalHeight), t = Math.min(320, l); c.width = c.height = t; x = c.getContext('2d'); x.drawImage(i, (i.naturalWidth - l) / 2, (i.naturalHeight - l) / 3, l, l, 0, 0, t, t);
+      var b = await new Promise(function (r) { c.toBlob(r, 'image/webp', .86); }); if (!b || b.type !== 'image/webp') b = await new Promise(function (r) { c.toBlob(r, 'image/jpeg', .86); });
+      var k = [].map.call(crypto.getRandomValues(new Uint8Array(10)), function (n) { return n.toString(16).padStart(2, '0'); }).join('');
+      /* o Safari não grava webp: vai o jpeg com o tipo que a pasta aceita, e o navegador mostra do mesmo jeito */
+      var r = await _sb.storage.from('propostas-fotos').upload('cli-' + k + '.webp', new Blob([b], { type: 'image/webp' }), { contentType: 'image/webp', cacheControl: '31536000' }); if (r.error) throw r.error;
+      if (P !== alvo) return tiraFoto(k); P.ft = k; SUJO = true; pinta('cli'); previa('c-capa');
+    } catch (e) { A.aviso('Não consegui guardar essa foto. Tenta outra.'); } finally { URL.revokeObjectURL(u); }
+  }
+  function tiraFoto(c) { if (/^[0-9a-f]{20}$/.test(c || '')) return _sb.storage.from('propostas-fotos').remove(['cli-' + c + '.webp']).catch(function () {}); }
+
   /* ───────── lista ───────── */
   function lista(c, a) {
     C = c; A = a; fechaTela(); var h = '<button type="button" class="prp-bt n" data-px="nova">' + ic('mais1') + 'Nova proposta</button><div class="prp-pl"><button type="button" data-px="fo" data-v="feitos" class="' + (fo === 'feitos' ? 'on' : '') + '">Já feitas</button><button type="button" data-px="fo" data-v="val" class="' + (fo === 'val' ? 'on' : '') + '">Tabela de valores</button></div>';
@@ -65,8 +80,8 @@
     P = G.nova(); delete P.ec; if (o.t === 'horas') { P.f = 'hora'; P.me = o.m || 1; P.ms = G.confere({ f: 'hora', ec: o.h || 4, me: P.me }).ms; P.v = O.preco({ t: 'horas', h: o.h || 4, m: P.me }); P.vt = 'total'; vm = true; return; }
     if (G.TIPO[o.t]) P.t = o.t; if (G.FR[o.f]) ritmo(o.f); if (o.n) P.n = o.n; if (/^[ABC][12]$/.test(o.ni)) P.ni = o.ni; if (O.OBJ[o.o]) P.o = o.o; if (o.zap) ZAP = o.zap; if (P.t === 'grupo') P.pg = 'Valor por pessoa'; tabela();
   }
-  /* aluno novo com o mesmo plano. Nome, objetivo e necessidades são da outra pessoa: não vão junto */
-  function duplica(p) { comeca({ pronta: p }); P.n = P.g = P.ni = ''; P.ne = []; SUJO = true; }
+  /* aluno novo com o mesmo plano. Nome, foto, objetivo e necessidades são da outra pessoa: não vão junto */
+  function duplica(p) { comeca({ pronta: p }); P.n = P.g = P.ni = ''; delete P.ft; P.ne = []; SUJO = true; }
   /* aulas por mês. Modelo pronto enche tudo; mexer num mês vira ritmo livre */
   var MOD = { forte: ['Intensivo, depois manutenção', function (n) { return n < 2 ? null : [12].concat(G.rep(2, n - 1)); }], leve: ['Começa leve e cresce', function (n) { return n < 2 ? null : [4].concat(G.rep(8, n - 1)); }] };
   function ritmo(k) { if (k === 'int') { P.f = 'int'; P.ms = [30]; } else { if (P.f === 'int' || (MOD[k] && P.me < 2)) P.me = 6; P.ms = MOD[k] ? MOD[k][1](P.me) : G.rep(G.FR[k][1], P.me); P.f = G.ritmoDe(P.ms); } meses(); }
@@ -83,7 +98,7 @@
   var tira = function (k, i, r) { return '<button type="button" class="px-tira" data-px="tira" data-k="' + k + '" data-v="' + i + '" aria-label="' + r + '">' + X + '</button>'; };
   var din = function (n) { return n ? Number(n).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) : ''; }, num = function (s) { s = String(s).replace(/[^\d.,]/g, ''); if (!/,/.test(s)) s = s.replace(/\.(\d{1,2})$/, ',$1'); s = s.replace(/\./g, '').replace(',', '.'); return Math.round(parseFloat(s) * 100) / 100 || 0; };
   var SEC = {
-    cli: function () { return '<h2>Cliente</h2>' + (A.alunos.length ? '<div class="prp-bo" style="margin-top:0;margin-bottom:14px">' + A.alunos.map(function (a) { return '<button type="button" data-px="aluno" data-v="' + a.id + '">' + a.av + '<small>' + E(a.n) + '</small></button>'; }).join('') + '</div>' : '') + '<div class="px-2">' + campo('Nome', 'n', P.n, { m: 40, p: 'Como a pessoa gosta de ser chamada' }) + campo('Objetivo em uma frase', 'g', P.g, { m: 120, p: 'Ex.: conduzir reuniões em inglês' }) + '</div>'; },
+    cli: function () { return '<h2>Cliente</h2>' + (A.alunos.length ? '<div class="prp-bo" style="margin-top:0;margin-bottom:14px">' + A.alunos.map(function (a) { return '<button type="button" data-px="aluno" data-v="' + a.id + '">' + a.av + '<small>' + E(a.n) + '</small></button>'; }).join('') + '</div>' : '') + '<div class="px-2">' + campo('Nome', 'n', P.n, { m: 40, p: 'Como a pessoa gosta de ser chamada' }) + campo('Objetivo em uma frase', 'g', P.g, { m: 120, p: 'Ex.: conduzir reuniões em inglês' }) + '</div>' + (BD === false ? '' : '<div class="px-fo">' + (P.ft ? '<img src="' + E(urlFoto(P.ft)) + '" alt="Foto do cliente">' : '') + '<label class="prp-b2">' + ic('mais1') + (P.ft ? 'Trocar foto' : 'Foto do cliente, se quiser') + '<input type="file" accept="image/*" data-pf></label>' + (P.ft ? '<button type="button" class="prp-b2" data-px="semft">Tirar</button>' : '') + '</div>'); },
     enc: function () {
       var fr = P.t === 'casal' ? ['x1', 'x2', 'quinz', 'mes'] : ['x1', 'x2', 'x3', 'x4', 'quinz', 'int'], md = modelo();
       return '<h2>Aulas</h2>' + chips('t', Object.keys(G.TIPO).map(function (k) { return [k, G.TIPO[k][0]]; }), P.t) + '<h3>Quem escolhe as aulas</h3>' + chips('mo', [['', 'Eu defino'], ['1', 'O cliente monta']], P.mo ? '1' : '') + (P.mo ? '' : '<h3>Ritmo</h3>' + chips('f', fr.map(function (k) { return [k, k === 'int' ? 'Todos os dias, 30 dias' : G.FR[k][0]]; }).concat(Object.keys(MOD).map(function (k) { return [k, MOD[k][0]]; })), md)) +
@@ -151,6 +166,7 @@
     if (ds.pm) { P.ms[PM = +ds.pm] = Math.min(60, parseInt(v.replace(/\D/g, ''), 10) || 0); SUJO = true; meses(); ['ent', 'val'].forEach(pinta); C.querySelector('#px-rm').innerHTML = repete('ms', PM); C.querySelector('[data-s=enc] h3 small').textContent = G.pl(total(), 'aula', 'aulas') + ' no total'; marca(); return previa('c-cam'); }
     if (ds.pv) { P.vs[PV = +ds.pv] = num(v); vm = SUJO = true; C.querySelector('#px-rv').innerHTML = repete('vs', PV); C.querySelector('#px-li').textContent = resumoV(); return previa('c-val'); }
     if (ds.po) { var w = ds.po.split('.'), vn = num(v); if (vn) P.mo[w[0]][w[1]] = vn; else delete P.mo[w[0]][w[1]]; SUJO = vm = true; e.target.closest('.px-m').classList.toggle('z', !vn); C.querySelector('#px-li').textContent = resumoV(); C.querySelector('#px-rc').innerHTML = recom(); return previa('c-val'); }
+    if (ds.pf !== undefined) { if (e.target.files[0]) { e.target.closest('label').style.opacity = .5; poeFoto(e.target.files[0]); } return; }
     if (!k) return; SUJO = true; if (/(^|\.)v$/.test(k)) { v = num(v); if (k === 'v') vm = true; } poe(k, v);
     if (k === 'v') { var z = C.querySelector('#px-li'); if (z) z.textContent = resumoV(); } if (/^en\.\d+\.[tfq]$/.test(k)) { var i = k.split('.')[1], b = C.querySelector('.px-e[data-i="' + i + '"] .abre'); if (b) { var d = G.confere(Object.assign({}, P, { en: [P.en[i]] })).en[0] || {}; b.firstChild.nodeValue = d.t || 'Novo entregável'; b.querySelector('small').textContent = [d.f, d.q].filter(Boolean).join(' · '); } } previa();
   });
@@ -165,7 +181,7 @@
   });
   async function gera(b) {
     P.ne = P.ne.filter(function (x) { return x[0].trim(); }); var falta = !P.n.trim() ? ['n', 'Coloque o nome'] : P.mo ? (G.confere(P).mo ? null : ['o', 'Coloque o valor das opções']) : !total() ? ['m', 'Coloque as aulas de cada mês'] : !(G.valor(P, P.me, P).t > 0) ? ['v', 'Coloque o valor'] : null; if (falta) { pinta('nec'); var f = C.querySelector(falta[0] === 'o' ? '[data-po]' : falta[0] === 'm' ? '[data-pm]' : falta[0] === 'v' && P.vt === 'meses' ? '[data-pv]' : '[data-pk="' + falta[0] + '"]'); f.scrollIntoView({ block: 'center' }); f.focus(); return A.aviso(falta[1]); }
-    b.disabled = true; var x = EDIT || {}, antes = x.p; try { if (BD === null) await le(); x.p = JSON.parse(JSON.stringify(P)); if (!EDIT) x.zap = ZAP; await guarda(x); } catch (e) { x.p = antes; b.disabled = false; return A.aviso('Não salvou. Tenta de novo.'); }
+    b.disabled = true; var x = EDIT || {}, antes = x.p; try { if (BD === null) await le(); x.p = JSON.parse(JSON.stringify(P)); if (!EDIT) x.zap = ZAP; await guarda(x); if (antes && antes.ft && antes.ft !== x.p.ft) tiraFoto(antes.ft); } catch (e) { x.p = antes; b.disabled = false; return A.aviso('Não salvou. Tenta de novo.'); }
     clearTimeout(q); tiraRasc(RK); P = null; EDIT = null; ZAP = ''; SUJO = false; fo = 'feitos'; A.vai('orc'); abre(x.k);
   }
   function tela() { var o = D.createElement('div'); o.className = 'px-ve'; o.innerHTML = '<header><button type="button" data-px="fecha">' + ic('esq') + 'Voltar</button></header><iframe title="Prévia da proposta" src="proposta.html#previa"></iframe>'; D.body.appendChild(o); }
@@ -177,12 +193,13 @@
     if (a === 'desc') { if (!b.dataset.ok) { b.dataset.ok = 1; b.lastChild.nodeValue = 'Descartar mesmo'; return; } clearTimeout(q); tiraRasc(RK); P = null; SUJO = false; return A.vai('orc'); }
     if (a === 'fo') { fo = v; return lista(C, A); } if (a === 'ver') return abre(v);
     if (a === 'cop') return A.copia(link(x)); if (a === 'zap') return A.zap(x.zap || '', 'Oi, ' + String(x.p.n).trim().split(' ')[0] + '! Preparei o seu plano de inglês. Dá uma olhada:\n' + link(x)); if (a === 'edita') { NV.fechaFolha(); comeca({ pronta: x.p }); EDIT = x; ZAP = x.zap || ''; return A.abre('novo'); } if (a === 'dupl') { NV.fechaFolha(); duplica(x.p); A.abre('novo'); setTimeout(function () { var i = C.querySelector('[data-pk=n]'); if (i) i.focus(); }, 350); return A.aviso('Plano e valor copiados. Falta o nome'); }
-    if (a === 'apaga') { if (!b.dataset.ok) { b.dataset.ok = 1; b.lastChild.nodeValue = 'Apagar mesmo'; return; } if (BD && x.id) { var d = await _sb.from('propostas').delete().eq('id', x.id); if (d.error) return A.aviso('Não apagou. Tenta de novo.'); } L = L.filter(function (y) { return y !== x; }); if (!BD) sv('nv_propostas', L); NV.fechaFolha(); return lista(C, A); }
+    if (a === 'apaga') { if (!b.dataset.ok) { b.dataset.ok = 1; b.lastChild.nodeValue = 'Apagar mesmo'; return; } if (BD && x.id) { var d = await _sb.from('propostas').delete().eq('id', x.id); if (d.error) return A.aviso('Não apagou. Tenta de novo.'); tiraFoto(x.p.ft); } L = L.filter(function (y) { return y !== x; }); if (!BD) sv('nv_propostas', L); NV.fechaFolha(); return lista(C, A); }
     if (a === 'tela') return tela(); if (a === 'fecha') return fechaTela(); if (!P) return; if (a === 'gera') return gera(b); if (a === 'sec') { AB[v] = !AB[v]; pinta(v); return previa(ONDE[v]); } if (a === 'ma') { MA = !MA; return pinta('val'); } SUJO = SUJO || a !== 'abre';
-    if (a === 'aluno') { var g = A.aluno(v); P.n = g.n; if (G.TIPO[g.t]) P.t = g.t; if (G.FR[g.f] && P.f !== 'livre') ritmo(g.f); if (/^[ABC][12]$/.test(g.ni)) P.ni = g.ni; if (O.OBJ[g.o]) { P.o = g.o; if (!FASES) P.fa = null; } ZAP = g.zap || ''; tabela(); ORDEM.forEach(pinta); return previa('c-capa'); }
+    if (a === 'aluno') { var g = A.aluno(v); if (P.n !== g.n) delete P.ft; P.n = g.n; if (G.TIPO[g.t]) P.t = g.t; if (G.FR[g.f] && P.f !== 'livre') ritmo(g.f); if (/^[ABC][12]$/.test(g.ni)) P.ni = g.ni; if (O.OBJ[g.o]) { P.o = g.o; if (!FASES) P.fa = null; } ZAP = g.zap || ''; tabela(); ORDEM.forEach(pinta); return previa('c-capa'); }
     if (a === 'set' && k === 'mo') { P.mo = v ? P.mo || G.tabMo(P.t) : null; if (!v) { var cc = G.confere(P); P.ms = cc.ms; meses(); } }
     else if (a === 'set' && /^r[ab]$/.test(k)) { var cr = G.confere(P).ms, a1 = k === 'ra' ? +v : cr[0], b1 = k === 'rb' ? +v : cr[1]; P.ms = [a1].concat(G.rep(b1, P.me - 1)); }
     else if (a === 'set') { if (k === 'ni') P.ni = P.ni === v ? '' : v; else if (k === 'f') { PM = -1; ritmo(v); } else if (k !== 'vt') poe(k, /^(du|pd|vi|val)$/.test(k) ? +v : v); if (k === 'o' && !FASES) P.fa = null; if (k === 't' && v === 'casal' && P.f === 'int') ritmo('x1'); if (k === 't') P.pg = v === 'grupo' ? P.pg || 'Valor por pessoa' : P.pg === 'Valor por pessoa' ? '' : P.pg; if (k === 'vt' && v !== P.vt) { if (v === 'meses') { P.vs = P.ms.map(function (n) { return P.vt === 'mes' && n ? P.v : 0; }); PV = 0; } else if (P.vt === 'meses') P.v = v === 'total' ? G.valor(P, P.me, P).t : 0; P.vt = v; vm = true; } if (k === 't') { tabela(); if (P.mo) P.mo = G.tabMo(P.t); } }
+    if (a === 'semft') delete P.ft;
     if (a === 'mi') { var d0 = new Date(+P.mi.slice(0, 4), +P.mi.slice(5) - 1 + +v, 1); P.mi = G.ymd(d0).slice(0, 7); } if (a === 'mm') { P.ms[PM = +b.dataset.i] = Math.max(0, Math.min(60, P.ms[PM] + +v)); meses(); } if (a === 'rep') { var de = +v; P[k] = P[k].map(function (n, i) { return i > de ? k === 'vs' && !P.ms[i] ? 0 : P[k][de] : n; }); if (k === 'ms') meses(); else vm = true; }
     if (a === 'soma') { var s = +v; if (k === 'me') { var n1 = Math.max(1, Math.min(24, P.me + s)), md = modelo(); if (P.f === 'int') P.f = ''; P.ms = MOD[md] && n1 > 1 ? MOD[md][1](n1) : n1 > P.me ? P.ms.concat(G.rep(P.ms[P.me - 1], n1 - P.me)) : P.ms.slice(0, n1); meses(); } else { var lim = { dd: [1, 7], pa: [1, 24] }[k]; P[k] = Math.max(lim[0], Math.min(lim[1], (P[k] || (k === 'pa' ? 6 : 1)) + s)); } }
     if (a === 'mais') { if (k === 'fa') { P.fa = P.fa || JSON.parse(JSON.stringify(O.OBJ[P.o].e)); P.fa.push(['', '']); FASES = true; } else P[k].push(k === 'ne' ? ['', ''] : { n: '', d: '', v: 0, vt: 'mes' }); }

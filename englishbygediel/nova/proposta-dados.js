@@ -57,6 +57,8 @@
     if (soma(ms)) { p.me = ms.length; if (p.f !== 'hora' && !(p.f === 'int' && ms.length === 1 && ms[0] === 30)) p.f = ritmoDe(ms); } else { if (p.f === 'livre') p.f = 'x1'; if (p.f === 'int') p.me = 1; var tt = i(x.ec, 1, 400, 0) || (p.f === 'int' ? 30 : FR[p.f][1] * p.me); ms = rep(0, p.me).map(function (z, k) { return Math.floor((k + 1) * tt / p.me) - Math.floor(k * tt / p.me); }); if (p.f !== 'hora' && p.f !== 'int') p.f = ritmoDe(ms); }
     /* prints de aluno: só o código da foto, que mora no banco dele. Endereço de foto de aluno nunca entra no repositório, que é público */
     p.fo = l(x.fo, 4).filter(function (y) { return /^[0-9a-f]{20}$/.test(y); });
+    /* foto do cliente, opcional: arquivo cli-<código>.webp na mesma pasta. O prefixo não deixa ela entrar sozinha na proposta de outra pessoa */
+    p.ft = /^[0-9a-f]{20}$/.test(x.ft) ? x.ft : '';
     p.mo = null; if (x.mo && typeof x.mo === 'object') {
       var opc = function (o, l) { return l.map(function (n) { return [n, din(o && o[n])]; }).filter(function (y) { return y[1]; }); }, a = opc(x.mo.a, MOA), z = opc(x.mo.b, MOB), acha = function (l, n) { return l.filter(function (y) { return y[0] === n; })[0] || l[0]; };
       if (a.length && (p.me < 2 || z.length)) { var c1 = acha(a, ms[0]), c2 = p.me > 1 ? acha(z, ms[1]) : [0, 0]; p.mo = { a: a, b: p.me > 1 ? z : [] }; ms = [c1[0]].concat(rep(c2[0], p.me - 1)); p.f = ritmoDe(ms); p.vt = 'meses'; x = Object.assign({}, x, { vs: [c1[1]].concat(rep(c2[1], p.me - 1)), op: [] }); }
@@ -70,7 +72,7 @@
   }
   /* pro link ficar curto, sai tudo que é igual ao padrão */
   function enxuga(x) {
-    var b = nova(), r = {}; Object.keys(x).forEach(function (k) { if (/^(t|f|ms|mo|fo|vs|du|pd|dd|vi|o|n|g|ni|ne|en|fa|v|vt|pa|pg|op|val|ex)$/.test(k) && x[k] != null && x[k] !== '' && JSON.stringify(x[k]) !== JSON.stringify(b[k])) r[k] = x[k]; });
+    var b = nova(), r = {}; Object.keys(x).forEach(function (k) { if (/^(t|f|ft|ms|mo|fo|vs|du|pd|dd|vi|o|n|g|ni|ne|en|fa|v|vt|pa|pg|op|val|ex)$/.test(k) && x[k] != null && x[k] !== '' && JSON.stringify(x[k]) !== JSON.stringify(b[k])) r[k] = x[k]; });
     ['ne', 'fa', 'op'].forEach(function (k) { if (r[k] && !r[k].length) delete r[k]; }); if (r.vt === 'meses') delete r.v; else delete r.vs; if (r.f !== 'int' && r.f !== 'hora') delete r.f; r.ms = x.ms || confere(x).ms; if (x.mo && confere(x).mo) { delete r.v; delete r.vs; delete r.vt; delete r.f; } if (x.mi) r.mi = x.mi; r.dt = x.dt || b.dt; return r;
   }
   function codifica(x) { return btoa(unescape(encodeURIComponent(JSON.stringify(enxuga(x))))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }

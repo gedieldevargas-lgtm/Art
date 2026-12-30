@@ -25,7 +25,7 @@
     l.forEach(function (x) { if (x[0] === 'plat') x[2] = pra || voz ? ['Aulas', voz ? 'treino de fala' : '', pra ? G.hm(p.pd) + ' de prática por dia' : ''].filter(Boolean).join(', ') : x[4]; });
     return l.length || opc.length ? '<section class="inc" id="c-tab"><h2>O que está incluso</h2><ul>' + l.map(function (x) { return '<li class="i-' + x[0] + '"' + (x[0] === 'rel' ? ' data-ex="Exemplo"' : '') + '><img src="' + E(x[3]) + '" alt="" loading="lazy" decoding="async"><div><b>' + E(x[1]) + '</b>' + (x[2] ? '<span>' + E(x[2]) + '</span>' : '') + '</div></li>'; }).join('') + '</ul>' + (opc.length ? '<p>Opcionais, ao vivo: ' + opc.join(' e ') + '.</p>' : '') + '</section>' : '';
   }
-  /* dois grupos de opções; o que o Gediel recomenda leva um ponto dourado */
+  /* dois grupos de opções; o que o Gediel recomenda leva um ponto claro */
   function grupo(p, k, t) { var i = k === 'a' ? 0 : 1; return '<fieldset class="esc"><legend>' + E(t) + '</legend><div style="--n:' + p.mo[k].length + ';--c:' + (p.mo[k].length > 3 ? 2 : p.mo[k].length) + '">' + p.mo[k].map(function (o) { var r = G.MOT[k][o[0]], on = p.ms[i] === o[0]; return '<label class="' + (on ? 'on rec' : '') + '"><input type="radio" name="mo' + k + '" value="' + o[0] + '"' + (on ? ' checked' : '') + '><b>' + r.join(' ') + '</b><small>' + G.rs(o[1]) + (k === 'b' && p.me > 2 ? ' por mês' : '') + '</small></label>'; }).join('') + '</div></fieldset>'; }
   var resto = function (p) { return G.cap(G.quando(p, 1, p.me).replace(/^(de|em|nos?) /, '')); };
   var PRECO = '<p class="va"><i data-pn></i><b data-va></b><span data-ao></span></p><p class="av" data-av></p>';
@@ -34,7 +34,7 @@
     var K = G.caminho(p), fim = G.vence(p), venceu = !p.ex && Date.now() > fim, ate = fim.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }), mo = p.mo && !venceu, um = mo && p.mo.a.length < 2 && p.mo.b.length < 2, rec = [p.ms[0], p.ms[1]], h;
     var op = [{ n: G.plano(p), d: '', v: p.v, vt: p.vt, vs: p.vs, pa: p.pa, me: p.me }].concat(p.op.map(function (o) { return Object.assign({}, o, { pa: o.pa || p.pa }); }));
     D.title = (p.n ? p.n + ', seu' : 'Seu') + ' plano de inglês';
-    h = '<header class="capa" id="c-capa"><div class="ft"><img src="img/card-particular.webp" alt=""></div><div class="tx"><h1>' + (p.n ? E(p.n) + ', este é o seu plano.' : 'Este é o seu plano.') + '</h1>' + (p.g ? '<p>' + E(p.g) + '</p>' : '') + '<button type="button" class="ini" data-ir="c-val">Ver meu pacote</button></div>' +
+    h = '<header class="capa" id="c-capa"><div class="tx">' + (p.ft ? '<img class="eu" src="' + SB + '/storage/v1/object/public/propostas-fotos/cli-' + p.ft + '.webp" alt="' + E(p.n) + '" width="76" height="76">' : '') + '<h1>' + (p.n ? E(p.n) + ', este é o seu plano.' : 'Este é o seu plano.') + '</h1>' + (p.g ? '<p>' + E(p.g) + '</p>' : '') + '<button type="button" class="ini" data-ir="c-val">Ver meu pacote</button></div>' +
       (G.tem(p, 'enc') ? '<ol class="cam">' + K.fa.map(function (f, k) { return '<li style="--k:' + k + '"><small>' + f.q + '</small><b>' + E(f.t) + '</b></li>'; }).join('') + '</ol>' : '') + '</header>' + inclusos(p);
     h += '<section class="val" id="c-val"><h2>' + (venceu ? 'Esta proposta venceu' : mo ? 'Seu pacote' : 'Seu investimento') + '</h2><div class="cx' + (mo && !um ? '' : ' so') + '">';
     if (mo) h += '<div class="card" data-card><div>' + (um ? '' : '<p class="sel"><span class="r">' + OK + 'Recomendado</span><span class="s">Do seu jeito</span></p>') + '<dl><div><dt>' + E(G.cap(G.mes(p, 0))) + '</dt><dd data-ra></dd></div>' + (p.me > 1 ? '<div><dt>' + E(resto(p)) + '</dt><dd data-rb></dd></div>' : '') + '<div><dt>Total</dt><dd data-li></dd></div></dl></div><div><div aria-live="polite">' + PRECO + '</div>' + (p.pg ? '<p class="pg">' + E(p.pg) + '</p>' : '') + botao('Aceitar a proposta') + '<p class="no">Vale até ' + ate + '.</p></div></div>' + (um ? '' :
@@ -63,8 +63,8 @@
     ver = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('on'); ver.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' }); qq('main>*').forEach(function (s) { ver.observe(s); });
   }
 
-  /* se o print do banco não abrir, entra a foto do Gediel no site: nunca fica quadro vazio */
-  D.addEventListener('error', function (e) { var i = e.target; if (i.tagName === 'IMG' && !i.dataset.x) { i.dataset.x = 1; i.src = PI + 'gediel-dando-aula.webp'; } }, true);
+  /* se o print do banco não abrir, entra a foto do Gediel no site: nunca fica quadro vazio. A foto do cliente só some */
+  D.addEventListener('error', function (e) { var i = e.target; if (i.className === 'eu') return i.remove(); if (i.tagName === 'IMG' && !i.dataset.x) { i.dataset.x = 1; i.src = PI + 'gediel-dando-aula.webp'; } }, true);
   function vazio() { m.innerHTML = '<div class="nada"><h1>Este link não abriu</h1><p>Peça o link de novo pro Gediel.</p></div>'; }
   function desenha(x) { var p = G.confere(x); if (!p) return vazio(); monta(p, x); }
   /* a prévia do modo professor: os nomes de parte de antes levam pra parte em que aquilo está hoje */
