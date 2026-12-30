@@ -7,7 +7,7 @@
   /* frequência: texto, encontros por mês, e em que colunas da semana ele aparece (o dia de verdade é sempre a combinar) */
   var FR = { mes: ['1x por mês', 1, [1]], quinz: ['A cada 15 dias', 2, [1]], x1: ['1x por semana', 4, [1]], x2: ['2x por semana', 8, [0, 2]], x3: ['3x por semana', 12, [0, 2, 4]], x4: ['4x por semana', 16, [0, 1, 2, 4]], int: ['Todos os dias', 30, [0, 1, 2, 3, 4, 5, 6]], hora: ['Nos dias que você escolher', 4, [1]], livre: ['No ritmo de cada mês', 0, [1]] };
   var MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'], SEMANA = { 1: [0], 2: [0, 2], 3: [0, 2, 4], 4: [0, 1, 2, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 4, 5, 6] };
-  var TIPO = { ind: ['Individual', 'Mentorias individuais'], casal: ['Casal', 'Mentorias só de vocês dois'], grupo: ['Grupo', 'Mentorias só do seu grupo'], pres: ['Presencial', 'Mentorias frente a frente'] };
+  var TIPO = { ind: ['Individual', 'Mentorias individuais'], casal: ['Casal', 'Mentorias só de vocês dois'], grupo: ['Grupo', 'Mentorias só do seu grupo'], pres: ['Presencial', 'Mentorias presenciais'] };
   /* lives que entram na semana. cor e ícone são os da página; o dia é o da plataforma (telas de Lives). Interação e conversação são na quinta.
      CULTURE: 'mes' = 1x por mês (2ª terça), não soma na semana; 'sem' = toda terça, soma 1 hora. Só o Gediel decide isso */
   var CULTURE = 'mes', /* opc: o Gediel está ao vivo naquele horário e vai quem quiser (pedido dele, 28/12 21h41). Aparece na semana, mas não soma no tempo */ LIVE = { cul: { dia: 1, m: 60, mes: CULTURE === 'mes', opc: 1 }, viv: { dia: 3 }, dev: { dia: 5, m: 60, opc: 1 } };
@@ -41,7 +41,9 @@
   /* pacote que o cliente monta: no 1º mês escolhe por semana, nos outros por mês. Cada opção é [encontros no mês, valor do mês], sempre com o valor que o Gediel digitou. Sem valor, a opção não aparece */
   var MOA = [4, 8, 12], MOB = [1, 2, 4, 8, 12], MOT = { a: { 4: ['1x', 'por semana'], 8: ['2x', 'por semana'], 12: ['3x', 'por semana'] }, b: { 1: ['1', 'por mês'], 2: ['2', 'por mês'], 4: ['1x', 'por semana'], 8: ['2x', 'por semana'], 12: ['3x', 'por semana'] } };
   var tabMo = function (t) { var v = {}, f = O.TIPOS[t].f || {}, r = { a: {}, b: {} }, k; for (k in f) if (f[k][2] && f[k][1]) v[f[k][2]] = f[k][1]; MOA.forEach(function (n) { if (v[n]) r.a[n] = v[n]; }); MOB.forEach(function (n) { if (v[n]) r.b[n] = v[n]; }); return r; };
-  var faixa = function (p) { var so = function (l) { return l.map(function (x) { return x[1]; }); }, a = so(p.mo.a), b = p.me > 1 ? so(p.mo.b) : [0], f = p.me - 1; return [Math.min.apply(null, a) + f * Math.min.apply(null, b), Math.max.apply(null, a) + f * Math.max.apply(null, b)]; };
+  /* formato que o cliente pode trocar (29/12): online ou presencial, cada um com os seus valores. mo é o do formato recomendado (p.t) e m2 o do outro */
+  var PAR = { ind: 'pres', pres: 'ind' }, FORM = { ind: 'Online', pres: 'Presencial' };
+  var faixa = function (p) { var f = p.me - 1, l = [], so = function (k) { return k.map(function (x) { return x[1]; }); }; [p.mo, p.m2].forEach(function (m) { if (!m) return; var b = f ? so(m.b) : [0], a = m.a.length ? so(m.a) : b; l.push(Math.min.apply(null, a) + f * Math.min.apply(null, b), Math.max.apply(null, a) + f * Math.max.apply(null, b)); }); return [Math.min.apply(null, l), Math.max.apply(null, l)]; };
   var PADRAO = ['enc', 'diag', 'plat', 'pra', 'voz', 'viv', 'rel', 'cul', 'dev', 'duv'], CAMPOS = ['t', 'd', 'f', 'q', 'c'];
   var ymd = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   /* do dia 21 em diante, o plano começa no mês que vem */
@@ -51,7 +53,7 @@
   /* só passa o que a página sabe mostrar, no tamanho certo: link mexido vira nada */
   function confere(x) {
     if (!x || typeof x !== 'object' || Array.isArray(x)) return null; var b = nova(), s = function (v, n) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n); }, i = function (v, a, z, d) { v = Math.round(+v); return v >= a && v <= z ? v : d; }, l = function (v, n) { return (Array.isArray(v) ? v : []).slice(0, n); }, um = function (o, v, d) { return typeof v === 'string' && Object.prototype.hasOwnProperty.call(o, v) ? v : d; }, din = function (v) { v = Math.round(+v * 100) / 100; return v > 0 && v <= 1e6 ? v : 0; };
-    var p = { t: um(TIPO, x.t, 'ind'), f: um(FR, x.f, 'x1'), me: i(x.me, 1, 24, 6), du: i(x.du, 15, 240, 60), pd: i(x.pd, 5, 180, 15), dd: i(x.dd, 1, 7, 7), vi: i(x.vi, 15, 180, 60), o: um(O.OBJ, x.o, 'conversa'), n: s(x.n, 40), g: s(x.g, 120), ni: /^[ABC][12]$/.test(x.ni) ? x.ni : '', v: din(x.v), mi: /^20\d\d-(0[1-9]|1[0-2])$/.test(x.mi) ? x.mi : '', vt: x.vt === 'total' || x.vt === 'meses' ? x.vt : 'mes', /* parcelas do valor total: 6 quando ele não mexe, 1 = só à vista */ pa: i(x.pa || 6, 1, 24, 6), pg: s(x.pg, 90), dt: /^\d{4}-\d\d-\d\d$/.test(x.dt) ? x.dt : b.dt, val: i(x.val, 1, 90, 7), ex: x.ex ? 1 : 0 };
+    var p = { t: um(TIPO, x.t, 'ind'), f: um(FR, x.f, 'x1'), me: i(x.me, 1, 24, 6), du: i(x.du, 15, 240, 60), pd: i(x.pd, 5, 180, 15), dd: i(x.dd, 1, 7, 7), vi: i(x.vi, 15, 180, 60), o: um(O.OBJ, x.o, 'conversa'), n: s(x.n, 40), g: s(x.g, 120), lo: s(x.lo, 60), ni: /^[ABC][12]$/.test(x.ni) ? x.ni : '', v: din(x.v), mi: /^20\d\d-(0[1-9]|1[0-2])$/.test(x.mi) ? x.mi : '', vt: x.vt === 'total' || x.vt === 'meses' ? x.vt : 'mes', /* parcelas do valor total: 6 quando ele não mexe, 1 = só à vista */ pa: i(x.pa || 6, 1, 24, 6), pg: s(x.pg, 90), dt: /^\d{4}-\d\d-\d\d$/.test(x.dt) ? x.dt : b.dt, val: i(x.val, 1, 90, 7), ex: x.ex ? 1 : 0 };
     /* quantas aulas em cada mês. Link antigo não tem ms: sai da frequência */
     var ms = l(x.ms, 24).map(function (n) { return i(n, 0, 60, 0); });
     if (soma(ms)) { p.me = ms.length; if (p.f !== 'hora' && !(p.f === 'int' && ms.length === 1 && ms[0] === 30)) p.f = ritmoDe(ms); } else { if (p.f === 'livre') p.f = 'x1'; if (p.f === 'int') p.me = 1; var tt = i(x.ec, 1, 400, 0) || (p.f === 'int' ? 30 : FR[p.f][1] * p.me); ms = rep(0, p.me).map(function (z, k) { return Math.floor((k + 1) * tt / p.me) - Math.floor(k * tt / p.me); }); if (p.f !== 'hora' && p.f !== 'int') p.f = ritmoDe(ms); }
@@ -59,9 +61,9 @@
     p.fo = l(x.fo, 4).filter(function (y) { return /^[0-9a-f]{20}$/.test(y); });
     /* foto do cliente, opcional: arquivo cli-<código>.webp na mesma pasta. O prefixo não deixa ela entrar sozinha na proposta de outra pessoa */
     p.ft = /^[0-9a-f]{20}$/.test(x.ft) ? x.ft : '';
-    p.mo = null; if (x.mo && typeof x.mo === 'object') {
+    p.mo = p.m2 = null; if (x.mo && typeof x.mo === 'object') {
       var opc = function (o, l) { return l.map(function (n) { return [n, din(o && o[n])]; }).filter(function (y) { return y[1]; }); }, a = opc(x.mo.a, MOA), z = opc(x.mo.b, MOB), acha = function (l, n) { return l.filter(function (y) { return y[0] === n; })[0] || l[0]; };
-      if (a.length && (p.me < 2 || z.length)) { var c1 = acha(a, ms[0]), c2 = p.me > 1 ? acha(z, ms[1]) : [0, 0]; p.mo = { a: a, b: p.me > 1 ? z : [] }; ms = [c1[0]].concat(rep(c2[0], p.me - 1)); p.f = ritmoDe(ms); p.vt = 'meses'; x = Object.assign({}, x, { vs: [c1[1]].concat(rep(c2[1], p.me - 1)), op: [] }); }
+      /* sem valor próprio no 1º mês, a mesma escolha vale o plano todo */ if (p.me < 2 ? a.length : z.length) { var c2 = p.me > 1 ? acha(z, ms[1]) : [0, 0], c1 = a.length ? acha(a, ms[0]) : c2; p.mo = { a: a, b: p.me > 1 ? z : [] }; ms = [c1[0]].concat(rep(c2[0], p.me - 1)); p.f = ritmoDe(ms); p.vt = 'meses'; if (PAR[p.t] && x.m2 && typeof x.m2 === 'object') { var a2 = opc(x.m2.a, MOA), z2 = p.me > 1 ? opc(x.m2.b, MOB) : []; if (p.me < 2 ? a2.length : z2.length) p.m2 = { a: a2, b: z2 }; } x = Object.assign({}, x, { vs: [c1[1]].concat(rep(c2[1], p.me - 1)), op: [] }); }
     }
     p.ms = ms; p.ec = soma(ms); p.vs = p.vt === 'meses' ? ms.map(function (z, k) { return din((x.vs || [])[k]); }) : []; if (p.vt === 'meses') p.v = Math.round(soma(p.vs) * 100) / 100;
     p.ne = l(x.ne, 5).map(function (y) { return Array.isArray(y) ? [s(y[0], 90), s(y[1], 110)] : ['', '']; }).filter(function (y) { return y[0]; });
@@ -72,8 +74,8 @@
   }
   /* pro link ficar curto, sai tudo que é igual ao padrão */
   function enxuga(x) {
-    var b = nova(), r = {}; Object.keys(x).forEach(function (k) { if (/^(t|f|ft|ms|mo|fo|vs|du|pd|dd|vi|o|n|g|ni|ne|en|fa|v|vt|pa|pg|op|val|ex)$/.test(k) && x[k] != null && x[k] !== '' && JSON.stringify(x[k]) !== JSON.stringify(b[k])) r[k] = x[k]; });
-    ['ne', 'fa', 'op'].forEach(function (k) { if (r[k] && !r[k].length) delete r[k]; }); if (r.vt === 'meses') delete r.v; else delete r.vs; if (r.f !== 'int' && r.f !== 'hora') delete r.f; r.ms = x.ms || confere(x).ms; if (x.mo && confere(x).mo) { delete r.v; delete r.vs; delete r.vt; delete r.f; } if (x.mi) r.mi = x.mi; r.dt = x.dt || b.dt; return r;
+    var b = nova(), r = {}; Object.keys(x).forEach(function (k) { if (/^(t|f|ft|lo|ms|mo|m2|fo|vs|du|pd|dd|vi|o|n|g|ni|ne|en|fa|v|vt|pa|pg|op|val|ex)$/.test(k) && x[k] != null && x[k] !== '' && JSON.stringify(x[k]) !== JSON.stringify(b[k])) r[k] = x[k]; });
+    ['ne', 'fa', 'op'].forEach(function (k) { if (r[k] && !r[k].length) delete r[k]; }); if (r.vt === 'meses') delete r.v; else delete r.vs; if (r.f !== 'int' && r.f !== 'hora') delete r.f; r.ms = x.ms || confere(x).ms; if (x.mo && confere(x).mo) { delete r.v; delete r.vs; delete r.vt; delete r.f; } if (!confere(x).m2) delete r.m2; if (x.mi) r.mi = x.mi; r.dt = x.dt || b.dt; return r;
   }
   function codifica(x) { return btoa(unescape(encodeURIComponent(JSON.stringify(enxuga(x))))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function decodifica(s) { try { return JSON.parse(decodeURIComponent(escape(atob(String(s).replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) { return null; } }
@@ -110,5 +112,5 @@
   function vence(p) { var a = p.dt.split('-'), d = new Date(+a[0], a[1] - 1, +a[2], 23, 59, 59); d.setDate(d.getDate() + p.val); return d; }
   /* cliente inventado, só pra ver a página montada */
   var EXEMPLO = { ex: 1, n: 'Helena', g: 'Conduzir reuniões em inglês.', t: 'ind', ms: [12, 2, 2, 2, 2, 2], mi: proximo(), ni: 'B1', o: 'trabalho', fa: [['Se apresentar sem travar', 'Dizer quem você é e o que o seu time faz'], ['Conduzir uma reunião', 'Abrir, passar a palavra e fechar'], ['Discordar e negociar', 'Dar a sua opinião com segurança'], ['Apresentar resultados', 'A sua apresentação, ensaiada e corrigida']], en: PADRAO.map(function (k) { return { k: k }; }), mo: tabMo('ind'), val: 7 };
-  window.EBG_PROP = { zv: zv, MOA: MOA, MOB: MOB, MOT: MOT, tabMo: tabMo, faixa: faixa, quando: quando, SEMANA: SEMANA, LIVE: LIVE, frase: frase, O: O, IMG: IMG, FR: FR, TIPO: TIPO, LIB: LIB, CAMPOS: CAMPOS, nova: nova, confere: confere, enxuga: enxuga, codifica: codifica, decodifica: decodifica, MES: MES, mes: mes, cap: cap, rep: rep, soma: soma, igual: igual, trechos: trechos, ritmoDe: ritmoDe, tem: tem, semana: semana, caminho: caminho, plano: plano, valor: valor, vence: vence, rs: rs, hm: hm, pl: pl, ymd: ymd, EXEMPLO: EXEMPLO };
+  window.EBG_PROP = { zv: zv, MOA: MOA, MOB: MOB, MOT: MOT, PAR: PAR, FORM: FORM, tabMo: tabMo, faixa: faixa, quando: quando, SEMANA: SEMANA, LIVE: LIVE, frase: frase, O: O, IMG: IMG, FR: FR, TIPO: TIPO, LIB: LIB, CAMPOS: CAMPOS, nova: nova, confere: confere, enxuga: enxuga, codifica: codifica, decodifica: decodifica, MES: MES, mes: mes, cap: cap, rep: rep, soma: soma, igual: igual, trechos: trechos, ritmoDe: ritmoDe, tem: tem, semana: semana, caminho: caminho, plano: plano, valor: valor, vence: vence, rs: rs, hm: hm, pl: pl, ymd: ymd, EXEMPLO: EXEMPLO };
 })();
