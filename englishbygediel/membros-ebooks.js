@@ -28,7 +28,7 @@
     leve = leve.filter(function (x) { return !(ctx && ctx.tem && ctx.tem(x)) && !(c && ((c.bonus || []).indexOf(x.k) >= 0 || x.bonusDe === c.k || c.bonusDe === x.k)); }).slice(0, 3);
     var ex = (ctx && ctx.extras) || [];
     var h = '<div class="pw ob"><div class="ob-ic">🎉</div><h3>Obrigado! ' + (ex.length ? 'Seus ' + (ex.length + 1) + ' arquivos estão liberados' : 'Seu e-book está liberado') + '</h3>';
-    var arq = function (nome, l, b, tag) { return '<div class="ob-arq"><div class="ob-an">' + tag + ' ' + E(nome) + '</div><div class="ob-ab"><a class="sim" href="' + E(l) + '" target="_blank" rel="noopener">👀 Ler</a><a class="nao" href="' + E(b || l) + '">⬇️ Baixar</a></div></div>'; };
+    var arq = function (nome, l, b, tag) { return '<div class="ob-arq"><div class="ob-an">' + tag + ' ' + E(nome) + '</div><div class="ob-ab"><a class="sim" href="' + E(l) + '" target="_blank" rel="noopener">👀 Ler</a><a class="nao" href="' + E(b || l) + '" target="_blank" rel="noopener">⬇️ Baixar</a></div></div>'; };
     h += arq(m.nome, ler, baixar, '📘') + ex.map(function (x) { return arq(x.nome, x.ler, x.baixar, '📄'); }).join('');
     if (leve.length) h += '<div class="ob-sec">' + E(c.por || 'Pra ir mais longe, leve junto') + '</div><div class="ob-up">' + leve.map(function (x) {
       return '<button class="ob-card" data-ob-up="' + E(x.k) + '">' + (x.img ? '<img alt="" src="' + E(x.img) + '">' : '<div class="ob-ph">' + E(x.nome) + '</div>') + '<b>' + E(x.nome) + '</b><span>' + E(x.virtual ? 'Conhecer ›' : (x.tipo === 'gratis' ? 'Baixar grátis ›' : 'Quero esse ›')) + '</span></button>'; }).join('') + '</div>';

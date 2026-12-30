@@ -2589,7 +2589,13 @@
       ov.classList.add('open');return;
     }
     var r=await window._sb.from('material_links').select('link').eq('material_id',m.id).maybeSingle();
-    if(r.data&&r.data.link)window.open(r.data.link,'_blank','noopener');else toast('Esse material ainda está sem link. Avise o Gediel 🙏');
+    if(!r.data||!r.data.link){toast('Esse material ainda está sem link. Avise o Gediel 🙏');return;}
+    /* botão de verdade em vez de abrir sozinho: o iPhone bloqueia janela aberta depois de uma espera */
+    var lk=r.data.link,dv=lk.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/),bx=dv?'https://drive.google.com/uc?export=download&id='+dv[1]:'',o2=$('pw-ov');
+    if(!o2){window.open(lk,'_blank','noopener');return;}
+    o2.innerHTML=(dv&&window.EBG_EBOOKS)?window.EBG_EBOOKS.obrigado(m,lk,bx,{tem:function(x){var mt=(AS().mats||[]).filter(function(y){var c=window.EBG_EBOOKS.deMaterial(y);return c&&c.k===x.k;})[0];return !!(mt&&matLivre(mt));}})
+      :'<div class="pw"><h3>'+E(m.nome)+'</h3><a class="sim" href="'+E(lk)+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center">Abrir</a><button class="nao" data-fechar style="display:block;width:100%">Fechar</button></div>';
+    o2.classList.add('open');
   }
 
   /* modal de material */
