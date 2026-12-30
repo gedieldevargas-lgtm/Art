@@ -20,7 +20,7 @@
     p.en.forEach(function (e) {
       if (/^(cul|dev)$/.test(e.k)) return opc.push(E(e.t) + ' (' + E(e.f.charAt(0).toLowerCase() + e.f.slice(1)) + ')');
       if (plat && /^(pra|voz)$/.test(e.k) && igual(e)) { if (e.k === 'pra') pra = 1; else voz = 1; return; }
-      l.push([e.k, e.t, e.k === 'enc' ? G.hm(p.du) + ' cada, ' + (p.t !== 'pres' ? 'ao vivo com o Gediel' : p.lo ? p.lo.charAt(0).toLowerCase() + p.lo.slice(1) : 'frente a frente com o Gediel') : e.k === 'plat' ? '' : /^(viv|pra|)$/.test(e.k) ? [e.f, e.q].filter(Boolean).join(', ') : e.f, F[e.k] || 'nova/img/' + G.IMG[e.im] + '.webp', e.f]);
+      l.push([e.k, e.t, e.k === 'enc' ? G.hm(p.du) + ' cada, ' + (p.t === 'pres' ? 'frente a frente' : 'ao vivo') + ' com o Gediel' : e.k === 'plat' ? '' : /^(viv|pra|)$/.test(e.k) ? [e.f, e.q].filter(Boolean).join(', ') : e.f, F[e.k] || 'nova/img/' + G.IMG[e.im] + '.webp', e.f]);
     });
     l.forEach(function (x) { if (x[0] === 'plat') x[2] = pra || voz ? ['Aulas', voz ? 'treino de fala' : '', pra ? G.hm(p.pd) + ' de prática por dia' : ''].filter(Boolean).join(', ') : x[4]; });
     return l.length || opc.length ? '<section class="inc" id="c-tab"><h2>O que está incluso</h2><ul>' + l.map(function (x) { return '<li class="i-' + x[0] + '"' + (x[0] === 'rel' ? ' data-ex="Exemplo"' : '') + '><img src="' + E(x[3]) + '" alt="" loading="lazy" decoding="async"><div><b>' + E(x[1]) + '</b>' + (x[2] ? '<span>' + E(x[2]) + '</span>' : '') + '</div></li>'; }).join('') + '</ul>' + (opc.length ? '<p>Opcionais, ao vivo: ' + opc.join(' e ') + '.</p>' : '') + '</section>' : '';
