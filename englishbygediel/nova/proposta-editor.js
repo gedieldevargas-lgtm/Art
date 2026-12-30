@@ -84,7 +84,7 @@
   /* o modelo da proposta (pedido dele, 29/12): o cliente monta, com os valores da tabela, e abre no recomendado: 3x por semana no 1º mês e 2 por mês depois. Tudo muda na tela */
   function modeloPadrao() { var mo = G.tabMo(P.t), ms = [12].concat(G.rep(2, P.me - 1)), c = G.confere(Object.assign({}, P, { mo: mo, ms: ms })); if (!c.mo) return; P.mo = mo; P.ms = c.ms; P.f = c.f; }
   /* aluno novo com o mesmo plano. Nome, foto, objetivo e necessidades são da outra pessoa: não vão junto */
-  function duplica(p) { comeca({ pronta: p }); P.n = P.g = P.ni = ''; delete P.ft; P.ne = []; SUJO = true; }
+  function duplica(p) { comeca({ pronta: p }); P.n = P.g = P.ni = ''; delete P.ft; delete P.so; P.ne = []; SUJO = true; }
   /* aulas por mês. Modelo pronto enche tudo; mexer num mês vira ritmo livre */
   var MOD = { forte: ['Intensivo, depois manutenção', function (n) { return n < 2 ? null : [12].concat(G.rep(2, n - 1)); }], leve: ['Começa leve e cresce', function (n) { return n < 2 ? null : [4].concat(G.rep(8, n - 1)); }] };
   function ritmo(k) { if (k === 'int') { P.f = 'int'; P.ms = [30]; } else { if (P.f === 'int' || (MOD[k] && P.me < 2)) P.me = 6; P.ms = MOD[k] ? MOD[k][1](P.me) : G.rep(G.FR[k][1], P.me); P.f = G.ritmoDe(P.ms); } meses(); }
