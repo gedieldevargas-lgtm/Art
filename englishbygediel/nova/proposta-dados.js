@@ -61,6 +61,8 @@
     p.fo = l(x.fo, 4).filter(function (y) { return /^[0-9a-f]{20}$/.test(y); });
     /* foto do cliente, opcional: arquivo cli-<código>.webp na mesma pasta. O prefixo não deixa ela entrar sozinha na proposta de outra pessoa */
     p.ft = /^[0-9a-f]{20}$/.test(x.ft) ? x.ft : '';
+    /* so = só o começo, vendido sozinho ao lado do plano inteiro (30/12): n mentorias em s semanas, valor v em pa vezes. Se a pessoa fechar o plano depois, o valor vira entrada */
+    p.so = null; if (x.so && typeof x.so === 'object' && din(x.so.v)) p.so = { n: i(x.so.n, 1, 60, 1), s: i(x.so.s, 1, 8, 1), v: din(x.so.v), pa: i(x.so.pa, 1, 24, 1) };
     p.mo = p.m2 = null; if (x.mo && typeof x.mo === 'object') {
       var opc = function (o, l) { return l.map(function (n) { return [n, din(o && o[n])]; }).filter(function (y) { return y[1]; }); }, a = opc(x.mo.a, MOA), z = opc(x.mo.b, MOB), acha = function (l, n) { return l.filter(function (y) { return y[0] === n; })[0] || l[0]; };
       /* sem valor próprio no 1º mês, a mesma escolha vale o plano todo */ if (p.me < 2 ? a.length : z.length) { var c2 = p.me > 1 ? acha(z, ms[1]) : [0, 0], c1 = a.length ? acha(a, ms[0]) : c2; p.mo = { a: a, b: p.me > 1 ? z : [] }; ms = [c1[0]].concat(rep(c2[0], p.me - 1)); p.f = ritmoDe(ms); p.vt = 'meses'; if (PAR[p.t] && x.m2 && typeof x.m2 === 'object') { var a2 = opc(x.m2.a, MOA), z2 = p.me > 1 ? opc(x.m2.b, MOB) : []; if (p.me < 2 ? a2.length : z2.length) p.m2 = { a: a2, b: z2 }; } x = Object.assign({}, x, { vs: [c1[1]].concat(rep(c2[1], p.me - 1)), op: [] }); }
@@ -74,7 +76,7 @@
   }
   /* pro link ficar curto, sai tudo que é igual ao padrão */
   function enxuga(x) {
-    var b = nova(), r = {}; Object.keys(x).forEach(function (k) { if (/^(t|f|ft|lo|sm|ms|mo|m2|fo|vs|du|pd|dd|vi|o|n|g|ni|ne|en|fa|v|vt|pa|pg|op|val|ex)$/.test(k) && x[k] != null && x[k] !== '' && JSON.stringify(x[k]) !== JSON.stringify(b[k])) r[k] = x[k]; });
+    var b = nova(), r = {}; Object.keys(x).forEach(function (k) { if (/^(t|f|ft|lo|sm|so|ms|mo|m2|fo|vs|du|pd|dd|vi|o|n|g|ni|ne|en|fa|v|vt|pa|pg|op|val|ex)$/.test(k) && x[k] != null && x[k] !== '' && JSON.stringify(x[k]) !== JSON.stringify(b[k])) r[k] = x[k]; });
     ['ne', 'fa', 'op'].forEach(function (k) { if (r[k] && !r[k].length) delete r[k]; }); if (r.vt === 'meses') delete r.v; else delete r.vs; if (r.f !== 'int' && r.f !== 'hora') delete r.f; r.ms = x.ms || confere(x).ms; if (x.mo && confere(x).mo) { delete r.v; delete r.vs; delete r.vt; delete r.f; } if (!confere(x).m2) delete r.m2; if (x.mi) r.mi = x.mi; r.dt = x.dt || b.dt; return r;
   }
   function codifica(x) { return btoa(unescape(encodeURIComponent(JSON.stringify(enxuga(x))))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
