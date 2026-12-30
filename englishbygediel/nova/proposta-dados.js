@@ -40,7 +40,7 @@
   };
   /* pacote que o cliente monta: no 1º mês escolhe por semana, nos outros por mês. Cada opção é [encontros no mês, valor do mês], sempre com o valor que o Gediel digitou. Sem valor, a opção não aparece */
   var MOA = [4, 8, 12], MOB = [1, 2, 4, 8, 12], MOT = { a: { 4: ['1x', 'por semana'], 8: ['2x', 'por semana'], 12: ['3x', 'por semana'] }, b: { 1: ['1', 'por mês'], 2: ['2', 'por mês'], 4: ['1x', 'por semana'], 8: ['2x', 'por semana'], 12: ['3x', 'por semana'] } };
-  var tabMo = function (t) { var v = {}, f = O.TIPOS[t].f || {}, r = { a: {}, b: {} }, k; for (k in f) if (f[k][2] && f[k][1]) v[f[k][2]] = f[k][1]; MOA.forEach(function (n) { if (v[n]) r.a[n] = v[n]; }); MOB.forEach(function (n) { if (v[n] && n < 8) r.b[n] = v[n]; }); return r; };
+  var tabMo = function (t) { var v = {}, f = O.TIPOS[t].f || {}, r = { a: {}, b: {} }, k; for (k in f) if (f[k][2] && f[k][1]) v[f[k][2]] = f[k][1]; MOA.forEach(function (n) { if (v[n]) r.a[n] = v[n]; }); MOB.forEach(function (n) { if (v[n]) r.b[n] = v[n]; }); return r; };
   var faixa = function (p) { var so = function (l) { return l.map(function (x) { return x[1]; }); }, a = so(p.mo.a), b = p.me > 1 ? so(p.mo.b) : [0], f = p.me - 1; return [Math.min.apply(null, a) + f * Math.min.apply(null, b), Math.max.apply(null, a) + f * Math.max.apply(null, b)]; };
   var PADRAO = ['enc', 'diag', 'plat', 'pra', 'voz', 'viv', 'rel', 'cul', 'dev', 'duv'], CAMPOS = ['t', 'd', 'f', 'q', 'c'];
   var ymd = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
